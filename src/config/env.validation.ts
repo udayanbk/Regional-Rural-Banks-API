@@ -10,6 +10,7 @@ const envSchema = z.object({
     .refine((url) => url.startsWith('mysql://'), {
       message: 'DATABASE_URL must be a valid MySQL connection URL',
     }),
+    storage_path: z.string(),
 });
 
 export function validate(config: Record<string, unknown>) {

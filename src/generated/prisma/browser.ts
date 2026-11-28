@@ -48,6 +48,16 @@ export type RrbUser = Prisma.RrbUserModel
  */
 export type RrbAuthSession = Prisma.RrbAuthSessionModel
 /**
+ * Model SpFormDocument
+ * 
+ */
+export type SpFormDocument = Prisma.SpFormDocumentModel
+/**
+ * Model SpForm
+ * 
+ */
+export type SpForm = Prisma.SpFormModel
+/**
  * Model SsoAuthSession
  * 
  */

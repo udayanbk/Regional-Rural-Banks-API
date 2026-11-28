@@ -298,6 +298,7 @@ export type RrbUserWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"RrbUser"> | Date | string
   bank?: Prisma.XOR<Prisma.BankScalarRelationFilter, Prisma.BankWhereInput>
   branch?: Prisma.XOR<Prisma.BankBranchNullableScalarRelationFilter, Prisma.BankBranchWhereInput> | null
+  spForms?: Prisma.SpFormListRelationFilter
   sessions?: Prisma.RrbAuthSessionListRelationFilter
 }
 
@@ -318,6 +319,7 @@ export type RrbUserOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   bank?: Prisma.BankOrderByWithRelationInput
   branch?: Prisma.BankBranchOrderByWithRelationInput
+  spForms?: Prisma.SpFormOrderByRelationAggregateInput
   sessions?: Prisma.RrbAuthSessionOrderByRelationAggregateInput
   _relevance?: Prisma.RrbUserOrderByRelevanceInput
 }
@@ -343,6 +345,7 @@ export type RrbUserWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"RrbUser"> | Date | string
   bank?: Prisma.XOR<Prisma.BankScalarRelationFilter, Prisma.BankWhereInput>
   branch?: Prisma.XOR<Prisma.BankBranchNullableScalarRelationFilter, Prisma.BankBranchWhereInput> | null
+  spForms?: Prisma.SpFormListRelationFilter
   sessions?: Prisma.RrbAuthSessionListRelationFilter
 }, "id" | "mobileNo" | "email" | "bankId_employeeId">
 
@@ -402,6 +405,7 @@ export type RrbUserCreateInput = {
   updatedAt?: Date | string
   bank: Prisma.BankCreateNestedOneWithoutRrbUsersInput
   branch?: Prisma.BankBranchCreateNestedOneWithoutRrbUsersInput
+  spForms?: Prisma.SpFormCreateNestedManyWithoutCreatedByInput
   sessions?: Prisma.RrbAuthSessionCreateNestedManyWithoutUserInput
 }
 
@@ -420,6 +424,7 @@ export type RrbUserUncheckedCreateInput = {
   lastLoginTime?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  spForms?: Prisma.SpFormUncheckedCreateNestedManyWithoutCreatedByInput
   sessions?: Prisma.RrbAuthSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -437,6 +442,7 @@ export type RrbUserUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bank?: Prisma.BankUpdateOneRequiredWithoutRrbUsersNestedInput
   branch?: Prisma.BankBranchUpdateOneWithoutRrbUsersNestedInput
+  spForms?: Prisma.SpFormUpdateManyWithoutCreatedByNestedInput
   sessions?: Prisma.RrbAuthSessionUpdateManyWithoutUserNestedInput
 }
 
@@ -455,6 +461,7 @@ export type RrbUserUncheckedUpdateInput = {
   lastLoginTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  spForms?: Prisma.SpFormUncheckedUpdateManyWithoutCreatedByNestedInput
   sessions?: Prisma.RrbAuthSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -693,6 +700,20 @@ export type RrbUserUpdateOneRequiredWithoutSessionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.RrbUserUpdateToOneWithWhereWithoutSessionsInput, Prisma.RrbUserUpdateWithoutSessionsInput>, Prisma.RrbUserUncheckedUpdateWithoutSessionsInput>
 }
 
+export type RrbUserCreateNestedOneWithoutSpFormsInput = {
+  create?: Prisma.XOR<Prisma.RrbUserCreateWithoutSpFormsInput, Prisma.RrbUserUncheckedCreateWithoutSpFormsInput>
+  connectOrCreate?: Prisma.RrbUserCreateOrConnectWithoutSpFormsInput
+  connect?: Prisma.RrbUserWhereUniqueInput
+}
+
+export type RrbUserUpdateOneRequiredWithoutSpFormsNestedInput = {
+  create?: Prisma.XOR<Prisma.RrbUserCreateWithoutSpFormsInput, Prisma.RrbUserUncheckedCreateWithoutSpFormsInput>
+  connectOrCreate?: Prisma.RrbUserCreateOrConnectWithoutSpFormsInput
+  upsert?: Prisma.RrbUserUpsertWithoutSpFormsInput
+  connect?: Prisma.RrbUserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RrbUserUpdateToOneWithWhereWithoutSpFormsInput, Prisma.RrbUserUpdateWithoutSpFormsInput>, Prisma.RrbUserUncheckedUpdateWithoutSpFormsInput>
+}
+
 export type RrbUserCreateWithoutBranchInput = {
   employeeId?: string | null
   employeeName?: string | null
@@ -706,6 +727,7 @@ export type RrbUserCreateWithoutBranchInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   bank: Prisma.BankCreateNestedOneWithoutRrbUsersInput
+  spForms?: Prisma.SpFormCreateNestedManyWithoutCreatedByInput
   sessions?: Prisma.RrbAuthSessionCreateNestedManyWithoutUserInput
 }
 
@@ -723,6 +745,7 @@ export type RrbUserUncheckedCreateWithoutBranchInput = {
   lastLoginTime?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  spForms?: Prisma.SpFormUncheckedCreateNestedManyWithoutCreatedByInput
   sessions?: Prisma.RrbAuthSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -785,6 +808,7 @@ export type RrbUserCreateWithoutBankInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   branch?: Prisma.BankBranchCreateNestedOneWithoutRrbUsersInput
+  spForms?: Prisma.SpFormCreateNestedManyWithoutCreatedByInput
   sessions?: Prisma.RrbAuthSessionCreateNestedManyWithoutUserInput
 }
 
@@ -802,6 +826,7 @@ export type RrbUserUncheckedCreateWithoutBankInput = {
   lastLoginTime?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  spForms?: Prisma.SpFormUncheckedCreateNestedManyWithoutCreatedByInput
   sessions?: Prisma.RrbAuthSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -845,6 +870,7 @@ export type RrbUserCreateWithoutSessionsInput = {
   updatedAt?: Date | string
   bank: Prisma.BankCreateNestedOneWithoutRrbUsersInput
   branch?: Prisma.BankBranchCreateNestedOneWithoutRrbUsersInput
+  spForms?: Prisma.SpFormCreateNestedManyWithoutCreatedByInput
 }
 
 export type RrbUserUncheckedCreateWithoutSessionsInput = {
@@ -862,6 +888,7 @@ export type RrbUserUncheckedCreateWithoutSessionsInput = {
   lastLoginTime?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  spForms?: Prisma.SpFormUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type RrbUserCreateOrConnectWithoutSessionsInput = {
@@ -894,6 +921,7 @@ export type RrbUserUpdateWithoutSessionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bank?: Prisma.BankUpdateOneRequiredWithoutRrbUsersNestedInput
   branch?: Prisma.BankBranchUpdateOneWithoutRrbUsersNestedInput
+  spForms?: Prisma.SpFormUpdateManyWithoutCreatedByNestedInput
 }
 
 export type RrbUserUncheckedUpdateWithoutSessionsInput = {
@@ -911,6 +939,93 @@ export type RrbUserUncheckedUpdateWithoutSessionsInput = {
   lastLoginTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  spForms?: Prisma.SpFormUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type RrbUserCreateWithoutSpFormsInput = {
+  employeeId?: string | null
+  employeeName?: string | null
+  position?: string | null
+  dateOfBirth?: Date | string | null
+  gender?: string | null
+  mobileNo?: string | null
+  email: string
+  isActive?: boolean
+  lastLoginTime?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  bank: Prisma.BankCreateNestedOneWithoutRrbUsersInput
+  branch?: Prisma.BankBranchCreateNestedOneWithoutRrbUsersInput
+  sessions?: Prisma.RrbAuthSessionCreateNestedManyWithoutUserInput
+}
+
+export type RrbUserUncheckedCreateWithoutSpFormsInput = {
+  id?: number
+  bankId: number
+  branchId?: number | null
+  employeeId?: string | null
+  employeeName?: string | null
+  position?: string | null
+  dateOfBirth?: Date | string | null
+  gender?: string | null
+  mobileNo?: string | null
+  email: string
+  isActive?: boolean
+  lastLoginTime?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.RrbAuthSessionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type RrbUserCreateOrConnectWithoutSpFormsInput = {
+  where: Prisma.RrbUserWhereUniqueInput
+  create: Prisma.XOR<Prisma.RrbUserCreateWithoutSpFormsInput, Prisma.RrbUserUncheckedCreateWithoutSpFormsInput>
+}
+
+export type RrbUserUpsertWithoutSpFormsInput = {
+  update: Prisma.XOR<Prisma.RrbUserUpdateWithoutSpFormsInput, Prisma.RrbUserUncheckedUpdateWithoutSpFormsInput>
+  create: Prisma.XOR<Prisma.RrbUserCreateWithoutSpFormsInput, Prisma.RrbUserUncheckedCreateWithoutSpFormsInput>
+  where?: Prisma.RrbUserWhereInput
+}
+
+export type RrbUserUpdateToOneWithWhereWithoutSpFormsInput = {
+  where?: Prisma.RrbUserWhereInput
+  data: Prisma.XOR<Prisma.RrbUserUpdateWithoutSpFormsInput, Prisma.RrbUserUncheckedUpdateWithoutSpFormsInput>
+}
+
+export type RrbUserUpdateWithoutSpFormsInput = {
+  employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobileNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bank?: Prisma.BankUpdateOneRequiredWithoutRrbUsersNestedInput
+  branch?: Prisma.BankBranchUpdateOneWithoutRrbUsersNestedInput
+  sessions?: Prisma.RrbAuthSessionUpdateManyWithoutUserNestedInput
+}
+
+export type RrbUserUncheckedUpdateWithoutSpFormsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  bankId?: Prisma.IntFieldUpdateOperationsInput | number
+  branchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobileNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.RrbAuthSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type RrbUserCreateManyBranchInput = {
@@ -942,6 +1057,7 @@ export type RrbUserUpdateWithoutBranchInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bank?: Prisma.BankUpdateOneRequiredWithoutRrbUsersNestedInput
+  spForms?: Prisma.SpFormUpdateManyWithoutCreatedByNestedInput
   sessions?: Prisma.RrbAuthSessionUpdateManyWithoutUserNestedInput
 }
 
@@ -959,6 +1075,7 @@ export type RrbUserUncheckedUpdateWithoutBranchInput = {
   lastLoginTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  spForms?: Prisma.SpFormUncheckedUpdateManyWithoutCreatedByNestedInput
   sessions?: Prisma.RrbAuthSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -1007,6 +1124,7 @@ export type RrbUserUpdateWithoutBankInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branch?: Prisma.BankBranchUpdateOneWithoutRrbUsersNestedInput
+  spForms?: Prisma.SpFormUpdateManyWithoutCreatedByNestedInput
   sessions?: Prisma.RrbAuthSessionUpdateManyWithoutUserNestedInput
 }
 
@@ -1024,6 +1142,7 @@ export type RrbUserUncheckedUpdateWithoutBankInput = {
   lastLoginTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  spForms?: Prisma.SpFormUncheckedUpdateManyWithoutCreatedByNestedInput
   sessions?: Prisma.RrbAuthSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -1049,10 +1168,12 @@ export type RrbUserUncheckedUpdateManyWithoutBankInput = {
  */
 
 export type RrbUserCountOutputType = {
+  spForms: number
   sessions: number
 }
 
 export type RrbUserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  spForms?: boolean | RrbUserCountOutputTypeCountSpFormsArgs
   sessions?: boolean | RrbUserCountOutputTypeCountSessionsArgs
 }
 
@@ -1064,6 +1185,13 @@ export type RrbUserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exte
    * Select specific fields to fetch from the RrbUserCountOutputType
    */
   select?: Prisma.RrbUserCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * RrbUserCountOutputType without action
+ */
+export type RrbUserCountOutputTypeCountSpFormsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SpFormWhereInput
 }
 
 /**
@@ -1091,6 +1219,7 @@ export type RrbUserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   updatedAt?: boolean
   bank?: boolean | Prisma.BankDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.RrbUser$branchArgs<ExtArgs>
+  spForms?: boolean | Prisma.RrbUser$spFormsArgs<ExtArgs>
   sessions?: boolean | Prisma.RrbUser$sessionsArgs<ExtArgs>
   _count?: boolean | Prisma.RrbUserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["rrbUser"]>
@@ -1118,6 +1247,7 @@ export type RrbUserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 export type RrbUserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   bank?: boolean | Prisma.BankDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.RrbUser$branchArgs<ExtArgs>
+  spForms?: boolean | Prisma.RrbUser$spFormsArgs<ExtArgs>
   sessions?: boolean | Prisma.RrbUser$sessionsArgs<ExtArgs>
   _count?: boolean | Prisma.RrbUserCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1127,6 +1257,7 @@ export type $RrbUserPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     bank: Prisma.$BankPayload<ExtArgs>
     branch: Prisma.$BankBranchPayload<ExtArgs> | null
+    spForms: Prisma.$SpFormPayload<ExtArgs>[]
     sessions: Prisma.$RrbAuthSessionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1486,6 +1617,7 @@ export interface Prisma__RrbUserClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   bank<T extends Prisma.BankDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BankDefaultArgs<ExtArgs>>): Prisma.Prisma__BankClient<runtime.Types.Result.GetResult<Prisma.$BankPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   branch<T extends Prisma.RrbUser$branchArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RrbUser$branchArgs<ExtArgs>>): Prisma.Prisma__BankBranchClient<runtime.Types.Result.GetResult<Prisma.$BankBranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  spForms<T extends Prisma.RrbUser$spFormsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RrbUser$spFormsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SpFormPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sessions<T extends Prisma.RrbUser$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RrbUser$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RrbAuthSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1894,6 +2026,30 @@ export type RrbUser$branchArgs<ExtArgs extends runtime.Types.Extensions.Internal
    */
   include?: Prisma.BankBranchInclude<ExtArgs> | null
   where?: Prisma.BankBranchWhereInput
+}
+
+/**
+ * RrbUser.spForms
+ */
+export type RrbUser$spFormsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SpForm
+   */
+  select?: Prisma.SpFormSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SpForm
+   */
+  omit?: Prisma.SpFormOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SpFormInclude<ExtArgs> | null
+  where?: Prisma.SpFormWhereInput
+  orderBy?: Prisma.SpFormOrderByWithRelationInput | Prisma.SpFormOrderByWithRelationInput[]
+  cursor?: Prisma.SpFormWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SpFormScalarFieldEnum | Prisma.SpFormScalarFieldEnum[]
 }
 
 /**

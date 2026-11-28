@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from "@nestjs/common";
+import {
+  Injectable,
+  NotFoundException,
+  BadRequestException,
+} from "@nestjs/common";
 import { PrismaService } from "../prisma/prisma.service.js";
 
 @Injectable()
@@ -93,4 +97,38 @@ export class BanksService {
 
     return branch;
   }
+
+  async searchBranches(bankId: number, searchTerm: string) {
+  const query = searchTerm.trim();
+
+  if (query.length < 2) {
+    throw new BadRequestException(
+      "Enter at least 2 characters to search branches.",
+    );
+  }
+
+  return this.prisma.bankBranch.findMany({
+    where: {
+      bankId,
+      isActive: true,
+      bank: {
+        isActive: true,
+      },
+      branchCode: {
+        contains: query,
+      },
+    },
+    select: {
+      id: true,
+      branchCode: true,
+      branchName: true,
+      bankId: true,
+    },
+    orderBy: {
+      branchCode: "asc",
+    },
+    take: 10,
+  });
+}
+
 }

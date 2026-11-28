@@ -1,0 +1,12 @@
+model SpFormDocument {
+  id             Int       @id @default(autoincrement()) @db.UnsignedInt
+  spFormId       Int?      @map("sp_form_id") @db.UnsignedInt
+  documentType   String?   @map("document_type") @db.VarChar(190)
+  mimeType       String?   @map("mime_type") @db.VarChar(190)
+  fileName       String?   @map("file_name") @db.VarChar(190)
+  actualFileName String?   @map("actual_file_name") @db.VarChar(190)
+  createdAt      DateTime? @map("created_at") @db.DateTime(0)
+  updatedAt      DateTime? @map("updated_at") @db.DateTime(0)
+
+  @@map("sp_form_documents")
+}

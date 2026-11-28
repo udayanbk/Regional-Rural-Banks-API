@@ -403,6 +403,8 @@ export const ModelName = {
   PreRegisteredUser: 'PreRegisteredUser',
   RrbUser: 'RrbUser',
   RrbAuthSession: 'RrbAuthSession',
+  SpFormDocument: 'SpFormDocument',
+  SpForm: 'SpForm',
   SsoAuthSession: 'SsoAuthSession',
   SsoRole: 'SsoRole',
   SsoUser: 'SsoUser'
@@ -421,7 +423,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "bankBranch" | "bankEmailDomain" | "bank" | "preRegisteredUser" | "rrbUser" | "rrbAuthSession" | "ssoAuthSession" | "ssoRole" | "ssoUser"
+    modelProps: "bankBranch" | "bankEmailDomain" | "bank" | "preRegisteredUser" | "rrbUser" | "rrbAuthSession" | "spFormDocument" | "spForm" | "ssoAuthSession" | "ssoRole" | "ssoUser"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -821,6 +823,138 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SpFormDocument: {
+      payload: Prisma.$SpFormDocumentPayload<ExtArgs>
+      fields: Prisma.SpFormDocumentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SpFormDocumentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpFormDocumentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SpFormDocumentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpFormDocumentPayload>
+        }
+        findFirst: {
+          args: Prisma.SpFormDocumentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpFormDocumentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SpFormDocumentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpFormDocumentPayload>
+        }
+        findMany: {
+          args: Prisma.SpFormDocumentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpFormDocumentPayload>[]
+        }
+        create: {
+          args: Prisma.SpFormDocumentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpFormDocumentPayload>
+        }
+        createMany: {
+          args: Prisma.SpFormDocumentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.SpFormDocumentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpFormDocumentPayload>
+        }
+        update: {
+          args: Prisma.SpFormDocumentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpFormDocumentPayload>
+        }
+        deleteMany: {
+          args: Prisma.SpFormDocumentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SpFormDocumentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.SpFormDocumentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpFormDocumentPayload>
+        }
+        aggregate: {
+          args: Prisma.SpFormDocumentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSpFormDocument>
+        }
+        groupBy: {
+          args: Prisma.SpFormDocumentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SpFormDocumentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SpFormDocumentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SpFormDocumentCountAggregateOutputType> | number
+        }
+      }
+    }
+    SpForm: {
+      payload: Prisma.$SpFormPayload<ExtArgs>
+      fields: Prisma.SpFormFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SpFormFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpFormPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SpFormFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpFormPayload>
+        }
+        findFirst: {
+          args: Prisma.SpFormFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpFormPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SpFormFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpFormPayload>
+        }
+        findMany: {
+          args: Prisma.SpFormFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpFormPayload>[]
+        }
+        create: {
+          args: Prisma.SpFormCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpFormPayload>
+        }
+        createMany: {
+          args: Prisma.SpFormCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.SpFormDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpFormPayload>
+        }
+        update: {
+          args: Prisma.SpFormUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpFormPayload>
+        }
+        deleteMany: {
+          args: Prisma.SpFormDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SpFormUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.SpFormUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpFormPayload>
+        }
+        aggregate: {
+          args: Prisma.SpFormAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSpForm>
+        }
+        groupBy: {
+          args: Prisma.SpFormGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SpFormGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SpFormCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SpFormCountAggregateOutputType> | number
+        }
+      }
+    }
     SsoAuthSession: {
       payload: Prisma.$SsoAuthSessionPayload<ExtArgs>
       fields: Prisma.SsoAuthSessionFieldRefs
@@ -1160,6 +1294,85 @@ export const RrbAuthSessionScalarFieldEnum = {
 export type RrbAuthSessionScalarFieldEnum = (typeof RrbAuthSessionScalarFieldEnum)[keyof typeof RrbAuthSessionScalarFieldEnum]
 
 
+export const SpFormDocumentScalarFieldEnum = {
+  id: 'id',
+  spFormId: 'spFormId',
+  documentType: 'documentType',
+  mimeType: 'mimeType',
+  fileName: 'fileName',
+  actualFileName: 'actualFileName',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SpFormDocumentScalarFieldEnum = (typeof SpFormDocumentScalarFieldEnum)[keyof typeof SpFormDocumentScalarFieldEnum]
+
+
+export const SpFormScalarFieldEnum = {
+  id: 'id',
+  applicationNumber: 'applicationNumber',
+  createdByUserId: 'createdByUserId',
+  candidateName: 'candidateName',
+  rrbSpNumber: 'rrbSpNumber',
+  custEmail: 'custEmail',
+  secondEmail: 'secondEmail',
+  branchId: 'branchId',
+  cifNo: 'cifNo',
+  mobileNo: 'mobileNo',
+  place: 'place',
+  step1Date: 'step1Date',
+  corpAgentName: 'corpAgentName',
+  contactPersonEmail: 'contactPersonEmail',
+  title: 'title',
+  firstName: 'firstName',
+  middleName: 'middleName',
+  lastName: 'lastName',
+  dob: 'dob',
+  birthPlace: 'birthPlace',
+  pan: 'pan',
+  gender: 'gender',
+  casteCategory: 'casteCategory',
+  nationality: 'nationality',
+  education: 'education',
+  rollNo: 'rollNo',
+  board: 'board',
+  monthOfPassing: 'monthOfPassing',
+  yearOfPassing: 'yearOfPassing',
+  profession: 'profession',
+  otherQualification: 'otherQualification',
+  commHouseNo: 'commHouseNo',
+  commStreet: 'commStreet',
+  commCity: 'commCity',
+  commState: 'commState',
+  commDistrict: 'commDistrict',
+  commPincode: 'commPincode',
+  commContactNo: 'commContactNo',
+  commMobile: 'commMobile',
+  commEmail: 'commEmail',
+  sameAsCommunication: 'sameAsCommunication',
+  permHouseNo: 'permHouseNo',
+  permStreet: 'permStreet',
+  permCity: 'permCity',
+  permState: 'permState',
+  permDistrict: 'permDistrict',
+  permPincode: 'permPincode',
+  permContactNo: 'permContactNo',
+  permMobile: 'permMobile',
+  permEmail: 'permEmail',
+  compositeOrGeneral: 'compositeOrGeneral',
+  areaOfOperations: 'areaOfOperations',
+  examCenterLocation: 'examCenterLocation',
+  examLanguage: 'examLanguage',
+  applicationStatus: 'applicationStatus',
+  soeUpdateDate: 'soeUpdateDate',
+  hoUpdateDate: 'hoUpdateDate',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SpFormScalarFieldEnum = (typeof SpFormScalarFieldEnum)[keyof typeof SpFormScalarFieldEnum]
+
+
 export const SsoAuthSessionScalarFieldEnum = {
   id: 'id',
   ssoUserId: 'ssoUserId',
@@ -1288,6 +1501,71 @@ export const RrbAuthSessionOrderByRelevanceFieldEnum = {
 } as const
 
 export type RrbAuthSessionOrderByRelevanceFieldEnum = (typeof RrbAuthSessionOrderByRelevanceFieldEnum)[keyof typeof RrbAuthSessionOrderByRelevanceFieldEnum]
+
+
+export const SpFormDocumentOrderByRelevanceFieldEnum = {
+  documentType: 'documentType',
+  mimeType: 'mimeType',
+  fileName: 'fileName',
+  actualFileName: 'actualFileName'
+} as const
+
+export type SpFormDocumentOrderByRelevanceFieldEnum = (typeof SpFormDocumentOrderByRelevanceFieldEnum)[keyof typeof SpFormDocumentOrderByRelevanceFieldEnum]
+
+
+export const SpFormOrderByRelevanceFieldEnum = {
+  applicationNumber: 'applicationNumber',
+  candidateName: 'candidateName',
+  rrbSpNumber: 'rrbSpNumber',
+  custEmail: 'custEmail',
+  secondEmail: 'secondEmail',
+  cifNo: 'cifNo',
+  mobileNo: 'mobileNo',
+  place: 'place',
+  corpAgentName: 'corpAgentName',
+  contactPersonEmail: 'contactPersonEmail',
+  title: 'title',
+  firstName: 'firstName',
+  middleName: 'middleName',
+  lastName: 'lastName',
+  birthPlace: 'birthPlace',
+  pan: 'pan',
+  gender: 'gender',
+  casteCategory: 'casteCategory',
+  nationality: 'nationality',
+  education: 'education',
+  rollNo: 'rollNo',
+  board: 'board',
+  monthOfPassing: 'monthOfPassing',
+  yearOfPassing: 'yearOfPassing',
+  profession: 'profession',
+  otherQualification: 'otherQualification',
+  commHouseNo: 'commHouseNo',
+  commStreet: 'commStreet',
+  commCity: 'commCity',
+  commState: 'commState',
+  commDistrict: 'commDistrict',
+  commPincode: 'commPincode',
+  commContactNo: 'commContactNo',
+  commMobile: 'commMobile',
+  commEmail: 'commEmail',
+  permHouseNo: 'permHouseNo',
+  permStreet: 'permStreet',
+  permCity: 'permCity',
+  permState: 'permState',
+  permDistrict: 'permDistrict',
+  permPincode: 'permPincode',
+  permContactNo: 'permContactNo',
+  permMobile: 'permMobile',
+  permEmail: 'permEmail',
+  compositeOrGeneral: 'compositeOrGeneral',
+  areaOfOperations: 'areaOfOperations',
+  examCenterLocation: 'examCenterLocation',
+  examLanguage: 'examLanguage',
+  applicationStatus: 'applicationStatus'
+} as const
+
+export type SpFormOrderByRelevanceFieldEnum = (typeof SpFormOrderByRelevanceFieldEnum)[keyof typeof SpFormOrderByRelevanceFieldEnum]
 
 
 export const SsoAuthSessionOrderByRelevanceFieldEnum = {
@@ -1539,6 +1817,8 @@ export type GlobalOmitConfig = {
   preRegisteredUser?: Prisma.PreRegisteredUserOmit
   rrbUser?: Prisma.RrbUserOmit
   rrbAuthSession?: Prisma.RrbAuthSessionOmit
+  spFormDocument?: Prisma.SpFormDocumentOmit
+  spForm?: Prisma.SpFormOmit
   ssoAuthSession?: Prisma.SsoAuthSessionOmit
   ssoRole?: Prisma.SsoRoleOmit
   ssoUser?: Prisma.SsoUserOmit

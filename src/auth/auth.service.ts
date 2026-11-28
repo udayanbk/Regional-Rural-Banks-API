@@ -144,6 +144,7 @@ export class AuthService {
         employeeName: user.employeeName,
         employeeId: user.employeeId,
         email: user.email,
+        bankId: user.bankId,
         portal: 'SP' as const,
         role: 'SP_EMPLOYEE',
         permissions: ['profile.view', 'applications.view'],
@@ -165,6 +166,7 @@ export class AuthService {
           include: {
             bank: {
               select: {
+                isActive: true,
                 bankName: true,
               },
             },
@@ -177,7 +179,8 @@ export class AuthService {
       !session ||
       session.revokedAt ||
       session.expiresAt <= new Date() ||
-      !session.user.isActive
+      !session.user.isActive ||
+      !session.user.bank.isActive
     ) {
       return { authenticated: false };
     }
@@ -194,6 +197,7 @@ export class AuthService {
     employeeName: session.user.employeeName,
     employeeId: session.user.employeeId,
     email: session.user.email,
+    bankId: session.user.bankId,
     bankName: session.user.bank.bankName,
     portal: "SP",
     role: "SP_EMPLOYEE",

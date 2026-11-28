@@ -9,5 +9,6 @@ import { SsoAuthModule } from "./sso/sso-auth.module.js";
   imports: [PrismaModule, SsoAuthModule],
   controllers: [AuthController],
   providers: [AuthService],
+  exports: [AuthService],
 })
 export class AuthModule {}

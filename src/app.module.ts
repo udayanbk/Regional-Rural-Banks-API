@@ -8,6 +8,7 @@ import { RegistrationsModule } from "./registrations/registrations.module.js";
 import { SsoAuthModule } from "./auth/sso/sso-auth.module.js";
 import { BranchMasterModule } from './branch-master/branch-master.module.js';
 import { RrbUsersModule } from './rrb-users/rrb-users.module.js';
+import { SpApplicationsModule } from './sp-applications/sp-applications.module.js';
 
 @Module({
   imports: [
@@ -21,9 +22,9 @@ import { RrbUsersModule } from './rrb-users/rrb-users.module.js';
     BanksModule,
     RegistrationsModule,
     SsoAuthModule,
-    SsoAuthModule,
     BranchMasterModule,
-    RrbUsersModule
+    RrbUsersModule,
+    SpApplicationsModule
   ],
   controllers: [],
   providers: [],

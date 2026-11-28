@@ -15,8 +15,8 @@ model Bank {
   emailDomains       BankEmailDomain[]
   branches           BankBranch[]
   preRegisteredUsers PreRegisteredUser[]
-  rrbUsers RrbUser[]
-  ssoUsers SsoUser[]
+  rrbUsers           RrbUser[]
+  ssoUsers           SsoUser[]
 
   @@map("banks")
 }

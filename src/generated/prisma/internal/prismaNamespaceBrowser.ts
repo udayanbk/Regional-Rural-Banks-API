@@ -57,6 +57,8 @@ export const ModelName = {
   PreRegisteredUser: 'PreRegisteredUser',
   RrbUser: 'RrbUser',
   RrbAuthSession: 'RrbAuthSession',
+  SpFormDocument: 'SpFormDocument',
+  SpForm: 'SpForm',
   SsoAuthSession: 'SsoAuthSession',
   SsoRole: 'SsoRole',
   SsoUser: 'SsoUser'
@@ -178,6 +180,85 @@ export const RrbAuthSessionScalarFieldEnum = {
 } as const
 
 export type RrbAuthSessionScalarFieldEnum = (typeof RrbAuthSessionScalarFieldEnum)[keyof typeof RrbAuthSessionScalarFieldEnum]
+
+
+export const SpFormDocumentScalarFieldEnum = {
+  id: 'id',
+  spFormId: 'spFormId',
+  documentType: 'documentType',
+  mimeType: 'mimeType',
+  fileName: 'fileName',
+  actualFileName: 'actualFileName',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SpFormDocumentScalarFieldEnum = (typeof SpFormDocumentScalarFieldEnum)[keyof typeof SpFormDocumentScalarFieldEnum]
+
+
+export const SpFormScalarFieldEnum = {
+  id: 'id',
+  applicationNumber: 'applicationNumber',
+  createdByUserId: 'createdByUserId',
+  candidateName: 'candidateName',
+  rrbSpNumber: 'rrbSpNumber',
+  custEmail: 'custEmail',
+  secondEmail: 'secondEmail',
+  branchId: 'branchId',
+  cifNo: 'cifNo',
+  mobileNo: 'mobileNo',
+  place: 'place',
+  step1Date: 'step1Date',
+  corpAgentName: 'corpAgentName',
+  contactPersonEmail: 'contactPersonEmail',
+  title: 'title',
+  firstName: 'firstName',
+  middleName: 'middleName',
+  lastName: 'lastName',
+  dob: 'dob',
+  birthPlace: 'birthPlace',
+  pan: 'pan',
+  gender: 'gender',
+  casteCategory: 'casteCategory',
+  nationality: 'nationality',
+  education: 'education',
+  rollNo: 'rollNo',
+  board: 'board',
+  monthOfPassing: 'monthOfPassing',
+  yearOfPassing: 'yearOfPassing',
+  profession: 'profession',
+  otherQualification: 'otherQualification',
+  commHouseNo: 'commHouseNo',
+  commStreet: 'commStreet',
+  commCity: 'commCity',
+  commState: 'commState',
+  commDistrict: 'commDistrict',
+  commPincode: 'commPincode',
+  commContactNo: 'commContactNo',
+  commMobile: 'commMobile',
+  commEmail: 'commEmail',
+  sameAsCommunication: 'sameAsCommunication',
+  permHouseNo: 'permHouseNo',
+  permStreet: 'permStreet',
+  permCity: 'permCity',
+  permState: 'permState',
+  permDistrict: 'permDistrict',
+  permPincode: 'permPincode',
+  permContactNo: 'permContactNo',
+  permMobile: 'permMobile',
+  permEmail: 'permEmail',
+  compositeOrGeneral: 'compositeOrGeneral',
+  areaOfOperations: 'areaOfOperations',
+  examCenterLocation: 'examCenterLocation',
+  examLanguage: 'examLanguage',
+  applicationStatus: 'applicationStatus',
+  soeUpdateDate: 'soeUpdateDate',
+  hoUpdateDate: 'hoUpdateDate',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SpFormScalarFieldEnum = (typeof SpFormScalarFieldEnum)[keyof typeof SpFormScalarFieldEnum]
 
 
 export const SsoAuthSessionScalarFieldEnum = {
@@ -308,6 +389,71 @@ export const RrbAuthSessionOrderByRelevanceFieldEnum = {
 } as const
 
 export type RrbAuthSessionOrderByRelevanceFieldEnum = (typeof RrbAuthSessionOrderByRelevanceFieldEnum)[keyof typeof RrbAuthSessionOrderByRelevanceFieldEnum]
+
+
+export const SpFormDocumentOrderByRelevanceFieldEnum = {
+  documentType: 'documentType',
+  mimeType: 'mimeType',
+  fileName: 'fileName',
+  actualFileName: 'actualFileName'
+} as const
+
+export type SpFormDocumentOrderByRelevanceFieldEnum = (typeof SpFormDocumentOrderByRelevanceFieldEnum)[keyof typeof SpFormDocumentOrderByRelevanceFieldEnum]
+
+
+export const SpFormOrderByRelevanceFieldEnum = {
+  applicationNumber: 'applicationNumber',
+  candidateName: 'candidateName',
+  rrbSpNumber: 'rrbSpNumber',
+  custEmail: 'custEmail',
+  secondEmail: 'secondEmail',
+  cifNo: 'cifNo',
+  mobileNo: 'mobileNo',
+  place: 'place',
+  corpAgentName: 'corpAgentName',
+  contactPersonEmail: 'contactPersonEmail',
+  title: 'title',
+  firstName: 'firstName',
+  middleName: 'middleName',
+  lastName: 'lastName',
+  birthPlace: 'birthPlace',
+  pan: 'pan',
+  gender: 'gender',
+  casteCategory: 'casteCategory',
+  nationality: 'nationality',
+  education: 'education',
+  rollNo: 'rollNo',
+  board: 'board',
+  monthOfPassing: 'monthOfPassing',
+  yearOfPassing: 'yearOfPassing',
+  profession: 'profession',
+  otherQualification: 'otherQualification',
+  commHouseNo: 'commHouseNo',
+  commStreet: 'commStreet',
+  commCity: 'commCity',
+  commState: 'commState',
+  commDistrict: 'commDistrict',
+  commPincode: 'commPincode',
+  commContactNo: 'commContactNo',
+  commMobile: 'commMobile',
+  commEmail: 'commEmail',
+  permHouseNo: 'permHouseNo',
+  permStreet: 'permStreet',
+  permCity: 'permCity',
+  permState: 'permState',
+  permDistrict: 'permDistrict',
+  permPincode: 'permPincode',
+  permContactNo: 'permContactNo',
+  permMobile: 'permMobile',
+  permEmail: 'permEmail',
+  compositeOrGeneral: 'compositeOrGeneral',
+  areaOfOperations: 'areaOfOperations',
+  examCenterLocation: 'examCenterLocation',
+  examLanguage: 'examLanguage',
+  applicationStatus: 'applicationStatus'
+} as const
+
+export type SpFormOrderByRelevanceFieldEnum = (typeof SpFormOrderByRelevanceFieldEnum)[keyof typeof SpFormOrderByRelevanceFieldEnum]
 
 
 export const SsoAuthSessionOrderByRelevanceFieldEnum = {

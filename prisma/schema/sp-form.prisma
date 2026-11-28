@@ -1,0 +1,117 @@
+// ==========================================
+// SP APPLICATION FORM
+// Stores Step 1 and Step 2 information
+// ==========================================
+
+model SpForm {
+  id                Int     @id @default(autoincrement()) @db.UnsignedInt
+  applicationNumber String? @unique @map("application_number") @db.VarChar(50)
+  createdByUserId   Int     @unique @map("created_by_user_id") @db.UnsignedInt
+
+  // ==========================================
+  // STEP 1 - PRIMARY INFORMATION
+  // ==========================================
+
+  candidateName String? @map("candidate_name") @db.VarChar(150)
+  rrbSpNumber String? @map("rrb_sp_number") @db.VarChar(100)
+  custEmail     String? @map("cust_email") @db.VarChar(100)
+  secondEmail   String? @map("second_email") @db.VarChar(100)
+
+  branchId Int? @map("branch_id") @db.UnsignedInt
+
+  cifNo     String?   @map("cif_no") @db.VarChar(100)
+  mobileNo  String?   @map("mobile_no") @db.VarChar(20)
+  place     String?   @db.VarChar(100)
+  step1Date DateTime? @map("step_1_date") @db.Date
+
+  corpAgentName      String? @map("corp_agent_name") @db.VarChar(100)
+  contactPersonEmail String? @map("contact_person_emailid") @db.VarChar(100)
+
+  // ==========================================
+  // STEP 2 - PERSONAL INFORMATION
+  // ==========================================
+
+  title         String?   @db.VarChar(10)
+  firstName     String?   @map("first_name") @db.VarChar(50)
+  middleName    String?   @map("middle_name") @db.VarChar(50)
+  lastName      String?   @map("last_name") @db.VarChar(50)
+  dob           DateTime? @db.Date
+  birthPlace    String?   @map("birth_place") @db.VarChar(100)
+  pan           String?   @db.VarChar(10)
+  gender        String?   @db.VarChar(20)
+  casteCategory String?   @map("caste_category") @db.VarChar(20)
+  nationality   String?   @db.VarChar(100)
+
+  // ==========================================
+  // STEP 2 - EDUCATIONAL & PROFESSIONAL DETAILS
+  // ==========================================
+
+  education          String? @db.VarChar(30)
+  rollNo             String? @map("roll_no") @db.VarChar(50)
+  board              String? @db.VarChar(100)
+  monthOfPassing     String? @map("month_of_passing") @db.VarChar(15)
+  yearOfPassing      String? @map("year_of_passing") @db.VarChar(5)
+  profession         String? @db.VarChar(100)
+  otherQualification String? @map("other_qualification") @db.VarChar(100)
+
+  // ==========================================
+  // STEP 2 - OFFICIAL ADDRESS FOR COMMUNICATION
+  // ==========================================
+
+  commHouseNo   String? @map("comm_house_no") @db.VarChar(50)
+  commStreet    String? @map("comm_street") @db.VarChar(50)
+  commCity      String? @map("comm_city") @db.VarChar(50)
+  commState     String? @map("comm_state") @db.VarChar(50)
+  commDistrict  String? @map("comm_district") @db.VarChar(50)
+  commPincode   String? @map("comm_pincode") @db.VarChar(10)
+  commContactNo String? @map("comm_contact_no") @db.VarChar(20)
+  commMobile    String? @map("comm_mobile") @db.VarChar(20)
+  commEmail     String? @map("comm_email") @db.VarChar(100)
+
+  // ==========================================
+  // STEP 2 - PERMANENT ADDRESS
+  // ==========================================
+
+  sameAsCommunication Boolean? @map("same_as_communication")
+
+  permHouseNo   String? @map("perm_house_no") @db.VarChar(50)
+  permStreet    String? @map("perm_street") @db.VarChar(50)
+  permCity      String? @map("perm_city") @db.VarChar(50)
+  permState     String? @map("perm_state") @db.VarChar(50)
+  permDistrict  String? @map("perm_district") @db.VarChar(50)
+  permPincode   String? @map("perm_pincode") @db.VarChar(10)
+  permContactNo String? @map("perm_contact_no") @db.VarChar(20)
+  permMobile    String? @map("perm_mobile") @db.VarChar(20)
+  permEmail     String? @map("perm_email") @db.VarChar(100)
+
+  // ==========================================
+  // STEP 2 - EXAMINATION PREFERENCES
+  // ==========================================
+
+  compositeOrGeneral String? @map("composite_or_general") @db.VarChar(15)
+  areaOfOperations   String? @map("area_of_operations") @db.VarChar(20)
+  examCenterLocation String? @map("exam_center_location") @db.VarChar(100)
+  examLanguage       String? @map("exam_language") @db.VarChar(30)
+
+  // ==========================================
+  // APPLICATION STATUS & AUDIT
+  // ==========================================
+
+  applicationStatus String    @default("DRAFT") @map("application_status") @db.VarChar(30)
+  soeUpdateDate     DateTime? @map("soe_update_date") @db.DateTime(6)
+  hoUpdateDate      DateTime? @map("ho_approve_date") @db.DateTime(6)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.DateTime(6)
+
+  // ==========================================
+  // RELATIONS
+  // ==========================================
+
+  branch    BankBranch? @relation(fields: [branchId], references: [id], onDelete: Restrict)
+  createdBy RrbUser     @relation(fields: [createdByUserId], references: [id], onDelete: Restrict)
+
+  @@index([branchId])
+  @@index([applicationStatus])
+  @@map("sp_form")
+}

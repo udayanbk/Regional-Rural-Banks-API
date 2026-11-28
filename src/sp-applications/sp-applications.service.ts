@@ -1,0 +1,681 @@
+
+import {
+  BadRequestException,
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+
+import { PrismaService } from '../prisma/prisma.service.js';
+import { CreateSpApplicationDto } from './dto/create-sp-application.dto.js';
+import { UpdateSpApplicationDetailsDto } from './dto/update-sp-application-details.dto.js';
+
+@Injectable()
+export class SpApplicationsService {
+  constructor(private readonly prisma: PrismaService) {}
+
+  private parseDate(value: string): Date {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+
+    if (!match) {
+      throw new BadRequestException('Invalid Step 1 date');
+    }
+
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+    const day = Number(match[3]);
+
+    const date = new Date(Date.UTC(year, month - 1, day));
+
+    if (
+      date.getUTCFullYear() !== year ||
+      date.getUTCMonth() !== month - 1 ||
+      date.getUTCDate() !== day
+    ) {
+      throw new BadRequestException('Invalid Step 1 date');
+    }
+
+    return date;
+  }
+
+  private generateApplicationNumber(id: number): string {
+    const year = new Date().getFullYear();
+
+    return `RRBSP${year}${String(id).padStart(6, '0')}`;
+  }
+
+  private async getExistingApplication(userId: number) {
+    const application = await this.prisma.spForm.findUnique({
+      where: {
+        createdByUserId: userId,
+      },
+      select: {
+        id: true,
+        applicationNumber: true,
+        applicationStatus: true,
+        createdAt: true,
+      },
+    });
+
+    if (!application) {
+      return null;
+    }
+
+    if (application.applicationStatus !== 'DRAFT') {
+      throw new ConflictException(
+        'You have already submitted an application',
+      );
+    }
+
+    return {
+      message: 'You already have an existing draft application',
+      data: application,
+    };
+  }
+
+
+async getMyApplication(userId: number) {
+  const [employee, application] = await Promise.all([
+    this.prisma.rrbUser.findUnique({
+      where: { id: userId },
+      select: {
+        employeeName: true,
+        employeeId: true,
+        mobileNo: true,
+        email: true,
+      },
+    }),
+
+    this.prisma.spForm.findUnique({
+      where: { createdByUserId: userId },
+      select: {
+        //step-1 fields-----------------
+        id: true,
+        applicationNumber: true,
+        applicationStatus: true,
+        candidateName: true,
+        rrbSpNumber: true,
+        custEmail: true,
+        secondEmail: true,
+        branchId: true,
+        cifNo: true,
+        mobileNo: true,
+        place: true,
+        step1Date: true,
+        corpAgentName: true,
+        contactPersonEmail: true,
+        createdAt: true,
+        updatedAt: true,
+        branch: {
+          select: {
+            id: true,
+            branchCode: true,
+            branchName: true,
+          },
+        },
+
+// STEP 2 - PERSONAL INFORMATION
+title: true,
+firstName: true,
+middleName: true,
+lastName: true,
+dob: true,
+birthPlace: true,
+pan: true,
+gender: true,
+casteCategory: true,
+nationality: true,
+
+// STEP 2 - EDUCATION & PROFESSIONAL
+education: true,
+rollNo: true,
+board: true,
+monthOfPassing: true,
+yearOfPassing: true,
+profession: true,
+otherQualification: true,
+
+// STEP 2 - COMMUNICATION ADDRESS
+commHouseNo: true,
+commStreet: true,
+commCity: true,
+commState: true,
+commDistrict: true,
+commPincode: true,
+commContactNo: true,
+commMobile: true,
+commEmail: true,
+
+// STEP 2 - PERMANENT ADDRESS
+sameAsCommunication: true,
+permHouseNo: true,
+permStreet: true,
+permCity: true,
+permState: true,
+permDistrict: true,
+permPincode: true,
+permContactNo: true,
+permMobile: true,
+permEmail: true,
+
+// STEP 2 - EXAMINATION PREFERENCES
+compositeOrGeneral: true,
+areaOfOperations: true,
+examCenterLocation: true,
+examLanguage: true,
+      },
+    }),
+  ]);
+
+  return {
+    message: application ? "Application found" : "No application found",
+    employee: employee
+      ? {
+          employeeName: employee.employeeName,
+          employeeId: employee.employeeId,
+          mobileNo: employee.mobileNo,
+          email: employee.email,
+        }
+      : null,
+    data: application,
+  };
+}
+
+
+  async create(
+    dto: CreateSpApplicationDto,
+    userId: number,
+    bankId: number,
+  ) {
+    // 1. Check whether the employee already has an application.
+    const existing = await this.getExistingApplication(userId);
+
+    if (existing) {
+      return existing;
+    }
+
+    // 2. Validate selected branch against authenticated employee's bank.
+    const branch = await this.prisma.bankBranch.findFirst({
+      where: {
+        id: dto.branch_id,
+        bankId,
+        isActive: true,
+        bank: {
+          isActive: true,
+        },
+      },
+      select: {
+        id: true,
+      },
+    });
+
+    if (!branch) {
+      throw new BadRequestException(
+        'Invalid or inactive branch selected',
+      );
+    }
+
+    // 3. Validate date.
+    const step1Date = this.parseDate(dto.step_1_date);
+
+    try {
+      // 4. Create application and generate its application number.
+      return await this.prisma.$transaction(async (tx) => {
+        const application = await tx.spForm.create({
+          data: {
+            createdByUserId: userId,
+
+            candidateName: dto.candidate_name.trim(),
+            rrbSpNumber: dto.rrbSpNumber.trim(),
+            custEmail: dto.cust_email.trim().toLowerCase(),
+            secondEmail: dto.second_email?.trim().toLowerCase() || null,
+
+            branchId: branch.id,
+
+            cifNo: dto.cif_no?.trim() || null,
+            mobileNo: dto.mobile_no.trim(),
+            place: dto.place.trim(),
+            step1Date,
+
+            corpAgentName: dto.corp_agent_name.trim(),
+            contactPersonEmail: dto.contact_person_emailid
+              .trim()
+              .toLowerCase(),
+
+            applicationStatus: 'DRAFT',
+          },
+          select: {
+            id: true,
+          },
+        });
+
+        const applicationNumber = this.generateApplicationNumber(
+          application.id,
+        );
+
+        const updatedApplication = await tx.spForm.update({
+          where: {
+            id: application.id,
+          },
+          data: {
+            applicationNumber,
+          },
+          select: {
+            id: true,
+            applicationNumber: true,
+            applicationStatus: true,
+            createdAt: true,
+          },
+        });
+
+        return {
+          message: 'Application draft created successfully',
+          data: updatedApplication,
+        };
+      });
+    } catch (error: unknown) {
+      // Handle simultaneous requests for the same employee.
+      if (
+        typeof error === 'object' &&
+        error !== null &&
+        'code' in error &&
+        error.code === 'P2002'
+      ) {
+        const existingApplication =
+          await this.getExistingApplication(userId);
+
+        if (existingApplication) {
+          return existingApplication;
+        }
+
+        throw new ConflictException(
+          'An application already exists for this employee',
+        );
+      }
+
+      throw error;
+    }
+  }
+
+
+async updatePrimary(
+  applicationId: number,
+  dto: CreateSpApplicationDto,
+  userId: number,
+  bankId: number,
+) {
+  // 1. Find application belonging to the authenticated employee.
+  const existing = await this.prisma.spForm.findFirst({
+    where: {
+      id: applicationId,
+      createdByUserId: userId,
+    },
+    select: {
+      id: true,
+      applicationStatus: true,
+    },
+  });
+
+  if (!existing) {
+    throw new NotFoundException('Application not found');
+  }
+
+  // 2. Only draft applications can be edited.
+  if (existing.applicationStatus !== 'DRAFT') {
+    throw new ConflictException(
+      'Only draft applications can be updated',
+    );
+  }
+
+  // 3. Verify selected branch belongs to employee's bank.
+  const branch = await this.prisma.bankBranch.findFirst({
+    where: {
+      id: dto.branch_id,
+      bankId,
+      isActive: true,
+      bank: {
+        isActive: true,
+      },
+    },
+    select: {
+      id: true,
+    },
+  });
+
+  if (!branch) {
+    throw new BadRequestException(
+      'Invalid or inactive branch selected',
+    );
+  }
+
+  // 4. Validate date.
+  const step1Date = this.parseDate(dto.step_1_date);
+
+  // 5. Update only if the application is still a draft.
+  const result = await this.prisma.spForm.updateMany({
+    where: {
+      id: applicationId,
+      createdByUserId: userId,
+      applicationStatus: 'DRAFT',
+    },
+    data: {
+      candidateName: dto.candidate_name.trim(),
+      rrbSpNumber: dto.rrbSpNumber.trim(),
+      custEmail: dto.cust_email.trim().toLowerCase(),
+      secondEmail: dto.second_email?.trim().toLowerCase() || null,
+
+      branchId: branch.id,
+
+      cifNo: dto.cif_no?.trim() || null,
+      mobileNo: dto.mobile_no.trim(),
+      place: dto.place.trim(),
+      step1Date,
+
+      corpAgentName: dto.corp_agent_name.trim(),
+      contactPersonEmail: dto.contact_person_emailid
+        .trim()
+        .toLowerCase(),
+    },
+  });
+
+  if (result.count !== 1) {
+    throw new ConflictException(
+      'Application could not be updated. It may no longer be a draft.',
+    );
+  }
+
+  // 6. Return updated application.
+  const updated = await this.prisma.spForm.findUnique({
+    where: {
+      id: applicationId,
+    },
+    select: {
+      id: true,
+      applicationNumber: true,
+      applicationStatus: true,
+      candidateName: true,
+      rrbSpNumber: true,
+      custEmail: true,
+      secondEmail: true,
+      branchId: true,
+      cifNo: true,
+      mobileNo: true,
+      place: true,
+      step1Date: true,
+      corpAgentName: true,
+      contactPersonEmail: true,
+      updatedAt: true,
+      branch: {
+        select: {
+          id: true,
+          branchCode: true,
+          branchName: true,
+        },
+      },
+    },
+  });
+
+  return {
+    message: 'Primary information updated successfully',
+    data: updated,
+  };
+}
+
+
+async updateDetails(
+  applicationId: number,
+  dto: UpdateSpApplicationDetailsDto,
+  userId: number,
+) {
+  // Confirm that this application belongs to the logged-in employee.
+  const application = await this.prisma.spForm.findFirst({
+    where: {
+      id: applicationId,
+      createdByUserId: userId,
+    },
+    select: {
+      id: true,
+      applicationStatus: true,
+    },
+  });
+
+  if (!application) {
+    throw new NotFoundException('Application not found.');
+  }
+
+  if (application.applicationStatus !== 'DRAFT') {
+    throw new ConflictException(
+      'Only draft applications can be updated.',
+    );
+  }
+
+  // Map frontend snake_case fields to Prisma camelCase fields.
+  const updateData = {
+    title: dto.title,
+    firstName: dto.first_name,
+    middleName: dto.middle_name,
+    lastName: dto.last_name,
+    dob: dto.dob ? this.parseDate(dto.dob) : dto.dob,
+    birthPlace: dto.birth_place,
+    pan: dto.pan,
+    gender: dto.gender,
+    casteCategory: dto.caste_category,
+    nationality: dto.nationality,
+
+    education: dto.education,
+    rollNo: dto.roll_no,
+    board: dto.board,
+    monthOfPassing: dto.month_of_passing,
+    yearOfPassing: dto.year_of_passing,
+    profession: dto.profession,
+    otherQualification: dto.other_qualification,
+
+    commHouseNo: dto.comm_house_no,
+    commStreet: dto.comm_street,
+    commCity: dto.comm_city,
+    commState: dto.comm_state,
+    commDistrict: dto.comm_district,
+    commPincode: dto.comm_pincode,
+    commContactNo: dto.comm_contact_no,
+    commMobile: dto.comm_mobile,
+    commEmail: dto.comm_email,
+
+    sameAsCommunication: dto.same_as_communication,
+    permHouseNo: dto.perm_house_no,
+    permStreet: dto.perm_street,
+    permCity: dto.perm_city,
+    permState: dto.perm_state,
+    permDistrict: dto.perm_district,
+    permPincode: dto.perm_pincode,
+    permContactNo: dto.perm_contact_no,
+    permMobile: dto.perm_mobile,
+    permEmail: dto.perm_email,
+
+    compositeOrGeneral: dto.composite_or_general,
+    areaOfOperations: dto.area_of_operations,
+    examCenterLocation: dto.exam_center_location,
+    examLanguage: dto.exam_language,
+  };
+
+  // updateMany protects against a concurrent application submission.
+  const result = await this.prisma.spForm.updateMany({
+    where: {
+      id: applicationId,
+      createdByUserId: userId,
+      applicationStatus: 'DRAFT',
+    },
+    data: updateData,
+  });
+
+  if (result.count === 0) {
+    throw new ConflictException(
+      'Application could not be updated. It may no longer be in draft status.',
+    );
+  }
+
+  const updatedApplication = await this.prisma.spForm.findFirst({
+    where: {
+      id: applicationId,
+      createdByUserId: userId,
+    },
+    select: {
+      id: true,
+      applicationNumber: true,
+      applicationStatus: true,
+
+      title: true,
+      firstName: true,
+      middleName: true,
+      lastName: true,
+      dob: true,
+      birthPlace: true,
+      pan: true,
+      gender: true,
+      casteCategory: true,
+      nationality: true,
+
+      education: true,
+      rollNo: true,
+      board: true,
+      monthOfPassing: true,
+      yearOfPassing: true,
+      profession: true,
+      otherQualification: true,
+
+      commHouseNo: true,
+      commStreet: true,
+      commCity: true,
+      commState: true,
+      commDistrict: true,
+      commPincode: true,
+      commContactNo: true,
+      commMobile: true,
+      commEmail: true,
+
+      sameAsCommunication: true,
+      permHouseNo: true,
+      permStreet: true,
+      permCity: true,
+      permState: true,
+      permDistrict: true,
+      permPincode: true,
+      permContactNo: true,
+      permMobile: true,
+      permEmail: true,
+
+      compositeOrGeneral: true,
+      areaOfOperations: true,
+      examCenterLocation: true,
+      examLanguage: true,
+    },
+  });
+
+  return {
+    message: 'Application details saved successfully.',
+    data: updatedApplication,
+  };
+}
+
+async submitApplication(applicationId: number, userId: number) {
+  const mandatoryDocumentTypes = [
+    'candidate_photo',
+    'candidate_signature',
+    'pan_card',
+    'address_proof',
+    'education_proof',
+    'emp_id_card',
+  ] as const;
+
+  return this.prisma.$transaction(async (tx) => {
+    // 1. Verify application ownership and status.
+    const application = await tx.spForm.findFirst({
+      where: {
+        id: applicationId,
+        createdByUserId: userId,
+      },
+      select: {
+        id: true,
+        applicationNumber: true,
+        applicationStatus: true,
+      },
+    });
+
+    if (!application) {
+      throw new NotFoundException('Application not found.');
+    }
+
+    if (application.applicationStatus !== 'DRAFT') {
+      throw new ConflictException(
+        'Only draft applications can be submitted.',
+      );
+    }
+
+    // 2. Retrieve distinct mandatory document types uploaded.
+    const uploadedDocuments = await tx.spFormDocument.findMany({
+      where: {
+        spFormId: applicationId,
+        documentType: {
+          in: [...mandatoryDocumentTypes],
+        },
+      },
+      select: {
+        documentType: true,
+      },
+      distinct: ['documentType'],
+    });
+
+    const uploadedTypes = new Set(
+      uploadedDocuments.map((document) => document.documentType),
+    );
+
+    const missingDocuments = mandatoryDocumentTypes.filter(
+      (type) => !uploadedTypes.has(type),
+    );
+
+    if (missingDocuments.length > 0) {
+      throw new BadRequestException({
+        message: 'Please upload all mandatory documents before submission.',
+        missingDocuments,
+      });
+    }
+
+    // 3. Change status only if the application is still a draft.
+    const updateResult = await tx.spForm.updateMany({
+      where: {
+        id: applicationId,
+        createdByUserId: userId,
+        applicationStatus: 'DRAFT',
+      },
+      data: {
+        applicationStatus: 'SUBMITTED',
+      },
+    });
+
+    if (updateResult.count !== 1) {
+      throw new ConflictException(
+        'Application could not be submitted. It may no longer be a draft.',
+      );
+    }
+
+    // 4. Return submitted application details.
+    const submittedApplication = await tx.spForm.findUnique({
+      where: {
+        id: applicationId,
+      },
+      select: {
+        id: true,
+        applicationNumber: true,
+        applicationStatus: true,
+        updatedAt: true,
+      },
+    });
+
+    return {
+      message: 'Application submitted successfully.',
+      data: submittedApplication,
+    };
+  });
+}
+
+
+}

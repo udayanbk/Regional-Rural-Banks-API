@@ -3,7 +3,7 @@
 // ==========================================
 
 model RrbAuthSession {
-  id     Int @id @default(autoincrement()) @db.UnsignedInt
+  id        Int @id @default(autoincrement()) @db.UnsignedInt
   rrbUserId Int @map("rrb_user_id") @db.UnsignedInt
 
   // SHA-256 hash of the browser session token
