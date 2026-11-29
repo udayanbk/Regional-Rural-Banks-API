@@ -68,6 +68,28 @@ export class SpApplicationsController {
   return decodeURIComponent(cookie.substring('sso_session='.length));
 }
 
+private async validateLicensingExecutive(req: Request) {
+  const token = this.getSsoSessionToken(req.headers.cookie);
+
+  const session = await this.ssoAuthService.getSession(
+    token ?? undefined,
+  );
+
+  if (!session.authenticated || !session.user) {
+    throw new UnauthorizedException(
+      "Your session has expired. Please log in again.",
+    );
+  }
+
+  if (session.user.role !== "LICENSING_EXECUTIVE") {
+    throw new ForbiddenException(
+      "You are not authorized to perform this action.",
+    );
+  }
+
+  return session.user;
+}
+
   @Post()
   async create(
     @Headers('cookie') cookieHeader: string | undefined,
@@ -443,6 +465,16 @@ async raiseDiscrepancy(
     session.user.id,
     body,
   );
+}
+
+@Patch(":id/approve")
+async approveApplication(
+  @Param("id", ParseIntPipe) id: number,
+  @Req() req: Request,
+) {
+  await this.validateLicensingExecutive(req);
+
+  return this.spApplicationsService.approveApplication(id);
 }
 
 }

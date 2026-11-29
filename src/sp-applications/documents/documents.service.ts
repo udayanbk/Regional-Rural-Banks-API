@@ -67,7 +67,7 @@ export class DocumentsService {
       throw new NotFoundException("Application not found");
     }
 
-    if (application.applicationStatus !== "DRAFT") {
+    if (!["DRAFT", "DISCREPANCY"].includes(application.applicationStatus)) {
       throw new ForbiddenException(
         "Documents can only be uploaded for draft applications",
       );
@@ -208,12 +208,12 @@ export class DocumentsService {
       },
     });
 
-const uploadedTypes: DocumentType[] = savedDocuments
-  .map((document: { documentType: string | null }) => document.documentType)
-  .filter(
-    (type: string | null): type is DocumentType =>
-      type !== null && isDocumentType(type),
-  );
+    const uploadedTypes: DocumentType[] = savedDocuments
+      .map((document: { documentType: string | null }) => document.documentType)
+      .filter(
+        (type: string | null): type is DocumentType =>
+          type !== null && isDocumentType(type),
+      );
 
     const status = getDocumentStatus(uploadedTypes);
 
@@ -227,14 +227,14 @@ const uploadedTypes: DocumentType[] = savedDocuments
           type,
           saved
             ? {
-                uploaded: true,
-                documentId: saved.id,
-                mimeType: saved.mimeType,
-                fileName: saved.fileName,
-                actualFileName: saved.actualFileName,
-                createdAt: saved.createdAt,
-                updatedAt: saved.updatedAt,
-              }
+              uploaded: true,
+              documentId: saved.id,
+              mimeType: saved.mimeType,
+              fileName: saved.fileName,
+              actualFileName: saved.actualFileName,
+              createdAt: saved.createdAt,
+              updatedAt: saved.updatedAt,
+            }
             : { uploaded: false },
         ];
       }),
@@ -271,8 +271,7 @@ const uploadedTypes: DocumentType[] = savedDocuments
 
       if (file.size > documentConfig.maxSize) {
         throw new BadRequestException(
-          `${documentConfig.label} maximum size is ${
-            documentConfig.maxSize / 1024
+          `${documentConfig.label} maximum size is ${documentConfig.maxSize / 1024
           } KB`,
         );
       }
@@ -291,16 +290,16 @@ const uploadedTypes: DocumentType[] = savedDocuments
       const detected = await fileTypeFromFile(temporaryFile);
 
       const allowedMimeTypes: readonly string[] =
-  documentConfig.mimeTypes;
+        documentConfig.mimeTypes;
 
-if (
-  !detected ||
-  !allowedMimeTypes.includes(detected.mime)
-) {
-  throw new BadRequestException(
-    "Invalid document content or format",
-  );
-}
+      if (
+        !detected ||
+        !allowedMimeTypes.includes(detected.mime)
+      ) {
+        throw new BadRequestException(
+          "Invalid document content or format",
+        );
+      }
 
       const panClassification = await this.verifyPan(
         temporaryFile,
@@ -466,88 +465,114 @@ if (
   }
 
   async getDocumentsForSso(applicationId: number) {
-  const application = await this.prisma.spForm.findUnique({
-    where: { id: applicationId },
-    select: { id: true },
-  });
+    const application = await this.prisma.spForm.findUnique({
+      where: { id: applicationId },
+      select: { id: true },
+    });
 
-  if (!application) {
-    throw new NotFoundException("Application not found");
-  }
-
-  const status = await this.getUploadStatus(applicationId);
-
-  return {
-    message: "Application documents retrieved successfully",
-    data: {
-      applicationId,
-      ...status,
-    },
-  };
-}
-
-async getDocumentFileForSso(
-  applicationId: number,
-  documentId: number,
-) {
-  const document = await this.prisma.spFormDocument.findFirst({
-    where: {
-      id: documentId,
-      spFormId: applicationId,
-    },
-    select: {
-      id: true,
-      fileName: true,
-      actualFileName: true,
-      mimeType: true,
-    },
-  });
-
-  if (!document?.fileName) {
-    throw new NotFoundException("Document not found");
-  }
-
-  // Only allow the stored filename, never a supplied filesystem path.
-  if (path.basename(document.fileName) !== document.fileName) {
-    throw new BadRequestException("Invalid document filename");
-  }
-
-  const storage = this.getStoragePaths();
-
-  const applicationDirectory = path.resolve(
-    storage.documents,
-    String(applicationId),
-  );
-
-  const filePath = path.resolve(
-    applicationDirectory,
-    document.fileName,
-  );
-
-  if (path.dirname(filePath) !== applicationDirectory) {
-    throw new BadRequestException("Invalid document path");
-  }
-
-  let buffer: Buffer;
-
-  try {
-    buffer = await fs.readFile(filePath);
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") {
-      throw new NotFoundException("Document file not found in storage");
+    if (!application) {
+      throw new NotFoundException("Application not found");
     }
 
-    throw error;
+    const status = await this.getUploadStatus(applicationId);
+
+    return {
+      message: "Application documents retrieved successfully",
+      data: {
+        applicationId,
+        ...status,
+      },
+    };
   }
 
-  return {
-    buffer,
-    mimeType: document.mimeType || "application/octet-stream",
-    fileName: document.actualFileName || document.fileName,
-  };
-}
+  async getDocumentsForRrb(applicationId: number, userId: number) {
+    const application = await this.prisma.spForm.findFirst({
+      where: {
+        id: applicationId,
+        createdByUserId: userId,
+      },
+      select: {
+        id: true,
+      },
+    });
 
-async generateDocumentsZip(
+    if (!application) {
+      throw new NotFoundException("Application not found");
+    }
+
+    const status = await this.getUploadStatus(applicationId);
+
+    return {
+      message: "Application documents retrieved successfully",
+      data: {
+        applicationId,
+        ...status,
+      },
+    };
+  }
+
+  async getDocumentFileForSso(
+    applicationId: number,
+    documentId: number,
+  ) {
+    const document = await this.prisma.spFormDocument.findFirst({
+      where: {
+        id: documentId,
+        spFormId: applicationId,
+      },
+      select: {
+        id: true,
+        fileName: true,
+        actualFileName: true,
+        mimeType: true,
+      },
+    });
+
+    if (!document?.fileName) {
+      throw new NotFoundException("Document not found");
+    }
+
+    // Only allow the stored filename, never a supplied filesystem path.
+    if (path.basename(document.fileName) !== document.fileName) {
+      throw new BadRequestException("Invalid document filename");
+    }
+
+    const storage = this.getStoragePaths();
+
+    const applicationDirectory = path.resolve(
+      storage.documents,
+      String(applicationId),
+    );
+
+    const filePath = path.resolve(
+      applicationDirectory,
+      document.fileName,
+    );
+
+    if (path.dirname(filePath) !== applicationDirectory) {
+      throw new BadRequestException("Invalid document path");
+    }
+
+    let buffer: Buffer;
+
+    try {
+      buffer = await fs.readFile(filePath);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+        throw new NotFoundException("Document file not found in storage");
+      }
+
+      throw error;
+    }
+
+    return {
+      buffer,
+      mimeType: document.mimeType || "application/octet-stream",
+      fileName: document.actualFileName || document.fileName,
+    };
+  }
+
+  async generateDocumentsZip(
     applicationId: number,
   ): Promise<{ archive: ZipArchive; fileName: string }> {
     const application = await this.prisma.spForm.findUnique({
@@ -622,12 +647,12 @@ async generateDocumentsZip(
         "No valid uploaded documents found for this application.",
       );
     }
-// console.log("Archiver type:", typeof archiver);
-// console.log("Archiver keys:", Object.keys(archiver as object));
-// console.dir(archiver, { depth: 2 });
-   const archive = new ZipArchive({
-  zlib: { level: 9 },
-});
+    // console.log("Archiver type:", typeof archiver);
+    // console.log("Archiver keys:", Object.keys(archiver as object));
+    // console.dir(archiver, { depth: 2 });
+    const archive = new ZipArchive({
+      zlib: { level: 9 },
+    });
 
     for (const file of files) {
       archive.file(file.filePath, { name: file.entryName });
@@ -642,142 +667,142 @@ async generateDocumentsZip(
   }
 
 
-private getDocumentLabel(documentType: string | null): string {
-  const labels: Record<string, string> = {
-    candidate_photo: "Candidate Photograph",
-    candidate_signature: "Candidate Signature",
-    pan_card: "PAN Card",
-    address_proof: "Address Proof",
-    education_proof: "Education Qualification Proof",
-    emp_id_card: "Employee Identity Card",
-    other_doc: "Other Supporting Document",
-  };
-
-  return documentType
-    ? labels[documentType] || documentType.replace(/_/g, " ")
-    : "Supporting Document";
-}
-
-private escapeHtml(value: string): string {
-  return value.replace(/[&<>"']/g, (char) => {
-    const entities: Record<string, string> = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;",
+  private getDocumentLabel(documentType: string | null): string {
+    const labels: Record<string, string> = {
+      candidate_photo: "Candidate Photograph",
+      candidate_signature: "Candidate Signature",
+      pan_card: "PAN Card",
+      address_proof: "Address Proof",
+      education_proof: "Education Qualification Proof",
+      emp_id_card: "Employee Identity Card",
+      other_doc: "Other Supporting Document",
     };
 
-    return entities[char];
-  });
-}
+    return documentType
+      ? labels[documentType] || documentType.replace(/_/g, " ")
+      : "Supporting Document";
+  }
 
-private async renderDocumentHtml(
-  browser: Browser,
-  html: string,
-): Promise<Buffer> {
-  const page = await browser.newPage();
+  private escapeHtml(value: string): string {
+    return value.replace(/[&<>"']/g, (char) => {
+      const entities: Record<string, string> = {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      };
 
-  try {
-    await page.setContent(html, { waitUntil: "load" });
+      return entities[char];
+    });
+  }
 
-    const pdf = await page.pdf({
-      format: "A4",
-      printBackground: true,
-      margin: {
-        top: "15mm",
-        right: "15mm",
-        bottom: "15mm",
-        left: "15mm",
+  private async renderDocumentHtml(
+    browser: Browser,
+    html: string,
+  ): Promise<Buffer> {
+    const page = await browser.newPage();
+
+    try {
+      await page.setContent(html, { waitUntil: "load" });
+
+      const pdf = await page.pdf({
+        format: "A4",
+        printBackground: true,
+        margin: {
+          top: "15mm",
+          right: "15mm",
+          bottom: "15mm",
+          left: "15mm",
+        },
+      });
+
+      return Buffer.from(pdf);
+    } finally {
+      await page.close();
+    }
+  }
+
+  async generateDocumentsPdf(applicationId: number): Promise<Buffer> {
+    const application = await this.prisma.spForm.findUnique({
+      where: { id: applicationId },
+      select: {
+        id: true,
+        applicationNumber: true,
       },
     });
 
-    return Buffer.from(pdf);
-  } finally {
-    await page.close();
-  }
-}
+    if (!application) {
+      throw new NotFoundException("SP Application not found.");
+    }
 
-async generateDocumentsPdf(applicationId: number): Promise<Buffer> {
-  const application = await this.prisma.spForm.findUnique({
-    where: { id: applicationId },
-    select: {
-      id: true,
-      applicationNumber: true,
-    },
-  });
+    const documents = await this.prisma.spFormDocument.findMany({
+      where: { spFormId: applicationId },
+      select: {
+        documentType: true,
+        mimeType: true,
+        fileName: true,
+        actualFileName: true,
+      },
+    });
 
-  if (!application) {
-    throw new NotFoundException("SP Application not found.");
-  }
+    if (!documents.length) {
+      throw new NotFoundException(
+        "No documents found for this SP application.",
+      );
+    }
 
-  const documents = await this.prisma.spFormDocument.findMany({
-    where: { spFormId: applicationId },
-    select: {
-      documentType: true,
-      mimeType: true,
-      fileName: true,
-      actualFileName: true,
-    },
-  });
+    const storagePath = this.configService.getOrThrow<string>("storage_path");
 
-  if (!documents.length) {
-    throw new NotFoundException(
-      "No documents found for this SP application.",
+    const documentsDirectory = path.resolve(
+      storagePath,
+      "sp-form",
+      "documents",
+      String(applicationId),
     );
-  }
 
-  const storagePath = this.configService.getOrThrow<string>("storage_path");
+    const mergedPdf = await PDFDocument.create();
 
-  const documentsDirectory = path.resolve(
-    storagePath,
-    "sp-form",
-    "documents",
-    String(applicationId),
-  );
+    const browser = await puppeteer.launch({
+      ...(process.env.PUPPETEER_EXECUTABLE_PATH && {
+        executablePath: process.env.PUPPETEER_EXECUTABLE_PATH,
+      }),
+      headless: true,
+      args: [
+        "--no-sandbox",
+        "--disable-setuid-sandbox",
+        "--disable-dev-shm-usage",
+      ],
+    });
 
-  const mergedPdf = await PDFDocument.create();
+    try {
+      for (const document of documents) {
+        if (!document.fileName || !document.mimeType) {
+          continue;
+        }
 
-  const browser = await puppeteer.launch({
-    ...(process.env.PUPPETEER_EXECUTABLE_PATH && {
-      executablePath: process.env.PUPPETEER_EXECUTABLE_PATH,
-    }),
-    headless: true,
-    args: [
-      "--no-sandbox",
-      "--disable-setuid-sandbox",
-      "--disable-dev-shm-usage",
-    ],
-  });
+        const storedFileName = path.basename(document.fileName);
 
-  try {
-    for (const document of documents) {
-      if (!document.fileName || !document.mimeType) {
-        continue;
-      }
+        if (storedFileName !== document.fileName) {
+          throw new BadRequestException("Invalid document filename.");
+        }
 
-      const storedFileName = path.basename(document.fileName);
+        const filePath = path.resolve(
+          documentsDirectory,
+          storedFileName,
+        );
 
-      if (storedFileName !== document.fileName) {
-        throw new BadRequestException("Invalid document filename.");
-      }
+        const fileBuffer = await fs.readFile(filePath);
+        const label = this.escapeHtml(
+          this.getDocumentLabel(document.documentType),
+        );
 
-      const filePath = path.resolve(
-        documentsDirectory,
-        storedFileName,
-      );
+        const mimeType = document.mimeType.toLowerCase();
 
-      const fileBuffer = await fs.readFile(filePath);
-      const label = this.escapeHtml(
-        this.getDocumentLabel(document.documentType),
-      );
+        if (mimeType.startsWith("image/")) {
+          const imageData = fileBuffer.toString("base64");
 
-      const mimeType = document.mimeType.toLowerCase();
-
-      if (mimeType.startsWith("image/")) {
-        const imageData = fileBuffer.toString("base64");
-
-        const html = `
+          const html = `
           <!DOCTYPE html>
           <html>
             <head>
@@ -815,21 +840,21 @@ async generateDocumentsPdf(applicationId: number): Promise<Buffer> {
           </html>
         `;
 
-        const imagePdfBuffer = await this.renderDocumentHtml(
-          browser,
-          html,
-        );
+          const imagePdfBuffer = await this.renderDocumentHtml(
+            browser,
+            html,
+          );
 
-        const imagePdf = await PDFDocument.load(imagePdfBuffer);
-        const pages = await mergedPdf.copyPages(
-          imagePdf,
-          imagePdf.getPageIndices(),
-        );
+          const imagePdf = await PDFDocument.load(imagePdfBuffer);
+          const pages = await mergedPdf.copyPages(
+            imagePdf,
+            imagePdf.getPageIndices(),
+          );
 
-        pages.forEach((page) => mergedPdf.addPage(page));
-      } else if (mimeType === "application/pdf") {
-        // Add a heading page before the original PDF.
-        const headingHtml = `
+          pages.forEach((page) => mergedPdf.addPage(page));
+        } else if (mimeType === "application/pdf") {
+          // Add a heading page before the original PDF.
+          const headingHtml = `
           <!DOCTYPE html>
           <html>
             <head>
@@ -852,45 +877,45 @@ async generateDocumentsPdf(applicationId: number): Promise<Buffer> {
           </html>
         `;
 
-        const headingBuffer = await this.renderDocumentHtml(
-          browser,
-          headingHtml,
-        );
+          const headingBuffer = await this.renderDocumentHtml(
+            browser,
+            headingHtml,
+          );
 
-        const headingPdf = await PDFDocument.load(headingBuffer);
-        const headingPages = await mergedPdf.copyPages(
-          headingPdf,
-          headingPdf.getPageIndices(),
-        );
+          const headingPdf = await PDFDocument.load(headingBuffer);
+          const headingPages = await mergedPdf.copyPages(
+            headingPdf,
+            headingPdf.getPageIndices(),
+          );
 
-        headingPages.forEach((page) => mergedPdf.addPage(page));
+          headingPages.forEach((page) => mergedPdf.addPage(page));
 
-        // Append all pages from the uploaded PDF.
-        const sourcePdf = await PDFDocument.load(fileBuffer, {
-          ignoreEncryption: true,
-        });
+          // Append all pages from the uploaded PDF.
+          const sourcePdf = await PDFDocument.load(fileBuffer, {
+            ignoreEncryption: true,
+          });
 
-        const sourcePages = await mergedPdf.copyPages(
-          sourcePdf,
-          sourcePdf.getPageIndices(),
-        );
+          const sourcePages = await mergedPdf.copyPages(
+            sourcePdf,
+            sourcePdf.getPageIndices(),
+          );
 
-        sourcePages.forEach((page) => mergedPdf.addPage(page));
-      } else {
-        throw new BadRequestException(
-          `Unsupported document format for ${storedFileName}: ${mimeType}`,
-        );
+          sourcePages.forEach((page) => mergedPdf.addPage(page));
+        } else {
+          throw new BadRequestException(
+            `Unsupported document format for ${storedFileName}: ${mimeType}`,
+          );
+        }
       }
-    }
 
-    if (mergedPdf.getPageCount() === 0) {
-      throw new NotFoundException("No supported documents found.");
-    }
+      if (mergedPdf.getPageCount() === 0) {
+        throw new NotFoundException("No supported documents found.");
+      }
 
-    return Buffer.from(await mergedPdf.save());
-  } finally {
-    await browser.close();
+      return Buffer.from(await mergedPdf.save());
+    } finally {
+      await browser.close();
+    }
   }
-}
 
 }

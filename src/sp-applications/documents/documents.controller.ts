@@ -26,7 +26,7 @@ export class DocumentsController {
     private readonly documentsService: DocumentsService,
     private readonly authService: AuthService,
     private readonly ssoAuthService: SsoAuthService,
-  ) {}
+  ) { }
 
   private async getAuthenticatedUserId(req: Request): Promise<number> {
     const cookieName = this.authService.getCookieName();
@@ -55,37 +55,37 @@ export class DocumentsController {
   }
 
   private getSsoSessionToken(req: Request): string | null {
-  const cookieHeader = req.headers.cookie ?? "";
+    const cookieHeader = req.headers.cookie ?? "";
 
-  const cookie = cookieHeader
-    .split(";")
-    .map((item) => item.trim())
-    .find((item) => item.startsWith("sso_session="));
+    const cookie = cookieHeader
+      .split(";")
+      .map((item) => item.trim())
+      .find((item) => item.startsWith("sso_session="));
 
-  return cookie
-    ? decodeURIComponent(cookie.substring("sso_session=".length))
-    : null;
-}
-
-private async validateLicensingExecutive(req: Request) {
-  const token = this.getSsoSessionToken(req);
-
-  const session = await this.ssoAuthService.getSession(
-    token ?? undefined,
-  );
-
-  if (!session.authenticated || !session.user) {
-    throw new UnauthorizedException(
-      "Your session has expired. Please log in again.",
-    );
+    return cookie
+      ? decodeURIComponent(cookie.substring("sso_session=".length))
+      : null;
   }
 
-  if (session.user.role !== "LICENSING_EXECUTIVE") {
-    throw new ForbiddenException(
-      "You are not authorized to view application documents.",
+  private async validateLicensingExecutive(req: Request) {
+    const token = this.getSsoSessionToken(req);
+
+    const session = await this.ssoAuthService.getSession(
+      token ?? undefined,
     );
+
+    if (!session.authenticated || !session.user) {
+      throw new UnauthorizedException(
+        "Your session has expired. Please log in again.",
+      );
+    }
+
+    if (session.user.role !== "LICENSING_EXECUTIVE") {
+      throw new ForbiddenException(
+        "You are not authorized to view application documents.",
+      );
+    }
   }
-}
 
   @Post(":id/documents")
   @UseInterceptors(DocumentUploadInterceptor)
@@ -105,27 +105,28 @@ private async validateLicensingExecutive(req: Request) {
     );
   }
 
-//   @Get(":id/documents")
-//   async getDocuments(
-//     @Param("id", ParseIntPipe) id: number,
-//     @Req() req: Request,
-//   ) {
-//     const userId = await this.getAuthenticatedUserId(req);
-
-//     return this.documentsService.getDocuments(id, userId);
-//   }
-@Get(":id/documents")
-async getDocuments(
+  @Get(":id/documents")
+async getDocumentsForRrb(
   @Param("id", ParseIntPipe) id: number,
   @Req() req: Request,
 ) {
-  await this.validateLicensingExecutive(req);
+  const userId = await this.getAuthenticatedUserId(req);
 
-  return this.documentsService.getDocumentsForSso(id);
+  return this.documentsService.getDocumentsForRrb(id, userId);
 }
 
-@Get(":id/documents/:documentId/file")
-async getDocumentFile(
+  @Get(":id/documents/sso")
+  async getDocuments(
+    @Param("id", ParseIntPipe) id: number,
+    @Req() req: Request,
+  ) {
+    await this.validateLicensingExecutive(req);
+
+    return this.documentsService.getDocumentsForSso(id);
+  }
+
+@Get(":id/documents/sso/:documentId/file")
+async getDocumentFileForSso(
   @Param("id", ParseIntPipe) id: number,
   @Param("documentId", ParseIntPipe) documentId: number,
   @Req() req: Request,
