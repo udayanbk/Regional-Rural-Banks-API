@@ -677,6 +677,24 @@ async submitApplication(applicationId: number, userId: number) {
   });
 }
 
+async getDiscrepancyReasons() {
+  const discrepancies = await this.prisma.spDiscrepancy.findMany({
+    select: {
+      id: true,
+      discrepancy: true,
+    },
+    orderBy: {
+      id: 'asc',
+    },
+  });
+
+  return {
+    message: 'Discrepancy reasons retrieved successfully',
+    data: discrepancies,
+    total: discrepancies.length,
+  };
+}
+
 async getApplications(filters: {
   applicationNumber?: string;
   employeeId?: string;
@@ -748,6 +766,163 @@ async getApplications(filters: {
     })),
     total: applications.length,
   };
+}
+
+async raiseDiscrepancy(
+  applicationId: number,
+  licensingUserId: number,
+  input: {
+    discrepancyIds: number[];
+    otherRemarks?: string;
+  },
+) {
+  const { discrepancyIds, otherRemarks } = input;
+
+  // Validate selected IDs.
+  if (
+    !Array.isArray(discrepancyIds) ||
+    discrepancyIds.length === 0 ||
+    discrepancyIds.some(
+      (id) => !Number.isInteger(id) || id <= 0,
+    )
+  ) {
+    throw new BadRequestException(
+      'Please select at least one valid discrepancy reason.',
+    );
+  }
+
+  const selectedIds = [...new Set(discrepancyIds)];
+
+  const hasOther = selectedIds.includes(22);
+  const remarks = otherRemarks?.trim() ?? '';
+
+  if (hasOther && remarks.length < 5) {
+    throw new BadRequestException(
+      'Other discrepancy remarks must contain at least 5 characters.',
+    );
+  }
+
+  if (!hasOther && remarks) {
+    throw new BadRequestException(
+      'Other remarks are allowed only when Other is selected.',
+    );
+  }
+
+  return this.prisma.$transaction(async (tx) => {
+    // 1. Verify the application.
+    const application = await tx.spForm.findUnique({
+      where: {
+        id: applicationId,
+      },
+      select: {
+        id: true,
+        applicationNumber: true,
+        rrbSpNumber: true,
+        applicationStatus: true,
+        discrepancyCount: true,
+      },
+    });
+
+    if (!application) {
+      throw new NotFoundException('SP application not found.');
+    }
+
+    if (
+      application.applicationStatus === 'DRAFT' ||
+      application.applicationStatus === 'DISCREPANCY'
+    ) {
+      throw new ConflictException(
+        'Discrepancy cannot be raised for this application status.',
+      );
+    }
+
+    // 2. Verify all selected master discrepancy IDs.
+    const existingReasons = await tx.spDiscrepancy.findMany({
+      where: {
+        id: {
+          in: selectedIds,
+        },
+      },
+      select: {
+        id: true,
+      },
+    });
+
+    if (existingReasons.length !== selectedIds.length) {
+      throw new BadRequestException(
+        'One or more selected discrepancy reasons are invalid.',
+      );
+    }
+
+    // 3. Save custom Other reason as a new master record.
+    let customReasonId: number | null = null;
+
+    if (hasOther) {
+      const customReason = await tx.spDiscrepancy.create({
+        data: {
+          discrepancy: remarks,
+        },
+        select: {
+          id: true,
+        },
+      });
+
+      customReasonId = customReason.id;
+    }
+
+    // 4. Include the generated custom reason ID.
+    const finalDiscrepancyIds = [
+      ...selectedIds,
+      ...(customReasonId ? [customReasonId] : []),
+    ];
+
+    // 5. Increment discrepancy count.
+    const nextDiscrepancyCount =
+      application.discrepancyCount + 1;
+
+    // 6. Insert discrepancy details.
+    const discrepancyDetails = await tx.discrepancyDetails.create({
+      data: {
+        spFormId: application.id,
+        spReferenceId: application.applicationNumber,
+        spPfNo: application.rrbSpNumber,
+        discrepancyCount: nextDiscrepancyCount,
+        discrepancyId: finalDiscrepancyIds.join(','),
+        discrepancy: hasOther ? remarks : null,
+        licensingId: licensingUserId,
+        discrepancyDate: new Date(),
+        updateBy: 'LE',
+        status: 'discrepancy',
+        finalStatus: 'Discrepancy',
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+    });
+
+    // 7. Update application status and discrepancy count.
+    await tx.spForm.update({
+      where: {
+        id: application.id,
+      },
+      data: {
+        applicationStatus: 'DISCREPANCY',
+        discrepancyCount: nextDiscrepancyCount,
+      },
+    });
+
+    return {
+      message: 'Discrepancy raised successfully.',
+      data: {
+        applicationId: application.id,
+        applicationNumber: application.applicationNumber,
+        discrepancyCount: nextDiscrepancyCount,
+        discrepancyIds: finalDiscrepancyIds,
+        customReasonId,
+        discrepancyDetailsId: discrepancyDetails.id,
+        applicationStatus: 'DISCREPANCY',
+      },
+    };
+  });
 }
 
 

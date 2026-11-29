@@ -6,23 +6,23 @@ model SpDiscrepancy {
 }
 
 model DiscrepancyDetails {
-  id               Int       @id @default(autoincrement()) @db.UnsignedInt
+  id                Int       @id @default(autoincrement()) @db.UnsignedInt
   upFlag            String?   @map("up_flag") @db.VarChar(1)
   spFormId          Int?      @map("sp_form_id") @db.UnsignedInt
   spReferenceId     String?   @map("sp_reference_id") @db.VarChar(20)
   spPfNo            String?   @map("sp_pf_no") @db.VarChar(15)
   discrepancyCount  Int?      @map("discrepancy_count") @db.UnsignedInt
-  discrepancyId     String?   @map("discrepancy_id") @db.VarChar(50)
+  discrepancyId     String?   @map("discrepancy_id") @db.VarChar(255)
   discrepancy       String?   @db.Text
-  licensingId       Int?
+  licensingId       Int?      @map("licensing_id")
   discrepancyDate   DateTime? @map("discrepancy_date") @db.Date
   firstSubmitDate   DateTime? @map("first_submit_date") @db.Date
   dateSpDocSubmit   DateTime? @map("date_sp_doc_submit") @db.Date
   dateSsoDocUpdate  DateTime? @map("date_sso_doc_update") @db.Date
-  rejectCount       Int?
+  rejectCount       Int?      @map("reject_count")
   rejectDate        DateTime? @map("reject_date") @db.Date
   updateBy          String?   @map("update_by") @db.VarChar(5)
-  userId            Int?
+  userId            Int?      @map("user_id")
   spUpdateDate      DateTime? @map("sp_update_date") @db.Date
   rmUpdateDate      DateTime? @map("rm_update_date") @db.Date
   soeUpdateDate     DateTime? @map("soe_update_date") @db.Date

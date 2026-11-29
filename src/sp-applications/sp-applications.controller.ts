@@ -381,5 +381,68 @@ async downloadSpFormWithKyc(
   });
 }
 
+@Get('discrepancies')
+async getDiscrepancyReasons(
+  @Req() request: Request,
+) {
+  const sessionToken = this.getSsoSessionToken(
+    request.headers.cookie,
+  );
+
+  const session = await this.ssoAuthService.getSession(
+    sessionToken ?? undefined,
+  );
+
+  if (!session.authenticated || !session.user) {
+    throw new UnauthorizedException(
+      'Your session has expired. Please log in again.',
+    );
+  }
+
+  if (session.user.role !== 'LICENSING_EXECUTIVE') {
+    throw new ForbiddenException(
+      'You are not authorized to view discrepancy reasons.',
+    );
+  }
+
+  return this.spApplicationsService.getDiscrepancyReasons();
+}
+
+@Post(':id/discrepancy')
+async raiseDiscrepancy(
+  @Param('id', ParseIntPipe) applicationId: number,
+  @Req() request: Request,
+  @Body()
+  body: {
+    discrepancyIds: number[];
+    otherRemarks?: string;
+  },
+) {
+  const sessionToken = this.getSsoSessionToken(
+    request.headers.cookie,
+  );
+
+  const session = await this.ssoAuthService.getSession(
+    sessionToken ?? undefined,
+  );
+
+  if (!session.authenticated || !session.user) {
+    throw new UnauthorizedException(
+      'Your session has expired. Please log in again.',
+    );
+  }
+
+  if (session.user.role !== 'LICENSING_EXECUTIVE') {
+    throw new ForbiddenException(
+      'You are not authorized to raise discrepancies.',
+    );
+  }
+
+  return this.spApplicationsService.raiseDiscrepancy(
+    applicationId,
+    session.user.id,
+    body,
+  );
+}
 
 }
