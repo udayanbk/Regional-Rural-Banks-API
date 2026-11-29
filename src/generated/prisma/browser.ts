@@ -48,6 +48,16 @@ export type RrbUser = Prisma.RrbUserModel
  */
 export type RrbAuthSession = Prisma.RrbAuthSessionModel
 /**
+ * Model SpDiscrepancy
+ * 
+ */
+export type SpDiscrepancy = Prisma.SpDiscrepancyModel
+/**
+ * Model DiscrepancyDetails
+ * 
+ */
+export type DiscrepancyDetails = Prisma.DiscrepancyDetailsModel
+/**
  * Model SpFormDocument
  * 
  */

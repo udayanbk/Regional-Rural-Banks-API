@@ -13,7 +13,7 @@ model SpForm {
   // ==========================================
 
   candidateName String? @map("candidate_name") @db.VarChar(150)
-  rrbSpNumber String? @map("rrb_sp_number") @db.VarChar(100)
+  rrbSpNumber   String? @map("rrb_sp_number") @db.VarChar(100)
   custEmail     String? @map("cust_email") @db.VarChar(100)
   secondEmail   String? @map("second_email") @db.VarChar(100)
 
@@ -73,16 +73,16 @@ model SpForm {
   // ==========================================
 
   sameAsCommunication Boolean? @map("same_as_communication")
-
-  permHouseNo   String? @map("perm_house_no") @db.VarChar(50)
-  permStreet    String? @map("perm_street") @db.VarChar(50)
-  permCity      String? @map("perm_city") @db.VarChar(50)
-  permState     String? @map("perm_state") @db.VarChar(50)
-  permDistrict  String? @map("perm_district") @db.VarChar(50)
-  permPincode   String? @map("perm_pincode") @db.VarChar(10)
-  permContactNo String? @map("perm_contact_no") @db.VarChar(20)
-  permMobile    String? @map("perm_mobile") @db.VarChar(20)
-  permEmail     String? @map("perm_email") @db.VarChar(100)
+  discrepancyCount    Int      @default(0) @map("discrepancy_count") @db.UnsignedInt
+  permHouseNo         String?  @map("perm_house_no") @db.VarChar(50)
+  permStreet          String?  @map("perm_street") @db.VarChar(50)
+  permCity            String?  @map("perm_city") @db.VarChar(50)
+  permState           String?  @map("perm_state") @db.VarChar(50)
+  permDistrict        String?  @map("perm_district") @db.VarChar(50)
+  permPincode         String?  @map("perm_pincode") @db.VarChar(10)
+  permContactNo       String?  @map("perm_contact_no") @db.VarChar(20)
+  permMobile          String?  @map("perm_mobile") @db.VarChar(20)
+  permEmail           String?  @map("perm_email") @db.VarChar(100)
 
   // ==========================================
   // STEP 2 - EXAMINATION PREFERENCES
@@ -108,8 +108,9 @@ model SpForm {
   // RELATIONS
   // ==========================================
 
-  branch    BankBranch? @relation(fields: [branchId], references: [id], onDelete: Restrict)
-  createdBy RrbUser     @relation(fields: [createdByUserId], references: [id], onDelete: Restrict)
+  branch             BankBranch?          @relation(fields: [branchId], references: [id], onDelete: Restrict)
+  createdBy          RrbUser              @relation(fields: [createdByUserId], references: [id], onDelete: Restrict)
+  discrepancyDetails DiscrepancyDetails[]
 
   @@index([branchId])
   @@index([applicationStatus])

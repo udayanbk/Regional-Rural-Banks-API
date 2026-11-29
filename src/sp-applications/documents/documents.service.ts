@@ -1,4 +1,3 @@
-
 import {
   BadRequestException,
   ForbiddenException,
@@ -6,6 +5,10 @@ import {
   NotFoundException,
   InternalServerErrorException,
 } from "@nestjs/common";
+import { ZipArchive } from "archiver";
+import puppeteer from "puppeteer";
+import type { Browser } from "puppeteer";
+import { PDFDocument } from "pdf-lib";
 import { ConfigService } from "@nestjs/config";
 import { PrismaService } from "../../prisma/prisma.service.js";
 import { DOCUMENT_CONFIG, DOCUMENT_TYPES, DocumentType, isDocumentType, getDocumentStatus } from "./document.constants.js";
@@ -461,4 +464,433 @@ if (
       },
     };
   }
+
+  async getDocumentsForSso(applicationId: number) {
+  const application = await this.prisma.spForm.findUnique({
+    where: { id: applicationId },
+    select: { id: true },
+  });
+
+  if (!application) {
+    throw new NotFoundException("Application not found");
+  }
+
+  const status = await this.getUploadStatus(applicationId);
+
+  return {
+    message: "Application documents retrieved successfully",
+    data: {
+      applicationId,
+      ...status,
+    },
+  };
+}
+
+async getDocumentFileForSso(
+  applicationId: number,
+  documentId: number,
+) {
+  const document = await this.prisma.spFormDocument.findFirst({
+    where: {
+      id: documentId,
+      spFormId: applicationId,
+    },
+    select: {
+      id: true,
+      fileName: true,
+      actualFileName: true,
+      mimeType: true,
+    },
+  });
+
+  if (!document?.fileName) {
+    throw new NotFoundException("Document not found");
+  }
+
+  // Only allow the stored filename, never a supplied filesystem path.
+  if (path.basename(document.fileName) !== document.fileName) {
+    throw new BadRequestException("Invalid document filename");
+  }
+
+  const storage = this.getStoragePaths();
+
+  const applicationDirectory = path.resolve(
+    storage.documents,
+    String(applicationId),
+  );
+
+  const filePath = path.resolve(
+    applicationDirectory,
+    document.fileName,
+  );
+
+  if (path.dirname(filePath) !== applicationDirectory) {
+    throw new BadRequestException("Invalid document path");
+  }
+
+  let buffer: Buffer;
+
+  try {
+    buffer = await fs.readFile(filePath);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+      throw new NotFoundException("Document file not found in storage");
+    }
+
+    throw error;
+  }
+
+  return {
+    buffer,
+    mimeType: document.mimeType || "application/octet-stream",
+    fileName: document.actualFileName || document.fileName,
+  };
+}
+
+async generateDocumentsZip(
+    applicationId: number,
+  ): Promise<{ archive: ZipArchive; fileName: string }> {
+    const application = await this.prisma.spForm.findUnique({
+      where: { id: applicationId },
+      select: {
+        id: true,
+        applicationNumber: true,
+      },
+    });
+
+    if (!application) {
+      throw new NotFoundException("SP Application not found.");
+    }
+
+    const documents = await this.prisma.spFormDocument.findMany({
+      where: { spFormId: applicationId },
+      select: {
+        fileName: true,
+        actualFileName: true,
+      },
+    });
+
+    if (!documents.length) {
+      throw new NotFoundException(
+        "No documents found for this SP application.",
+      );
+    }
+
+    const storagePath = this.configService.getOrThrow<string>("storage_path");
+    const documentsDirectory = path.resolve(
+      storagePath,
+      "sp-form",
+      "documents",
+      String(applicationId),
+    );
+
+    // Validate all files before starting the ZIP stream.
+    const files: { filePath: string; entryName: string }[] = [];
+
+    for (const document of documents) {
+      if (!document.fileName) {
+        continue;
+      }
+
+      // Prevent path traversal from stored filenames.
+      const storedFileName = path.basename(document.fileName);
+
+      if (storedFileName !== document.fileName) {
+        throw new InternalServerErrorException(
+          "Invalid document filename in database.",
+        );
+      }
+
+      const filePath = path.resolve(documentsDirectory, storedFileName);
+
+      try {
+        await fs.access(filePath);
+      } catch {
+        throw new NotFoundException(
+          `Uploaded document not found: ${storedFileName}`,
+        );
+      }
+
+      files.push({
+        filePath,
+        entryName: storedFileName,
+      });
+    }
+
+    if (!files.length) {
+      throw new NotFoundException(
+        "No valid uploaded documents found for this application.",
+      );
+    }
+// console.log("Archiver type:", typeof archiver);
+// console.log("Archiver keys:", Object.keys(archiver as object));
+// console.dir(archiver, { depth: 2 });
+   const archive = new ZipArchive({
+  zlib: { level: 9 },
+});
+
+    for (const file of files) {
+      archive.file(file.filePath, { name: file.entryName });
+    }
+
+    const fileName = `${application.applicationNumber || application.id}_documents.zip`;
+
+    // Start ZIP generation.
+    void archive.finalize();
+
+    return { archive, fileName };
+  }
+
+
+private getDocumentLabel(documentType: string | null): string {
+  const labels: Record<string, string> = {
+    candidate_photo: "Candidate Photograph",
+    candidate_signature: "Candidate Signature",
+    pan_card: "PAN Card",
+    address_proof: "Address Proof",
+    education_proof: "Education Qualification Proof",
+    emp_id_card: "Employee Identity Card",
+    other_doc: "Other Supporting Document",
+  };
+
+  return documentType
+    ? labels[documentType] || documentType.replace(/_/g, " ")
+    : "Supporting Document";
+}
+
+private escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (char) => {
+    const entities: Record<string, string> = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    };
+
+    return entities[char];
+  });
+}
+
+private async renderDocumentHtml(
+  browser: Browser,
+  html: string,
+): Promise<Buffer> {
+  const page = await browser.newPage();
+
+  try {
+    await page.setContent(html, { waitUntil: "load" });
+
+    const pdf = await page.pdf({
+      format: "A4",
+      printBackground: true,
+      margin: {
+        top: "15mm",
+        right: "15mm",
+        bottom: "15mm",
+        left: "15mm",
+      },
+    });
+
+    return Buffer.from(pdf);
+  } finally {
+    await page.close();
+  }
+}
+
+async generateDocumentsPdf(applicationId: number): Promise<Buffer> {
+  const application = await this.prisma.spForm.findUnique({
+    where: { id: applicationId },
+    select: {
+      id: true,
+      applicationNumber: true,
+    },
+  });
+
+  if (!application) {
+    throw new NotFoundException("SP Application not found.");
+  }
+
+  const documents = await this.prisma.spFormDocument.findMany({
+    where: { spFormId: applicationId },
+    select: {
+      documentType: true,
+      mimeType: true,
+      fileName: true,
+      actualFileName: true,
+    },
+  });
+
+  if (!documents.length) {
+    throw new NotFoundException(
+      "No documents found for this SP application.",
+    );
+  }
+
+  const storagePath = this.configService.getOrThrow<string>("storage_path");
+
+  const documentsDirectory = path.resolve(
+    storagePath,
+    "sp-form",
+    "documents",
+    String(applicationId),
+  );
+
+  const mergedPdf = await PDFDocument.create();
+
+  const browser = await puppeteer.launch({
+    ...(process.env.PUPPETEER_EXECUTABLE_PATH && {
+      executablePath: process.env.PUPPETEER_EXECUTABLE_PATH,
+    }),
+    headless: true,
+    args: [
+      "--no-sandbox",
+      "--disable-setuid-sandbox",
+      "--disable-dev-shm-usage",
+    ],
+  });
+
+  try {
+    for (const document of documents) {
+      if (!document.fileName || !document.mimeType) {
+        continue;
+      }
+
+      const storedFileName = path.basename(document.fileName);
+
+      if (storedFileName !== document.fileName) {
+        throw new BadRequestException("Invalid document filename.");
+      }
+
+      const filePath = path.resolve(
+        documentsDirectory,
+        storedFileName,
+      );
+
+      const fileBuffer = await fs.readFile(filePath);
+      const label = this.escapeHtml(
+        this.getDocumentLabel(document.documentType),
+      );
+
+      const mimeType = document.mimeType.toLowerCase();
+
+      if (mimeType.startsWith("image/")) {
+        const imageData = fileBuffer.toString("base64");
+
+        const html = `
+          <!DOCTYPE html>
+          <html>
+            <head>
+              <meta charset="UTF-8">
+              <style>
+                body {
+                  font-family: Arial, sans-serif;
+                  margin: 0;
+                  padding: 10px;
+                  color: #222;
+                }
+                .document-title {
+                  font-size: 18px;
+                  font-weight: bold;
+                  border-bottom: 2px solid #333;
+                  padding-bottom: 10px;
+                  margin-bottom: 20px;
+                }
+                .document-image {
+                  display: block;
+                  max-width: 100%;
+                  max-height: 245mm;
+                  object-fit: contain;
+                  margin: 0 auto;
+                }
+              </style>
+            </head>
+            <body>
+              <div class="document-title">${label}</div>
+              <img
+                class="document-image"
+                src="data:${mimeType};base64,${imageData}"
+              >
+            </body>
+          </html>
+        `;
+
+        const imagePdfBuffer = await this.renderDocumentHtml(
+          browser,
+          html,
+        );
+
+        const imagePdf = await PDFDocument.load(imagePdfBuffer);
+        const pages = await mergedPdf.copyPages(
+          imagePdf,
+          imagePdf.getPageIndices(),
+        );
+
+        pages.forEach((page) => mergedPdf.addPage(page));
+      } else if (mimeType === "application/pdf") {
+        // Add a heading page before the original PDF.
+        const headingHtml = `
+          <!DOCTYPE html>
+          <html>
+            <head>
+              <meta charset="UTF-8">
+              <style>
+                body {
+                  font-family: Arial, sans-serif;
+                  color: #222;
+                }
+                h2 {
+                  font-size: 20px;
+                  border-bottom: 2px solid #333;
+                  padding-bottom: 12px;
+                }
+              </style>
+            </head>
+            <body>
+              <h2>${label}</h2>
+            </body>
+          </html>
+        `;
+
+        const headingBuffer = await this.renderDocumentHtml(
+          browser,
+          headingHtml,
+        );
+
+        const headingPdf = await PDFDocument.load(headingBuffer);
+        const headingPages = await mergedPdf.copyPages(
+          headingPdf,
+          headingPdf.getPageIndices(),
+        );
+
+        headingPages.forEach((page) => mergedPdf.addPage(page));
+
+        // Append all pages from the uploaded PDF.
+        const sourcePdf = await PDFDocument.load(fileBuffer, {
+          ignoreEncryption: true,
+        });
+
+        const sourcePages = await mergedPdf.copyPages(
+          sourcePdf,
+          sourcePdf.getPageIndices(),
+        );
+
+        sourcePages.forEach((page) => mergedPdf.addPage(page));
+      } else {
+        throw new BadRequestException(
+          `Unsupported document format for ${storedFileName}: ${mimeType}`,
+        );
+      }
+    }
+
+    if (mergedPdf.getPageCount() === 0) {
+      throw new NotFoundException("No supported documents found.");
+    }
+
+    return Buffer.from(await mergedPdf.save());
+  } finally {
+    await browser.close();
+  }
+}
+
 }

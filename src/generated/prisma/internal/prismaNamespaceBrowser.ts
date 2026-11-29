@@ -57,6 +57,8 @@ export const ModelName = {
   PreRegisteredUser: 'PreRegisteredUser',
   RrbUser: 'RrbUser',
   RrbAuthSession: 'RrbAuthSession',
+  SpDiscrepancy: 'SpDiscrepancy',
+  DiscrepancyDetails: 'DiscrepancyDetails',
   SpFormDocument: 'SpFormDocument',
   SpForm: 'SpForm',
   SsoAuthSession: 'SsoAuthSession',
@@ -182,6 +184,45 @@ export const RrbAuthSessionScalarFieldEnum = {
 export type RrbAuthSessionScalarFieldEnum = (typeof RrbAuthSessionScalarFieldEnum)[keyof typeof RrbAuthSessionScalarFieldEnum]
 
 
+export const SpDiscrepancyScalarFieldEnum = {
+  id: 'id',
+  discrepancy: 'discrepancy'
+} as const
+
+export type SpDiscrepancyScalarFieldEnum = (typeof SpDiscrepancyScalarFieldEnum)[keyof typeof SpDiscrepancyScalarFieldEnum]
+
+
+export const DiscrepancyDetailsScalarFieldEnum = {
+  id: 'id',
+  upFlag: 'upFlag',
+  spFormId: 'spFormId',
+  spReferenceId: 'spReferenceId',
+  spPfNo: 'spPfNo',
+  discrepancyCount: 'discrepancyCount',
+  discrepancyId: 'discrepancyId',
+  discrepancy: 'discrepancy',
+  licensingId: 'licensingId',
+  discrepancyDate: 'discrepancyDate',
+  firstSubmitDate: 'firstSubmitDate',
+  dateSpDocSubmit: 'dateSpDocSubmit',
+  dateSsoDocUpdate: 'dateSsoDocUpdate',
+  rejectCount: 'rejectCount',
+  rejectDate: 'rejectDate',
+  updateBy: 'updateBy',
+  userId: 'userId',
+  spUpdateDate: 'spUpdateDate',
+  rmUpdateDate: 'rmUpdateDate',
+  soeUpdateDate: 'soeUpdateDate',
+  hoApproveDate: 'hoApproveDate',
+  status: 'status',
+  finalStatus: 'finalStatus',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DiscrepancyDetailsScalarFieldEnum = (typeof DiscrepancyDetailsScalarFieldEnum)[keyof typeof DiscrepancyDetailsScalarFieldEnum]
+
+
 export const SpFormDocumentScalarFieldEnum = {
   id: 'id',
   spFormId: 'spFormId',
@@ -238,6 +279,7 @@ export const SpFormScalarFieldEnum = {
   commMobile: 'commMobile',
   commEmail: 'commEmail',
   sameAsCommunication: 'sameAsCommunication',
+  discrepancyCount: 'discrepancyCount',
   permHouseNo: 'permHouseNo',
   permStreet: 'permStreet',
   permCity: 'permCity',
@@ -389,6 +431,27 @@ export const RrbAuthSessionOrderByRelevanceFieldEnum = {
 } as const
 
 export type RrbAuthSessionOrderByRelevanceFieldEnum = (typeof RrbAuthSessionOrderByRelevanceFieldEnum)[keyof typeof RrbAuthSessionOrderByRelevanceFieldEnum]
+
+
+export const SpDiscrepancyOrderByRelevanceFieldEnum = {
+  discrepancy: 'discrepancy'
+} as const
+
+export type SpDiscrepancyOrderByRelevanceFieldEnum = (typeof SpDiscrepancyOrderByRelevanceFieldEnum)[keyof typeof SpDiscrepancyOrderByRelevanceFieldEnum]
+
+
+export const DiscrepancyDetailsOrderByRelevanceFieldEnum = {
+  upFlag: 'upFlag',
+  spReferenceId: 'spReferenceId',
+  spPfNo: 'spPfNo',
+  discrepancyId: 'discrepancyId',
+  discrepancy: 'discrepancy',
+  updateBy: 'updateBy',
+  status: 'status',
+  finalStatus: 'finalStatus'
+} as const
+
+export type DiscrepancyDetailsOrderByRelevanceFieldEnum = (typeof DiscrepancyDetailsOrderByRelevanceFieldEnum)[keyof typeof DiscrepancyDetailsOrderByRelevanceFieldEnum]
 
 
 export const SpFormDocumentOrderByRelevanceFieldEnum = {

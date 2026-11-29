@@ -11,9 +11,12 @@ import {
   Body,
   Req,
   UnauthorizedException,
+  StreamableFile,
+  ForbiddenException,
 } from "@nestjs/common";
 import type { Request } from "express";
 import { AuthService } from "../../auth/auth.service.js";
+import { SsoAuthService } from "../../auth/sso/sso-auth.service.js";
 import { DocumentsService } from "./documents.service.js";
 import { DocumentUploadInterceptor } from "./document-upload.interceptor.js";
 
@@ -22,6 +25,7 @@ export class DocumentsController {
   constructor(
     private readonly documentsService: DocumentsService,
     private readonly authService: AuthService,
+    private readonly ssoAuthService: SsoAuthService,
   ) {}
 
   private async getAuthenticatedUserId(req: Request): Promise<number> {
@@ -50,6 +54,39 @@ export class DocumentsController {
     return Number(session.user.id);
   }
 
+  private getSsoSessionToken(req: Request): string | null {
+  const cookieHeader = req.headers.cookie ?? "";
+
+  const cookie = cookieHeader
+    .split(";")
+    .map((item) => item.trim())
+    .find((item) => item.startsWith("sso_session="));
+
+  return cookie
+    ? decodeURIComponent(cookie.substring("sso_session=".length))
+    : null;
+}
+
+private async validateLicensingExecutive(req: Request) {
+  const token = this.getSsoSessionToken(req);
+
+  const session = await this.ssoAuthService.getSession(
+    token ?? undefined,
+  );
+
+  if (!session.authenticated || !session.user) {
+    throw new UnauthorizedException(
+      "Your session has expired. Please log in again.",
+    );
+  }
+
+  if (session.user.role !== "LICENSING_EXECUTIVE") {
+    throw new ForbiddenException(
+      "You are not authorized to view application documents.",
+    );
+  }
+}
+
   @Post(":id/documents")
   @UseInterceptors(DocumentUploadInterceptor)
   async uploadDocument(
@@ -68,13 +105,43 @@ export class DocumentsController {
     );
   }
 
-  @Get(":id/documents")
-  async getDocuments(
-    @Param("id", ParseIntPipe) id: number,
-    @Req() req: Request,
-  ) {
-    const userId = await this.getAuthenticatedUserId(req);
+//   @Get(":id/documents")
+//   async getDocuments(
+//     @Param("id", ParseIntPipe) id: number,
+//     @Req() req: Request,
+//   ) {
+//     const userId = await this.getAuthenticatedUserId(req);
 
-    return this.documentsService.getDocuments(id, userId);
-  }
+//     return this.documentsService.getDocuments(id, userId);
+//   }
+@Get(":id/documents")
+async getDocuments(
+  @Param("id", ParseIntPipe) id: number,
+  @Req() req: Request,
+) {
+  await this.validateLicensingExecutive(req);
+
+  return this.documentsService.getDocumentsForSso(id);
+}
+
+@Get(":id/documents/:documentId/file")
+async getDocumentFile(
+  @Param("id", ParseIntPipe) id: number,
+  @Param("documentId", ParseIntPipe) documentId: number,
+  @Req() req: Request,
+) {
+  await this.validateLicensingExecutive(req);
+
+  const document = await this.documentsService.getDocumentFileForSso(
+    id,
+    documentId,
+  );
+
+  const safeFileName = document.fileName.replace(/["\r\n]/g, "_");
+
+  return new StreamableFile(document.buffer, {
+    type: document.mimeType,
+    disposition: `inline; filename="${safeFileName}"`,
+  });
+}
 }

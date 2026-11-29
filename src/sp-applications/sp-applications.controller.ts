@@ -1,25 +1,38 @@
 import {
   Body,
   Controller,
+  ForbiddenException,
   Get,
   Headers,
   Param,
   ParseIntPipe,
   Patch,
   Post,
+  Query,
+  Req,
   UnauthorizedException,
+  StreamableFile,
+  InternalServerErrorException,
 } from '@nestjs/common';
+import type { Request, Response } from 'express';
 
 import { AuthService } from '../auth/auth.service.js';
 import { CreateSpApplicationDto } from './dto/create-sp-application.dto.js';
 import { UpdateSpApplicationDetailsDto } from './dto/update-sp-application-details.dto.js';
 import { SpApplicationsService } from './sp-applications.service.js';
+import { SsoAuthService } from '../auth/sso/sso-auth.service.js';
+import { SpApplicationPdfService } from './sp-application-pdf.service.js';
+import { DocumentsService } from './documents/documents.service.js';
 
 @Controller('sp-applications')
 export class SpApplicationsController {
   constructor(
     private readonly authService: AuthService,
     private readonly spApplicationsService: SpApplicationsService,
+    private readonly ssoAuthService: SsoAuthService,
+    private readonly spApplicationPdfService: SpApplicationPdfService,
+    private readonly documentsService: DocumentsService,
+
   ) {}
 
   private getCookieValue(
@@ -41,6 +54,19 @@ export class SpApplicationsController {
 
     return cookie.substring(cookieName.length + 1) || null;
   }
+
+  private getSsoSessionToken(cookieHeader?: string): string | null {
+  if (!cookieHeader) return null;
+
+  const cookie = cookieHeader
+    .split(';')
+    .map((item) => item.trim())
+    .find((item) => item.startsWith('sso_session='));
+
+  if (!cookie) return null;
+
+  return decodeURIComponent(cookie.substring('sso_session='.length));
+}
 
   @Post()
   async create(
@@ -173,6 +199,186 @@ async submitApplication(
     applicationId,
     session.user.id,
   );
+}
+
+// @Get()
+// async getApplications(
+//   @Headers('cookie') cookieHeader: string | undefined,
+//   @Query('applicationNumber') applicationNumber?: string,
+//   @Query('employeeId') employeeId?: string,
+//   @Query('status') status?: string,
+// ) {
+//   const sessionToken = this.getCookieValue(
+//     cookieHeader,
+//     this.authService.getCookieName(),
+//   );
+
+//   const session = await this.authService.getSession(sessionToken);
+
+//   if (!session.authenticated || !session.user) {
+//     throw new UnauthorizedException(
+//       'Your session has expired. Please log in again.',
+//     );
+//   }
+
+//   return this.spApplicationsService.getApplications({
+//     applicationNumber,
+//     employeeId,
+//     status,
+//   });
+// }
+
+@Get()
+async getApplications(
+  @Req() request: Request,
+  @Query()
+  query: {
+    applicationNumber?: string;
+    employeeId?: string;
+    status?: string;
+  },
+) {
+  const sessionToken = this.getSsoSessionToken(request.headers.cookie);
+
+  const session = await this.ssoAuthService.getSession(
+    sessionToken ?? undefined,
+  );
+
+  if (!session.authenticated || !session.user) {
+    throw new UnauthorizedException(
+      'Your session has expired. Please log in again.',
+    );
+  }
+
+  if (session.user.role !== 'LICENSING_EXECUTIVE') {
+    throw new ForbiddenException(
+      'You are not authorized to view SP applications.',
+    );
+  }
+
+  return this.spApplicationsService.getApplications(query);
+}
+
+@Get(":id/sp-pdf")
+async downloadApplicationPdf(
+  @Param("id", ParseIntPipe) id: number,
+  @Headers("cookie") cookieHeader?: string,
+): Promise<StreamableFile> {
+  const token = this.getSsoSessionToken(cookieHeader);
+
+  if (!token) {
+    throw new UnauthorizedException(
+      "Please log in as Licensing Executive.",
+    );
+  }
+
+  const session = await this.ssoAuthService.getSession(token);
+
+  if (
+    !session?.authenticated ||
+    session.user?.role !== "LICENSING_EXECUTIVE"
+  ) {
+    throw new ForbiddenException(
+      "Only Licensing Executives can download this PDF.",
+    );
+  }
+
+  const result = await this.spApplicationPdfService.generate(id);
+
+  return new StreamableFile(result.buffer, {
+    type: "application/pdf",
+    disposition: `attachment; filename="${result.fileName}"`,
+  });
+}
+
+@Get(':id/sp-documents/zip')
+async downloadDocumentsZip(
+  @Param('id', ParseIntPipe) id: number,
+  @Headers('cookie') cookieHeader: string,
+): Promise<StreamableFile> {
+  const token = this.getCookieValue(cookieHeader, 'sso_session');
+
+  if (!token) {
+    throw new UnauthorizedException('SSO session not found.');
+  }
+
+  const session = await this.ssoAuthService.getSession(token);
+
+  if (!session?.authenticated) {
+    throw new UnauthorizedException('Your session has expired.');
+  }
+
+  if (session?.user?.role !== 'LICENSING_EXECUTIVE') {
+    throw new ForbiddenException('Access denied.');
+  }
+
+  const { archive, fileName } =
+    await this.documentsService.generateDocumentsZip(id);
+
+  return new StreamableFile(archive, {
+    type: 'application/zip',
+    disposition: `attachment; filename="${fileName}"`,
+  });
+}
+
+
+@Get(":id/sp-documents/pdf")
+async downloadDocumentsPdf(
+  @Param("id", ParseIntPipe) id: number,
+  @Headers("cookie") cookieHeader: string,
+): Promise<StreamableFile> {
+  const token = this.getCookieValue(cookieHeader, "sso_session");
+
+  if (!token) {
+    throw new UnauthorizedException("SSO session not found.");
+  }
+
+  const session = await this.ssoAuthService.getSession(token);
+
+  if (!session?.authenticated) {
+    throw new UnauthorizedException("Your session has expired.");
+  }
+
+  if (session?.user?.role !== "LICENSING_EXECUTIVE") {
+    throw new ForbiddenException("Access denied.");
+  }
+
+  const buffer = await this.documentsService.generateDocumentsPdf(id);
+
+  return new StreamableFile(buffer, {
+    type: "application/pdf",
+    disposition: `attachment; filename="application_${id}_documents.pdf"`,
+  });
+}
+
+@Get(":id/pdf-with-kyc")
+async downloadSpFormWithKyc(
+  @Param("id", ParseIntPipe) id: number,
+  @Headers("cookie") cookieHeader: string,
+): Promise<StreamableFile> {
+  const token = this.getCookieValue(cookieHeader, "sso_session");
+
+  if (!token) {
+    throw new UnauthorizedException("SSO session not found.");
+  }
+
+  const session = await this.ssoAuthService.getSession(token);
+
+  if (!session?.authenticated) {
+    throw new UnauthorizedException("Your session has expired.");
+  }
+
+  if (session?.user?.role !== "LICENSING_EXECUTIVE") {
+    throw new ForbiddenException("Access denied.");
+  }
+
+  const result =
+    await this.spApplicationPdfService.generateWithKyc(id);
+
+  return new StreamableFile(result.buffer, {
+    type: "application/pdf",
+    disposition: `attachment; filename="${result.fileName}"`,
+  });
 }
 
 

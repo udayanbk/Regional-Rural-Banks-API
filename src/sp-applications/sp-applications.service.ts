@@ -677,5 +677,78 @@ async submitApplication(applicationId: number, userId: number) {
   });
 }
 
+async getApplications(filters: {
+  applicationNumber?: string;
+  employeeId?: string;
+  status?: string;
+}) {
+  const where = {
+  AND: [
+    {
+      applicationStatus: {
+        notIn: ['DRAFT', 'DISCREPANCY'] as never,
+      },
+    },
+    ...(filters.applicationNumber?.trim()
+      ? [
+          {
+            applicationNumber: {
+              contains: filters.applicationNumber.trim(),
+            },
+          },
+        ]
+      : []),
+    ...(filters.employeeId?.trim()
+      ? [
+          {
+            rrbSpNumber: {
+              contains: filters.employeeId.trim(),
+            },
+          },
+        ]
+      : []),
+    ...(filters.status?.trim()
+      ? [
+          {
+            applicationStatus: filters.status.trim() as never,
+          },
+        ]
+      : []),
+  ],
+};
+
+  const applications = await this.prisma.spForm.findMany({
+    where,
+    select: {
+      id: true,
+      applicationNumber: true,
+      candidateName: true,
+      rrbSpNumber: true,
+      applicationStatus: true,
+      createdAt: true,
+      updatedAt: true,
+    },
+    orderBy: {
+      createdAt: 'desc',
+    },
+  });
+
+  return {
+    message: 'SP applications retrieved successfully',
+    data: applications.map((application) => ({
+      id: application.id,
+      applicationNumber: application.applicationNumber,
+      candidateName: application.candidateName,
+      employeeId: application.rrbSpNumber,
+      urnNo: null,
+      remarks: null,
+      status: application.applicationStatus,
+      createdAt: application.createdAt,
+      updatedAt: application.updatedAt,
+    })),
+    total: applications.length,
+  };
+}
+
 
 }

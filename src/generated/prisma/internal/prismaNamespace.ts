@@ -403,6 +403,8 @@ export const ModelName = {
   PreRegisteredUser: 'PreRegisteredUser',
   RrbUser: 'RrbUser',
   RrbAuthSession: 'RrbAuthSession',
+  SpDiscrepancy: 'SpDiscrepancy',
+  DiscrepancyDetails: 'DiscrepancyDetails',
   SpFormDocument: 'SpFormDocument',
   SpForm: 'SpForm',
   SsoAuthSession: 'SsoAuthSession',
@@ -423,7 +425,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "bankBranch" | "bankEmailDomain" | "bank" | "preRegisteredUser" | "rrbUser" | "rrbAuthSession" | "spFormDocument" | "spForm" | "ssoAuthSession" | "ssoRole" | "ssoUser"
+    modelProps: "bankBranch" | "bankEmailDomain" | "bank" | "preRegisteredUser" | "rrbUser" | "rrbAuthSession" | "spDiscrepancy" | "discrepancyDetails" | "spFormDocument" | "spForm" | "ssoAuthSession" | "ssoRole" | "ssoUser"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -820,6 +822,138 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.RrbAuthSessionCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.RrbAuthSessionCountAggregateOutputType> | number
+        }
+      }
+    }
+    SpDiscrepancy: {
+      payload: Prisma.$SpDiscrepancyPayload<ExtArgs>
+      fields: Prisma.SpDiscrepancyFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SpDiscrepancyFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpDiscrepancyPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SpDiscrepancyFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpDiscrepancyPayload>
+        }
+        findFirst: {
+          args: Prisma.SpDiscrepancyFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpDiscrepancyPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SpDiscrepancyFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpDiscrepancyPayload>
+        }
+        findMany: {
+          args: Prisma.SpDiscrepancyFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpDiscrepancyPayload>[]
+        }
+        create: {
+          args: Prisma.SpDiscrepancyCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpDiscrepancyPayload>
+        }
+        createMany: {
+          args: Prisma.SpDiscrepancyCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.SpDiscrepancyDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpDiscrepancyPayload>
+        }
+        update: {
+          args: Prisma.SpDiscrepancyUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpDiscrepancyPayload>
+        }
+        deleteMany: {
+          args: Prisma.SpDiscrepancyDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SpDiscrepancyUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.SpDiscrepancyUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpDiscrepancyPayload>
+        }
+        aggregate: {
+          args: Prisma.SpDiscrepancyAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSpDiscrepancy>
+        }
+        groupBy: {
+          args: Prisma.SpDiscrepancyGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SpDiscrepancyGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SpDiscrepancyCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SpDiscrepancyCountAggregateOutputType> | number
+        }
+      }
+    }
+    DiscrepancyDetails: {
+      payload: Prisma.$DiscrepancyDetailsPayload<ExtArgs>
+      fields: Prisma.DiscrepancyDetailsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DiscrepancyDetailsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscrepancyDetailsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DiscrepancyDetailsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscrepancyDetailsPayload>
+        }
+        findFirst: {
+          args: Prisma.DiscrepancyDetailsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscrepancyDetailsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DiscrepancyDetailsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscrepancyDetailsPayload>
+        }
+        findMany: {
+          args: Prisma.DiscrepancyDetailsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscrepancyDetailsPayload>[]
+        }
+        create: {
+          args: Prisma.DiscrepancyDetailsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscrepancyDetailsPayload>
+        }
+        createMany: {
+          args: Prisma.DiscrepancyDetailsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.DiscrepancyDetailsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscrepancyDetailsPayload>
+        }
+        update: {
+          args: Prisma.DiscrepancyDetailsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscrepancyDetailsPayload>
+        }
+        deleteMany: {
+          args: Prisma.DiscrepancyDetailsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DiscrepancyDetailsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.DiscrepancyDetailsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscrepancyDetailsPayload>
+        }
+        aggregate: {
+          args: Prisma.DiscrepancyDetailsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDiscrepancyDetails>
+        }
+        groupBy: {
+          args: Prisma.DiscrepancyDetailsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DiscrepancyDetailsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DiscrepancyDetailsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DiscrepancyDetailsCountAggregateOutputType> | number
         }
       }
     }
@@ -1294,6 +1428,45 @@ export const RrbAuthSessionScalarFieldEnum = {
 export type RrbAuthSessionScalarFieldEnum = (typeof RrbAuthSessionScalarFieldEnum)[keyof typeof RrbAuthSessionScalarFieldEnum]
 
 
+export const SpDiscrepancyScalarFieldEnum = {
+  id: 'id',
+  discrepancy: 'discrepancy'
+} as const
+
+export type SpDiscrepancyScalarFieldEnum = (typeof SpDiscrepancyScalarFieldEnum)[keyof typeof SpDiscrepancyScalarFieldEnum]
+
+
+export const DiscrepancyDetailsScalarFieldEnum = {
+  id: 'id',
+  upFlag: 'upFlag',
+  spFormId: 'spFormId',
+  spReferenceId: 'spReferenceId',
+  spPfNo: 'spPfNo',
+  discrepancyCount: 'discrepancyCount',
+  discrepancyId: 'discrepancyId',
+  discrepancy: 'discrepancy',
+  licensingId: 'licensingId',
+  discrepancyDate: 'discrepancyDate',
+  firstSubmitDate: 'firstSubmitDate',
+  dateSpDocSubmit: 'dateSpDocSubmit',
+  dateSsoDocUpdate: 'dateSsoDocUpdate',
+  rejectCount: 'rejectCount',
+  rejectDate: 'rejectDate',
+  updateBy: 'updateBy',
+  userId: 'userId',
+  spUpdateDate: 'spUpdateDate',
+  rmUpdateDate: 'rmUpdateDate',
+  soeUpdateDate: 'soeUpdateDate',
+  hoApproveDate: 'hoApproveDate',
+  status: 'status',
+  finalStatus: 'finalStatus',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DiscrepancyDetailsScalarFieldEnum = (typeof DiscrepancyDetailsScalarFieldEnum)[keyof typeof DiscrepancyDetailsScalarFieldEnum]
+
+
 export const SpFormDocumentScalarFieldEnum = {
   id: 'id',
   spFormId: 'spFormId',
@@ -1350,6 +1523,7 @@ export const SpFormScalarFieldEnum = {
   commMobile: 'commMobile',
   commEmail: 'commEmail',
   sameAsCommunication: 'sameAsCommunication',
+  discrepancyCount: 'discrepancyCount',
   permHouseNo: 'permHouseNo',
   permStreet: 'permStreet',
   permCity: 'permCity',
@@ -1501,6 +1675,27 @@ export const RrbAuthSessionOrderByRelevanceFieldEnum = {
 } as const
 
 export type RrbAuthSessionOrderByRelevanceFieldEnum = (typeof RrbAuthSessionOrderByRelevanceFieldEnum)[keyof typeof RrbAuthSessionOrderByRelevanceFieldEnum]
+
+
+export const SpDiscrepancyOrderByRelevanceFieldEnum = {
+  discrepancy: 'discrepancy'
+} as const
+
+export type SpDiscrepancyOrderByRelevanceFieldEnum = (typeof SpDiscrepancyOrderByRelevanceFieldEnum)[keyof typeof SpDiscrepancyOrderByRelevanceFieldEnum]
+
+
+export const DiscrepancyDetailsOrderByRelevanceFieldEnum = {
+  upFlag: 'upFlag',
+  spReferenceId: 'spReferenceId',
+  spPfNo: 'spPfNo',
+  discrepancyId: 'discrepancyId',
+  discrepancy: 'discrepancy',
+  updateBy: 'updateBy',
+  status: 'status',
+  finalStatus: 'finalStatus'
+} as const
+
+export type DiscrepancyDetailsOrderByRelevanceFieldEnum = (typeof DiscrepancyDetailsOrderByRelevanceFieldEnum)[keyof typeof DiscrepancyDetailsOrderByRelevanceFieldEnum]
 
 
 export const SpFormDocumentOrderByRelevanceFieldEnum = {
@@ -1817,6 +2012,8 @@ export type GlobalOmitConfig = {
   preRegisteredUser?: Prisma.PreRegisteredUserOmit
   rrbUser?: Prisma.RrbUserOmit
   rrbAuthSession?: Prisma.RrbAuthSessionOmit
+  spDiscrepancy?: Prisma.SpDiscrepancyOmit
+  discrepancyDetails?: Prisma.DiscrepancyDetailsOmit
   spFormDocument?: Prisma.SpFormDocumentOmit
   spForm?: Prisma.SpFormOmit
   ssoAuthSession?: Prisma.SsoAuthSessionOmit
