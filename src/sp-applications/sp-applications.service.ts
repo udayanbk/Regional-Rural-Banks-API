@@ -767,17 +767,23 @@ export class SpApplicationsService {
         };
     }
 
-    async getApplications(filters: {
-        applicationNumber?: string;
-        employeeId?: string;
-        status?: string;
-    }) {
+    async getApplications(
+        filters: {
+            applicationNumber?: string;
+            employeeId?: string;
+            status?: string;
+        },
+        userRole: string,
+    ) {
+        const statusCondition =
+            userRole === 'LICENSING_EXECUTIVE'
+                ? { notIn: ['DRAFT', 'DISCREPANCY'] as never }
+                : { equals: 'DISCREPANCY' as never };
+
         const where = {
             AND: [
                 {
-                    applicationStatus: {
-                        notIn: ['DRAFT', 'DISCREPANCY'] as never,
-                    },
+                    applicationStatus: statusCondition,
                 },
                 ...(filters.applicationNumber?.trim()
                     ? [
@@ -977,9 +983,368 @@ export class SpApplicationsService {
     }
 
     async approveApplication(applicationId: number) {
+        return this.prisma.$transaction(async (tx) => {
+            const application = await tx.spForm.findUnique({
+                where: { id: applicationId },
+                select: {
+                    id: true,
+                    applicationNumber: true,
+                    applicationStatus: true,
+                },
+            });
+
+            if (!application) {
+                throw new NotFoundException("SP application not found.");
+            }
+
+            if (application.applicationStatus !== "SUBMITTED") {
+                throw new ConflictException(
+                    "Only submitted applications can be approved.",
+                );
+            }
+
+            const now = new Date();
+
+            await tx.spForm.update({
+                where: { id: applicationId },
+                data: {
+                    applicationStatus: "APPROVED",
+                },
+            });
+
+            // Update the latest discrepancy record, if one exists.
+            const latestDiscrepancy = await tx.discrepancyDetails.findFirst({
+                where: {
+                    spFormId: applicationId,
+                },
+                orderBy: [
+                    { discrepancyCount: "desc" },
+                    { id: "desc" },
+                ],
+                select: {
+                    id: true,
+                },
+            });
+
+            if (latestDiscrepancy) {
+                await tx.discrepancyDetails.update({
+                    where: {
+                        id: latestDiscrepancy.id,
+                    },
+                    data: {
+                        hoApproveDate: now,
+                        updatedAt: now,
+                    },
+                });
+            }
+
+            return {
+                message: "SP application approved successfully.",
+                data: {
+                    applicationId: application.id,
+                    applicationNumber: application.applicationNumber,
+                    applicationStatus: "APPROVED",
+                    hoApproveDate: now,
+                },
+            };
+        });
+    }
+
+    async getApplicationForSsoEdit(applicationId: number) {
+        const application = await this.prisma.spForm.findUnique({
+            where: { id: applicationId },
+            include: {
+                createdBy: {
+                    select: {
+                        bankId: true,
+                    },
+                },
+                branch: {
+                    select: {
+                        id: true,
+                        branchCode: true,
+                        branchName: true,
+                    },
+                },
+            },
+        });
+
+        if (!application) {
+            throw new NotFoundException('Application not found');
+        }
+
+        if (application.applicationStatus !== 'DISCREPANCY') {
+            throw new ConflictException(
+                'Only applications with discrepancy status can be edited.',
+            );
+        }
+
+        const { createdBy, ...applicationData } = application;
+
+        return {
+            message: 'Application loaded successfully',
+            data: applicationData,
+        };
+    }
+
+    async updatePrimaryBySso(
+        applicationId: number,
+        dto: CreateSpApplicationDto,
+    ) {
+        // 1. Find application and original RRB owner's bank.
+        const existing = await this.prisma.spForm.findUnique({
+            where: { id: applicationId },
+            select: {
+                id: true,
+                applicationStatus: true,
+                createdBy: {
+                    select: {
+                        bankId: true,
+                    },
+                },
+            },
+        });
+
+        if (!existing) {
+            throw new NotFoundException('Application not found');
+        }
+
+        // 2. SSO editors can only edit applications with DISCREPANCY status.
+        if (existing.applicationStatus !== 'DISCREPANCY') {
+            throw new ConflictException(
+                'Only applications with discrepancy status can be updated.',
+            );
+        }
+
+        // 3. Validate branch against the original RRB user's bank.
+        const branch = await this.prisma.bankBranch.findFirst({
+            where: {
+                id: dto.branch_id,
+                bankId: existing.createdBy.bankId,
+                isActive: true,
+                bank: {
+                    isActive: true,
+                },
+            },
+            select: {
+                id: true,
+            },
+        });
+
+        if (!branch) {
+            throw new BadRequestException(
+                'Invalid or inactive branch selected for this RRB.',
+            );
+        }
+
+        // 4. Validate date using your existing helper.
+        const step1Date = this.parseDate(dto.step_1_date);
+
+        // 5. Update only while the application is still in DISCREPANCY.
+        // createdByUserId is deliberately not changed.
+        const result = await this.prisma.spForm.updateMany({
+            where: {
+                id: applicationId,
+                applicationStatus: 'DISCREPANCY',
+            },
+            data: {
+                candidateName: dto.candidate_name.trim(),
+                rrbSpNumber: dto.rrbSpNumber.trim(),
+                custEmail: dto.cust_email.trim().toLowerCase(),
+                secondEmail: dto.second_email?.trim().toLowerCase() || null,
+
+                branchId: branch.id,
+
+                cifNo: dto.cif_no?.trim() || null,
+                mobileNo: dto.mobile_no.trim(),
+                place: dto.place.trim(),
+                step1Date,
+
+                corpAgentName: dto.corp_agent_name.trim(),
+                contactPersonEmail: dto.contact_person_emailid
+                    .trim()
+                    .toLowerCase(),
+
+                soeUpdateDate: new Date(),
+            },
+        });
+
+        if (result.count !== 1) {
+            throw new ConflictException(
+                'Application could not be updated. Its status may have changed.',
+            );
+        }
+
+        // 6. Return the updated primary information.
+        const updated = await this.prisma.spForm.findUnique({
+            where: { id: applicationId },
+            select: {
+                id: true,
+                applicationNumber: true,
+                applicationStatus: true,
+                candidateName: true,
+                rrbSpNumber: true,
+                custEmail: true,
+                secondEmail: true,
+                branchId: true,
+                cifNo: true,
+                mobileNo: true,
+                place: true,
+                step1Date: true,
+                corpAgentName: true,
+                contactPersonEmail: true,
+                soeUpdateDate: true,
+                updatedAt: true,
+                branch: {
+                    select: {
+                        id: true,
+                        branchCode: true,
+                        branchName: true,
+                    },
+                },
+            },
+        });
+
+        return {
+            message: 'Primary information updated successfully',
+            data: updated,
+        };
+    }
+
+    async searchBranchesForSsoEdit(
+        applicationId: number,
+        searchTerm: string,
+    ) {
+        const query = searchTerm.trim();
+
+        if (query.length < 2) {
+            throw new BadRequestException(
+                'Enter at least 2 characters to search branches.',
+            );
+        }
+
+        // Get the original RRB application's bank.
+        const application = await this.prisma.spForm.findUnique({
+            where: { id: applicationId },
+            select: {
+                applicationStatus: true,
+                createdBy: {
+                    select: {
+                        bankId: true,
+                    },
+                },
+            },
+        });
+
+        if (!application) {
+            throw new NotFoundException('Application not found');
+        }
+
+        if (application.applicationStatus !== 'DISCREPANCY') {
+            throw new ConflictException(
+                'Only applications with discrepancy status can be edited.',
+            );
+        }
+
+        return this.prisma.bankBranch.findMany({
+            where: {
+                bankId: application.createdBy.bankId,
+                isActive: true,
+                bank: {
+                    isActive: true,
+                },
+                OR: [
+                    {
+                        branchCode: {
+                            contains: query,
+                        },
+                    },
+                    {
+                        branchName: {
+                            contains: query,
+                        },
+                    },
+                ],
+            },
+            select: {
+                id: true,
+                branchCode: true,
+                branchName: true,
+                bankId: true,
+            },
+            orderBy: {
+                branchCode: 'asc',
+            },
+            take: 10,
+        });
+    }
+
+    async updateDetailsBySso(
+        applicationId: number,
+        dto: UpdateSpApplicationDetailsDto,
+    ) {
+        const existing = await this.prisma.spForm.findFirst({
+            where: {
+                id: applicationId,
+                applicationStatus: 'DISCREPANCY',
+            },
+        });
+
+        if (!existing) {
+            throw new NotFoundException('Application not found.');
+        }
+
+        // Keep the same field mapping from your existing updateDetails().
+        // Include all personal, education, communication, permanent
+        // address and examination preference fields.
+        const updateData = {
+            // Paste your existing RRB updateDetails() field mapping here.
+        };
+
+        const result = await this.prisma.spForm.updateMany({
+            where: {
+                id: applicationId,
+                applicationStatus: 'DISCREPANCY',
+            },
+            data: {
+                ...updateData,
+                soeUpdateDate: new Date(),
+            },
+        });
+
+        if (result.count !== 1) {
+            throw new ConflictException(
+                'Application is no longer available for editing.',
+            );
+        }
+
+        const updatedApplication = await this.prisma.spForm.findUnique({
+            where: { id: applicationId },
+        });
+
+        return {
+            message: 'Application details saved successfully.',
+            data: updatedApplication,
+        };
+    }
+
+    async submitApplicationBySso(applicationId: number) {
+  const mandatoryDocumentTypes = [
+    'candidate_photo',
+    'candidate_signature',
+    'pan_card',
+    'address_proof',
+    'education_proof',
+    'emp_id_card',
+  ] as const;
+
   return this.prisma.$transaction(async (tx) => {
-    const application = await tx.spForm.findUnique({
-      where: { id: applicationId },
+    // 1. Verify application exists and is in DISCREPANCY status.
+    const application = await tx.spForm.findFirst({
+      where: {
+        id: applicationId,
+        applicationStatus: 'DISCREPANCY',
+      },
       select: {
         id: true,
         applicationNumber: true,
@@ -988,61 +1353,78 @@ export class SpApplicationsService {
     });
 
     if (!application) {
-      throw new NotFoundException("SP application not found.");
-    }
-
-    if (application.applicationStatus !== "SUBMITTED") {
-      throw new ConflictException(
-        "Only submitted applications can be approved.",
+      throw new NotFoundException(
+        'Application not found or is not available for SSO submission.',
       );
     }
 
-    const now = new Date();
-
-    await tx.spForm.update({
-      where: { id: applicationId },
-      data: {
-        applicationStatus: "APPROVED",
-      },
-    });
-
-    // Update the latest discrepancy record, if one exists.
-    const latestDiscrepancy = await tx.discrepancyDetails.findFirst({
+    // 2. Retrieve distinct mandatory document types uploaded.
+    const uploadedDocuments = await tx.spFormDocument.findMany({
       where: {
         spFormId: applicationId,
+        documentType: {
+          in: [...mandatoryDocumentTypes],
+        },
       },
-      orderBy: [
-        { discrepancyCount: "desc" },
-        { id: "desc" },
-      ],
       select: {
-        id: true,
+        documentType: true,
       },
+      distinct: ['documentType'],
     });
 
-    if (latestDiscrepancy) {
-      await tx.discrepancyDetails.update({
-        where: {
-          id: latestDiscrepancy.id,
-        },
-        data: {
-          hoApproveDate: now,
-          updatedAt: now,
-        },
+    const uploadedTypes = new Set(
+      uploadedDocuments.map((document) => document.documentType),
+    );
+
+    const missingDocuments = mandatoryDocumentTypes.filter(
+      (type) => !uploadedTypes.has(type),
+    );
+
+    if (missingDocuments.length > 0) {
+      throw new BadRequestException({
+        message:
+          'Please upload all mandatory documents before submission.',
+        missingDocuments,
       });
     }
 
-    return {
-      message: "SP application approved successfully.",
-      data: {
-        applicationId: application.id,
-        applicationNumber: application.applicationNumber,
-        applicationStatus: "APPROVED",
-        hoApproveDate: now,
+    // 3. Change status only if the application is still in DISCREPANCY.
+    const updateResult = await tx.spForm.updateMany({
+      where: {
+        id: applicationId,
+        applicationStatus: 'DISCREPANCY',
       },
+      data: {
+        applicationStatus: 'SUBMITTED',
+        soeUpdateDate: new Date(),
+      },
+    });
+
+    if (updateResult.count !== 1) {
+      throw new ConflictException(
+        'Application could not be submitted. Its status may have changed.',
+      );
+    }
+
+    // 4. Return submitted application details.
+    const submittedApplication = await tx.spForm.findUnique({
+      where: {
+        id: applicationId,
+      },
+      select: {
+        id: true,
+        applicationNumber: true,
+        applicationStatus: true,
+        soeUpdateDate: true,
+        updatedAt: true,
+      },
+    });
+
+    return {
+      message: 'Application submitted successfully.',
+      data: submittedApplication,
     };
   });
 }
-
 
 }

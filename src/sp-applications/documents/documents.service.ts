@@ -15,6 +15,7 @@ import { DOCUMENT_CONFIG, DOCUMENT_TYPES, DocumentType, isDocumentType, getDocum
 import { fileTypeFromFile } from "file-type";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { SpForm } from "../../generated/prisma/client.js";
 
 @Injectable()
 export class DocumentsService {
@@ -248,9 +249,10 @@ export class DocumentsService {
 
   async uploadDocument(
     applicationId: number,
-    userId: number,
+    userId: number | null,
     documentTypeValue: string,
     file: Express.Multer.File,
+    prevalidatedApplication?: SpForm,
   ) {
     if (!file?.path) {
       throw new BadRequestException("Please select a document");
@@ -276,10 +278,9 @@ export class DocumentsService {
         );
       }
 
-      const application = await this.getApplication(
-        applicationId,
-        userId,
-      );
+      const application = prevalidatedApplication
+        ? prevalidatedApplication
+        : await this.getApplication(applicationId, userId!);
 
       const extension = path.extname(file.originalname).toLowerCase();
 
@@ -467,7 +468,10 @@ export class DocumentsService {
   async getDocumentsForSso(applicationId: number) {
     const application = await this.prisma.spForm.findUnique({
       where: { id: applicationId },
-      select: { id: true },
+      select: {
+        id: true,
+        applicationStatus: true,
+      },
     });
 
     if (!application) {
@@ -480,6 +484,7 @@ export class DocumentsService {
       message: "Application documents retrieved successfully",
       data: {
         applicationId,
+        applicationStatus: application.applicationStatus,
         ...status,
       },
     };
@@ -916,6 +921,54 @@ export class DocumentsService {
     } finally {
       await browser.close();
     }
+  }
+
+  private async getApplicationForSsoUpload(applicationId: number) {
+    const application = await this.prisma.spForm.findUnique({
+      where: {
+        id: applicationId,
+      },
+    });
+
+    if (!application) {
+      throw new NotFoundException('Application not found.');
+    }
+
+    if (application.applicationStatus !== 'DISCREPANCY') {
+      throw new ForbiddenException(
+        'Documents can only be uploaded for applications in discrepancy status.',
+      );
+    }
+
+    return application;
+  }
+
+  private async processDocumentUpload(
+    application: SpForm,
+    documentTypeValue: string,
+    file: Express.Multer.File,
+  ) {
+    return this.uploadDocument(
+      application.id,
+      null,
+      documentTypeValue,
+      file,
+      application,
+    );
+  }
+
+  async uploadDocumentForSso(
+    applicationId: number,
+    documentTypeValue: string,
+    file: Express.Multer.File,
+  ) {
+    const application = await this.getApplicationForSsoUpload(applicationId);
+
+    return this.processDocumentUpload(
+      application,
+      documentTypeValue,
+      file,
+    );
   }
 
 }

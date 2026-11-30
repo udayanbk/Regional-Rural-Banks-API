@@ -19,7 +19,7 @@ export class BanksController {
   constructor(
     private readonly banksService: BanksService,
     private readonly authService: AuthService,
-  ) {}
+  ) { }
 
   private getSessionToken(req: Request): string | null {
     const cookieHeader = req.headers.cookie;
@@ -56,13 +56,13 @@ export class BanksController {
     );
 
     if (!session.authenticated || !session.user) {
-  throw new UnauthorizedException("Please login to continue.");
-}
+      throw new UnauthorizedException("Please login to continue.");
+    }
 
-return this.banksService.searchBranches(
-  session.user.bankId,
-  searchTerm ?? "",
-);
+    return this.banksService.searchBranches(
+      session.user.bankId,
+      searchTerm ?? "",
+    );
   }
 
   @Get(":bankId/branches")

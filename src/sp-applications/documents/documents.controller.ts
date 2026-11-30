@@ -67,7 +67,7 @@ export class DocumentsController {
       : null;
   }
 
-  private async validateLicensingExecutive(req: Request) {
+  private async validateSsoApplicationViewer(req: Request) {
     const token = this.getSsoSessionToken(req);
 
     const session = await this.ssoAuthService.getSession(
@@ -80,12 +80,50 @@ export class DocumentsController {
       );
     }
 
-    if (session.user.role !== "LICENSING_EXECUTIVE") {
+    const allowedRoles = [
+      "LICENSING_EXECUTIVE",
+      "SALES_SUPPORT_OFFICER",
+      "REGIONAL_MANAGER",
+    ];
+
+    if (!allowedRoles.includes(session.user.role)) {
       throw new ForbiddenException(
         "You are not authorized to view application documents.",
       );
     }
+
+    return session.user;
   }
+
+  private async validateSsoEditor(req: Request) {
+  const sessionToken = this.getSsoSessionToken(req);
+
+  if (!sessionToken) {
+    throw new UnauthorizedException(
+      'Your session has expired. Please log in again.',
+    );
+  }
+
+  const session = await this.ssoAuthService.getSession(sessionToken);
+
+  if (!session.authenticated || !session.user) {
+    throw new UnauthorizedException(
+      'Your session has expired. Please log in again.',
+    );
+  }
+
+  if (
+    !['SALES_SUPPORT_OFFICER', 'REGIONAL_MANAGER'].includes(
+      session.user.role,
+    )
+  ) {
+    throw new ForbiddenException(
+      'You are not authorized to edit this application.',
+    );
+  }
+
+  return session.user;
+}
 
   @Post(":id/documents")
   @UseInterceptors(DocumentUploadInterceptor)
@@ -106,43 +144,67 @@ export class DocumentsController {
   }
 
   @Get(":id/documents")
-async getDocumentsForRrb(
-  @Param("id", ParseIntPipe) id: number,
-  @Req() req: Request,
-) {
-  const userId = await this.getAuthenticatedUserId(req);
+  async getDocumentsForRrb(
+    @Param("id", ParseIntPipe) id: number,
+    @Req() req: Request,
+  ) {
+    const userId = await this.getAuthenticatedUserId(req);
 
-  return this.documentsService.getDocumentsForRrb(id, userId);
-}
+    return this.documentsService.getDocumentsForRrb(id, userId);
+  }
 
   @Get(":id/documents/sso")
   async getDocuments(
     @Param("id", ParseIntPipe) id: number,
     @Req() req: Request,
   ) {
-    await this.validateLicensingExecutive(req);
+    const user = await this.validateSsoApplicationViewer(req);
 
-    return this.documentsService.getDocumentsForSso(id);
+    const result = await this.documentsService.getDocumentsForSso(id);
+
+    return {
+      ...result,
+      userRole: user.role,
+    };
   }
 
-@Get(":id/documents/sso/:documentId/file")
-async getDocumentFileForSso(
+  @Get(":id/documents/sso/:documentId/file")
+  async getDocumentFileForSso(
+    @Param("id", ParseIntPipe) id: number,
+    @Param("documentId", ParseIntPipe) documentId: number,
+    @Req() req: Request,
+  ) {
+    await this.validateSsoApplicationViewer(req);
+
+    const document = await this.documentsService.getDocumentFileForSso(
+      id,
+      documentId,
+    );
+
+    const safeFileName = document.fileName.replace(/["\r\n]/g, "_");
+
+    return new StreamableFile(document.buffer, {
+      type: document.mimeType,
+      disposition: `inline; filename="${safeFileName}"`,
+    });
+  }
+  
+
+  @Post(":id/documents/sso")
+@UseInterceptors(DocumentUploadInterceptor)
+async uploadDocumentForSso(
   @Param("id", ParseIntPipe) id: number,
-  @Param("documentId", ParseIntPipe) documentId: number,
+  @UploadedFile() file: Express.Multer.File,
+  @Body("documentType") documentType: string,
   @Req() req: Request,
 ) {
-  await this.validateLicensingExecutive(req);
+  await this.validateSsoEditor(req);
 
-  const document = await this.documentsService.getDocumentFileForSso(
+  return this.documentsService.uploadDocumentForSso(
     id,
-    documentId,
+    documentType,
+    file,
   );
-
-  const safeFileName = document.fileName.replace(/["\r\n]/g, "_");
-
-  return new StreamableFile(document.buffer, {
-    type: document.mimeType,
-    disposition: `inline; filename="${safeFileName}"`,
-  });
 }
+
 }
