@@ -470,6 +470,7 @@ export class DocumentsService {
       where: { id: applicationId },
       select: {
         id: true,
+        applicationNumber: true,
         applicationStatus: true,
       },
     });
@@ -484,6 +485,7 @@ export class DocumentsService {
       message: "Application documents retrieved successfully",
       data: {
         applicationId,
+        applicationNumber: application.applicationNumber,
         applicationStatus: application.applicationStatus,
         ...status,
       },
