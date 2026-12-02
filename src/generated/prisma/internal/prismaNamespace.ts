@@ -400,7 +400,7 @@ export const ModelName = {
   BankBranch: 'BankBranch',
   BankEmailDomain: 'BankEmailDomain',
   Bank: 'Bank',
-  PreRegisteredUser: 'PreRegisteredUser',
+  RrbRegistration: 'RrbRegistration',
   RrbUser: 'RrbUser',
   RrbAuthSession: 'RrbAuthSession',
   SpDiscrepancy: 'SpDiscrepancy',
@@ -408,6 +408,7 @@ export const ModelName = {
   SpFormDocument: 'SpFormDocument',
   SpForm: 'SpForm',
   SsoAuthSession: 'SsoAuthSession',
+  SsoRegistration: 'SsoRegistration',
   SsoRole: 'SsoRole',
   SsoUser: 'SsoUser'
 } as const
@@ -425,7 +426,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "bankBranch" | "bankEmailDomain" | "bank" | "preRegisteredUser" | "rrbUser" | "rrbAuthSession" | "spDiscrepancy" | "discrepancyDetails" | "spFormDocument" | "spForm" | "ssoAuthSession" | "ssoRole" | "ssoUser"
+    modelProps: "bankBranch" | "bankEmailDomain" | "bank" | "rrbRegistration" | "rrbUser" | "rrbAuthSession" | "spDiscrepancy" | "discrepancyDetails" | "spFormDocument" | "spForm" | "ssoAuthSession" | "ssoRegistration" | "ssoRole" | "ssoUser"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -627,69 +628,69 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    PreRegisteredUser: {
-      payload: Prisma.$PreRegisteredUserPayload<ExtArgs>
-      fields: Prisma.PreRegisteredUserFieldRefs
+    RrbRegistration: {
+      payload: Prisma.$RrbRegistrationPayload<ExtArgs>
+      fields: Prisma.RrbRegistrationFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.PreRegisteredUserFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreRegisteredUserPayload> | null
+          args: Prisma.RrbRegistrationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RrbRegistrationPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.PreRegisteredUserFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreRegisteredUserPayload>
+          args: Prisma.RrbRegistrationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RrbRegistrationPayload>
         }
         findFirst: {
-          args: Prisma.PreRegisteredUserFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreRegisteredUserPayload> | null
+          args: Prisma.RrbRegistrationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RrbRegistrationPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.PreRegisteredUserFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreRegisteredUserPayload>
+          args: Prisma.RrbRegistrationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RrbRegistrationPayload>
         }
         findMany: {
-          args: Prisma.PreRegisteredUserFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreRegisteredUserPayload>[]
+          args: Prisma.RrbRegistrationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RrbRegistrationPayload>[]
         }
         create: {
-          args: Prisma.PreRegisteredUserCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreRegisteredUserPayload>
+          args: Prisma.RrbRegistrationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RrbRegistrationPayload>
         }
         createMany: {
-          args: Prisma.PreRegisteredUserCreateManyArgs<ExtArgs>
+          args: Prisma.RrbRegistrationCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         delete: {
-          args: Prisma.PreRegisteredUserDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreRegisteredUserPayload>
+          args: Prisma.RrbRegistrationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RrbRegistrationPayload>
         }
         update: {
-          args: Prisma.PreRegisteredUserUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreRegisteredUserPayload>
+          args: Prisma.RrbRegistrationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RrbRegistrationPayload>
         }
         deleteMany: {
-          args: Prisma.PreRegisteredUserDeleteManyArgs<ExtArgs>
+          args: Prisma.RrbRegistrationDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.PreRegisteredUserUpdateManyArgs<ExtArgs>
+          args: Prisma.RrbRegistrationUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         upsert: {
-          args: Prisma.PreRegisteredUserUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreRegisteredUserPayload>
+          args: Prisma.RrbRegistrationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RrbRegistrationPayload>
         }
         aggregate: {
-          args: Prisma.PreRegisteredUserAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregatePreRegisteredUser>
+          args: Prisma.RrbRegistrationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRrbRegistration>
         }
         groupBy: {
-          args: Prisma.PreRegisteredUserGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.PreRegisteredUserGroupByOutputType>[]
+          args: Prisma.RrbRegistrationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RrbRegistrationGroupByOutputType>[]
         }
         count: {
-          args: Prisma.PreRegisteredUserCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.PreRegisteredUserCountAggregateOutputType> | number
+          args: Prisma.RrbRegistrationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RrbRegistrationCountAggregateOutputType> | number
         }
       }
     }
@@ -1155,6 +1156,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SsoRegistration: {
+      payload: Prisma.$SsoRegistrationPayload<ExtArgs>
+      fields: Prisma.SsoRegistrationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SsoRegistrationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoRegistrationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SsoRegistrationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoRegistrationPayload>
+        }
+        findFirst: {
+          args: Prisma.SsoRegistrationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoRegistrationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SsoRegistrationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoRegistrationPayload>
+        }
+        findMany: {
+          args: Prisma.SsoRegistrationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoRegistrationPayload>[]
+        }
+        create: {
+          args: Prisma.SsoRegistrationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoRegistrationPayload>
+        }
+        createMany: {
+          args: Prisma.SsoRegistrationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.SsoRegistrationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoRegistrationPayload>
+        }
+        update: {
+          args: Prisma.SsoRegistrationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoRegistrationPayload>
+        }
+        deleteMany: {
+          args: Prisma.SsoRegistrationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SsoRegistrationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.SsoRegistrationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoRegistrationPayload>
+        }
+        aggregate: {
+          args: Prisma.SsoRegistrationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSsoRegistration>
+        }
+        groupBy: {
+          args: Prisma.SsoRegistrationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SsoRegistrationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SsoRegistrationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SsoRegistrationCountAggregateOutputType> | number
+        }
+      }
+    }
     SsoRole: {
       payload: Prisma.$SsoRolePayload<ExtArgs>
       fields: Prisma.SsoRoleFieldRefs
@@ -1369,11 +1436,10 @@ export const BankScalarFieldEnum = {
 export type BankScalarFieldEnum = (typeof BankScalarFieldEnum)[keyof typeof BankScalarFieldEnum]
 
 
-export const PreRegisteredUserScalarFieldEnum = {
+export const RrbRegistrationScalarFieldEnum = {
   id: 'id',
   bankId: 'bankId',
   branchId: 'branchId',
-  portal: 'portal',
   userType: 'userType',
   employeeId: 'employeeId',
   employeeName: 'employeeName',
@@ -1390,7 +1456,7 @@ export const PreRegisteredUserScalarFieldEnum = {
   updatedAt: 'updatedAt'
 } as const
 
-export type PreRegisteredUserScalarFieldEnum = (typeof PreRegisteredUserScalarFieldEnum)[keyof typeof PreRegisteredUserScalarFieldEnum]
+export type RrbRegistrationScalarFieldEnum = (typeof RrbRegistrationScalarFieldEnum)[keyof typeof RrbRegistrationScalarFieldEnum]
 
 
 export const RrbUserScalarFieldEnum = {
@@ -1562,6 +1628,26 @@ export const SsoAuthSessionScalarFieldEnum = {
 export type SsoAuthSessionScalarFieldEnum = (typeof SsoAuthSessionScalarFieldEnum)[keyof typeof SsoAuthSessionScalarFieldEnum]
 
 
+export const SsoRegistrationScalarFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  employeeName: 'employeeName',
+  position: 'position',
+  dateOfBirth: 'dateOfBirth',
+  gender: 'gender',
+  mobileNo: 'mobileNo',
+  email: 'email',
+  status: 'status',
+  rejectReason: 'rejectReason',
+  approvedRejectDate: 'approvedRejectDate',
+  approvedRejectUserId: 'approvedRejectUserId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SsoRegistrationScalarFieldEnum = (typeof SsoRegistrationScalarFieldEnum)[keyof typeof SsoRegistrationScalarFieldEnum]
+
+
 export const SsoRoleScalarFieldEnum = {
   id: 'id',
   roleCode: 'roleCode',
@@ -1643,7 +1729,7 @@ export const BankOrderByRelevanceFieldEnum = {
 export type BankOrderByRelevanceFieldEnum = (typeof BankOrderByRelevanceFieldEnum)[keyof typeof BankOrderByRelevanceFieldEnum]
 
 
-export const PreRegisteredUserOrderByRelevanceFieldEnum = {
+export const RrbRegistrationOrderByRelevanceFieldEnum = {
   employeeId: 'employeeId',
   employeeName: 'employeeName',
   position: 'position',
@@ -1653,7 +1739,7 @@ export const PreRegisteredUserOrderByRelevanceFieldEnum = {
   rejectReason: 'rejectReason'
 } as const
 
-export type PreRegisteredUserOrderByRelevanceFieldEnum = (typeof PreRegisteredUserOrderByRelevanceFieldEnum)[keyof typeof PreRegisteredUserOrderByRelevanceFieldEnum]
+export type RrbRegistrationOrderByRelevanceFieldEnum = (typeof RrbRegistrationOrderByRelevanceFieldEnum)[keyof typeof RrbRegistrationOrderByRelevanceFieldEnum]
 
 
 export const RrbUserOrderByRelevanceFieldEnum = {
@@ -1772,6 +1858,19 @@ export const SsoAuthSessionOrderByRelevanceFieldEnum = {
 export type SsoAuthSessionOrderByRelevanceFieldEnum = (typeof SsoAuthSessionOrderByRelevanceFieldEnum)[keyof typeof SsoAuthSessionOrderByRelevanceFieldEnum]
 
 
+export const SsoRegistrationOrderByRelevanceFieldEnum = {
+  employeeId: 'employeeId',
+  employeeName: 'employeeName',
+  position: 'position',
+  gender: 'gender',
+  mobileNo: 'mobileNo',
+  email: 'email',
+  rejectReason: 'rejectReason'
+} as const
+
+export type SsoRegistrationOrderByRelevanceFieldEnum = (typeof SsoRegistrationOrderByRelevanceFieldEnum)[keyof typeof SsoRegistrationOrderByRelevanceFieldEnum]
+
+
 export const SsoRoleOrderByRelevanceFieldEnum = {
   roleCode: 'roleCode',
   roleName: 'roleName',
@@ -1825,13 +1924,6 @@ export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
  * Reference to a field of type 'DateTime'
  */
 export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
-    
-
-
-/**
- * Reference to a field of type 'RegistrationPortal'
- */
-export type EnumRegistrationPortalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RegistrationPortal'>
     
 
 
@@ -2009,7 +2101,7 @@ export type GlobalOmitConfig = {
   bankBranch?: Prisma.BankBranchOmit
   bankEmailDomain?: Prisma.BankEmailDomainOmit
   bank?: Prisma.BankOmit
-  preRegisteredUser?: Prisma.PreRegisteredUserOmit
+  rrbRegistration?: Prisma.RrbRegistrationOmit
   rrbUser?: Prisma.RrbUserOmit
   rrbAuthSession?: Prisma.RrbAuthSessionOmit
   spDiscrepancy?: Prisma.SpDiscrepancyOmit
@@ -2017,6 +2109,7 @@ export type GlobalOmitConfig = {
   spFormDocument?: Prisma.SpFormDocumentOmit
   spForm?: Prisma.SpFormOmit
   ssoAuthSession?: Prisma.SsoAuthSessionOmit
+  ssoRegistration?: Prisma.SsoRegistrationOmit
   ssoRole?: Prisma.SsoRoleOmit
   ssoUser?: Prisma.SsoUserOmit
 }

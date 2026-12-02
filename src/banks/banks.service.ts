@@ -131,4 +131,45 @@ export class BanksService {
   });
 }
 
+async searchBranchesForRegistration(
+  bankId: number,
+  searchTerm: string,
+) {
+  const query = searchTerm.trim();
+
+  if (bankId <= 0) {
+    throw new BadRequestException("Please select a valid bank.");
+  }
+
+  if (query.length < 2) {
+    throw new BadRequestException(
+      "Enter at least 2 characters to search branches.",
+    );
+  }
+
+  return this.prisma.bankBranch.findMany({
+    where: {
+      bankId,
+      isActive: true,
+      bank: {
+        isActive: true,
+      },
+      OR: [
+        { branchCode: { contains: query } },
+        { branchName: { contains: query } },
+      ],
+    },
+    select: {
+      id: true,
+      bankId: true,
+      branchCode: true,
+      branchName: true,
+    },
+    orderBy: {
+      branchCode: "asc",
+    },
+    take: 10,
+  });
+}
+
 }

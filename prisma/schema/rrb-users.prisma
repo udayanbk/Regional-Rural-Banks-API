@@ -14,9 +14,9 @@ model RrbUser {
   mobileNo      String?   @unique @map("mobile_no") @db.VarChar(30)
   email         String    @unique @db.VarChar(190)
   isActive      Boolean   @default(true) @map("is_active")
-  lastLoginTime DateTime? @map("last_login_time") @db.DateTime(6)
-  createdAt     DateTime  @default(now()) @map("created_at") @db.DateTime(6)
-  updatedAt     DateTime  @updatedAt @map("updated_at") @db.DateTime(6)
+  lastLoginTime DateTime? @map("last_login_time") @db.DateTime(0)
+  createdAt     DateTime  @default(now()) @map("created_at") @db.DateTime(0)
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.DateTime(0)
 
   bank     Bank             @relation(fields: [bankId], references: [id], onDelete: Restrict)
   branch   BankBranch?      @relation(fields: [branchId], references: [id], onDelete: Restrict)

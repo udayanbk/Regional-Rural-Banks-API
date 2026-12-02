@@ -57,10 +57,10 @@ export type BankEmailDomain = Prisma.BankEmailDomainModel
  */
 export type Bank = Prisma.BankModel
 /**
- * Model PreRegisteredUser
+ * Model RrbRegistration
  * 
  */
-export type PreRegisteredUser = Prisma.PreRegisteredUserModel
+export type RrbRegistration = Prisma.RrbRegistrationModel
 /**
  * Model RrbUser
  * 
@@ -96,6 +96,11 @@ export type SpForm = Prisma.SpFormModel
  * 
  */
 export type SsoAuthSession = Prisma.SsoAuthSessionModel
+/**
+ * Model SsoRegistration
+ * 
+ */
+export type SsoRegistration = Prisma.SsoRegistrationModel
 /**
  * Model SsoRole
  * 

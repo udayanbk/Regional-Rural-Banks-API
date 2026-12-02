@@ -19,7 +19,10 @@ export class SsoAuthService {
       include: {
         role: true,
         bank: {
-          select: { bankName: true },
+          select: { 
+            id: true,
+            bankName: true
+          },
         },
       },
     });
@@ -61,6 +64,7 @@ export class SsoAuthService {
         id: user.id,
         employeeName: user.employeeName,
         email: user.email,
+        bankId: user.bank.id,
         bankName: user.bank.bankName,
         role: user.role.roleCode,
         roleName: user.role.roleName,
@@ -83,6 +87,7 @@ export class SsoAuthService {
           role: true,
           bank: {
             select: {
+              id: true,
               bankName: true,
             },
           },
@@ -114,6 +119,7 @@ export class SsoAuthService {
       id: user.id,
       employeeName: user.employeeName ?? '',
       email: user.email,
+      bankId: user.bank.id,
       bankName: user.bank.bankName,
       portal: 'SSO' as const,
       role: user.role.roleCode,

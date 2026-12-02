@@ -76,4 +76,16 @@ export class BanksController {
   ) {
     return this.banksService.getBranchDetails(branchId);
   }
+
+  // Public branch autocomplete for registration
+@Get("public/branches/search")
+searchBranchesForRegistration(
+  @Query("bankId", ParseIntPipe) bankId: number,
+  @Query("q") searchTerm: string,
+) {
+  return this.banksService.searchBranchesForRegistration(
+    bankId,
+    searchTerm ?? "",
+  );
+}
 }

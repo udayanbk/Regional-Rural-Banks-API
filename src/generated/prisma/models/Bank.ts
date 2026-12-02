@@ -234,7 +234,7 @@ export type BankWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Bank"> | Date | string
   emailDomains?: Prisma.BankEmailDomainListRelationFilter
   branches?: Prisma.BankBranchListRelationFilter
-  preRegisteredUsers?: Prisma.PreRegisteredUserListRelationFilter
+  rrbRegistrations?: Prisma.RrbRegistrationListRelationFilter
   rrbUsers?: Prisma.RrbUserListRelationFilter
   ssoUsers?: Prisma.SsoUserListRelationFilter
 }
@@ -249,7 +249,7 @@ export type BankOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   emailDomains?: Prisma.BankEmailDomainOrderByRelationAggregateInput
   branches?: Prisma.BankBranchOrderByRelationAggregateInput
-  preRegisteredUsers?: Prisma.PreRegisteredUserOrderByRelationAggregateInput
+  rrbRegistrations?: Prisma.RrbRegistrationOrderByRelationAggregateInput
   rrbUsers?: Prisma.RrbUserOrderByRelationAggregateInput
   ssoUsers?: Prisma.SsoUserOrderByRelationAggregateInput
   _relevance?: Prisma.BankOrderByRelevanceInput
@@ -268,7 +268,7 @@ export type BankWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Bank"> | Date | string
   emailDomains?: Prisma.BankEmailDomainListRelationFilter
   branches?: Prisma.BankBranchListRelationFilter
-  preRegisteredUsers?: Prisma.PreRegisteredUserListRelationFilter
+  rrbRegistrations?: Prisma.RrbRegistrationListRelationFilter
   rrbUsers?: Prisma.RrbUserListRelationFilter
   ssoUsers?: Prisma.SsoUserListRelationFilter
 }, "id" | "bankCode">
@@ -310,7 +310,7 @@ export type BankCreateInput = {
   updatedAt?: Date | string
   emailDomains?: Prisma.BankEmailDomainCreateNestedManyWithoutBankInput
   branches?: Prisma.BankBranchCreateNestedManyWithoutBankInput
-  preRegisteredUsers?: Prisma.PreRegisteredUserCreateNestedManyWithoutBankInput
+  rrbRegistrations?: Prisma.RrbRegistrationCreateNestedManyWithoutBankInput
   rrbUsers?: Prisma.RrbUserCreateNestedManyWithoutBankInput
   ssoUsers?: Prisma.SsoUserCreateNestedManyWithoutBankInput
 }
@@ -325,7 +325,7 @@ export type BankUncheckedCreateInput = {
   updatedAt?: Date | string
   emailDomains?: Prisma.BankEmailDomainUncheckedCreateNestedManyWithoutBankInput
   branches?: Prisma.BankBranchUncheckedCreateNestedManyWithoutBankInput
-  preRegisteredUsers?: Prisma.PreRegisteredUserUncheckedCreateNestedManyWithoutBankInput
+  rrbRegistrations?: Prisma.RrbRegistrationUncheckedCreateNestedManyWithoutBankInput
   rrbUsers?: Prisma.RrbUserUncheckedCreateNestedManyWithoutBankInput
   ssoUsers?: Prisma.SsoUserUncheckedCreateNestedManyWithoutBankInput
 }
@@ -339,7 +339,7 @@ export type BankUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   emailDomains?: Prisma.BankEmailDomainUpdateManyWithoutBankNestedInput
   branches?: Prisma.BankBranchUpdateManyWithoutBankNestedInput
-  preRegisteredUsers?: Prisma.PreRegisteredUserUpdateManyWithoutBankNestedInput
+  rrbRegistrations?: Prisma.RrbRegistrationUpdateManyWithoutBankNestedInput
   rrbUsers?: Prisma.RrbUserUpdateManyWithoutBankNestedInput
   ssoUsers?: Prisma.SsoUserUpdateManyWithoutBankNestedInput
 }
@@ -354,7 +354,7 @@ export type BankUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   emailDomains?: Prisma.BankEmailDomainUncheckedUpdateManyWithoutBankNestedInput
   branches?: Prisma.BankBranchUncheckedUpdateManyWithoutBankNestedInput
-  preRegisteredUsers?: Prisma.PreRegisteredUserUncheckedUpdateManyWithoutBankNestedInput
+  rrbRegistrations?: Prisma.RrbRegistrationUncheckedUpdateManyWithoutBankNestedInput
   rrbUsers?: Prisma.RrbUserUncheckedUpdateManyWithoutBankNestedInput
   ssoUsers?: Prisma.SsoUserUncheckedUpdateManyWithoutBankNestedInput
 }
@@ -465,18 +465,18 @@ export type BankUpdateOneRequiredWithoutEmailDomainsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BankUpdateToOneWithWhereWithoutEmailDomainsInput, Prisma.BankUpdateWithoutEmailDomainsInput>, Prisma.BankUncheckedUpdateWithoutEmailDomainsInput>
 }
 
-export type BankCreateNestedOneWithoutPreRegisteredUsersInput = {
-  create?: Prisma.XOR<Prisma.BankCreateWithoutPreRegisteredUsersInput, Prisma.BankUncheckedCreateWithoutPreRegisteredUsersInput>
-  connectOrCreate?: Prisma.BankCreateOrConnectWithoutPreRegisteredUsersInput
+export type BankCreateNestedOneWithoutRrbRegistrationsInput = {
+  create?: Prisma.XOR<Prisma.BankCreateWithoutRrbRegistrationsInput, Prisma.BankUncheckedCreateWithoutRrbRegistrationsInput>
+  connectOrCreate?: Prisma.BankCreateOrConnectWithoutRrbRegistrationsInput
   connect?: Prisma.BankWhereUniqueInput
 }
 
-export type BankUpdateOneRequiredWithoutPreRegisteredUsersNestedInput = {
-  create?: Prisma.XOR<Prisma.BankCreateWithoutPreRegisteredUsersInput, Prisma.BankUncheckedCreateWithoutPreRegisteredUsersInput>
-  connectOrCreate?: Prisma.BankCreateOrConnectWithoutPreRegisteredUsersInput
-  upsert?: Prisma.BankUpsertWithoutPreRegisteredUsersInput
+export type BankUpdateOneRequiredWithoutRrbRegistrationsNestedInput = {
+  create?: Prisma.XOR<Prisma.BankCreateWithoutRrbRegistrationsInput, Prisma.BankUncheckedCreateWithoutRrbRegistrationsInput>
+  connectOrCreate?: Prisma.BankCreateOrConnectWithoutRrbRegistrationsInput
+  upsert?: Prisma.BankUpsertWithoutRrbRegistrationsInput
   connect?: Prisma.BankWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.BankUpdateToOneWithWhereWithoutPreRegisteredUsersInput, Prisma.BankUpdateWithoutPreRegisteredUsersInput>, Prisma.BankUncheckedUpdateWithoutPreRegisteredUsersInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BankUpdateToOneWithWhereWithoutRrbRegistrationsInput, Prisma.BankUpdateWithoutRrbRegistrationsInput>, Prisma.BankUncheckedUpdateWithoutRrbRegistrationsInput>
 }
 
 export type BankCreateNestedOneWithoutRrbUsersInput = {
@@ -515,7 +515,7 @@ export type BankCreateWithoutBranchesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   emailDomains?: Prisma.BankEmailDomainCreateNestedManyWithoutBankInput
-  preRegisteredUsers?: Prisma.PreRegisteredUserCreateNestedManyWithoutBankInput
+  rrbRegistrations?: Prisma.RrbRegistrationCreateNestedManyWithoutBankInput
   rrbUsers?: Prisma.RrbUserCreateNestedManyWithoutBankInput
   ssoUsers?: Prisma.SsoUserCreateNestedManyWithoutBankInput
 }
@@ -529,7 +529,7 @@ export type BankUncheckedCreateWithoutBranchesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   emailDomains?: Prisma.BankEmailDomainUncheckedCreateNestedManyWithoutBankInput
-  preRegisteredUsers?: Prisma.PreRegisteredUserUncheckedCreateNestedManyWithoutBankInput
+  rrbRegistrations?: Prisma.RrbRegistrationUncheckedCreateNestedManyWithoutBankInput
   rrbUsers?: Prisma.RrbUserUncheckedCreateNestedManyWithoutBankInput
   ssoUsers?: Prisma.SsoUserUncheckedCreateNestedManyWithoutBankInput
 }
@@ -558,7 +558,7 @@ export type BankUpdateWithoutBranchesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   emailDomains?: Prisma.BankEmailDomainUpdateManyWithoutBankNestedInput
-  preRegisteredUsers?: Prisma.PreRegisteredUserUpdateManyWithoutBankNestedInput
+  rrbRegistrations?: Prisma.RrbRegistrationUpdateManyWithoutBankNestedInput
   rrbUsers?: Prisma.RrbUserUpdateManyWithoutBankNestedInput
   ssoUsers?: Prisma.SsoUserUpdateManyWithoutBankNestedInput
 }
@@ -572,7 +572,7 @@ export type BankUncheckedUpdateWithoutBranchesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   emailDomains?: Prisma.BankEmailDomainUncheckedUpdateManyWithoutBankNestedInput
-  preRegisteredUsers?: Prisma.PreRegisteredUserUncheckedUpdateManyWithoutBankNestedInput
+  rrbRegistrations?: Prisma.RrbRegistrationUncheckedUpdateManyWithoutBankNestedInput
   rrbUsers?: Prisma.RrbUserUncheckedUpdateManyWithoutBankNestedInput
   ssoUsers?: Prisma.SsoUserUncheckedUpdateManyWithoutBankNestedInput
 }
@@ -585,7 +585,7 @@ export type BankCreateWithoutEmailDomainsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   branches?: Prisma.BankBranchCreateNestedManyWithoutBankInput
-  preRegisteredUsers?: Prisma.PreRegisteredUserCreateNestedManyWithoutBankInput
+  rrbRegistrations?: Prisma.RrbRegistrationCreateNestedManyWithoutBankInput
   rrbUsers?: Prisma.RrbUserCreateNestedManyWithoutBankInput
   ssoUsers?: Prisma.SsoUserCreateNestedManyWithoutBankInput
 }
@@ -599,7 +599,7 @@ export type BankUncheckedCreateWithoutEmailDomainsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   branches?: Prisma.BankBranchUncheckedCreateNestedManyWithoutBankInput
-  preRegisteredUsers?: Prisma.PreRegisteredUserUncheckedCreateNestedManyWithoutBankInput
+  rrbRegistrations?: Prisma.RrbRegistrationUncheckedCreateNestedManyWithoutBankInput
   rrbUsers?: Prisma.RrbUserUncheckedCreateNestedManyWithoutBankInput
   ssoUsers?: Prisma.SsoUserUncheckedCreateNestedManyWithoutBankInput
 }
@@ -628,7 +628,7 @@ export type BankUpdateWithoutEmailDomainsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branches?: Prisma.BankBranchUpdateManyWithoutBankNestedInput
-  preRegisteredUsers?: Prisma.PreRegisteredUserUpdateManyWithoutBankNestedInput
+  rrbRegistrations?: Prisma.RrbRegistrationUpdateManyWithoutBankNestedInput
   rrbUsers?: Prisma.RrbUserUpdateManyWithoutBankNestedInput
   ssoUsers?: Prisma.SsoUserUpdateManyWithoutBankNestedInput
 }
@@ -642,12 +642,12 @@ export type BankUncheckedUpdateWithoutEmailDomainsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branches?: Prisma.BankBranchUncheckedUpdateManyWithoutBankNestedInput
-  preRegisteredUsers?: Prisma.PreRegisteredUserUncheckedUpdateManyWithoutBankNestedInput
+  rrbRegistrations?: Prisma.RrbRegistrationUncheckedUpdateManyWithoutBankNestedInput
   rrbUsers?: Prisma.RrbUserUncheckedUpdateManyWithoutBankNestedInput
   ssoUsers?: Prisma.SsoUserUncheckedUpdateManyWithoutBankNestedInput
 }
 
-export type BankCreateWithoutPreRegisteredUsersInput = {
+export type BankCreateWithoutRrbRegistrationsInput = {
   bankName: string
   bankCode: string
   address?: string | null
@@ -660,7 +660,7 @@ export type BankCreateWithoutPreRegisteredUsersInput = {
   ssoUsers?: Prisma.SsoUserCreateNestedManyWithoutBankInput
 }
 
-export type BankUncheckedCreateWithoutPreRegisteredUsersInput = {
+export type BankUncheckedCreateWithoutRrbRegistrationsInput = {
   id?: number
   bankName: string
   bankCode: string
@@ -674,23 +674,23 @@ export type BankUncheckedCreateWithoutPreRegisteredUsersInput = {
   ssoUsers?: Prisma.SsoUserUncheckedCreateNestedManyWithoutBankInput
 }
 
-export type BankCreateOrConnectWithoutPreRegisteredUsersInput = {
+export type BankCreateOrConnectWithoutRrbRegistrationsInput = {
   where: Prisma.BankWhereUniqueInput
-  create: Prisma.XOR<Prisma.BankCreateWithoutPreRegisteredUsersInput, Prisma.BankUncheckedCreateWithoutPreRegisteredUsersInput>
+  create: Prisma.XOR<Prisma.BankCreateWithoutRrbRegistrationsInput, Prisma.BankUncheckedCreateWithoutRrbRegistrationsInput>
 }
 
-export type BankUpsertWithoutPreRegisteredUsersInput = {
-  update: Prisma.XOR<Prisma.BankUpdateWithoutPreRegisteredUsersInput, Prisma.BankUncheckedUpdateWithoutPreRegisteredUsersInput>
-  create: Prisma.XOR<Prisma.BankCreateWithoutPreRegisteredUsersInput, Prisma.BankUncheckedCreateWithoutPreRegisteredUsersInput>
+export type BankUpsertWithoutRrbRegistrationsInput = {
+  update: Prisma.XOR<Prisma.BankUpdateWithoutRrbRegistrationsInput, Prisma.BankUncheckedUpdateWithoutRrbRegistrationsInput>
+  create: Prisma.XOR<Prisma.BankCreateWithoutRrbRegistrationsInput, Prisma.BankUncheckedCreateWithoutRrbRegistrationsInput>
   where?: Prisma.BankWhereInput
 }
 
-export type BankUpdateToOneWithWhereWithoutPreRegisteredUsersInput = {
+export type BankUpdateToOneWithWhereWithoutRrbRegistrationsInput = {
   where?: Prisma.BankWhereInput
-  data: Prisma.XOR<Prisma.BankUpdateWithoutPreRegisteredUsersInput, Prisma.BankUncheckedUpdateWithoutPreRegisteredUsersInput>
+  data: Prisma.XOR<Prisma.BankUpdateWithoutRrbRegistrationsInput, Prisma.BankUncheckedUpdateWithoutRrbRegistrationsInput>
 }
 
-export type BankUpdateWithoutPreRegisteredUsersInput = {
+export type BankUpdateWithoutRrbRegistrationsInput = {
   bankName?: Prisma.StringFieldUpdateOperationsInput | string
   bankCode?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -703,7 +703,7 @@ export type BankUpdateWithoutPreRegisteredUsersInput = {
   ssoUsers?: Prisma.SsoUserUpdateManyWithoutBankNestedInput
 }
 
-export type BankUncheckedUpdateWithoutPreRegisteredUsersInput = {
+export type BankUncheckedUpdateWithoutRrbRegistrationsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   bankName?: Prisma.StringFieldUpdateOperationsInput | string
   bankCode?: Prisma.StringFieldUpdateOperationsInput | string
@@ -726,7 +726,7 @@ export type BankCreateWithoutRrbUsersInput = {
   updatedAt?: Date | string
   emailDomains?: Prisma.BankEmailDomainCreateNestedManyWithoutBankInput
   branches?: Prisma.BankBranchCreateNestedManyWithoutBankInput
-  preRegisteredUsers?: Prisma.PreRegisteredUserCreateNestedManyWithoutBankInput
+  rrbRegistrations?: Prisma.RrbRegistrationCreateNestedManyWithoutBankInput
   ssoUsers?: Prisma.SsoUserCreateNestedManyWithoutBankInput
 }
 
@@ -740,7 +740,7 @@ export type BankUncheckedCreateWithoutRrbUsersInput = {
   updatedAt?: Date | string
   emailDomains?: Prisma.BankEmailDomainUncheckedCreateNestedManyWithoutBankInput
   branches?: Prisma.BankBranchUncheckedCreateNestedManyWithoutBankInput
-  preRegisteredUsers?: Prisma.PreRegisteredUserUncheckedCreateNestedManyWithoutBankInput
+  rrbRegistrations?: Prisma.RrbRegistrationUncheckedCreateNestedManyWithoutBankInput
   ssoUsers?: Prisma.SsoUserUncheckedCreateNestedManyWithoutBankInput
 }
 
@@ -769,7 +769,7 @@ export type BankUpdateWithoutRrbUsersInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   emailDomains?: Prisma.BankEmailDomainUpdateManyWithoutBankNestedInput
   branches?: Prisma.BankBranchUpdateManyWithoutBankNestedInput
-  preRegisteredUsers?: Prisma.PreRegisteredUserUpdateManyWithoutBankNestedInput
+  rrbRegistrations?: Prisma.RrbRegistrationUpdateManyWithoutBankNestedInput
   ssoUsers?: Prisma.SsoUserUpdateManyWithoutBankNestedInput
 }
 
@@ -783,7 +783,7 @@ export type BankUncheckedUpdateWithoutRrbUsersInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   emailDomains?: Prisma.BankEmailDomainUncheckedUpdateManyWithoutBankNestedInput
   branches?: Prisma.BankBranchUncheckedUpdateManyWithoutBankNestedInput
-  preRegisteredUsers?: Prisma.PreRegisteredUserUncheckedUpdateManyWithoutBankNestedInput
+  rrbRegistrations?: Prisma.RrbRegistrationUncheckedUpdateManyWithoutBankNestedInput
   ssoUsers?: Prisma.SsoUserUncheckedUpdateManyWithoutBankNestedInput
 }
 
@@ -796,7 +796,7 @@ export type BankCreateWithoutSsoUsersInput = {
   updatedAt?: Date | string
   emailDomains?: Prisma.BankEmailDomainCreateNestedManyWithoutBankInput
   branches?: Prisma.BankBranchCreateNestedManyWithoutBankInput
-  preRegisteredUsers?: Prisma.PreRegisteredUserCreateNestedManyWithoutBankInput
+  rrbRegistrations?: Prisma.RrbRegistrationCreateNestedManyWithoutBankInput
   rrbUsers?: Prisma.RrbUserCreateNestedManyWithoutBankInput
 }
 
@@ -810,7 +810,7 @@ export type BankUncheckedCreateWithoutSsoUsersInput = {
   updatedAt?: Date | string
   emailDomains?: Prisma.BankEmailDomainUncheckedCreateNestedManyWithoutBankInput
   branches?: Prisma.BankBranchUncheckedCreateNestedManyWithoutBankInput
-  preRegisteredUsers?: Prisma.PreRegisteredUserUncheckedCreateNestedManyWithoutBankInput
+  rrbRegistrations?: Prisma.RrbRegistrationUncheckedCreateNestedManyWithoutBankInput
   rrbUsers?: Prisma.RrbUserUncheckedCreateNestedManyWithoutBankInput
 }
 
@@ -839,7 +839,7 @@ export type BankUpdateWithoutSsoUsersInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   emailDomains?: Prisma.BankEmailDomainUpdateManyWithoutBankNestedInput
   branches?: Prisma.BankBranchUpdateManyWithoutBankNestedInput
-  preRegisteredUsers?: Prisma.PreRegisteredUserUpdateManyWithoutBankNestedInput
+  rrbRegistrations?: Prisma.RrbRegistrationUpdateManyWithoutBankNestedInput
   rrbUsers?: Prisma.RrbUserUpdateManyWithoutBankNestedInput
 }
 
@@ -853,7 +853,7 @@ export type BankUncheckedUpdateWithoutSsoUsersInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   emailDomains?: Prisma.BankEmailDomainUncheckedUpdateManyWithoutBankNestedInput
   branches?: Prisma.BankBranchUncheckedUpdateManyWithoutBankNestedInput
-  preRegisteredUsers?: Prisma.PreRegisteredUserUncheckedUpdateManyWithoutBankNestedInput
+  rrbRegistrations?: Prisma.RrbRegistrationUncheckedUpdateManyWithoutBankNestedInput
   rrbUsers?: Prisma.RrbUserUncheckedUpdateManyWithoutBankNestedInput
 }
 
@@ -865,7 +865,7 @@ export type BankUncheckedUpdateWithoutSsoUsersInput = {
 export type BankCountOutputType = {
   emailDomains: number
   branches: number
-  preRegisteredUsers: number
+  rrbRegistrations: number
   rrbUsers: number
   ssoUsers: number
 }
@@ -873,7 +873,7 @@ export type BankCountOutputType = {
 export type BankCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   emailDomains?: boolean | BankCountOutputTypeCountEmailDomainsArgs
   branches?: boolean | BankCountOutputTypeCountBranchesArgs
-  preRegisteredUsers?: boolean | BankCountOutputTypeCountPreRegisteredUsersArgs
+  rrbRegistrations?: boolean | BankCountOutputTypeCountRrbRegistrationsArgs
   rrbUsers?: boolean | BankCountOutputTypeCountRrbUsersArgs
   ssoUsers?: boolean | BankCountOutputTypeCountSsoUsersArgs
 }
@@ -905,8 +905,8 @@ export type BankCountOutputTypeCountBranchesArgs<ExtArgs extends runtime.Types.E
 /**
  * BankCountOutputType without action
  */
-export type BankCountOutputTypeCountPreRegisteredUsersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.PreRegisteredUserWhereInput
+export type BankCountOutputTypeCountRrbRegistrationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RrbRegistrationWhereInput
 }
 
 /**
@@ -934,7 +934,7 @@ export type BankSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   updatedAt?: boolean
   emailDomains?: boolean | Prisma.Bank$emailDomainsArgs<ExtArgs>
   branches?: boolean | Prisma.Bank$branchesArgs<ExtArgs>
-  preRegisteredUsers?: boolean | Prisma.Bank$preRegisteredUsersArgs<ExtArgs>
+  rrbRegistrations?: boolean | Prisma.Bank$rrbRegistrationsArgs<ExtArgs>
   rrbUsers?: boolean | Prisma.Bank$rrbUsersArgs<ExtArgs>
   ssoUsers?: boolean | Prisma.Bank$ssoUsersArgs<ExtArgs>
   _count?: boolean | Prisma.BankCountOutputTypeDefaultArgs<ExtArgs>
@@ -956,7 +956,7 @@ export type BankOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = run
 export type BankInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   emailDomains?: boolean | Prisma.Bank$emailDomainsArgs<ExtArgs>
   branches?: boolean | Prisma.Bank$branchesArgs<ExtArgs>
-  preRegisteredUsers?: boolean | Prisma.Bank$preRegisteredUsersArgs<ExtArgs>
+  rrbRegistrations?: boolean | Prisma.Bank$rrbRegistrationsArgs<ExtArgs>
   rrbUsers?: boolean | Prisma.Bank$rrbUsersArgs<ExtArgs>
   ssoUsers?: boolean | Prisma.Bank$ssoUsersArgs<ExtArgs>
   _count?: boolean | Prisma.BankCountOutputTypeDefaultArgs<ExtArgs>
@@ -967,7 +967,7 @@ export type $BankPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     emailDomains: Prisma.$BankEmailDomainPayload<ExtArgs>[]
     branches: Prisma.$BankBranchPayload<ExtArgs>[]
-    preRegisteredUsers: Prisma.$PreRegisteredUserPayload<ExtArgs>[]
+    rrbRegistrations: Prisma.$RrbRegistrationPayload<ExtArgs>[]
     rrbUsers: Prisma.$RrbUserPayload<ExtArgs>[]
     ssoUsers: Prisma.$SsoUserPayload<ExtArgs>[]
   }
@@ -1321,7 +1321,7 @@ export interface Prisma__BankClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   emailDomains<T extends Prisma.Bank$emailDomainsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Bank$emailDomainsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BankEmailDomainPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   branches<T extends Prisma.Bank$branchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Bank$branchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BankBranchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  preRegisteredUsers<T extends Prisma.Bank$preRegisteredUsersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Bank$preRegisteredUsersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PreRegisteredUserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  rrbRegistrations<T extends Prisma.Bank$rrbRegistrationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Bank$rrbRegistrationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RrbRegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   rrbUsers<T extends Prisma.Bank$rrbUsersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Bank$rrbUsersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RrbUserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   ssoUsers<T extends Prisma.Bank$ssoUsersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Bank$ssoUsersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SsoUserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1756,27 +1756,27 @@ export type Bank$branchesArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 }
 
 /**
- * Bank.preRegisteredUsers
+ * Bank.rrbRegistrations
  */
-export type Bank$preRegisteredUsersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Bank$rrbRegistrationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the PreRegisteredUser
+   * Select specific fields to fetch from the RrbRegistration
    */
-  select?: Prisma.PreRegisteredUserSelect<ExtArgs> | null
+  select?: Prisma.RrbRegistrationSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the PreRegisteredUser
+   * Omit specific fields from the RrbRegistration
    */
-  omit?: Prisma.PreRegisteredUserOmit<ExtArgs> | null
+  omit?: Prisma.RrbRegistrationOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.PreRegisteredUserInclude<ExtArgs> | null
-  where?: Prisma.PreRegisteredUserWhereInput
-  orderBy?: Prisma.PreRegisteredUserOrderByWithRelationInput | Prisma.PreRegisteredUserOrderByWithRelationInput[]
-  cursor?: Prisma.PreRegisteredUserWhereUniqueInput
+  include?: Prisma.RrbRegistrationInclude<ExtArgs> | null
+  where?: Prisma.RrbRegistrationWhereInput
+  orderBy?: Prisma.RrbRegistrationOrderByWithRelationInput | Prisma.RrbRegistrationOrderByWithRelationInput[]
+  cursor?: Prisma.RrbRegistrationWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.PreRegisteredUserScalarFieldEnum | Prisma.PreRegisteredUserScalarFieldEnum[]
+  distinct?: Prisma.RrbRegistrationScalarFieldEnum | Prisma.RrbRegistrationScalarFieldEnum[]
 }
 
 /**

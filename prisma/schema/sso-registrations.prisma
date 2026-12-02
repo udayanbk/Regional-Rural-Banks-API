@@ -1,0 +1,25 @@
+model SsoRegistration {
+  id Int @id @default(autoincrement()) @db.UnsignedInt
+
+  employeeId   String?   @map("employee_id") @db.VarChar(100)
+  employeeName String    @map("employee_name") @db.VarChar(255)
+  position     String?   @db.VarChar(190)
+  dateOfBirth  DateTime? @map("date_of_birth") @db.Date
+  gender       String?   @db.VarChar(30)
+  mobileNo     String?   @map("mobile_no") @db.VarChar(30)
+  email        String    @db.VarChar(190)
+
+  // Role assignment to be aligned with your existing SSO role design.
+
+  status               RegistrationStatus @default(PENDING)
+  rejectReason         String?            @map("reject_reason") @db.Text
+  approvedRejectDate   DateTime?          @map("approved_reject_date") @db.DateTime(0)
+  approvedRejectUserId Int?               @map("approved_reject_user_id") @db.UnsignedInt
+
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.DateTime(0)
+
+  @@index([email, status])
+  @@index([employeeId])
+  @@map("sso_registrations")
+}

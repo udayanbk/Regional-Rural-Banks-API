@@ -161,13 +161,6 @@ export type IntNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedIntNullableFilter<$PrismaModel> | number | null
 }
 
-export type EnumRegistrationPortalFilter<$PrismaModel = never> = {
-  equals?: $Enums.RegistrationPortal | Prisma.EnumRegistrationPortalFieldRefInput<$PrismaModel>
-  in?: $Enums.RegistrationPortal[]
-  notIn?: $Enums.RegistrationPortal[]
-  not?: Prisma.NestedEnumRegistrationPortalFilter<$PrismaModel> | $Enums.RegistrationPortal
-}
-
 export type EnumRegistrationUserTypeFilter<$PrismaModel = never> = {
   equals?: $Enums.RegistrationUserType | Prisma.EnumRegistrationUserTypeFieldRefInput<$PrismaModel>
   in?: $Enums.RegistrationUserType[]
@@ -207,16 +200,6 @@ export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
   _sum?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _max?: Prisma.NestedIntNullableFilter<$PrismaModel>
-}
-
-export type EnumRegistrationPortalWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.RegistrationPortal | Prisma.EnumRegistrationPortalFieldRefInput<$PrismaModel>
-  in?: $Enums.RegistrationPortal[]
-  notIn?: $Enums.RegistrationPortal[]
-  not?: Prisma.NestedEnumRegistrationPortalWithAggregatesFilter<$PrismaModel> | $Enums.RegistrationPortal
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumRegistrationPortalFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumRegistrationPortalFilter<$PrismaModel>
 }
 
 export type EnumRegistrationUserTypeWithAggregatesFilter<$PrismaModel = never> = {
@@ -419,13 +402,6 @@ export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeFilter<$PrismaModel>
 }
 
-export type NestedEnumRegistrationPortalFilter<$PrismaModel = never> = {
-  equals?: $Enums.RegistrationPortal | Prisma.EnumRegistrationPortalFieldRefInput<$PrismaModel>
-  in?: $Enums.RegistrationPortal[]
-  notIn?: $Enums.RegistrationPortal[]
-  not?: Prisma.NestedEnumRegistrationPortalFilter<$PrismaModel> | $Enums.RegistrationPortal
-}
-
 export type NestedEnumRegistrationUserTypeFilter<$PrismaModel = never> = {
   equals?: $Enums.RegistrationUserType | Prisma.EnumRegistrationUserTypeFieldRefInput<$PrismaModel>
   in?: $Enums.RegistrationUserType[]
@@ -476,16 +452,6 @@ export type NestedFloatNullableFilter<$PrismaModel = never> = {
   gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   not?: Prisma.NestedFloatNullableFilter<$PrismaModel> | number | null
-}
-
-export type NestedEnumRegistrationPortalWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.RegistrationPortal | Prisma.EnumRegistrationPortalFieldRefInput<$PrismaModel>
-  in?: $Enums.RegistrationPortal[]
-  notIn?: $Enums.RegistrationPortal[]
-  not?: Prisma.NestedEnumRegistrationPortalWithAggregatesFilter<$PrismaModel> | $Enums.RegistrationPortal
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumRegistrationPortalFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumRegistrationPortalFilter<$PrismaModel>
 }
 
 export type NestedEnumRegistrationUserTypeWithAggregatesFilter<$PrismaModel = never> = {

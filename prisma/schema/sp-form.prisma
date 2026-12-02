@@ -98,11 +98,11 @@ model SpForm {
   // ==========================================
 
   applicationStatus String    @default("DRAFT") @map("application_status") @db.VarChar(30)
-  soeUpdateDate     DateTime? @map("soe_update_date") @db.DateTime(6)
-  hoUpdateDate      DateTime? @map("ho_approve_date") @db.DateTime(6)
+  soeUpdateDate     DateTime? @map("soe_update_date") @db.DateTime(0)
+  hoUpdateDate      DateTime? @map("ho_approve_date") @db.DateTime(0)
 
-  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(6)
-  updatedAt DateTime @updatedAt @map("updated_at") @db.DateTime(6)
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.DateTime(0)
 
   // ==========================================
   // RELATIONS

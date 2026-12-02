@@ -1,13 +1,8 @@
-// ==========================================
-// PRE-REGISTERED USERS
-// ==========================================
+model RrbRegistration {
+  id       Int  @id @default(autoincrement()) @db.UnsignedInt
+  bankId   Int  @map("bank_id") @db.UnsignedInt
+  branchId Int? @map("branch_id") @db.UnsignedInt
 
-model PreRegisteredUser {
-  id       Int                  @id @default(autoincrement()) @db.UnsignedInt
-  bankId   Int                  @map("bank_id") @db.UnsignedInt
-  // branchId Int @map("branch_id") @db.UnsignedInt
-  branchId Int?                 @map("branch_id") @db.UnsignedInt
-  portal   RegistrationPortal
   userType RegistrationUserType @map("user_type")
 
   employeeId   String?   @map("employee_id") @db.VarChar(100)
@@ -20,18 +15,17 @@ model PreRegisteredUser {
 
   status               RegistrationStatus @default(PENDING)
   rejectReason         String?            @map("reject_reason") @db.Text
-  approvedRejectDate   DateTime?          @map("approved_reject_date") @db.DateTime(6)
+  approvedRejectDate   DateTime?          @map("approved_reject_date") @db.DateTime(0)
   approvedRejectUserId Int?               @map("approved_reject_user_id") @db.UnsignedInt
 
-  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(6)
-  updatedAt DateTime @updatedAt @map("updated_at") @db.DateTime(6)
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.DateTime(0)
 
   bank   Bank        @relation(fields: [bankId], references: [id], onDelete: Restrict)
-  // branch BankBranch @relation(fields: [branchId], references: [id], onDelete: Restrict)
   branch BankBranch? @relation(fields: [branchId], references: [id], onDelete: Restrict)
 
   @@index([bankId, email, status])
   @@index([branchId])
   @@index([employeeId])
-  @@map("pre_registered_users")
+  @@map("rrb_registrations")
 }

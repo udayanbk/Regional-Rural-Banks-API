@@ -54,7 +54,7 @@ export const ModelName = {
   BankBranch: 'BankBranch',
   BankEmailDomain: 'BankEmailDomain',
   Bank: 'Bank',
-  PreRegisteredUser: 'PreRegisteredUser',
+  RrbRegistration: 'RrbRegistration',
   RrbUser: 'RrbUser',
   RrbAuthSession: 'RrbAuthSession',
   SpDiscrepancy: 'SpDiscrepancy',
@@ -62,6 +62,7 @@ export const ModelName = {
   SpFormDocument: 'SpFormDocument',
   SpForm: 'SpForm',
   SsoAuthSession: 'SsoAuthSession',
+  SsoRegistration: 'SsoRegistration',
   SsoRole: 'SsoRole',
   SsoUser: 'SsoUser'
 } as const
@@ -125,11 +126,10 @@ export const BankScalarFieldEnum = {
 export type BankScalarFieldEnum = (typeof BankScalarFieldEnum)[keyof typeof BankScalarFieldEnum]
 
 
-export const PreRegisteredUserScalarFieldEnum = {
+export const RrbRegistrationScalarFieldEnum = {
   id: 'id',
   bankId: 'bankId',
   branchId: 'branchId',
-  portal: 'portal',
   userType: 'userType',
   employeeId: 'employeeId',
   employeeName: 'employeeName',
@@ -146,7 +146,7 @@ export const PreRegisteredUserScalarFieldEnum = {
   updatedAt: 'updatedAt'
 } as const
 
-export type PreRegisteredUserScalarFieldEnum = (typeof PreRegisteredUserScalarFieldEnum)[keyof typeof PreRegisteredUserScalarFieldEnum]
+export type RrbRegistrationScalarFieldEnum = (typeof RrbRegistrationScalarFieldEnum)[keyof typeof RrbRegistrationScalarFieldEnum]
 
 
 export const RrbUserScalarFieldEnum = {
@@ -318,6 +318,26 @@ export const SsoAuthSessionScalarFieldEnum = {
 export type SsoAuthSessionScalarFieldEnum = (typeof SsoAuthSessionScalarFieldEnum)[keyof typeof SsoAuthSessionScalarFieldEnum]
 
 
+export const SsoRegistrationScalarFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  employeeName: 'employeeName',
+  position: 'position',
+  dateOfBirth: 'dateOfBirth',
+  gender: 'gender',
+  mobileNo: 'mobileNo',
+  email: 'email',
+  status: 'status',
+  rejectReason: 'rejectReason',
+  approvedRejectDate: 'approvedRejectDate',
+  approvedRejectUserId: 'approvedRejectUserId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SsoRegistrationScalarFieldEnum = (typeof SsoRegistrationScalarFieldEnum)[keyof typeof SsoRegistrationScalarFieldEnum]
+
+
 export const SsoRoleScalarFieldEnum = {
   id: 'id',
   roleCode: 'roleCode',
@@ -399,7 +419,7 @@ export const BankOrderByRelevanceFieldEnum = {
 export type BankOrderByRelevanceFieldEnum = (typeof BankOrderByRelevanceFieldEnum)[keyof typeof BankOrderByRelevanceFieldEnum]
 
 
-export const PreRegisteredUserOrderByRelevanceFieldEnum = {
+export const RrbRegistrationOrderByRelevanceFieldEnum = {
   employeeId: 'employeeId',
   employeeName: 'employeeName',
   position: 'position',
@@ -409,7 +429,7 @@ export const PreRegisteredUserOrderByRelevanceFieldEnum = {
   rejectReason: 'rejectReason'
 } as const
 
-export type PreRegisteredUserOrderByRelevanceFieldEnum = (typeof PreRegisteredUserOrderByRelevanceFieldEnum)[keyof typeof PreRegisteredUserOrderByRelevanceFieldEnum]
+export type RrbRegistrationOrderByRelevanceFieldEnum = (typeof RrbRegistrationOrderByRelevanceFieldEnum)[keyof typeof RrbRegistrationOrderByRelevanceFieldEnum]
 
 
 export const RrbUserOrderByRelevanceFieldEnum = {
@@ -526,6 +546,19 @@ export const SsoAuthSessionOrderByRelevanceFieldEnum = {
 } as const
 
 export type SsoAuthSessionOrderByRelevanceFieldEnum = (typeof SsoAuthSessionOrderByRelevanceFieldEnum)[keyof typeof SsoAuthSessionOrderByRelevanceFieldEnum]
+
+
+export const SsoRegistrationOrderByRelevanceFieldEnum = {
+  employeeId: 'employeeId',
+  employeeName: 'employeeName',
+  position: 'position',
+  gender: 'gender',
+  mobileNo: 'mobileNo',
+  email: 'email',
+  rejectReason: 'rejectReason'
+} as const
+
+export type SsoRegistrationOrderByRelevanceFieldEnum = (typeof SsoRegistrationOrderByRelevanceFieldEnum)[keyof typeof SsoRegistrationOrderByRelevanceFieldEnum]
 
 
 export const SsoRoleOrderByRelevanceFieldEnum = {
