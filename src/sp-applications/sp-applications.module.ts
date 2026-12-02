@@ -10,9 +10,10 @@ import { SsoAuthModule } from '../auth/sso/sso-auth.module.js';
 
 import { DocumentsController } from './documents/documents.controller.js';
 import { DocumentsService } from './documents/documents.service.js';
+import { CommonModule } from '../common/common.module.js';
 
 @Module({
-  imports: [PrismaModule, AuthModule, SsoAuthModule],
+  imports: [PrismaModule, AuthModule, SsoAuthModule, CommonModule],
   controllers: [
     SpApplicationsController,
     DocumentsController,

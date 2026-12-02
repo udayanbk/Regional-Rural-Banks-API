@@ -9,6 +9,7 @@ import { SsoAuthModule } from "./auth/sso/sso-auth.module.js";
 import { BranchMasterModule } from './branch-master/branch-master.module.js';
 import { RrbUsersModule } from './rrb-users/rrb-users.module.js';
 import { SpApplicationsModule } from './sp-applications/sp-applications.module.js';
+import { SessionAuthService } from "./common/services/session-auth.service.js";
 
 @Module({
   imports: [
@@ -24,7 +25,7 @@ import { SpApplicationsModule } from './sp-applications/sp-applications.module.j
     SsoAuthModule,
     BranchMasterModule,
     RrbUsersModule,
-    SpApplicationsModule
+    SpApplicationsModule,
   ],
   controllers: [],
   providers: [],

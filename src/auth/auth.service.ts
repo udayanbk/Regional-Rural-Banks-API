@@ -5,13 +5,13 @@ import {
   ConflictException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { createHash, randomBytes } from 'node:crypto';
-
+import { randomBytes } from 'node:crypto';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { hashSessionToken } from "../common/helpers/crypto.helper.js";
+import { SESSION_DURATION_MS } from "../common/constants/session.constant.js";
 
 @Injectable()
 export class AuthService {
-  private readonly sessionDuration = 8 * 60 * 60 * 1000;
   private readonly sessionCookieName = 'rrb_session';
 
   constructor(
@@ -19,9 +19,9 @@ export class AuthService {
     private readonly configService: ConfigService,
   ) {}
 
-  private hashToken(token: string): string {
-    return createHash('sha256').update(token).digest('hex');
-  }
+  // private hashToken(token: string): string {
+  //   return createHash('sha256').update(token).digest('hex');
+  // }
 
   private isLocalEnvironment(): boolean {
     return (
@@ -119,8 +119,10 @@ export class AuthService {
     const user = users[0];
 
     const sessionToken = randomBytes(32).toString('hex');
-    const tokenHash = this.hashToken(sessionToken);
-    const expiresAt = new Date(Date.now() + this.sessionDuration);
+    // const tokenHash = this.hashToken(sessionToken);
+    const tokenHash = hashSessionToken(sessionToken);
+    // const expiresAt = new Date(Date.now() + this.sessionDuration);
+    const expiresAt = new Date(Date.now() + SESSION_DURATION_MS);
 
     await this.prisma.$transaction([
       this.prisma.rrbAuthSession.create({
@@ -157,7 +159,7 @@ export class AuthService {
       return { authenticated: false };
     }
 
-    const tokenHash = this.hashToken(token);
+    const tokenHash = hashSessionToken(token);
 
     const session = await this.prisma.rrbAuthSession.findUnique({
       where: { tokenHash },
@@ -210,7 +212,7 @@ export class AuthService {
     if (token) {
       await this.prisma.rrbAuthSession.updateMany({
         where: {
-          tokenHash: this.hashToken(token),
+          tokenHash: hashSessionToken(token),
           revokedAt: null,
         },
         data: {

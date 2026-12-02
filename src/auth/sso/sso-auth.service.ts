@@ -1,8 +1,9 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 
 import * as bcrypt from 'bcrypt';
-import { createHash, randomBytes } from 'node:crypto';
-
+import { randomBytes } from 'node:crypto';
+import { hashSessionToken } from "../../common/helpers/crypto.helper.js";
+import { SESSION_DURATION_MS } from "../../common/constants/session.constant.js";
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { SsoLoginDto } from './dto/sso-login.dto.js';
 
@@ -34,10 +35,9 @@ export class SsoAuthService {
     }
 
     const sessionToken = randomBytes(32).toString('hex');
-    const tokenHash = createHash('sha256').update(sessionToken).digest('hex');
+    const tokenHash = hashSessionToken(sessionToken);
 
-    const expiresAt = new Date(Date.now() + 8 * 60 * 60 * 1000);
-
+    const expiresAt = new Date(Date.now() + SESSION_DURATION_MS);
     await this.prisma.$transaction([
       this.prisma.ssoAuthSession.create({
         data: {
@@ -73,9 +73,7 @@ export class SsoAuthService {
     return { authenticated: false };
   }
 
-  const tokenHash = createHash('sha256')
-    .update(sessionToken)
-    .digest('hex');
+  const tokenHash = hashSessionToken(sessionToken);
 
   const session = await this.prisma.ssoAuthSession.findUnique({
     where: { tokenHash },
@@ -130,9 +128,7 @@ async logout(sessionToken?: string | null) {
     return { message: 'Logged out successfully' };
   }
 
-  const tokenHash = createHash('sha256')
-    .update(sessionToken)
-    .digest('hex');
+  const tokenHash = hashSessionToken(sessionToken);
 
   await this.prisma.ssoAuthSession.updateMany({
     where: {
