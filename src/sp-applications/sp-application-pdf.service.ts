@@ -37,26 +37,26 @@ export class SpApplicationPdfService {
     "templates",
   );
 
-constructor(
-  private readonly prisma: PrismaService,
-  private readonly configService: ConfigService,
-  private readonly documentsService: DocumentsService,
-) {
-  Handlebars.registerHelper(
-    "ifEquals",
-    function (
-    //   this: Handlebars.HelperDelegate,
-    this: any,
-      actual: unknown,
-      expected: unknown,
-      options: Handlebars.HelperOptions,
-    ) {
-      return actual === expected
-        ? options.fn(this)
-        : options.inverse(this);
-    },
-  );
-}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly configService: ConfigService,
+    private readonly documentsService: DocumentsService,
+  ) {
+    Handlebars.registerHelper(
+      "ifEquals",
+      function (
+        //   this: Handlebars.HelperDelegate,
+        this: any,
+        actual: unknown,
+        expected: unknown,
+        options: Handlebars.HelperOptions,
+      ) {
+        return actual === expected
+          ? options.fn(this)
+          : options.inverse(this);
+      },
+    );
+  }
 
   /**
    * Generates the complete SP Application Form + Annexure PDF.
@@ -89,17 +89,17 @@ constructor(
     });
 
     const documentMap = new Map<string, DocumentRecord>(
-  documents
-    .filter(
-      (document): document is typeof document & {
-        documentType: string;
-      } => Boolean(document.documentType),
-    )
-    .map((document) => [
-      document.documentType,
-      document,
-    ]),
-);
+      documents
+        .filter(
+          (document): document is typeof document & {
+            documentType: string;
+          } => Boolean(document.documentType),
+        )
+        .map((document) => [
+          document.documentType,
+          document,
+        ]),
+    );
 
     const storagePath =
       this.configService.getOrThrow<string>("storage_path");
@@ -140,6 +140,9 @@ constructor(
     };
 
     const browser = await puppeteer.launch({
+      ...(process.env.PUPPETEER_EXECUTABLE_PATH && {
+        executablePath: process.env.PUPPETEER_EXECUTABLE_PATH,
+      }),
       headless: true,
       args: [
         "--no-sandbox",
@@ -185,8 +188,7 @@ constructor(
       }
 
       throw new InternalServerErrorException(
-        `Failed to generate SP application PDF: ${
-          error instanceof Error ? error.message : "Unknown error"
+        `Failed to generate SP application PDF: ${error instanceof Error ? error.message : "Unknown error"
         }`,
       );
     } finally {
@@ -227,15 +229,15 @@ constructor(
     const permanentAddress = application.sameAsCommunication
       ? communicationAddress
       : [
-          application.permHouseNo,
-          application.permStreet,
-          application.permCity,
-          application.permDistrict,
-          application.permState,
-          application.permPincode,
-        ]
-          .filter(Boolean)
-          .join(", ");
+        application.permHouseNo,
+        application.permStreet,
+        application.permCity,
+        application.permDistrict,
+        application.permState,
+        application.permPincode,
+      ]
+        .filter(Boolean)
+        .join(", ");
 
     const documentExists = (type: string) =>
       documentMap.has(type);
@@ -364,45 +366,45 @@ constructor(
    * The basename and resolved path checks prevent path traversal.
    */
   private async getDocumentDataUri(
-  document: DocumentRecord | undefined,
-  applicationDocumentPath: string,
-): Promise<string> {
-  if (!document?.fileName) {
-    return "";
-  }
+    document: DocumentRecord | undefined,
+    applicationDocumentPath: string,
+  ): Promise<string> {
+    if (!document?.fileName) {
+      return "";
+    }
 
-  const safeFileName = path.basename(document.fileName);
+    const safeFileName = path.basename(document.fileName);
 
-  if (safeFileName !== document.fileName) {
-    throw new InternalServerErrorException(
-      "Invalid document file path.",
+    if (safeFileName !== document.fileName) {
+      throw new InternalServerErrorException(
+        "Invalid document file path.",
+      );
+    }
+
+    const filePath = path.resolve(
+      applicationDocumentPath,
+      safeFileName,
     );
+
+    if (!filePath.startsWith(applicationDocumentPath + path.sep)) {
+      throw new InternalServerErrorException(
+        "Invalid document storage path.",
+      );
+    }
+
+    try {
+      const fileBuffer = await fs.readFile(filePath);
+
+      const mimeType =
+        document.mimeType || "application/octet-stream";
+
+      return `data:${mimeType};base64,${fileBuffer.toString("base64")}`;
+    } catch {
+      throw new NotFoundException(
+        `Uploaded document not found: ${safeFileName}`,
+      );
+    }
   }
-
-  const filePath = path.resolve(
-    applicationDocumentPath,
-    safeFileName,
-  );
-
-  if (!filePath.startsWith(applicationDocumentPath + path.sep)) {
-    throw new InternalServerErrorException(
-      "Invalid document storage path.",
-    );
-  }
-
-  try {
-    const fileBuffer = await fs.readFile(filePath);
-
-    const mimeType =
-      document.mimeType || "application/octet-stream";
-
-    return `data:${mimeType};base64,${fileBuffer.toString("base64")}`;
-  } catch {
-    throw new NotFoundException(
-      `Uploaded document not found: ${safeFileName}`,
-    );
-  }
-}
 
   /**
    * Compiles and renders an HBS template.
@@ -429,8 +431,7 @@ constructor(
       return template(data);
     } catch (error) {
       throw new InternalServerErrorException(
-        `Unable to render template ${templateName}: ${
-          error instanceof Error ? error.message : "Unknown error"
+        `Unable to render template ${templateName}: ${error instanceof Error ? error.message : "Unknown error"
         }`,
       );
     }
@@ -440,9 +441,9 @@ constructor(
    * Converts rendered HTML into a PDF buffer.
    */
   private async htmlToPdf(
-  browser: Browser,
-  html: string,
-): Promise<Buffer> {
+    browser: Browser,
+    html: string,
+  ): Promise<Buffer> {
     const page = await browser.newPage();
 
     try {
@@ -511,36 +512,36 @@ constructor(
   }
 
 
-async generateWithKyc(applicationId: number): Promise<PdfResult> {
-  // Generate SP Form + Annexure
-  const spFormResult = await this.generate(applicationId);
+  async generateWithKyc(applicationId: number): Promise<PdfResult> {
+    // Generate SP Form + Annexure
+    const spFormResult = await this.generate(applicationId);
 
-  // Generate all KYC documents in one PDF
-  const kycBuffer =
-    await this.documentsService.generateDocumentsPdf(applicationId);
+    // Generate all KYC documents in one PDF
+    const kycBuffer =
+      await this.documentsService.generateDocumentsPdf(applicationId);
 
-  // Merge SP Form first, followed by KYC documents
-  const mergedPdf = await PDFDocument.create();
+    // Merge SP Form first, followed by KYC documents
+    const mergedPdf = await PDFDocument.create();
 
-  for (const pdfBuffer of [spFormResult.buffer, kycBuffer]) {
-    const sourcePdf = await PDFDocument.load(pdfBuffer, {
-      ignoreEncryption: true,
-    });
+    for (const pdfBuffer of [spFormResult.buffer, kycBuffer]) {
+      const sourcePdf = await PDFDocument.load(pdfBuffer, {
+        ignoreEncryption: true,
+      });
 
-    const copiedPages = await mergedPdf.copyPages(
-      sourcePdf,
-      sourcePdf.getPageIndices(),
-    );
+      const copiedPages = await mergedPdf.copyPages(
+        sourcePdf,
+        sourcePdf.getPageIndices(),
+      );
 
-    copiedPages.forEach((page) => mergedPdf.addPage(page));
+      copiedPages.forEach((page) => mergedPdf.addPage(page));
+    }
+
+    const buffer = Buffer.from(await mergedPdf.save());
+
+    return {
+      buffer,
+      fileName: `application_${applicationId}_with_kyc.pdf`,
+    };
   }
-
-  const buffer = Buffer.from(await mergedPdf.save());
-
-  return {
-    buffer,
-    fileName: `application_${applicationId}_with_kyc.pdf`,
-  };
-}
 
 }
