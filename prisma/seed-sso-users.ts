@@ -5,8 +5,8 @@ import { PrismaClient } from '../src/generated/prisma/client.js';
 
 const appEnv = process.env.APP_ENV || 'local';
 
-if (appEnv !== 'local') {
-  throw new Error('SSO sample users can only be seeded in the local environment.');
+if (!['local', 'uat'].includes(appEnv)) {
+  throw new Error('SSO sample users can only be seeded in local or UAT.');
 }
 
 dotenv.config({ path: `.env.${appEnv}` });
@@ -16,7 +16,7 @@ const databaseUrl = process.env.DATABASE_URL;
 const defaultPassword: string = process.env.SSO_DEFAULT_PASSWORD ?? '';
 
 if (!defaultPassword.trim()) {
-  throw new Error('SSO_DEFAULT_PASSWORD is not configured in .env.local');
+  throw new Error(`SSO_DEFAULT_PASSWORD is not configured in .env.${appEnv}`);
 }
 const bankId = Number(process.env.SSO_SEED_BANK_ID);
 const branchId = process.env.SSO_SEED_BRANCH_ID
