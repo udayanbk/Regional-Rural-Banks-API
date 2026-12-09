@@ -112,6 +112,20 @@ export class SsoAuthService {
   });
 
   const user = session.ssoUser;
+  let permissions = [ "branch-master"]
+  console.log("user", user);
+  if(user.role.roleCode==="LICENSING_EXECUTIVE"){
+    permissions = ["sp-applications", "branch-master", "rrb-employees", "sbig-sso"]
+  }
+  else if(user.role.roleCode==="SALES_SUPPORT_OFFICER"){
+    permissions = ["sp-registrations", "sp-applications", "sp-exams", "branch-master", "rrb-employees"]
+  }
+  else if(user.role.roleCode==="REGIONAL_MANAGER"){
+    permissions = ["sp-applications", "rrb-employees", "sp-exams"]
+  }
+  else if (user.role.roleCode==="SALES_SUPPORT_EXECUTIVE") {
+    permissions = ["urn-generations", "batch-id-generations", "branch-master"]
+  }
 
   return {
     authenticated: true,
@@ -124,7 +138,7 @@ export class SsoAuthService {
       portal: 'SSO' as const,
       role: user.role.roleCode,
       roleName: user.role.roleName,
-      permissions: [],
+      permissions,
     },
   };
 }

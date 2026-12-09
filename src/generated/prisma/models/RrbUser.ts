@@ -30,12 +30,16 @@ export type RrbUserAvgAggregateOutputType = {
   id: number | null
   bankId: number | null
   branchId: number | null
+  otpRetry: number | null
+  spStatus: number | null
 }
 
 export type RrbUserSumAggregateOutputType = {
   id: number | null
   bankId: number | null
   branchId: number | null
+  otpRetry: number | null
+  spStatus: number | null
 }
 
 export type RrbUserMinAggregateOutputType = {
@@ -44,12 +48,23 @@ export type RrbUserMinAggregateOutputType = {
   branchId: number | null
   employeeId: string | null
   employeeName: string | null
+  userName: string | null
+  firstName: string | null
+  middleName: string | null
+  lastName: string | null
   position: string | null
+  rmAtEnroll: string | null
+  pfNumber: string | null
+  panNo: string | null
   dateOfBirth: Date | null
   gender: string | null
   mobileNo: string | null
   email: string | null
+  otp: string | null
+  otpExpiresAt: Date | null
+  otpRetry: number | null
   isActive: boolean | null
+  spStatus: number | null
   lastLoginTime: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -61,12 +76,23 @@ export type RrbUserMaxAggregateOutputType = {
   branchId: number | null
   employeeId: string | null
   employeeName: string | null
+  userName: string | null
+  firstName: string | null
+  middleName: string | null
+  lastName: string | null
   position: string | null
+  rmAtEnroll: string | null
+  pfNumber: string | null
+  panNo: string | null
   dateOfBirth: Date | null
   gender: string | null
   mobileNo: string | null
   email: string | null
+  otp: string | null
+  otpExpiresAt: Date | null
+  otpRetry: number | null
   isActive: boolean | null
+  spStatus: number | null
   lastLoginTime: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -78,12 +104,23 @@ export type RrbUserCountAggregateOutputType = {
   branchId: number
   employeeId: number
   employeeName: number
+  userName: number
+  firstName: number
+  middleName: number
+  lastName: number
   position: number
+  rmAtEnroll: number
+  pfNumber: number
+  panNo: number
   dateOfBirth: number
   gender: number
   mobileNo: number
   email: number
+  otp: number
+  otpExpiresAt: number
+  otpRetry: number
   isActive: number
+  spStatus: number
   lastLoginTime: number
   createdAt: number
   updatedAt: number
@@ -95,12 +132,16 @@ export type RrbUserAvgAggregateInputType = {
   id?: true
   bankId?: true
   branchId?: true
+  otpRetry?: true
+  spStatus?: true
 }
 
 export type RrbUserSumAggregateInputType = {
   id?: true
   bankId?: true
   branchId?: true
+  otpRetry?: true
+  spStatus?: true
 }
 
 export type RrbUserMinAggregateInputType = {
@@ -109,12 +150,23 @@ export type RrbUserMinAggregateInputType = {
   branchId?: true
   employeeId?: true
   employeeName?: true
+  userName?: true
+  firstName?: true
+  middleName?: true
+  lastName?: true
   position?: true
+  rmAtEnroll?: true
+  pfNumber?: true
+  panNo?: true
   dateOfBirth?: true
   gender?: true
   mobileNo?: true
   email?: true
+  otp?: true
+  otpExpiresAt?: true
+  otpRetry?: true
   isActive?: true
+  spStatus?: true
   lastLoginTime?: true
   createdAt?: true
   updatedAt?: true
@@ -126,12 +178,23 @@ export type RrbUserMaxAggregateInputType = {
   branchId?: true
   employeeId?: true
   employeeName?: true
+  userName?: true
+  firstName?: true
+  middleName?: true
+  lastName?: true
   position?: true
+  rmAtEnroll?: true
+  pfNumber?: true
+  panNo?: true
   dateOfBirth?: true
   gender?: true
   mobileNo?: true
   email?: true
+  otp?: true
+  otpExpiresAt?: true
+  otpRetry?: true
   isActive?: true
+  spStatus?: true
   lastLoginTime?: true
   createdAt?: true
   updatedAt?: true
@@ -143,12 +206,23 @@ export type RrbUserCountAggregateInputType = {
   branchId?: true
   employeeId?: true
   employeeName?: true
+  userName?: true
+  firstName?: true
+  middleName?: true
+  lastName?: true
   position?: true
+  rmAtEnroll?: true
+  pfNumber?: true
+  panNo?: true
   dateOfBirth?: true
   gender?: true
   mobileNo?: true
   email?: true
+  otp?: true
+  otpExpiresAt?: true
+  otpRetry?: true
   isActive?: true
+  spStatus?: true
   lastLoginTime?: true
   createdAt?: true
   updatedAt?: true
@@ -247,12 +321,23 @@ export type RrbUserGroupByOutputType = {
   branchId: number | null
   employeeId: string | null
   employeeName: string | null
+  userName: string | null
+  firstName: string | null
+  middleName: string | null
+  lastName: string | null
   position: string | null
+  rmAtEnroll: string | null
+  pfNumber: string | null
+  panNo: string | null
   dateOfBirth: Date | null
   gender: string | null
   mobileNo: string | null
   email: string
+  otp: string | null
+  otpExpiresAt: Date | null
+  otpRetry: number | null
   isActive: boolean
+  spStatus: number
   lastLoginTime: Date | null
   createdAt: Date
   updatedAt: Date
@@ -287,12 +372,23 @@ export type RrbUserWhereInput = {
   branchId?: Prisma.IntNullableFilter<"RrbUser"> | number | null
   employeeId?: Prisma.StringNullableFilter<"RrbUser"> | string | null
   employeeName?: Prisma.StringNullableFilter<"RrbUser"> | string | null
+  userName?: Prisma.StringNullableFilter<"RrbUser"> | string | null
+  firstName?: Prisma.StringNullableFilter<"RrbUser"> | string | null
+  middleName?: Prisma.StringNullableFilter<"RrbUser"> | string | null
+  lastName?: Prisma.StringNullableFilter<"RrbUser"> | string | null
   position?: Prisma.StringNullableFilter<"RrbUser"> | string | null
+  rmAtEnroll?: Prisma.StringNullableFilter<"RrbUser"> | string | null
+  pfNumber?: Prisma.StringNullableFilter<"RrbUser"> | string | null
+  panNo?: Prisma.StringNullableFilter<"RrbUser"> | string | null
   dateOfBirth?: Prisma.DateTimeNullableFilter<"RrbUser"> | Date | string | null
   gender?: Prisma.StringNullableFilter<"RrbUser"> | string | null
   mobileNo?: Prisma.StringNullableFilter<"RrbUser"> | string | null
   email?: Prisma.StringFilter<"RrbUser"> | string
+  otp?: Prisma.StringNullableFilter<"RrbUser"> | string | null
+  otpExpiresAt?: Prisma.DateTimeNullableFilter<"RrbUser"> | Date | string | null
+  otpRetry?: Prisma.IntNullableFilter<"RrbUser"> | number | null
   isActive?: Prisma.BoolFilter<"RrbUser"> | boolean
+  spStatus?: Prisma.IntFilter<"RrbUser"> | number
   lastLoginTime?: Prisma.DateTimeNullableFilter<"RrbUser"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"RrbUser"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"RrbUser"> | Date | string
@@ -308,12 +404,23 @@ export type RrbUserOrderByWithRelationInput = {
   branchId?: Prisma.SortOrderInput | Prisma.SortOrder
   employeeId?: Prisma.SortOrderInput | Prisma.SortOrder
   employeeName?: Prisma.SortOrderInput | Prisma.SortOrder
+  userName?: Prisma.SortOrderInput | Prisma.SortOrder
+  firstName?: Prisma.SortOrderInput | Prisma.SortOrder
+  middleName?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastName?: Prisma.SortOrderInput | Prisma.SortOrder
   position?: Prisma.SortOrderInput | Prisma.SortOrder
+  rmAtEnroll?: Prisma.SortOrderInput | Prisma.SortOrder
+  pfNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  panNo?: Prisma.SortOrderInput | Prisma.SortOrder
   dateOfBirth?: Prisma.SortOrderInput | Prisma.SortOrder
   gender?: Prisma.SortOrderInput | Prisma.SortOrder
   mobileNo?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrder
+  otp?: Prisma.SortOrderInput | Prisma.SortOrder
+  otpExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  otpRetry?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  spStatus?: Prisma.SortOrder
   lastLoginTime?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -336,10 +443,21 @@ export type RrbUserWhereUniqueInput = Prisma.AtLeast<{
   branchId?: Prisma.IntNullableFilter<"RrbUser"> | number | null
   employeeId?: Prisma.StringNullableFilter<"RrbUser"> | string | null
   employeeName?: Prisma.StringNullableFilter<"RrbUser"> | string | null
+  userName?: Prisma.StringNullableFilter<"RrbUser"> | string | null
+  firstName?: Prisma.StringNullableFilter<"RrbUser"> | string | null
+  middleName?: Prisma.StringNullableFilter<"RrbUser"> | string | null
+  lastName?: Prisma.StringNullableFilter<"RrbUser"> | string | null
   position?: Prisma.StringNullableFilter<"RrbUser"> | string | null
+  rmAtEnroll?: Prisma.StringNullableFilter<"RrbUser"> | string | null
+  pfNumber?: Prisma.StringNullableFilter<"RrbUser"> | string | null
+  panNo?: Prisma.StringNullableFilter<"RrbUser"> | string | null
   dateOfBirth?: Prisma.DateTimeNullableFilter<"RrbUser"> | Date | string | null
   gender?: Prisma.StringNullableFilter<"RrbUser"> | string | null
+  otp?: Prisma.StringNullableFilter<"RrbUser"> | string | null
+  otpExpiresAt?: Prisma.DateTimeNullableFilter<"RrbUser"> | Date | string | null
+  otpRetry?: Prisma.IntNullableFilter<"RrbUser"> | number | null
   isActive?: Prisma.BoolFilter<"RrbUser"> | boolean
+  spStatus?: Prisma.IntFilter<"RrbUser"> | number
   lastLoginTime?: Prisma.DateTimeNullableFilter<"RrbUser"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"RrbUser"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"RrbUser"> | Date | string
@@ -355,12 +473,23 @@ export type RrbUserOrderByWithAggregationInput = {
   branchId?: Prisma.SortOrderInput | Prisma.SortOrder
   employeeId?: Prisma.SortOrderInput | Prisma.SortOrder
   employeeName?: Prisma.SortOrderInput | Prisma.SortOrder
+  userName?: Prisma.SortOrderInput | Prisma.SortOrder
+  firstName?: Prisma.SortOrderInput | Prisma.SortOrder
+  middleName?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastName?: Prisma.SortOrderInput | Prisma.SortOrder
   position?: Prisma.SortOrderInput | Prisma.SortOrder
+  rmAtEnroll?: Prisma.SortOrderInput | Prisma.SortOrder
+  pfNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  panNo?: Prisma.SortOrderInput | Prisma.SortOrder
   dateOfBirth?: Prisma.SortOrderInput | Prisma.SortOrder
   gender?: Prisma.SortOrderInput | Prisma.SortOrder
   mobileNo?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrder
+  otp?: Prisma.SortOrderInput | Prisma.SortOrder
+  otpExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  otpRetry?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  spStatus?: Prisma.SortOrder
   lastLoginTime?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -380,12 +509,23 @@ export type RrbUserScalarWhereWithAggregatesInput = {
   branchId?: Prisma.IntNullableWithAggregatesFilter<"RrbUser"> | number | null
   employeeId?: Prisma.StringNullableWithAggregatesFilter<"RrbUser"> | string | null
   employeeName?: Prisma.StringNullableWithAggregatesFilter<"RrbUser"> | string | null
+  userName?: Prisma.StringNullableWithAggregatesFilter<"RrbUser"> | string | null
+  firstName?: Prisma.StringNullableWithAggregatesFilter<"RrbUser"> | string | null
+  middleName?: Prisma.StringNullableWithAggregatesFilter<"RrbUser"> | string | null
+  lastName?: Prisma.StringNullableWithAggregatesFilter<"RrbUser"> | string | null
   position?: Prisma.StringNullableWithAggregatesFilter<"RrbUser"> | string | null
+  rmAtEnroll?: Prisma.StringNullableWithAggregatesFilter<"RrbUser"> | string | null
+  pfNumber?: Prisma.StringNullableWithAggregatesFilter<"RrbUser"> | string | null
+  panNo?: Prisma.StringNullableWithAggregatesFilter<"RrbUser"> | string | null
   dateOfBirth?: Prisma.DateTimeNullableWithAggregatesFilter<"RrbUser"> | Date | string | null
   gender?: Prisma.StringNullableWithAggregatesFilter<"RrbUser"> | string | null
   mobileNo?: Prisma.StringNullableWithAggregatesFilter<"RrbUser"> | string | null
   email?: Prisma.StringWithAggregatesFilter<"RrbUser"> | string
+  otp?: Prisma.StringNullableWithAggregatesFilter<"RrbUser"> | string | null
+  otpExpiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"RrbUser"> | Date | string | null
+  otpRetry?: Prisma.IntNullableWithAggregatesFilter<"RrbUser"> | number | null
   isActive?: Prisma.BoolWithAggregatesFilter<"RrbUser"> | boolean
+  spStatus?: Prisma.IntWithAggregatesFilter<"RrbUser"> | number
   lastLoginTime?: Prisma.DateTimeNullableWithAggregatesFilter<"RrbUser"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"RrbUser"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"RrbUser"> | Date | string
@@ -394,17 +534,28 @@ export type RrbUserScalarWhereWithAggregatesInput = {
 export type RrbUserCreateInput = {
   employeeId?: string | null
   employeeName?: string | null
+  userName?: string | null
+  firstName?: string | null
+  middleName?: string | null
+  lastName?: string | null
   position?: string | null
+  rmAtEnroll?: string | null
+  pfNumber?: string | null
+  panNo?: string | null
   dateOfBirth?: Date | string | null
   gender?: string | null
   mobileNo?: string | null
   email: string
+  otp?: string | null
+  otpExpiresAt?: Date | string | null
+  otpRetry?: number | null
   isActive?: boolean
+  spStatus?: number
   lastLoginTime?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   bank: Prisma.BankCreateNestedOneWithoutRrbUsersInput
-  branch?: Prisma.BankBranchCreateNestedOneWithoutRrbUsersInput
+  branch?: Prisma.BankBranchCreateNestedOneWithoutUsersInput
   spForms?: Prisma.SpFormCreateNestedManyWithoutCreatedByInput
   sessions?: Prisma.RrbAuthSessionCreateNestedManyWithoutUserInput
 }
@@ -415,12 +566,23 @@ export type RrbUserUncheckedCreateInput = {
   branchId?: number | null
   employeeId?: string | null
   employeeName?: string | null
+  userName?: string | null
+  firstName?: string | null
+  middleName?: string | null
+  lastName?: string | null
   position?: string | null
+  rmAtEnroll?: string | null
+  pfNumber?: string | null
+  panNo?: string | null
   dateOfBirth?: Date | string | null
   gender?: string | null
   mobileNo?: string | null
   email: string
+  otp?: string | null
+  otpExpiresAt?: Date | string | null
+  otpRetry?: number | null
   isActive?: boolean
+  spStatus?: number
   lastLoginTime?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -431,17 +593,28 @@ export type RrbUserUncheckedCreateInput = {
 export type RrbUserUpdateInput = {
   employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rmAtEnroll?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pfNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  panNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mobileNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  otp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  otpExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  otpRetry?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  spStatus?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bank?: Prisma.BankUpdateOneRequiredWithoutRrbUsersNestedInput
-  branch?: Prisma.BankBranchUpdateOneWithoutRrbUsersNestedInput
+  branch?: Prisma.BankBranchUpdateOneWithoutUsersNestedInput
   spForms?: Prisma.SpFormUpdateManyWithoutCreatedByNestedInput
   sessions?: Prisma.RrbAuthSessionUpdateManyWithoutUserNestedInput
 }
@@ -452,12 +625,23 @@ export type RrbUserUncheckedUpdateInput = {
   branchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rmAtEnroll?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pfNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  panNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mobileNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  otp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  otpExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  otpRetry?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  spStatus?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -471,12 +655,23 @@ export type RrbUserCreateManyInput = {
   branchId?: number | null
   employeeId?: string | null
   employeeName?: string | null
+  userName?: string | null
+  firstName?: string | null
+  middleName?: string | null
+  lastName?: string | null
   position?: string | null
+  rmAtEnroll?: string | null
+  pfNumber?: string | null
+  panNo?: string | null
   dateOfBirth?: Date | string | null
   gender?: string | null
   mobileNo?: string | null
   email: string
+  otp?: string | null
+  otpExpiresAt?: Date | string | null
+  otpRetry?: number | null
   isActive?: boolean
+  spStatus?: number
   lastLoginTime?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -485,12 +680,23 @@ export type RrbUserCreateManyInput = {
 export type RrbUserUpdateManyMutationInput = {
   employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rmAtEnroll?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pfNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  panNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mobileNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  otp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  otpExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  otpRetry?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  spStatus?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -502,12 +708,23 @@ export type RrbUserUncheckedUpdateManyInput = {
   branchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rmAtEnroll?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pfNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  panNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mobileNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  otp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  otpExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  otpRetry?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  spStatus?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -540,12 +757,23 @@ export type RrbUserCountOrderByAggregateInput = {
   branchId?: Prisma.SortOrder
   employeeId?: Prisma.SortOrder
   employeeName?: Prisma.SortOrder
+  userName?: Prisma.SortOrder
+  firstName?: Prisma.SortOrder
+  middleName?: Prisma.SortOrder
+  lastName?: Prisma.SortOrder
   position?: Prisma.SortOrder
+  rmAtEnroll?: Prisma.SortOrder
+  pfNumber?: Prisma.SortOrder
+  panNo?: Prisma.SortOrder
   dateOfBirth?: Prisma.SortOrder
   gender?: Prisma.SortOrder
   mobileNo?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  otp?: Prisma.SortOrder
+  otpExpiresAt?: Prisma.SortOrder
+  otpRetry?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  spStatus?: Prisma.SortOrder
   lastLoginTime?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -555,6 +783,8 @@ export type RrbUserAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   bankId?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
+  otpRetry?: Prisma.SortOrder
+  spStatus?: Prisma.SortOrder
 }
 
 export type RrbUserMaxOrderByAggregateInput = {
@@ -563,12 +793,23 @@ export type RrbUserMaxOrderByAggregateInput = {
   branchId?: Prisma.SortOrder
   employeeId?: Prisma.SortOrder
   employeeName?: Prisma.SortOrder
+  userName?: Prisma.SortOrder
+  firstName?: Prisma.SortOrder
+  middleName?: Prisma.SortOrder
+  lastName?: Prisma.SortOrder
   position?: Prisma.SortOrder
+  rmAtEnroll?: Prisma.SortOrder
+  pfNumber?: Prisma.SortOrder
+  panNo?: Prisma.SortOrder
   dateOfBirth?: Prisma.SortOrder
   gender?: Prisma.SortOrder
   mobileNo?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  otp?: Prisma.SortOrder
+  otpExpiresAt?: Prisma.SortOrder
+  otpRetry?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  spStatus?: Prisma.SortOrder
   lastLoginTime?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -580,12 +821,23 @@ export type RrbUserMinOrderByAggregateInput = {
   branchId?: Prisma.SortOrder
   employeeId?: Prisma.SortOrder
   employeeName?: Prisma.SortOrder
+  userName?: Prisma.SortOrder
+  firstName?: Prisma.SortOrder
+  middleName?: Prisma.SortOrder
+  lastName?: Prisma.SortOrder
   position?: Prisma.SortOrder
+  rmAtEnroll?: Prisma.SortOrder
+  pfNumber?: Prisma.SortOrder
+  panNo?: Prisma.SortOrder
   dateOfBirth?: Prisma.SortOrder
   gender?: Prisma.SortOrder
   mobileNo?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  otp?: Prisma.SortOrder
+  otpExpiresAt?: Prisma.SortOrder
+  otpRetry?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  spStatus?: Prisma.SortOrder
   lastLoginTime?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -595,6 +847,8 @@ export type RrbUserSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   bankId?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
+  otpRetry?: Prisma.SortOrder
+  spStatus?: Prisma.SortOrder
 }
 
 export type RrbUserScalarRelationFilter = {
@@ -717,12 +971,23 @@ export type RrbUserUpdateOneRequiredWithoutSpFormsNestedInput = {
 export type RrbUserCreateWithoutBranchInput = {
   employeeId?: string | null
   employeeName?: string | null
+  userName?: string | null
+  firstName?: string | null
+  middleName?: string | null
+  lastName?: string | null
   position?: string | null
+  rmAtEnroll?: string | null
+  pfNumber?: string | null
+  panNo?: string | null
   dateOfBirth?: Date | string | null
   gender?: string | null
   mobileNo?: string | null
   email: string
+  otp?: string | null
+  otpExpiresAt?: Date | string | null
+  otpRetry?: number | null
   isActive?: boolean
+  spStatus?: number
   lastLoginTime?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -736,12 +1001,23 @@ export type RrbUserUncheckedCreateWithoutBranchInput = {
   bankId: number
   employeeId?: string | null
   employeeName?: string | null
+  userName?: string | null
+  firstName?: string | null
+  middleName?: string | null
+  lastName?: string | null
   position?: string | null
+  rmAtEnroll?: string | null
+  pfNumber?: string | null
+  panNo?: string | null
   dateOfBirth?: Date | string | null
   gender?: string | null
   mobileNo?: string | null
   email: string
+  otp?: string | null
+  otpExpiresAt?: Date | string | null
+  otpRetry?: number | null
   isActive?: boolean
+  spStatus?: number
   lastLoginTime?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -784,12 +1060,23 @@ export type RrbUserScalarWhereInput = {
   branchId?: Prisma.IntNullableFilter<"RrbUser"> | number | null
   employeeId?: Prisma.StringNullableFilter<"RrbUser"> | string | null
   employeeName?: Prisma.StringNullableFilter<"RrbUser"> | string | null
+  userName?: Prisma.StringNullableFilter<"RrbUser"> | string | null
+  firstName?: Prisma.StringNullableFilter<"RrbUser"> | string | null
+  middleName?: Prisma.StringNullableFilter<"RrbUser"> | string | null
+  lastName?: Prisma.StringNullableFilter<"RrbUser"> | string | null
   position?: Prisma.StringNullableFilter<"RrbUser"> | string | null
+  rmAtEnroll?: Prisma.StringNullableFilter<"RrbUser"> | string | null
+  pfNumber?: Prisma.StringNullableFilter<"RrbUser"> | string | null
+  panNo?: Prisma.StringNullableFilter<"RrbUser"> | string | null
   dateOfBirth?: Prisma.DateTimeNullableFilter<"RrbUser"> | Date | string | null
   gender?: Prisma.StringNullableFilter<"RrbUser"> | string | null
   mobileNo?: Prisma.StringNullableFilter<"RrbUser"> | string | null
   email?: Prisma.StringFilter<"RrbUser"> | string
+  otp?: Prisma.StringNullableFilter<"RrbUser"> | string | null
+  otpExpiresAt?: Prisma.DateTimeNullableFilter<"RrbUser"> | Date | string | null
+  otpRetry?: Prisma.IntNullableFilter<"RrbUser"> | number | null
   isActive?: Prisma.BoolFilter<"RrbUser"> | boolean
+  spStatus?: Prisma.IntFilter<"RrbUser"> | number
   lastLoginTime?: Prisma.DateTimeNullableFilter<"RrbUser"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"RrbUser"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"RrbUser"> | Date | string
@@ -798,16 +1085,27 @@ export type RrbUserScalarWhereInput = {
 export type RrbUserCreateWithoutBankInput = {
   employeeId?: string | null
   employeeName?: string | null
+  userName?: string | null
+  firstName?: string | null
+  middleName?: string | null
+  lastName?: string | null
   position?: string | null
+  rmAtEnroll?: string | null
+  pfNumber?: string | null
+  panNo?: string | null
   dateOfBirth?: Date | string | null
   gender?: string | null
   mobileNo?: string | null
   email: string
+  otp?: string | null
+  otpExpiresAt?: Date | string | null
+  otpRetry?: number | null
   isActive?: boolean
+  spStatus?: number
   lastLoginTime?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  branch?: Prisma.BankBranchCreateNestedOneWithoutRrbUsersInput
+  branch?: Prisma.BankBranchCreateNestedOneWithoutUsersInput
   spForms?: Prisma.SpFormCreateNestedManyWithoutCreatedByInput
   sessions?: Prisma.RrbAuthSessionCreateNestedManyWithoutUserInput
 }
@@ -817,12 +1115,23 @@ export type RrbUserUncheckedCreateWithoutBankInput = {
   branchId?: number | null
   employeeId?: string | null
   employeeName?: string | null
+  userName?: string | null
+  firstName?: string | null
+  middleName?: string | null
+  lastName?: string | null
   position?: string | null
+  rmAtEnroll?: string | null
+  pfNumber?: string | null
+  panNo?: string | null
   dateOfBirth?: Date | string | null
   gender?: string | null
   mobileNo?: string | null
   email: string
+  otp?: string | null
+  otpExpiresAt?: Date | string | null
+  otpRetry?: number | null
   isActive?: boolean
+  spStatus?: number
   lastLoginTime?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -859,17 +1168,28 @@ export type RrbUserUpdateManyWithWhereWithoutBankInput = {
 export type RrbUserCreateWithoutSessionsInput = {
   employeeId?: string | null
   employeeName?: string | null
+  userName?: string | null
+  firstName?: string | null
+  middleName?: string | null
+  lastName?: string | null
   position?: string | null
+  rmAtEnroll?: string | null
+  pfNumber?: string | null
+  panNo?: string | null
   dateOfBirth?: Date | string | null
   gender?: string | null
   mobileNo?: string | null
   email: string
+  otp?: string | null
+  otpExpiresAt?: Date | string | null
+  otpRetry?: number | null
   isActive?: boolean
+  spStatus?: number
   lastLoginTime?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   bank: Prisma.BankCreateNestedOneWithoutRrbUsersInput
-  branch?: Prisma.BankBranchCreateNestedOneWithoutRrbUsersInput
+  branch?: Prisma.BankBranchCreateNestedOneWithoutUsersInput
   spForms?: Prisma.SpFormCreateNestedManyWithoutCreatedByInput
 }
 
@@ -879,12 +1199,23 @@ export type RrbUserUncheckedCreateWithoutSessionsInput = {
   branchId?: number | null
   employeeId?: string | null
   employeeName?: string | null
+  userName?: string | null
+  firstName?: string | null
+  middleName?: string | null
+  lastName?: string | null
   position?: string | null
+  rmAtEnroll?: string | null
+  pfNumber?: string | null
+  panNo?: string | null
   dateOfBirth?: Date | string | null
   gender?: string | null
   mobileNo?: string | null
   email: string
+  otp?: string | null
+  otpExpiresAt?: Date | string | null
+  otpRetry?: number | null
   isActive?: boolean
+  spStatus?: number
   lastLoginTime?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -910,17 +1241,28 @@ export type RrbUserUpdateToOneWithWhereWithoutSessionsInput = {
 export type RrbUserUpdateWithoutSessionsInput = {
   employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rmAtEnroll?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pfNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  panNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mobileNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  otp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  otpExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  otpRetry?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  spStatus?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bank?: Prisma.BankUpdateOneRequiredWithoutRrbUsersNestedInput
-  branch?: Prisma.BankBranchUpdateOneWithoutRrbUsersNestedInput
+  branch?: Prisma.BankBranchUpdateOneWithoutUsersNestedInput
   spForms?: Prisma.SpFormUpdateManyWithoutCreatedByNestedInput
 }
 
@@ -930,12 +1272,23 @@ export type RrbUserUncheckedUpdateWithoutSessionsInput = {
   branchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rmAtEnroll?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pfNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  panNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mobileNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  otp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  otpExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  otpRetry?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  spStatus?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -945,17 +1298,28 @@ export type RrbUserUncheckedUpdateWithoutSessionsInput = {
 export type RrbUserCreateWithoutSpFormsInput = {
   employeeId?: string | null
   employeeName?: string | null
+  userName?: string | null
+  firstName?: string | null
+  middleName?: string | null
+  lastName?: string | null
   position?: string | null
+  rmAtEnroll?: string | null
+  pfNumber?: string | null
+  panNo?: string | null
   dateOfBirth?: Date | string | null
   gender?: string | null
   mobileNo?: string | null
   email: string
+  otp?: string | null
+  otpExpiresAt?: Date | string | null
+  otpRetry?: number | null
   isActive?: boolean
+  spStatus?: number
   lastLoginTime?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   bank: Prisma.BankCreateNestedOneWithoutRrbUsersInput
-  branch?: Prisma.BankBranchCreateNestedOneWithoutRrbUsersInput
+  branch?: Prisma.BankBranchCreateNestedOneWithoutUsersInput
   sessions?: Prisma.RrbAuthSessionCreateNestedManyWithoutUserInput
 }
 
@@ -965,12 +1329,23 @@ export type RrbUserUncheckedCreateWithoutSpFormsInput = {
   branchId?: number | null
   employeeId?: string | null
   employeeName?: string | null
+  userName?: string | null
+  firstName?: string | null
+  middleName?: string | null
+  lastName?: string | null
   position?: string | null
+  rmAtEnroll?: string | null
+  pfNumber?: string | null
+  panNo?: string | null
   dateOfBirth?: Date | string | null
   gender?: string | null
   mobileNo?: string | null
   email: string
+  otp?: string | null
+  otpExpiresAt?: Date | string | null
+  otpRetry?: number | null
   isActive?: boolean
+  spStatus?: number
   lastLoginTime?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -996,17 +1371,28 @@ export type RrbUserUpdateToOneWithWhereWithoutSpFormsInput = {
 export type RrbUserUpdateWithoutSpFormsInput = {
   employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rmAtEnroll?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pfNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  panNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mobileNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  otp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  otpExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  otpRetry?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  spStatus?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bank?: Prisma.BankUpdateOneRequiredWithoutRrbUsersNestedInput
-  branch?: Prisma.BankBranchUpdateOneWithoutRrbUsersNestedInput
+  branch?: Prisma.BankBranchUpdateOneWithoutUsersNestedInput
   sessions?: Prisma.RrbAuthSessionUpdateManyWithoutUserNestedInput
 }
 
@@ -1016,12 +1402,23 @@ export type RrbUserUncheckedUpdateWithoutSpFormsInput = {
   branchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rmAtEnroll?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pfNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  panNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mobileNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  otp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  otpExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  otpRetry?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  spStatus?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1033,12 +1430,23 @@ export type RrbUserCreateManyBranchInput = {
   bankId: number
   employeeId?: string | null
   employeeName?: string | null
+  userName?: string | null
+  firstName?: string | null
+  middleName?: string | null
+  lastName?: string | null
   position?: string | null
+  rmAtEnroll?: string | null
+  pfNumber?: string | null
+  panNo?: string | null
   dateOfBirth?: Date | string | null
   gender?: string | null
   mobileNo?: string | null
   email: string
+  otp?: string | null
+  otpExpiresAt?: Date | string | null
+  otpRetry?: number | null
   isActive?: boolean
+  spStatus?: number
   lastLoginTime?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1047,12 +1455,23 @@ export type RrbUserCreateManyBranchInput = {
 export type RrbUserUpdateWithoutBranchInput = {
   employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rmAtEnroll?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pfNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  panNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mobileNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  otp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  otpExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  otpRetry?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  spStatus?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1066,12 +1485,23 @@ export type RrbUserUncheckedUpdateWithoutBranchInput = {
   bankId?: Prisma.IntFieldUpdateOperationsInput | number
   employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rmAtEnroll?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pfNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  panNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mobileNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  otp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  otpExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  otpRetry?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  spStatus?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1084,12 +1514,23 @@ export type RrbUserUncheckedUpdateManyWithoutBranchInput = {
   bankId?: Prisma.IntFieldUpdateOperationsInput | number
   employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rmAtEnroll?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pfNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  panNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mobileNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  otp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  otpExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  otpRetry?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  spStatus?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1100,12 +1541,23 @@ export type RrbUserCreateManyBankInput = {
   branchId?: number | null
   employeeId?: string | null
   employeeName?: string | null
+  userName?: string | null
+  firstName?: string | null
+  middleName?: string | null
+  lastName?: string | null
   position?: string | null
+  rmAtEnroll?: string | null
+  pfNumber?: string | null
+  panNo?: string | null
   dateOfBirth?: Date | string | null
   gender?: string | null
   mobileNo?: string | null
   email: string
+  otp?: string | null
+  otpExpiresAt?: Date | string | null
+  otpRetry?: number | null
   isActive?: boolean
+  spStatus?: number
   lastLoginTime?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1114,16 +1566,27 @@ export type RrbUserCreateManyBankInput = {
 export type RrbUserUpdateWithoutBankInput = {
   employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rmAtEnroll?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pfNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  panNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mobileNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  otp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  otpExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  otpRetry?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  spStatus?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  branch?: Prisma.BankBranchUpdateOneWithoutRrbUsersNestedInput
+  branch?: Prisma.BankBranchUpdateOneWithoutUsersNestedInput
   spForms?: Prisma.SpFormUpdateManyWithoutCreatedByNestedInput
   sessions?: Prisma.RrbAuthSessionUpdateManyWithoutUserNestedInput
 }
@@ -1133,12 +1596,23 @@ export type RrbUserUncheckedUpdateWithoutBankInput = {
   branchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rmAtEnroll?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pfNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  panNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mobileNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  otp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  otpExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  otpRetry?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  spStatus?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1151,12 +1625,23 @@ export type RrbUserUncheckedUpdateManyWithoutBankInput = {
   branchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rmAtEnroll?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pfNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  panNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mobileNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  otp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  otpExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  otpRetry?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  spStatus?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1208,12 +1693,23 @@ export type RrbUserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   branchId?: boolean
   employeeId?: boolean
   employeeName?: boolean
+  userName?: boolean
+  firstName?: boolean
+  middleName?: boolean
+  lastName?: boolean
   position?: boolean
+  rmAtEnroll?: boolean
+  pfNumber?: boolean
+  panNo?: boolean
   dateOfBirth?: boolean
   gender?: boolean
   mobileNo?: boolean
   email?: boolean
+  otp?: boolean
+  otpExpiresAt?: boolean
+  otpRetry?: boolean
   isActive?: boolean
+  spStatus?: boolean
   lastLoginTime?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1232,18 +1728,29 @@ export type RrbUserSelectScalar = {
   branchId?: boolean
   employeeId?: boolean
   employeeName?: boolean
+  userName?: boolean
+  firstName?: boolean
+  middleName?: boolean
+  lastName?: boolean
   position?: boolean
+  rmAtEnroll?: boolean
+  pfNumber?: boolean
+  panNo?: boolean
   dateOfBirth?: boolean
   gender?: boolean
   mobileNo?: boolean
   email?: boolean
+  otp?: boolean
+  otpExpiresAt?: boolean
+  otpRetry?: boolean
   isActive?: boolean
+  spStatus?: boolean
   lastLoginTime?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type RrbUserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "bankId" | "branchId" | "employeeId" | "employeeName" | "position" | "dateOfBirth" | "gender" | "mobileNo" | "email" | "isActive" | "lastLoginTime" | "createdAt" | "updatedAt", ExtArgs["result"]["rrbUser"]>
+export type RrbUserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "bankId" | "branchId" | "employeeId" | "employeeName" | "userName" | "firstName" | "middleName" | "lastName" | "position" | "rmAtEnroll" | "pfNumber" | "panNo" | "dateOfBirth" | "gender" | "mobileNo" | "email" | "otp" | "otpExpiresAt" | "otpRetry" | "isActive" | "spStatus" | "lastLoginTime" | "createdAt" | "updatedAt", ExtArgs["result"]["rrbUser"]>
 export type RrbUserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   bank?: boolean | Prisma.BankDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.RrbUser$branchArgs<ExtArgs>
@@ -1266,12 +1773,23 @@ export type $RrbUserPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     branchId: number | null
     employeeId: string | null
     employeeName: string | null
+    userName: string | null
+    firstName: string | null
+    middleName: string | null
+    lastName: string | null
     position: string | null
+    rmAtEnroll: string | null
+    pfNumber: string | null
+    panNo: string | null
     dateOfBirth: Date | null
     gender: string | null
     mobileNo: string | null
     email: string
+    otp: string | null
+    otpExpiresAt: Date | null
+    otpRetry: number | null
     isActive: boolean
+    spStatus: number
     lastLoginTime: Date | null
     createdAt: Date
     updatedAt: Date
@@ -1653,12 +2171,23 @@ export interface RrbUserFieldRefs {
   readonly branchId: Prisma.FieldRef<"RrbUser", 'Int'>
   readonly employeeId: Prisma.FieldRef<"RrbUser", 'String'>
   readonly employeeName: Prisma.FieldRef<"RrbUser", 'String'>
+  readonly userName: Prisma.FieldRef<"RrbUser", 'String'>
+  readonly firstName: Prisma.FieldRef<"RrbUser", 'String'>
+  readonly middleName: Prisma.FieldRef<"RrbUser", 'String'>
+  readonly lastName: Prisma.FieldRef<"RrbUser", 'String'>
   readonly position: Prisma.FieldRef<"RrbUser", 'String'>
+  readonly rmAtEnroll: Prisma.FieldRef<"RrbUser", 'String'>
+  readonly pfNumber: Prisma.FieldRef<"RrbUser", 'String'>
+  readonly panNo: Prisma.FieldRef<"RrbUser", 'String'>
   readonly dateOfBirth: Prisma.FieldRef<"RrbUser", 'DateTime'>
   readonly gender: Prisma.FieldRef<"RrbUser", 'String'>
   readonly mobileNo: Prisma.FieldRef<"RrbUser", 'String'>
   readonly email: Prisma.FieldRef<"RrbUser", 'String'>
+  readonly otp: Prisma.FieldRef<"RrbUser", 'String'>
+  readonly otpExpiresAt: Prisma.FieldRef<"RrbUser", 'DateTime'>
+  readonly otpRetry: Prisma.FieldRef<"RrbUser", 'Int'>
   readonly isActive: Prisma.FieldRef<"RrbUser", 'Boolean'>
+  readonly spStatus: Prisma.FieldRef<"RrbUser", 'Int'>
   readonly lastLoginTime: Prisma.FieldRef<"RrbUser", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"RrbUser", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"RrbUser", 'DateTime'>

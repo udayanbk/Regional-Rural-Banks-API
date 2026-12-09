@@ -1,0 +1,56 @@
+model SpExam {
+  id       Int     @id @default(autoincrement()) @db.UnsignedInt
+  spFormId Int?    @map("sp_form_id") @db.UnsignedInt
+  spUserId String? @map("sp_user_id") @db.VarChar(10)
+  urn      String? @db.VarChar(30)
+
+  spLanguageId        Int? @map("sp_language_id") @db.UnsignedInt
+  preferredLanguageId Int? @map("preferred_language_id") @db.UnsignedInt
+
+  examDate1        DateTime? @map("exam_date_1") @db.Date
+  examDate2        DateTime? @map("exam_date_2") @db.Date
+  examDate3        DateTime? @map("exam_date_3") @db.Date
+  examEndDate      DateTime? @map("exam_end_date") @db.Date
+  examAppearedDate DateTime? @map("exam_appeared_date") @db.Date
+
+  preSelectLocation String? @map("pre_select_location") @db.VarChar(50)
+  preferredLocation String? @map("preferred_location") @db.VarChar(50)
+  spRemarks         String? @map("sp_remarks") @db.VarChar(220)
+  paymentMode       String? @map("payment_mode") @db.VarChar(10)
+  examStatus        String? @map("exam_status") @db.VarChar(60)
+
+  sbigBranchId Int? @map("sbig_branch_id") @db.UnsignedInt
+
+  examEnrollmentNo   String?   @map("exam_enrollment_no") @db.VarChar(30)
+  examinationBatchNo String?   @map("examination_batch_no") @db.VarChar(30)
+  batchId            String?   @map("batch_id") @db.VarChar(30)
+  batchIdGenDate     DateTime? @map("batch_id_gen_date") @db.Date
+
+  examResultDate DateTime? @map("exam_result_date") @db.Date
+  examResult     String?   @map("exam_result") @db.VarChar(30)
+  scoreCardRegNo String?   @map("score_card_reg_no") @db.VarChar(30)
+  examMarks      Int?      @map("exam_marks")
+
+  reqReceivedDate DateTime? @map("req_received_date") @db.Date
+  reqUserType     String?   @map("req_user_type") @db.VarChar(10)
+  reqUserId       Int?      @map("req_user_id")
+
+  rejDate   DateTime? @map("rej_date") @db.Date
+  rejSso    Int?      @map("rej_sso")
+  rejReason String?   @map("rej_reason") @db.VarChar(30)
+
+  apprDate   DateTime? @map("appr_date") @db.Date
+  apprSso    Int?      @map("appr_sso")
+  apprStatus String?   @map("appr_status") @db.VarChar(10)
+
+  createdAt DateTime? @map("created_at") @db.DateTime(0)
+  updatedAt DateTime? @map("updated_at") @db.DateTime(0)
+
+  dateSharedWithSpoc   DateTime? @map("date_shared_with_spoc") @db.Date
+  dateReceivedFromSpoc DateTime? @map("date_received_from_spoc") @db.Date
+  batchSsoId           Int?      @map("batch_sso_id")
+
+  spForm SpForm? @relation(fields: [spFormId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@map("sp_exam")
+}

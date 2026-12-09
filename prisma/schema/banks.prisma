@@ -6,6 +6,7 @@ model Bank {
   id       Int     @id @default(autoincrement()) @db.UnsignedInt
   bankName String  @map("bank_name") @db.VarChar(255)
   bankCode String  @unique @map("bank_code") @db.VarChar(50)
+  domain   String? @map("domain") @db.VarChar(50)
   address  String? @db.Text
   isActive Boolean @default(true) @map("is_active")
 

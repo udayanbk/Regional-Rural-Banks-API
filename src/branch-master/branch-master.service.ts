@@ -189,7 +189,7 @@ export class BranchMasterService {
           network: getOptionalValue(row, 'Network'),
           zone: getOptionalValue(row, 'Zone'),
           region: getOptionalValue(row, 'Region'),
-          sbiGiBranch: getOptionalValue(row, 'SBI GI Branch'),
+          sbigBranchId: getOptionalValue(row, 'SBI GI Branch'),
           circle: getOptionalValue(row, 'Circle'),
         };
       })
@@ -274,15 +274,16 @@ for (const record of records) {
             network: record.network,
             zone: record.zone,
             region: record.region,
-            sbiGiBranch: record.sbiGiBranch,
+            sbigBranchId: record.sbigBranchId ? Number(record.sbigBranchId) : null,
             circle: record.circle,
+            updatedAt: new Date(),
           },
           update: {
             branchName: record.branchName ?? '',
             network: record.network,
             zone: record.zone,
             region: record.region,
-            sbiGiBranch: record.sbiGiBranch,
+            sbigBranchId: record.sbigBranchId ? Number(record.sbigBranchId) : null,
             circle: record.circle,
           },
         });

@@ -9,6 +9,7 @@ import {
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateSpApplicationDto } from './dto/create-sp-application.dto.js';
 import { UpdateSpApplicationDetailsDto } from './dto/update-sp-application-details.dto.js';
+import { GenerateUrnDto } from './dto/generate-urn.dto.js';
 
 @Injectable()
 export class SpApplicationsService {
@@ -775,6 +776,8 @@ export class SpApplicationsService {
         },
         userRole: string,
     ) {
+        console.log("filters", filters);
+        console.log("userRole", userRole);
         const statusCondition =
             userRole === 'LICENSING_EXECUTIVE'
                 ? { notIn: ['DRAFT', 'DISCREPANCY'] as never }
@@ -1425,6 +1428,58 @@ export class SpApplicationsService {
       data: submittedApplication,
     };
   });
+}
+
+async generateSPUrn(body: GenerateUrnDto) {
+  const { applicationId, urnNumber } = body;
+
+  const normalizedUrn = urnNumber?.trim();
+
+  if (!applicationId || !normalizedUrn) {
+    throw new BadRequestException(
+      'Application ID and URN number are required.',
+    );
+  }
+
+  // 1. Verify application exists
+  const application = await this.prisma.spForm.findUnique({
+    where: { id: applicationId },
+  });
+
+  if (!application) {
+    throw new NotFoundException('Application not found.');
+  }
+
+  // 2. Check whether URN is already assigned to another application
+  const existingUrn = await this.prisma.spForm.findFirst({
+    where: {
+      urnNumber: normalizedUrn,
+      id: { not: applicationId },
+    },
+    select: { id: true },
+  });
+
+  if (existingUrn) {
+    throw new ConflictException(
+      'This URN number is already assigned to another application.',
+    );
+  }
+
+  // 3. Update URN
+  await this.prisma.spForm.update({
+    where: { id: applicationId },
+    data: {
+      urnNumber: normalizedUrn,
+    },
+  });
+
+  // 4. Return success
+  return {
+    success: true,
+    message: 'URN generated successfully.',
+    applicationId,
+    urnNumber: normalizedUrn,
+  };
 }
 
 }

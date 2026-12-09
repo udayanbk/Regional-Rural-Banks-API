@@ -18,6 +18,8 @@ import { SpApplicationsService } from './sp-applications.service.js';
 import { SpApplicationPdfService } from './sp-application-pdf.service.js';
 import { DocumentsService } from './documents/documents.service.js';
 import { SessionAuthService } from '../common/services/session-auth.service.js';
+import { SSO_URN_BATCH_ID_ROLES } from '../common/constants/roles.constant.js';
+import { GenerateUrnDto } from './dto/generate-urn.dto.js';
 
 @Controller('sp-applications')
 export class SpApplicationsController {
@@ -106,6 +108,7 @@ export class SpApplicationsController {
       status?: string;
     },
   ) {
+    console.log("api-starts-----------------------------------")
     const ssoUser = await this.sessionAuthService.validateSSO(req);
     const result = await this.spApplicationsService.getApplications(
       query,
@@ -282,5 +285,18 @@ export class SpApplicationsController {
       throw new ForbiddenException('You are not authorized to edit this application.');
     }
     return this.spApplicationsService.submitApplicationBySso(applicationId);
+  }
+
+  @Post('generate-urn')
+  async generateURN(
+    @Req() req: Request,
+    @Body() body: GenerateUrnDto,
+  ) {
+    console.log("body", body)
+    const ssoUser = await this.sessionAuthService.validateSSO(req);
+    if (!SSO_URN_BATCH_ID_ROLES.includes(ssoUser.role)) {
+      throw new ForbiddenException('You are not authorized to generate URN.');
+    }
+    return this.spApplicationsService.generateSPUrn(body);
   }
 }

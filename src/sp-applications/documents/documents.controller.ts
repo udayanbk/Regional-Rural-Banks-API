@@ -19,6 +19,7 @@ import { AuthService } from "../../auth/auth.service.js";
 import { SsoAuthService } from "../../auth/sso/sso-auth.service.js";
 import { DocumentsService } from "./documents.service.js";
 import { DocumentUploadInterceptor } from "./document-upload.interceptor.js";
+import { SSO_VIEWER_ROLES } from "../../common/constants/roles.constant.js";
 
 @Controller("sp-applications")
 export class DocumentsController {
@@ -80,13 +81,7 @@ export class DocumentsController {
       );
     }
 
-    const allowedRoles = [
-      "LICENSING_EXECUTIVE",
-      "SALES_SUPPORT_OFFICER",
-      "REGIONAL_MANAGER",
-    ];
-
-    if (!allowedRoles.includes(session.user.role)) {
+    if (!SSO_VIEWER_ROLES.includes(session.user.role)) {
       throw new ForbiddenException(
         "You are not authorized to view application documents.",
       );

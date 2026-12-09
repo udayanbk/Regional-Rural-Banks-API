@@ -111,6 +111,7 @@ model SpForm {
   branch             BankBranch?          @relation(fields: [branchId], references: [id], onDelete: Restrict)
   createdBy          RrbUser              @relation(fields: [createdByUserId], references: [id], onDelete: Restrict)
   discrepancyDetails DiscrepancyDetails[]
+  spExams            SpExam[]
 
   @@index([branchId])
   @@index([applicationStatus])

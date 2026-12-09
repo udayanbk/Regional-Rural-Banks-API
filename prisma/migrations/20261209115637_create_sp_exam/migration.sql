@@ -1,0 +1,47 @@
+-- CreateTable
+CREATE TABLE `sp_exam` (
+    `id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+    `sp_form_id` INTEGER UNSIGNED NULL,
+    `sp_user_id` VARCHAR(10) NULL,
+    `urn` VARCHAR(30) NULL,
+    `sp_language_id` INTEGER UNSIGNED NULL,
+    `preferred_language_id` INTEGER UNSIGNED NULL,
+    `exam_date_1` DATE NULL,
+    `exam_date_2` DATE NULL,
+    `exam_date_3` DATE NULL,
+    `exam_end_date` DATE NULL,
+    `exam_appeared_date` DATE NULL,
+    `pre_select_location` VARCHAR(50) NULL,
+    `preferred_location` VARCHAR(50) NULL,
+    `sp_remarks` VARCHAR(220) NULL,
+    `payment_mode` VARCHAR(10) NULL,
+    `exam_status` VARCHAR(60) NULL,
+    `sbig_branch_id` INTEGER NULL,
+    `exam_enrollment_no` VARCHAR(30) NULL,
+    `examination_batch_no` VARCHAR(30) NULL,
+    `batch_id` VARCHAR(30) NULL,
+    `batch_id_gen_date` DATE NULL,
+    `exam_result_date` DATE NULL,
+    `exam_result` VARCHAR(30) NULL,
+    `score_card_reg_no` VARCHAR(30) NULL,
+    `exam_marks` INTEGER NULL,
+    `req_received_date` DATE NULL,
+    `req_user_type` VARCHAR(10) NULL,
+    `req_user_id` INTEGER NULL,
+    `rej_date` DATE NULL,
+    `rej_sso` INTEGER NULL,
+    `rej_reason` VARCHAR(30) NULL,
+    `appr_date` DATE NULL,
+    `appr_sso` INTEGER NULL,
+    `appr_status` VARCHAR(10) NULL,
+    `created_at` DATETIME(0) NULL,
+    `updated_at` DATETIME(0) NULL,
+    `date_shared_with_spoc` DATE NULL,
+    `date_received_from_spoc` DATE NULL,
+    `batch_sso_id` INTEGER NULL,
+
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- AddForeignKey
+ALTER TABLE `sp_exam` ADD CONSTRAINT `sp_exam_sp_form_id_fkey` FOREIGN KEY (`sp_form_id`) REFERENCES `sp_form`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;

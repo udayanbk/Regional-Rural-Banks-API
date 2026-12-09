@@ -12,7 +12,7 @@ interface BankBranchRecord {
   network: string | null;
   zone: string | null;
   region: string | null;
-  sbiGiBranch: string | null;
+  sbigBranchId: string | null;
   circle: string | null;
 }
 
@@ -261,7 +261,7 @@ export class RrbUsersService {
         region: this.getOptionalValue(
           this.getCellValue(row, columnIndexes, 'Region'),
         ),
-        sbiGiBranch: this.getOptionalValue(
+        sbigBranchId: this.getOptionalValue(
           this.getCellValue(row, columnIndexes, 'SBI GI Branch'),
         ),
         circle: this.getOptionalValue(
@@ -346,15 +346,16 @@ export class RrbUsersService {
             network: record.network,
             zone: record.zone,
             region: record.region,
-            sbiGiBranch: record.sbiGiBranch,
+            sbigBranchId: record.sbigBranchId ? Number(record.sbigBranchId) : null,
             circle: record.circle,
+            updatedAt: new Date(),
           },
           update: {
             branchName: record.branchName ?? '',
             network: record.network,
             zone: record.zone,
             region: record.region,
-            sbiGiBranch: record.sbiGiBranch,
+            sbigBranchId: record.sbigBranchId ? Number(record.sbigBranchId) : null,
             circle: record.circle,
           },
         });

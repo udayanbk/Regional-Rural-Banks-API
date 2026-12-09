@@ -1,0 +1,11 @@
+model SbigBranch {
+  id         Int       @id @default(autoincrement()) @db.UnsignedInt
+  branchName String?   @map("branch_name") @db.VarChar(190)
+  region     String?   @db.VarChar(20)
+  createdAt  DateTime? @map("created_at") @db.DateTime(0)
+  updatedAt  DateTime? @map("updated_at") @db.DateTime(0)
+
+  salesSupportMappings SalesSupportUsersMap[]
+
+  @@map("sbig_branches")
+}

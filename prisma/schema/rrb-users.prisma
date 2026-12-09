@@ -3,27 +3,52 @@
 // ==========================================
 
 model RrbUser {
-  id            Int       @id @default(autoincrement()) @db.UnsignedInt
-  bankId        Int       @map("bank_id") @db.UnsignedInt
-  branchId      Int?      @map("branch_id") @db.UnsignedInt
-  employeeId    String?   @map("employee_id") @db.VarChar(100)
-  employeeName  String?   @map("employee_name") @db.VarChar(255)
-  position      String?   @db.VarChar(190)
-  dateOfBirth   DateTime? @map("date_of_birth") @db.Date
-  gender        String?   @db.VarChar(30)
-  mobileNo      String?   @unique @map("mobile_no") @db.VarChar(30)
-  email         String    @unique @db.VarChar(190)
-  isActive      Boolean   @default(true) @map("is_active")
+  id       Int  @id @default(autoincrement()) @db.UnsignedInt
+  bankId   Int  @map("bank_id") @db.UnsignedInt
+  branchId Int? @map("branch_id") @db.UnsignedInt
+
+  // Employee details
+  employeeId   String? @map("employee_id") @db.VarChar(100)
+  employeeName String? @map("employee_name") @db.VarChar(255)
+  userName     String? @map("user_name") @db.VarChar(255)
+  firstName    String? @map("first_name") @db.VarChar(190)
+  middleName   String? @map("middle_name") @db.VarChar(190)
+  lastName     String? @map("last_name") @db.VarChar(190)
+  position     String? @db.VarChar(190)
+  rmAtEnroll   String? @map("rm_at_enroll") @db.VarChar(20)
+  pfNumber     String? @map("pf_number") @db.VarChar(190)
+  panNo        String? @map("pan_no") @db.VarChar(190)
+
+  // Personal details
+  dateOfBirth DateTime? @map("date_of_birth") @db.Date
+  gender      String?   @db.VarChar(30)
+  mobileNo    String?   @unique @map("mobile_no") @db.VarChar(30)
+  email       String    @unique @db.VarChar(190)
+
+  // OTP authentication
+  otp          String?   @db.VarChar(20)
+  otpExpiresAt DateTime? @map("otp_expires_at") @db.Timestamp(0)
+  otpRetry     Int?      @map("otp_retry")
+
+  // User status
+  isActive Boolean @default(true) @map("is_active")
+  spStatus Int     @default(1) @map("sp_status") @db.UnsignedInt
+
+  // Login and audit
   lastLoginTime DateTime? @map("last_login_time") @db.DateTime(0)
   createdAt     DateTime  @default(now()) @map("created_at") @db.DateTime(0)
   updatedAt     DateTime  @updatedAt @map("updated_at") @db.DateTime(0)
 
+  // Relations
   bank     Bank             @relation(fields: [bankId], references: [id], onDelete: Restrict)
   branch   BankBranch?      @relation(fields: [branchId], references: [id], onDelete: Restrict)
   spForms  SpForm[]
   sessions RrbAuthSession[]
 
+  // Indexes
   @@unique([bankId, employeeId])
   @@index([bankId, branchId, isActive])
+  @@index([userName], map: "rrb_users_user_name_index")
+  @@index([pfNumber], map: "rrb_users_pf_number_index")
   @@map("rrb_users")
 }

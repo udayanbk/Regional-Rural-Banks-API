@@ -57,10 +57,50 @@ export type BankEmailDomain = Prisma.BankEmailDomainModel
  */
 export type Bank = Prisma.BankModel
 /**
+ * Model CorDump
+ * 
+ */
+export type CorDump = Prisma.CorDumpModel
+/**
+ * Model ExamCenter
+ * 
+ */
+export type ExamCenter = Prisma.ExamCenterModel
+/**
+ * Model ExamLanguage
+ * 
+ */
+export type ExamLanguage = Prisma.ExamLanguageModel
+/**
+ * Model FreshTraining
+ * 
+ */
+export type FreshTraining = Prisma.FreshTrainingModel
+/**
+ * Model IiiDump
+ * 
+ */
+export type IiiDump = Prisma.IiiDumpModel
+/**
+ * Model LiveSpMis
+ * 
+ */
+export type LiveSpMis = Prisma.LiveSpMisModel
+/**
+ * Model MilestoneLog
+ * 
+ */
+export type MilestoneLog = Prisma.MilestoneLogModel
+/**
  * Model RrbRegistration
  * 
  */
 export type RrbRegistration = Prisma.RrbRegistrationModel
+/**
+ * Model RenewalTraining
+ * 
+ */
+export type RenewalTraining = Prisma.RenewalTrainingModel
 /**
  * Model RrbUser
  * 
@@ -72,6 +112,16 @@ export type RrbUser = Prisma.RrbUserModel
  */
 export type RrbAuthSession = Prisma.RrbAuthSessionModel
 /**
+ * Model SalesSupportUsersMap
+ * 
+ */
+export type SalesSupportUsersMap = Prisma.SalesSupportUsersMapModel
+/**
+ * Model SbigBranch
+ * 
+ */
+export type SbigBranch = Prisma.SbigBranchModel
+/**
  * Model SpDiscrepancy
  * 
  */
@@ -81,6 +131,11 @@ export type SpDiscrepancy = Prisma.SpDiscrepancyModel
  * 
  */
 export type DiscrepancyDetails = Prisma.DiscrepancyDetailsModel
+/**
+ * Model SpExam
+ * 
+ */
+export type SpExam = Prisma.SpExamModel
 /**
  * Model SpFormDocument
  * 

@@ -3,27 +3,71 @@
 // ==========================================
 
 model BankBranch {
-  id          Int      @id @default(autoincrement()) @db.UnsignedInt
-  bankId      Int      @map("bank_id") @db.UnsignedInt
-  branchCode  String   @map("branch_code") @db.VarChar(100)
-  branchName  String   @map("branch_name") @db.VarChar(255)
-  network     String?  @db.VarChar(255)
-  zone        String?  @db.VarChar(255)
-  region      String?  @db.VarChar(255)
-  sbiGiBranch String?  @map("sbi_gi_branch") @db.VarChar(255)
-  circle      String?  @db.VarChar(255)
-  isActive    Boolean  @default(true) @map("is_active")
-  createdAt   DateTime @default(now()) @map("created_at") @db.DateTime(0)
-  updatedAt   DateTime @updatedAt @map("updated_at") @db.DateTime(0)
+  id         Int    @id @default(autoincrement()) @db.UnsignedInt
+  bankId     Int    @map("bank_id") @db.UnsignedInt
+  branchCode String @map("branch_code") @db.VarChar(190)
+  branchName String @map("branch_name") @db.VarChar(190)
 
-  bank    Bank     @relation(fields: [bankId], references: [id], onDelete: Restrict)
-  spForms SpForm[]
+  circleCode     String? @map("circle_code") @db.VarChar(60)
+  circleName     String? @map("circle_name") @db.VarChar(255)
+  network        String? @db.VarChar(60)
+  modCode        String? @map("mod_code") @db.VarChar(60)
+  module         String? @db.VarChar(60)
+  zone           String? @db.VarChar(255)
+  region         String? @db.VarChar(255)
+  mergedBranchCd String? @map("merged_branch_cd") @db.VarChar(60)
+  popGroup       String? @map("pop_group") @db.VarChar(60)
+  popDesc        String? @map("pop_desc") @db.VarChar(255)
+  openClose      String? @map("open_close") @db.VarChar(60)
+  openDt         String? @map("open_dt") @db.VarChar(60)
 
-  rrbRegistrations RrbRegistration[]
-  rrbUsers         RrbUser[]
-  ssoUsers         SsoUser[]
+  stateCode String? @map("state_code") @db.VarChar(190)
+  stateDesc String? @map("state_desc") @db.VarChar(255)
+  distCode  String? @map("dist_code") @db.VarChar(190)
+  distDesc  String? @map("dist_desc") @db.VarChar(255)
+
+  address1 String? @db.VarChar(255)
+  address2 String? @db.VarChar(255)
+  address3 String? @db.VarChar(255)
+  address4 String? @db.VarChar(255)
+  pincode  String? @db.VarChar(60)
+
+  stdCode  String? @map("std_code") @db.VarChar(60)
+  phone    String? @db.VarChar(60)
+  fax      String? @db.VarChar(60)
+  micrCode String? @map("micr_code") @db.VarChar(60)
+  ifsc     String? @db.VarChar(255)
+  center   String? @db.VarChar(60)
+  email    String? @db.VarChar(255)
+
+  branchManagerName String? @map("branch_manager_name") @db.VarChar(255)
+  rmUserId          Int?    @map("rm_user_id") @db.UnsignedInt
+  sbigBranchId      Int?    @map("sbig_branch_id") @db.UnsignedInt
+
+  imdCode             String? @map("imd_code") @db.VarChar(20)
+  agreementCode       String? @map("agreement_code") @db.VarChar(20)
+  regionName          String? @map("region_name") @db.VarChar(190)
+  branchManagerMobile String? @map("branch_manager_mobile") @db.VarChar(255)
+  branchManagerGrade  String? @map("branch_manager_grade") @db.VarChar(60)
+  officeType          String? @map("office_type") @db.VarChar(60)
+
+  active   String? @default("Y") @db.VarChar(2)
+  circle   String? @db.VarChar(255)
+  isActive Boolean @default(true) @map("is_active")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(0)
+  updatedAt DateTime @map("updated_at") @db.DateTime(0)
+
+  bank Bank @relation(fields: [bankId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  spForms       SpForm[]
+  users         RrbUser[]
+  registrations RrbRegistration[]
+  // ssoUsers      SsoUser[]
 
   @@unique([bankId, branchCode])
   @@index([bankId, isActive])
+  @@index([branchCode], map: "bank_branches_branch_code_index")
+  @@index([circleCode], map: "bank_branches_circle_code_foreign")
   @@map("bank_branches")
 }

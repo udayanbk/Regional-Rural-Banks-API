@@ -1,0 +1,16 @@
+model LiveSpMis {
+  id             Int       @id @default(autoincrement()) @db.UnsignedInt
+  panHrms        String?   @map("pan_hrms") @db.VarChar(20)
+  pfHrms         String?   @map("pf_hrms") @db.VarChar(20)
+  spCode         String?   @map("sp_code") @db.VarChar(20)
+  branchCodeHrms String?   @map("branch_code_hrms") @db.VarChar(20)
+  sbigBranchId   Int?      @map("sbig_branch_id") @db.UnsignedInt
+  joiningDt      DateTime? @map("joining_dt") @db.Date
+  sponDate       DateTime? @map("spon_date") @db.Date
+  employerName   String?   @map("employer_name") @db.VarChar(100)
+  mdmPartyId     String?   @map("mdm_party_id") @db.VarChar(30)
+  createdAt      DateTime? @map("created_at") @db.DateTime(0)
+  updatedAt      DateTime? @map("updated_at") @db.DateTime(0)
+
+  @@map("live_sp_mis")
+}

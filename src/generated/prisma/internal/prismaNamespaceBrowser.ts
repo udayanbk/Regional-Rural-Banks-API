@@ -54,11 +54,22 @@ export const ModelName = {
   BankBranch: 'BankBranch',
   BankEmailDomain: 'BankEmailDomain',
   Bank: 'Bank',
+  CorDump: 'CorDump',
+  ExamCenter: 'ExamCenter',
+  ExamLanguage: 'ExamLanguage',
+  FreshTraining: 'FreshTraining',
+  IiiDump: 'IiiDump',
+  LiveSpMis: 'LiveSpMis',
+  MilestoneLog: 'MilestoneLog',
   RrbRegistration: 'RrbRegistration',
+  RenewalTraining: 'RenewalTraining',
   RrbUser: 'RrbUser',
   RrbAuthSession: 'RrbAuthSession',
+  SalesSupportUsersMap: 'SalesSupportUsersMap',
+  SbigBranch: 'SbigBranch',
   SpDiscrepancy: 'SpDiscrepancy',
   DiscrepancyDetails: 'DiscrepancyDetails',
+  SpExam: 'SpExam',
   SpFormDocument: 'SpFormDocument',
   SpForm: 'SpForm',
   SsoAuthSession: 'SsoAuthSession',
@@ -88,10 +99,44 @@ export const BankBranchScalarFieldEnum = {
   bankId: 'bankId',
   branchCode: 'branchCode',
   branchName: 'branchName',
+  circleCode: 'circleCode',
+  circleName: 'circleName',
   network: 'network',
+  modCode: 'modCode',
+  module: 'module',
   zone: 'zone',
   region: 'region',
-  sbiGiBranch: 'sbiGiBranch',
+  mergedBranchCd: 'mergedBranchCd',
+  popGroup: 'popGroup',
+  popDesc: 'popDesc',
+  openClose: 'openClose',
+  openDt: 'openDt',
+  stateCode: 'stateCode',
+  stateDesc: 'stateDesc',
+  distCode: 'distCode',
+  distDesc: 'distDesc',
+  address1: 'address1',
+  address2: 'address2',
+  address3: 'address3',
+  address4: 'address4',
+  pincode: 'pincode',
+  stdCode: 'stdCode',
+  phone: 'phone',
+  fax: 'fax',
+  micrCode: 'micrCode',
+  ifsc: 'ifsc',
+  center: 'center',
+  email: 'email',
+  branchManagerName: 'branchManagerName',
+  rmUserId: 'rmUserId',
+  sbigBranchId: 'sbigBranchId',
+  imdCode: 'imdCode',
+  agreementCode: 'agreementCode',
+  regionName: 'regionName',
+  branchManagerMobile: 'branchManagerMobile',
+  branchManagerGrade: 'branchManagerGrade',
+  officeType: 'officeType',
+  active: 'active',
   circle: 'circle',
   isActive: 'isActive',
   createdAt: 'createdAt',
@@ -117,6 +162,7 @@ export const BankScalarFieldEnum = {
   id: 'id',
   bankName: 'bankName',
   bankCode: 'bankCode',
+  domain: 'domain',
   address: 'address',
   isActive: 'isActive',
   createdAt: 'createdAt',
@@ -124,6 +170,215 @@ export const BankScalarFieldEnum = {
 } as const
 
 export type BankScalarFieldEnum = (typeof BankScalarFieldEnum)[keyof typeof BankScalarFieldEnum]
+
+
+export const CorDumpScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  pan: 'pan',
+  insurerType: 'insurerType',
+  corNo: 'corNo',
+  certificateIssuedOn: 'certificateIssuedOn',
+  validFrom: 'validFrom',
+  validTill: 'validTill',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CorDumpScalarFieldEnum = (typeof CorDumpScalarFieldEnum)[keyof typeof CorDumpScalarFieldEnum]
+
+
+export const ExamCenterScalarFieldEnum = {
+  id: 'id',
+  center: 'center',
+  district: 'district',
+  state: 'state',
+  pincode: 'pincode',
+  isActive: 'isActive',
+  centerType: 'centerType',
+  address1: 'address1',
+  address2: 'address2',
+  address3: 'address3',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ExamCenterScalarFieldEnum = (typeof ExamCenterScalarFieldEnum)[keyof typeof ExamCenterScalarFieldEnum]
+
+
+export const ExamLanguageScalarFieldEnum = {
+  id: 'id',
+  language: 'language',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ExamLanguageScalarFieldEnum = (typeof ExamLanguageScalarFieldEnum)[keyof typeof ExamLanguageScalarFieldEnum]
+
+
+export const FreshTrainingScalarFieldEnum = {
+  id: 'id',
+  traUrn: 'traUrn',
+  pan: 'pan',
+  hrsSel: 'hrsSel',
+  hrsComp: 'hrsComp',
+  insurerType: 'insurerType',
+  refId: 'refId',
+  transactionDt: 'transactionDt',
+  compDt: 'compDt',
+  tccGenDt: 'tccGenDt',
+  expiryDt: 'expiryDt',
+  trainId: 'trainId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FreshTrainingScalarFieldEnum = (typeof FreshTrainingScalarFieldEnum)[keyof typeof FreshTrainingScalarFieldEnum]
+
+
+export const IiiDumpScalarFieldEnum = {
+  id: 'id',
+  spFormId: 'spFormId',
+  irdaUrn: 'irdaUrn',
+  sponsorshipDate: 'sponsorshipDate',
+  nameInitial: 'nameInitial',
+  candidateName: 'candidateName',
+  fatherName: 'fatherName',
+  freshRenewal: 'freshRenewal',
+  category: 'category',
+  currentHouseNumber: 'currentHouseNumber',
+  currentStreet: 'currentStreet',
+  currentTown: 'currentTown',
+  currentState: 'currentState',
+  currentDistrict: 'currentDistrict',
+  currentPincode: 'currentPincode',
+  permanentHouseNumber: 'permanentHouseNumber',
+  permanentStreet: 'permanentStreet',
+  permanentTown: 'permanentTown',
+  permanentState: 'permanentState',
+  permanentDistrict: 'permanentDistrict',
+  permanentPincode: 'permanentPincode',
+  area: 'area',
+  qualification: 'qualification',
+  dateOfBirth: 'dateOfBirth',
+  sex: 'sex',
+  phoneNo: 'phoneNo',
+  mobileNo: 'mobileNo',
+  emailId: 'emailId',
+  contactPersonEmailId: 'contactPersonEmailId',
+  pan: 'pan',
+  voterId: 'voterId',
+  drivingLicenseNo: 'drivingLicenseNo',
+  passportNo: 'passportNo',
+  photoIdCard: 'photoIdCard',
+  trainingTransactionDate: 'trainingTransactionDate',
+  trainingTransactionId: 'trainingTransactionId',
+  trainingPayment: 'trainingPayment',
+  loginId: 'loginId',
+  pwd: 'pwd',
+  selectedTrainingHours: 'selectedTrainingHours',
+  completedTrainingHours: 'completedTrainingHours',
+  trainingLanguage: 'trainingLanguage',
+  trainingMode: 'trainingMode',
+  trainingStartDate: 'trainingStartDate',
+  trainingEndDate: 'trainingEndDate',
+  tccGenDate: 'tccGenDate',
+  tccExpiryDate: 'tccExpiryDate',
+  trainingCertificateNo: 'trainingCertificateNo',
+  trainingStatus: 'trainingStatus',
+  corValidityDate: 'corValidityDate',
+  examTransactionDate: 'examTransactionDate',
+  examTransactionId: 'examTransactionId',
+  examPayment: 'examPayment',
+  examLanguage: 'examLanguage',
+  examBatchNo: 'examBatchNo',
+  examCenterLocation: 'examCenterLocation',
+  examEnrollmentNo: 'examEnrollmentNo',
+  examDate: 'examDate',
+  examTime: 'examTime',
+  examResultDate: 'examResultDate',
+  examMarks: 'examMarks',
+  insurerRefNo: 'insurerRefNo',
+  insurerType: 'insurerType',
+  insurer: 'insurer',
+  applicationStatus: 'applicationStatus',
+  insurerPaymentMode: 'insurerPaymentMode',
+  aadhaarNo: 'aadhaarNo',
+  corType: 'corType',
+  schedulingMode: 'schedulingMode',
+  branchCode: 'branchCode',
+  branchName: 'branchName',
+  examResultStatus: 'examResultStatus',
+  statusDetail: 'statusDetail',
+  corNo: 'corNo',
+  corGenDate: 'corGenDate',
+  certValidFrom: 'certValidFrom',
+  certValidTill: 'certValidTill',
+  partyId: 'partyId',
+  partyIdGenDate: 'partyIdGenDate',
+  liveSpBrCode: 'liveSpBrCode',
+  liveSpPf: 'liveSpPf',
+  liveSpCode: 'liveSpCode',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type IiiDumpScalarFieldEnum = (typeof IiiDumpScalarFieldEnum)[keyof typeof IiiDumpScalarFieldEnum]
+
+
+export const LiveSpMisScalarFieldEnum = {
+  id: 'id',
+  panHrms: 'panHrms',
+  pfHrms: 'pfHrms',
+  spCode: 'spCode',
+  branchCodeHrms: 'branchCodeHrms',
+  sbigBranchId: 'sbigBranchId',
+  joiningDt: 'joiningDt',
+  sponDate: 'sponDate',
+  employerName: 'employerName',
+  mdmPartyId: 'mdmPartyId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LiveSpMisScalarFieldEnum = (typeof LiveSpMisScalarFieldEnum)[keyof typeof LiveSpMisScalarFieldEnum]
+
+
+export const MilestoneLogScalarFieldEnum = {
+  id: 'id',
+  pfNo: 'pfNo',
+  spId: 'spId',
+  pan: 'pan',
+  urn: 'urn',
+  insurerType: 'insurerType',
+  branchId: 'branchId',
+  sbigBranchId: 'sbigBranchId',
+  sponsorshipDate: 'sponsorshipDate',
+  registrationRequest: 'registrationRequest',
+  accountCreate: 'accountCreate',
+  accountDiscard: 'accountDiscard',
+  formSubmit: 'formSubmit',
+  formApprove: 'formApprove',
+  formDelete: 'formDelete',
+  spDelete: 'spDelete',
+  urnGenerate: 'urnGenerate',
+  trainingPayment: 'trainingPayment',
+  trainingStart: 'trainingStart',
+  trainingComplete: 'trainingComplete',
+  examFormSubmit: 'examFormSubmit',
+  examPayment: 'examPayment',
+  batchidGenerate: 'batchidGenerate',
+  examConfirm: 'examConfirm',
+  examDate: 'examDate',
+  examPass: 'examPass',
+  examFail: 'examFail',
+  corNoGenerate: 'corNoGenerate',
+  partyIdGenerate: 'partyIdGenerate',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MilestoneLogScalarFieldEnum = (typeof MilestoneLogScalarFieldEnum)[keyof typeof MilestoneLogScalarFieldEnum]
 
 
 export const RrbRegistrationScalarFieldEnum = {
@@ -149,18 +404,49 @@ export const RrbRegistrationScalarFieldEnum = {
 export type RrbRegistrationScalarFieldEnum = (typeof RrbRegistrationScalarFieldEnum)[keyof typeof RrbRegistrationScalarFieldEnum]
 
 
+export const RenewalTrainingScalarFieldEnum = {
+  id: 'id',
+  traUrn: 'traUrn',
+  pan: 'pan',
+  hrsSel: 'hrsSel',
+  hrsComp: 'hrsComp',
+  insurerType: 'insurerType',
+  refId: 'refId',
+  transactionDt: 'transactionDt',
+  compDt: 'compDt',
+  tccGenDt: 'tccGenDt',
+  expiryDt: 'expiryDt',
+  trainId: 'trainId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RenewalTrainingScalarFieldEnum = (typeof RenewalTrainingScalarFieldEnum)[keyof typeof RenewalTrainingScalarFieldEnum]
+
+
 export const RrbUserScalarFieldEnum = {
   id: 'id',
   bankId: 'bankId',
   branchId: 'branchId',
   employeeId: 'employeeId',
   employeeName: 'employeeName',
+  userName: 'userName',
+  firstName: 'firstName',
+  middleName: 'middleName',
+  lastName: 'lastName',
   position: 'position',
+  rmAtEnroll: 'rmAtEnroll',
+  pfNumber: 'pfNumber',
+  panNo: 'panNo',
   dateOfBirth: 'dateOfBirth',
   gender: 'gender',
   mobileNo: 'mobileNo',
   email: 'email',
+  otp: 'otp',
+  otpExpiresAt: 'otpExpiresAt',
+  otpRetry: 'otpRetry',
   isActive: 'isActive',
+  spStatus: 'spStatus',
   lastLoginTime: 'lastLoginTime',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -182,6 +468,30 @@ export const RrbAuthSessionScalarFieldEnum = {
 } as const
 
 export type RrbAuthSessionScalarFieldEnum = (typeof RrbAuthSessionScalarFieldEnum)[keyof typeof RrbAuthSessionScalarFieldEnum]
+
+
+export const SalesSupportUsersMapScalarFieldEnum = {
+  id: 'id',
+  ssoUserId: 'ssoUserId',
+  sbiBranchId: 'sbiBranchId',
+  sbigBranchId: 'sbigBranchId',
+  mappingType: 'mappingType',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SalesSupportUsersMapScalarFieldEnum = (typeof SalesSupportUsersMapScalarFieldEnum)[keyof typeof SalesSupportUsersMapScalarFieldEnum]
+
+
+export const SbigBranchScalarFieldEnum = {
+  id: 'id',
+  branchName: 'branchName',
+  region: 'region',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SbigBranchScalarFieldEnum = (typeof SbigBranchScalarFieldEnum)[keyof typeof SbigBranchScalarFieldEnum]
 
 
 export const SpDiscrepancyScalarFieldEnum = {
@@ -221,6 +531,51 @@ export const DiscrepancyDetailsScalarFieldEnum = {
 } as const
 
 export type DiscrepancyDetailsScalarFieldEnum = (typeof DiscrepancyDetailsScalarFieldEnum)[keyof typeof DiscrepancyDetailsScalarFieldEnum]
+
+
+export const SpExamScalarFieldEnum = {
+  id: 'id',
+  spFormId: 'spFormId',
+  spUserId: 'spUserId',
+  urn: 'urn',
+  spLanguageId: 'spLanguageId',
+  preferredLanguageId: 'preferredLanguageId',
+  examDate1: 'examDate1',
+  examDate2: 'examDate2',
+  examDate3: 'examDate3',
+  examEndDate: 'examEndDate',
+  examAppearedDate: 'examAppearedDate',
+  preSelectLocation: 'preSelectLocation',
+  preferredLocation: 'preferredLocation',
+  spRemarks: 'spRemarks',
+  paymentMode: 'paymentMode',
+  examStatus: 'examStatus',
+  sbigBranchId: 'sbigBranchId',
+  examEnrollmentNo: 'examEnrollmentNo',
+  examinationBatchNo: 'examinationBatchNo',
+  batchId: 'batchId',
+  batchIdGenDate: 'batchIdGenDate',
+  examResultDate: 'examResultDate',
+  examResult: 'examResult',
+  scoreCardRegNo: 'scoreCardRegNo',
+  examMarks: 'examMarks',
+  reqReceivedDate: 'reqReceivedDate',
+  reqUserType: 'reqUserType',
+  reqUserId: 'reqUserId',
+  rejDate: 'rejDate',
+  rejSso: 'rejSso',
+  rejReason: 'rejReason',
+  apprDate: 'apprDate',
+  apprSso: 'apprSso',
+  apprStatus: 'apprStatus',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  dateSharedWithSpoc: 'dateSharedWithSpoc',
+  dateReceivedFromSpoc: 'dateReceivedFromSpoc',
+  batchSsoId: 'batchSsoId'
+} as const
+
+export type SpExamScalarFieldEnum = (typeof SpExamScalarFieldEnum)[keyof typeof SpExamScalarFieldEnum]
 
 
 export const SpFormDocumentScalarFieldEnum = {
@@ -354,7 +709,6 @@ export type SsoRoleScalarFieldEnum = (typeof SsoRoleScalarFieldEnum)[keyof typeo
 export const SsoUserScalarFieldEnum = {
   id: 'id',
   bankId: 'bankId',
-  branchId: 'branchId',
   roleId: 'roleId',
   employeeId: 'employeeId',
   employeeName: 'employeeName',
@@ -393,10 +747,42 @@ export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 export const BankBranchOrderByRelevanceFieldEnum = {
   branchCode: 'branchCode',
   branchName: 'branchName',
+  circleCode: 'circleCode',
+  circleName: 'circleName',
   network: 'network',
+  modCode: 'modCode',
+  module: 'module',
   zone: 'zone',
   region: 'region',
-  sbiGiBranch: 'sbiGiBranch',
+  mergedBranchCd: 'mergedBranchCd',
+  popGroup: 'popGroup',
+  popDesc: 'popDesc',
+  openClose: 'openClose',
+  openDt: 'openDt',
+  stateCode: 'stateCode',
+  stateDesc: 'stateDesc',
+  distCode: 'distCode',
+  distDesc: 'distDesc',
+  address1: 'address1',
+  address2: 'address2',
+  address3: 'address3',
+  address4: 'address4',
+  pincode: 'pincode',
+  stdCode: 'stdCode',
+  phone: 'phone',
+  fax: 'fax',
+  micrCode: 'micrCode',
+  ifsc: 'ifsc',
+  center: 'center',
+  email: 'email',
+  branchManagerName: 'branchManagerName',
+  imdCode: 'imdCode',
+  agreementCode: 'agreementCode',
+  regionName: 'regionName',
+  branchManagerMobile: 'branchManagerMobile',
+  branchManagerGrade: 'branchManagerGrade',
+  officeType: 'officeType',
+  active: 'active',
   circle: 'circle'
 } as const
 
@@ -413,10 +799,144 @@ export type BankEmailDomainOrderByRelevanceFieldEnum = (typeof BankEmailDomainOr
 export const BankOrderByRelevanceFieldEnum = {
   bankName: 'bankName',
   bankCode: 'bankCode',
+  domain: 'domain',
   address: 'address'
 } as const
 
 export type BankOrderByRelevanceFieldEnum = (typeof BankOrderByRelevanceFieldEnum)[keyof typeof BankOrderByRelevanceFieldEnum]
+
+
+export const CorDumpOrderByRelevanceFieldEnum = {
+  name: 'name',
+  pan: 'pan',
+  insurerType: 'insurerType',
+  corNo: 'corNo'
+} as const
+
+export type CorDumpOrderByRelevanceFieldEnum = (typeof CorDumpOrderByRelevanceFieldEnum)[keyof typeof CorDumpOrderByRelevanceFieldEnum]
+
+
+export const ExamCenterOrderByRelevanceFieldEnum = {
+  center: 'center',
+  district: 'district',
+  state: 'state',
+  pincode: 'pincode',
+  isActive: 'isActive',
+  centerType: 'centerType',
+  address1: 'address1',
+  address2: 'address2',
+  address3: 'address3'
+} as const
+
+export type ExamCenterOrderByRelevanceFieldEnum = (typeof ExamCenterOrderByRelevanceFieldEnum)[keyof typeof ExamCenterOrderByRelevanceFieldEnum]
+
+
+export const ExamLanguageOrderByRelevanceFieldEnum = {
+  language: 'language'
+} as const
+
+export type ExamLanguageOrderByRelevanceFieldEnum = (typeof ExamLanguageOrderByRelevanceFieldEnum)[keyof typeof ExamLanguageOrderByRelevanceFieldEnum]
+
+
+export const FreshTrainingOrderByRelevanceFieldEnum = {
+  traUrn: 'traUrn',
+  pan: 'pan',
+  insurerType: 'insurerType',
+  refId: 'refId',
+  trainId: 'trainId'
+} as const
+
+export type FreshTrainingOrderByRelevanceFieldEnum = (typeof FreshTrainingOrderByRelevanceFieldEnum)[keyof typeof FreshTrainingOrderByRelevanceFieldEnum]
+
+
+export const IiiDumpOrderByRelevanceFieldEnum = {
+  irdaUrn: 'irdaUrn',
+  nameInitial: 'nameInitial',
+  candidateName: 'candidateName',
+  fatherName: 'fatherName',
+  freshRenewal: 'freshRenewal',
+  category: 'category',
+  currentHouseNumber: 'currentHouseNumber',
+  currentStreet: 'currentStreet',
+  currentTown: 'currentTown',
+  currentState: 'currentState',
+  currentDistrict: 'currentDistrict',
+  currentPincode: 'currentPincode',
+  permanentHouseNumber: 'permanentHouseNumber',
+  permanentStreet: 'permanentStreet',
+  permanentTown: 'permanentTown',
+  permanentState: 'permanentState',
+  permanentDistrict: 'permanentDistrict',
+  permanentPincode: 'permanentPincode',
+  area: 'area',
+  qualification: 'qualification',
+  sex: 'sex',
+  phoneNo: 'phoneNo',
+  mobileNo: 'mobileNo',
+  emailId: 'emailId',
+  contactPersonEmailId: 'contactPersonEmailId',
+  pan: 'pan',
+  voterId: 'voterId',
+  drivingLicenseNo: 'drivingLicenseNo',
+  passportNo: 'passportNo',
+  photoIdCard: 'photoIdCard',
+  trainingTransactionId: 'trainingTransactionId',
+  loginId: 'loginId',
+  pwd: 'pwd',
+  selectedTrainingHours: 'selectedTrainingHours',
+  completedTrainingHours: 'completedTrainingHours',
+  trainingLanguage: 'trainingLanguage',
+  trainingMode: 'trainingMode',
+  trainingCertificateNo: 'trainingCertificateNo',
+  trainingStatus: 'trainingStatus',
+  examTransactionId: 'examTransactionId',
+  examLanguage: 'examLanguage',
+  examBatchNo: 'examBatchNo',
+  examCenterLocation: 'examCenterLocation',
+  examEnrollmentNo: 'examEnrollmentNo',
+  examMarks: 'examMarks',
+  insurerRefNo: 'insurerRefNo',
+  insurerType: 'insurerType',
+  insurer: 'insurer',
+  applicationStatus: 'applicationStatus',
+  insurerPaymentMode: 'insurerPaymentMode',
+  aadhaarNo: 'aadhaarNo',
+  corType: 'corType',
+  schedulingMode: 'schedulingMode',
+  branchCode: 'branchCode',
+  branchName: 'branchName',
+  examResultStatus: 'examResultStatus',
+  statusDetail: 'statusDetail',
+  corNo: 'corNo',
+  partyId: 'partyId',
+  liveSpBrCode: 'liveSpBrCode',
+  liveSpPf: 'liveSpPf',
+  liveSpCode: 'liveSpCode'
+} as const
+
+export type IiiDumpOrderByRelevanceFieldEnum = (typeof IiiDumpOrderByRelevanceFieldEnum)[keyof typeof IiiDumpOrderByRelevanceFieldEnum]
+
+
+export const LiveSpMisOrderByRelevanceFieldEnum = {
+  panHrms: 'panHrms',
+  pfHrms: 'pfHrms',
+  spCode: 'spCode',
+  branchCodeHrms: 'branchCodeHrms',
+  employerName: 'employerName',
+  mdmPartyId: 'mdmPartyId'
+} as const
+
+export type LiveSpMisOrderByRelevanceFieldEnum = (typeof LiveSpMisOrderByRelevanceFieldEnum)[keyof typeof LiveSpMisOrderByRelevanceFieldEnum]
+
+
+export const MilestoneLogOrderByRelevanceFieldEnum = {
+  pfNo: 'pfNo',
+  pan: 'pan',
+  urn: 'urn',
+  insurerType: 'insurerType'
+} as const
+
+export type MilestoneLogOrderByRelevanceFieldEnum = (typeof MilestoneLogOrderByRelevanceFieldEnum)[keyof typeof MilestoneLogOrderByRelevanceFieldEnum]
 
 
 export const RrbRegistrationOrderByRelevanceFieldEnum = {
@@ -432,13 +952,32 @@ export const RrbRegistrationOrderByRelevanceFieldEnum = {
 export type RrbRegistrationOrderByRelevanceFieldEnum = (typeof RrbRegistrationOrderByRelevanceFieldEnum)[keyof typeof RrbRegistrationOrderByRelevanceFieldEnum]
 
 
+export const RenewalTrainingOrderByRelevanceFieldEnum = {
+  traUrn: 'traUrn',
+  pan: 'pan',
+  insurerType: 'insurerType',
+  refId: 'refId',
+  trainId: 'trainId'
+} as const
+
+export type RenewalTrainingOrderByRelevanceFieldEnum = (typeof RenewalTrainingOrderByRelevanceFieldEnum)[keyof typeof RenewalTrainingOrderByRelevanceFieldEnum]
+
+
 export const RrbUserOrderByRelevanceFieldEnum = {
   employeeId: 'employeeId',
   employeeName: 'employeeName',
+  userName: 'userName',
+  firstName: 'firstName',
+  middleName: 'middleName',
+  lastName: 'lastName',
   position: 'position',
+  rmAtEnroll: 'rmAtEnroll',
+  pfNumber: 'pfNumber',
+  panNo: 'panNo',
   gender: 'gender',
   mobileNo: 'mobileNo',
-  email: 'email'
+  email: 'email',
+  otp: 'otp'
 } as const
 
 export type RrbUserOrderByRelevanceFieldEnum = (typeof RrbUserOrderByRelevanceFieldEnum)[keyof typeof RrbUserOrderByRelevanceFieldEnum]
@@ -451,6 +990,21 @@ export const RrbAuthSessionOrderByRelevanceFieldEnum = {
 } as const
 
 export type RrbAuthSessionOrderByRelevanceFieldEnum = (typeof RrbAuthSessionOrderByRelevanceFieldEnum)[keyof typeof RrbAuthSessionOrderByRelevanceFieldEnum]
+
+
+export const SalesSupportUsersMapOrderByRelevanceFieldEnum = {
+  mappingType: 'mappingType'
+} as const
+
+export type SalesSupportUsersMapOrderByRelevanceFieldEnum = (typeof SalesSupportUsersMapOrderByRelevanceFieldEnum)[keyof typeof SalesSupportUsersMapOrderByRelevanceFieldEnum]
+
+
+export const SbigBranchOrderByRelevanceFieldEnum = {
+  branchName: 'branchName',
+  region: 'region'
+} as const
+
+export type SbigBranchOrderByRelevanceFieldEnum = (typeof SbigBranchOrderByRelevanceFieldEnum)[keyof typeof SbigBranchOrderByRelevanceFieldEnum]
 
 
 export const SpDiscrepancyOrderByRelevanceFieldEnum = {
@@ -472,6 +1026,27 @@ export const DiscrepancyDetailsOrderByRelevanceFieldEnum = {
 } as const
 
 export type DiscrepancyDetailsOrderByRelevanceFieldEnum = (typeof DiscrepancyDetailsOrderByRelevanceFieldEnum)[keyof typeof DiscrepancyDetailsOrderByRelevanceFieldEnum]
+
+
+export const SpExamOrderByRelevanceFieldEnum = {
+  spUserId: 'spUserId',
+  urn: 'urn',
+  preSelectLocation: 'preSelectLocation',
+  preferredLocation: 'preferredLocation',
+  spRemarks: 'spRemarks',
+  paymentMode: 'paymentMode',
+  examStatus: 'examStatus',
+  examEnrollmentNo: 'examEnrollmentNo',
+  examinationBatchNo: 'examinationBatchNo',
+  batchId: 'batchId',
+  examResult: 'examResult',
+  scoreCardRegNo: 'scoreCardRegNo',
+  reqUserType: 'reqUserType',
+  rejReason: 'rejReason',
+  apprStatus: 'apprStatus'
+} as const
+
+export type SpExamOrderByRelevanceFieldEnum = (typeof SpExamOrderByRelevanceFieldEnum)[keyof typeof SpExamOrderByRelevanceFieldEnum]
 
 
 export const SpFormDocumentOrderByRelevanceFieldEnum = {

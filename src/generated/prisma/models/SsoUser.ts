@@ -29,21 +29,18 @@ export type AggregateSsoUser = {
 export type SsoUserAvgAggregateOutputType = {
   id: number | null
   bankId: number | null
-  branchId: number | null
   roleId: number | null
 }
 
 export type SsoUserSumAggregateOutputType = {
   id: number | null
   bankId: number | null
-  branchId: number | null
   roleId: number | null
 }
 
 export type SsoUserMinAggregateOutputType = {
   id: number | null
   bankId: number | null
-  branchId: number | null
   roleId: number | null
   employeeId: string | null
   employeeName: string | null
@@ -63,7 +60,6 @@ export type SsoUserMinAggregateOutputType = {
 export type SsoUserMaxAggregateOutputType = {
   id: number | null
   bankId: number | null
-  branchId: number | null
   roleId: number | null
   employeeId: string | null
   employeeName: string | null
@@ -83,7 +79,6 @@ export type SsoUserMaxAggregateOutputType = {
 export type SsoUserCountAggregateOutputType = {
   id: number
   bankId: number
-  branchId: number
   roleId: number
   employeeId: number
   employeeName: number
@@ -105,21 +100,18 @@ export type SsoUserCountAggregateOutputType = {
 export type SsoUserAvgAggregateInputType = {
   id?: true
   bankId?: true
-  branchId?: true
   roleId?: true
 }
 
 export type SsoUserSumAggregateInputType = {
   id?: true
   bankId?: true
-  branchId?: true
   roleId?: true
 }
 
 export type SsoUserMinAggregateInputType = {
   id?: true
   bankId?: true
-  branchId?: true
   roleId?: true
   employeeId?: true
   employeeName?: true
@@ -139,7 +131,6 @@ export type SsoUserMinAggregateInputType = {
 export type SsoUserMaxAggregateInputType = {
   id?: true
   bankId?: true
-  branchId?: true
   roleId?: true
   employeeId?: true
   employeeName?: true
@@ -159,7 +150,6 @@ export type SsoUserMaxAggregateInputType = {
 export type SsoUserCountAggregateInputType = {
   id?: true
   bankId?: true
-  branchId?: true
   roleId?: true
   employeeId?: true
   employeeName?: true
@@ -266,7 +256,6 @@ export type SsoUserGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 export type SsoUserGroupByOutputType = {
   id: number
   bankId: number
-  branchId: number | null
   roleId: number
   employeeId: string | null
   employeeName: string | null
@@ -309,7 +298,6 @@ export type SsoUserWhereInput = {
   NOT?: Prisma.SsoUserWhereInput | Prisma.SsoUserWhereInput[]
   id?: Prisma.IntFilter<"SsoUser"> | number
   bankId?: Prisma.IntFilter<"SsoUser"> | number
-  branchId?: Prisma.IntNullableFilter<"SsoUser"> | number | null
   roleId?: Prisma.IntFilter<"SsoUser"> | number
   employeeId?: Prisma.StringNullableFilter<"SsoUser"> | string | null
   employeeName?: Prisma.StringNullableFilter<"SsoUser"> | string | null
@@ -325,15 +313,14 @@ export type SsoUserWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"SsoUser"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SsoUser"> | Date | string
   bank?: Prisma.XOR<Prisma.BankScalarRelationFilter, Prisma.BankWhereInput>
-  branch?: Prisma.XOR<Prisma.BankBranchNullableScalarRelationFilter, Prisma.BankBranchWhereInput> | null
   role?: Prisma.XOR<Prisma.SsoRoleScalarRelationFilter, Prisma.SsoRoleWhereInput>
   sessions?: Prisma.SsoAuthSessionListRelationFilter
+  salesSupportMappings?: Prisma.SalesSupportUsersMapListRelationFilter
 }
 
 export type SsoUserOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   bankId?: Prisma.SortOrder
-  branchId?: Prisma.SortOrderInput | Prisma.SortOrder
   roleId?: Prisma.SortOrder
   employeeId?: Prisma.SortOrderInput | Prisma.SortOrder
   employeeName?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -349,9 +336,9 @@ export type SsoUserOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   bank?: Prisma.BankOrderByWithRelationInput
-  branch?: Prisma.BankBranchOrderByWithRelationInput
   role?: Prisma.SsoRoleOrderByWithRelationInput
   sessions?: Prisma.SsoAuthSessionOrderByRelationAggregateInput
+  salesSupportMappings?: Prisma.SalesSupportUsersMapOrderByRelationAggregateInput
   _relevance?: Prisma.SsoUserOrderByRelevanceInput
 }
 
@@ -363,7 +350,6 @@ export type SsoUserWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.SsoUserWhereInput[]
   NOT?: Prisma.SsoUserWhereInput | Prisma.SsoUserWhereInput[]
   bankId?: Prisma.IntFilter<"SsoUser"> | number
-  branchId?: Prisma.IntNullableFilter<"SsoUser"> | number | null
   roleId?: Prisma.IntFilter<"SsoUser"> | number
   employeeId?: Prisma.StringNullableFilter<"SsoUser"> | string | null
   employeeName?: Prisma.StringNullableFilter<"SsoUser"> | string | null
@@ -379,15 +365,14 @@ export type SsoUserWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"SsoUser"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SsoUser"> | Date | string
   bank?: Prisma.XOR<Prisma.BankScalarRelationFilter, Prisma.BankWhereInput>
-  branch?: Prisma.XOR<Prisma.BankBranchNullableScalarRelationFilter, Prisma.BankBranchWhereInput> | null
   role?: Prisma.XOR<Prisma.SsoRoleScalarRelationFilter, Prisma.SsoRoleWhereInput>
   sessions?: Prisma.SsoAuthSessionListRelationFilter
+  salesSupportMappings?: Prisma.SalesSupportUsersMapListRelationFilter
 }, "id" | "bankId_email" | "bankId_employeeId">
 
 export type SsoUserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   bankId?: Prisma.SortOrder
-  branchId?: Prisma.SortOrderInput | Prisma.SortOrder
   roleId?: Prisma.SortOrder
   employeeId?: Prisma.SortOrderInput | Prisma.SortOrder
   employeeName?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -415,7 +400,6 @@ export type SsoUserScalarWhereWithAggregatesInput = {
   NOT?: Prisma.SsoUserScalarWhereWithAggregatesInput | Prisma.SsoUserScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"SsoUser"> | number
   bankId?: Prisma.IntWithAggregatesFilter<"SsoUser"> | number
-  branchId?: Prisma.IntNullableWithAggregatesFilter<"SsoUser"> | number | null
   roleId?: Prisma.IntWithAggregatesFilter<"SsoUser"> | number
   employeeId?: Prisma.StringNullableWithAggregatesFilter<"SsoUser"> | string | null
   employeeName?: Prisma.StringNullableWithAggregatesFilter<"SsoUser"> | string | null
@@ -447,15 +431,14 @@ export type SsoUserCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   bank: Prisma.BankCreateNestedOneWithoutSsoUsersInput
-  branch?: Prisma.BankBranchCreateNestedOneWithoutSsoUsersInput
   role: Prisma.SsoRoleCreateNestedOneWithoutSsoUsersInput
   sessions?: Prisma.SsoAuthSessionCreateNestedManyWithoutSsoUserInput
+  salesSupportMappings?: Prisma.SalesSupportUsersMapCreateNestedManyWithoutSsoUserInput
 }
 
 export type SsoUserUncheckedCreateInput = {
   id?: number
   bankId: number
-  branchId?: number | null
   roleId: number
   employeeId?: string | null
   employeeName?: string | null
@@ -471,6 +454,7 @@ export type SsoUserUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SsoAuthSessionUncheckedCreateNestedManyWithoutSsoUserInput
+  salesSupportMappings?: Prisma.SalesSupportUsersMapUncheckedCreateNestedManyWithoutSsoUserInput
 }
 
 export type SsoUserUpdateInput = {
@@ -488,15 +472,14 @@ export type SsoUserUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bank?: Prisma.BankUpdateOneRequiredWithoutSsoUsersNestedInput
-  branch?: Prisma.BankBranchUpdateOneWithoutSsoUsersNestedInput
   role?: Prisma.SsoRoleUpdateOneRequiredWithoutSsoUsersNestedInput
   sessions?: Prisma.SsoAuthSessionUpdateManyWithoutSsoUserNestedInput
+  salesSupportMappings?: Prisma.SalesSupportUsersMapUpdateManyWithoutSsoUserNestedInput
 }
 
 export type SsoUserUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   bankId?: Prisma.IntFieldUpdateOperationsInput | number
-  branchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -512,12 +495,12 @@ export type SsoUserUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SsoAuthSessionUncheckedUpdateManyWithoutSsoUserNestedInput
+  salesSupportMappings?: Prisma.SalesSupportUsersMapUncheckedUpdateManyWithoutSsoUserNestedInput
 }
 
 export type SsoUserCreateManyInput = {
   id?: number
   bankId: number
-  branchId?: number | null
   roleId: number
   employeeId?: string | null
   employeeName?: string | null
@@ -553,7 +536,6 @@ export type SsoUserUpdateManyMutationInput = {
 export type SsoUserUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   bankId?: Prisma.IntFieldUpdateOperationsInput | number
-  branchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -604,7 +586,6 @@ export type SsoUserBankIdEmployeeIdCompoundUniqueInput = {
 export type SsoUserCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   bankId?: Prisma.SortOrder
-  branchId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
   employeeId?: Prisma.SortOrder
   employeeName?: Prisma.SortOrder
@@ -624,14 +605,12 @@ export type SsoUserCountOrderByAggregateInput = {
 export type SsoUserAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   bankId?: Prisma.SortOrder
-  branchId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
 }
 
 export type SsoUserMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   bankId?: Prisma.SortOrder
-  branchId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
   employeeId?: Prisma.SortOrder
   employeeName?: Prisma.SortOrder
@@ -651,7 +630,6 @@ export type SsoUserMaxOrderByAggregateInput = {
 export type SsoUserMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   bankId?: Prisma.SortOrder
-  branchId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
   employeeId?: Prisma.SortOrder
   employeeName?: Prisma.SortOrder
@@ -671,50 +649,7 @@ export type SsoUserMinOrderByAggregateInput = {
 export type SsoUserSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   bankId?: Prisma.SortOrder
-  branchId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
-}
-
-export type SsoUserCreateNestedManyWithoutBranchInput = {
-  create?: Prisma.XOR<Prisma.SsoUserCreateWithoutBranchInput, Prisma.SsoUserUncheckedCreateWithoutBranchInput> | Prisma.SsoUserCreateWithoutBranchInput[] | Prisma.SsoUserUncheckedCreateWithoutBranchInput[]
-  connectOrCreate?: Prisma.SsoUserCreateOrConnectWithoutBranchInput | Prisma.SsoUserCreateOrConnectWithoutBranchInput[]
-  createMany?: Prisma.SsoUserCreateManyBranchInputEnvelope
-  connect?: Prisma.SsoUserWhereUniqueInput | Prisma.SsoUserWhereUniqueInput[]
-}
-
-export type SsoUserUncheckedCreateNestedManyWithoutBranchInput = {
-  create?: Prisma.XOR<Prisma.SsoUserCreateWithoutBranchInput, Prisma.SsoUserUncheckedCreateWithoutBranchInput> | Prisma.SsoUserCreateWithoutBranchInput[] | Prisma.SsoUserUncheckedCreateWithoutBranchInput[]
-  connectOrCreate?: Prisma.SsoUserCreateOrConnectWithoutBranchInput | Prisma.SsoUserCreateOrConnectWithoutBranchInput[]
-  createMany?: Prisma.SsoUserCreateManyBranchInputEnvelope
-  connect?: Prisma.SsoUserWhereUniqueInput | Prisma.SsoUserWhereUniqueInput[]
-}
-
-export type SsoUserUpdateManyWithoutBranchNestedInput = {
-  create?: Prisma.XOR<Prisma.SsoUserCreateWithoutBranchInput, Prisma.SsoUserUncheckedCreateWithoutBranchInput> | Prisma.SsoUserCreateWithoutBranchInput[] | Prisma.SsoUserUncheckedCreateWithoutBranchInput[]
-  connectOrCreate?: Prisma.SsoUserCreateOrConnectWithoutBranchInput | Prisma.SsoUserCreateOrConnectWithoutBranchInput[]
-  upsert?: Prisma.SsoUserUpsertWithWhereUniqueWithoutBranchInput | Prisma.SsoUserUpsertWithWhereUniqueWithoutBranchInput[]
-  createMany?: Prisma.SsoUserCreateManyBranchInputEnvelope
-  set?: Prisma.SsoUserWhereUniqueInput | Prisma.SsoUserWhereUniqueInput[]
-  disconnect?: Prisma.SsoUserWhereUniqueInput | Prisma.SsoUserWhereUniqueInput[]
-  delete?: Prisma.SsoUserWhereUniqueInput | Prisma.SsoUserWhereUniqueInput[]
-  connect?: Prisma.SsoUserWhereUniqueInput | Prisma.SsoUserWhereUniqueInput[]
-  update?: Prisma.SsoUserUpdateWithWhereUniqueWithoutBranchInput | Prisma.SsoUserUpdateWithWhereUniqueWithoutBranchInput[]
-  updateMany?: Prisma.SsoUserUpdateManyWithWhereWithoutBranchInput | Prisma.SsoUserUpdateManyWithWhereWithoutBranchInput[]
-  deleteMany?: Prisma.SsoUserScalarWhereInput | Prisma.SsoUserScalarWhereInput[]
-}
-
-export type SsoUserUncheckedUpdateManyWithoutBranchNestedInput = {
-  create?: Prisma.XOR<Prisma.SsoUserCreateWithoutBranchInput, Prisma.SsoUserUncheckedCreateWithoutBranchInput> | Prisma.SsoUserCreateWithoutBranchInput[] | Prisma.SsoUserUncheckedCreateWithoutBranchInput[]
-  connectOrCreate?: Prisma.SsoUserCreateOrConnectWithoutBranchInput | Prisma.SsoUserCreateOrConnectWithoutBranchInput[]
-  upsert?: Prisma.SsoUserUpsertWithWhereUniqueWithoutBranchInput | Prisma.SsoUserUpsertWithWhereUniqueWithoutBranchInput[]
-  createMany?: Prisma.SsoUserCreateManyBranchInputEnvelope
-  set?: Prisma.SsoUserWhereUniqueInput | Prisma.SsoUserWhereUniqueInput[]
-  disconnect?: Prisma.SsoUserWhereUniqueInput | Prisma.SsoUserWhereUniqueInput[]
-  delete?: Prisma.SsoUserWhereUniqueInput | Prisma.SsoUserWhereUniqueInput[]
-  connect?: Prisma.SsoUserWhereUniqueInput | Prisma.SsoUserWhereUniqueInput[]
-  update?: Prisma.SsoUserUpdateWithWhereUniqueWithoutBranchInput | Prisma.SsoUserUpdateWithWhereUniqueWithoutBranchInput[]
-  updateMany?: Prisma.SsoUserUpdateManyWithWhereWithoutBranchInput | Prisma.SsoUserUpdateManyWithWhereWithoutBranchInput[]
-  deleteMany?: Prisma.SsoUserScalarWhereInput | Prisma.SsoUserScalarWhereInput[]
 }
 
 export type SsoUserCreateNestedManyWithoutBankInput = {
@@ -757,6 +692,20 @@ export type SsoUserUncheckedUpdateManyWithoutBankNestedInput = {
   update?: Prisma.SsoUserUpdateWithWhereUniqueWithoutBankInput | Prisma.SsoUserUpdateWithWhereUniqueWithoutBankInput[]
   updateMany?: Prisma.SsoUserUpdateManyWithWhereWithoutBankInput | Prisma.SsoUserUpdateManyWithWhereWithoutBankInput[]
   deleteMany?: Prisma.SsoUserScalarWhereInput | Prisma.SsoUserScalarWhereInput[]
+}
+
+export type SsoUserCreateNestedOneWithoutSalesSupportMappingsInput = {
+  create?: Prisma.XOR<Prisma.SsoUserCreateWithoutSalesSupportMappingsInput, Prisma.SsoUserUncheckedCreateWithoutSalesSupportMappingsInput>
+  connectOrCreate?: Prisma.SsoUserCreateOrConnectWithoutSalesSupportMappingsInput
+  connect?: Prisma.SsoUserWhereUniqueInput
+}
+
+export type SsoUserUpdateOneRequiredWithoutSalesSupportMappingsNestedInput = {
+  create?: Prisma.XOR<Prisma.SsoUserCreateWithoutSalesSupportMappingsInput, Prisma.SsoUserUncheckedCreateWithoutSalesSupportMappingsInput>
+  connectOrCreate?: Prisma.SsoUserCreateOrConnectWithoutSalesSupportMappingsInput
+  upsert?: Prisma.SsoUserUpsertWithoutSalesSupportMappingsInput
+  connect?: Prisma.SsoUserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SsoUserUpdateToOneWithWhereWithoutSalesSupportMappingsInput, Prisma.SsoUserUpdateWithoutSalesSupportMappingsInput>, Prisma.SsoUserUncheckedUpdateWithoutSalesSupportMappingsInput>
 }
 
 export type SsoUserCreateNestedOneWithoutSessionsInput = {
@@ -815,94 +764,6 @@ export type SsoUserUncheckedUpdateManyWithoutRoleNestedInput = {
   deleteMany?: Prisma.SsoUserScalarWhereInput | Prisma.SsoUserScalarWhereInput[]
 }
 
-export type SsoUserCreateWithoutBranchInput = {
-  employeeId?: string | null
-  employeeName?: string | null
-  position?: string | null
-  dateOfBirth?: Date | string | null
-  gender?: string | null
-  mobileNo?: string | null
-  email: string
-  passwordHash: string
-  mustChangePassword?: boolean
-  isActive?: boolean
-  lastLoginTime?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  bank: Prisma.BankCreateNestedOneWithoutSsoUsersInput
-  role: Prisma.SsoRoleCreateNestedOneWithoutSsoUsersInput
-  sessions?: Prisma.SsoAuthSessionCreateNestedManyWithoutSsoUserInput
-}
-
-export type SsoUserUncheckedCreateWithoutBranchInput = {
-  id?: number
-  bankId: number
-  roleId: number
-  employeeId?: string | null
-  employeeName?: string | null
-  position?: string | null
-  dateOfBirth?: Date | string | null
-  gender?: string | null
-  mobileNo?: string | null
-  email: string
-  passwordHash: string
-  mustChangePassword?: boolean
-  isActive?: boolean
-  lastLoginTime?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  sessions?: Prisma.SsoAuthSessionUncheckedCreateNestedManyWithoutSsoUserInput
-}
-
-export type SsoUserCreateOrConnectWithoutBranchInput = {
-  where: Prisma.SsoUserWhereUniqueInput
-  create: Prisma.XOR<Prisma.SsoUserCreateWithoutBranchInput, Prisma.SsoUserUncheckedCreateWithoutBranchInput>
-}
-
-export type SsoUserCreateManyBranchInputEnvelope = {
-  data: Prisma.SsoUserCreateManyBranchInput | Prisma.SsoUserCreateManyBranchInput[]
-  skipDuplicates?: boolean
-}
-
-export type SsoUserUpsertWithWhereUniqueWithoutBranchInput = {
-  where: Prisma.SsoUserWhereUniqueInput
-  update: Prisma.XOR<Prisma.SsoUserUpdateWithoutBranchInput, Prisma.SsoUserUncheckedUpdateWithoutBranchInput>
-  create: Prisma.XOR<Prisma.SsoUserCreateWithoutBranchInput, Prisma.SsoUserUncheckedCreateWithoutBranchInput>
-}
-
-export type SsoUserUpdateWithWhereUniqueWithoutBranchInput = {
-  where: Prisma.SsoUserWhereUniqueInput
-  data: Prisma.XOR<Prisma.SsoUserUpdateWithoutBranchInput, Prisma.SsoUserUncheckedUpdateWithoutBranchInput>
-}
-
-export type SsoUserUpdateManyWithWhereWithoutBranchInput = {
-  where: Prisma.SsoUserScalarWhereInput
-  data: Prisma.XOR<Prisma.SsoUserUpdateManyMutationInput, Prisma.SsoUserUncheckedUpdateManyWithoutBranchInput>
-}
-
-export type SsoUserScalarWhereInput = {
-  AND?: Prisma.SsoUserScalarWhereInput | Prisma.SsoUserScalarWhereInput[]
-  OR?: Prisma.SsoUserScalarWhereInput[]
-  NOT?: Prisma.SsoUserScalarWhereInput | Prisma.SsoUserScalarWhereInput[]
-  id?: Prisma.IntFilter<"SsoUser"> | number
-  bankId?: Prisma.IntFilter<"SsoUser"> | number
-  branchId?: Prisma.IntNullableFilter<"SsoUser"> | number | null
-  roleId?: Prisma.IntFilter<"SsoUser"> | number
-  employeeId?: Prisma.StringNullableFilter<"SsoUser"> | string | null
-  employeeName?: Prisma.StringNullableFilter<"SsoUser"> | string | null
-  position?: Prisma.StringNullableFilter<"SsoUser"> | string | null
-  dateOfBirth?: Prisma.DateTimeNullableFilter<"SsoUser"> | Date | string | null
-  gender?: Prisma.StringNullableFilter<"SsoUser"> | string | null
-  mobileNo?: Prisma.StringNullableFilter<"SsoUser"> | string | null
-  email?: Prisma.StringFilter<"SsoUser"> | string
-  passwordHash?: Prisma.StringFilter<"SsoUser"> | string
-  mustChangePassword?: Prisma.BoolFilter<"SsoUser"> | boolean
-  isActive?: Prisma.BoolFilter<"SsoUser"> | boolean
-  lastLoginTime?: Prisma.DateTimeNullableFilter<"SsoUser"> | Date | string | null
-  createdAt?: Prisma.DateTimeFilter<"SsoUser"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"SsoUser"> | Date | string
-}
-
 export type SsoUserCreateWithoutBankInput = {
   employeeId?: string | null
   employeeName?: string | null
@@ -917,14 +778,13 @@ export type SsoUserCreateWithoutBankInput = {
   lastLoginTime?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  branch?: Prisma.BankBranchCreateNestedOneWithoutSsoUsersInput
   role: Prisma.SsoRoleCreateNestedOneWithoutSsoUsersInput
   sessions?: Prisma.SsoAuthSessionCreateNestedManyWithoutSsoUserInput
+  salesSupportMappings?: Prisma.SalesSupportUsersMapCreateNestedManyWithoutSsoUserInput
 }
 
 export type SsoUserUncheckedCreateWithoutBankInput = {
   id?: number
-  branchId?: number | null
   roleId: number
   employeeId?: string | null
   employeeName?: string | null
@@ -940,6 +800,7 @@ export type SsoUserUncheckedCreateWithoutBankInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SsoAuthSessionUncheckedCreateNestedManyWithoutSsoUserInput
+  salesSupportMappings?: Prisma.SalesSupportUsersMapUncheckedCreateNestedManyWithoutSsoUserInput
 }
 
 export type SsoUserCreateOrConnectWithoutBankInput = {
@@ -968,6 +829,122 @@ export type SsoUserUpdateManyWithWhereWithoutBankInput = {
   data: Prisma.XOR<Prisma.SsoUserUpdateManyMutationInput, Prisma.SsoUserUncheckedUpdateManyWithoutBankInput>
 }
 
+export type SsoUserScalarWhereInput = {
+  AND?: Prisma.SsoUserScalarWhereInput | Prisma.SsoUserScalarWhereInput[]
+  OR?: Prisma.SsoUserScalarWhereInput[]
+  NOT?: Prisma.SsoUserScalarWhereInput | Prisma.SsoUserScalarWhereInput[]
+  id?: Prisma.IntFilter<"SsoUser"> | number
+  bankId?: Prisma.IntFilter<"SsoUser"> | number
+  roleId?: Prisma.IntFilter<"SsoUser"> | number
+  employeeId?: Prisma.StringNullableFilter<"SsoUser"> | string | null
+  employeeName?: Prisma.StringNullableFilter<"SsoUser"> | string | null
+  position?: Prisma.StringNullableFilter<"SsoUser"> | string | null
+  dateOfBirth?: Prisma.DateTimeNullableFilter<"SsoUser"> | Date | string | null
+  gender?: Prisma.StringNullableFilter<"SsoUser"> | string | null
+  mobileNo?: Prisma.StringNullableFilter<"SsoUser"> | string | null
+  email?: Prisma.StringFilter<"SsoUser"> | string
+  passwordHash?: Prisma.StringFilter<"SsoUser"> | string
+  mustChangePassword?: Prisma.BoolFilter<"SsoUser"> | boolean
+  isActive?: Prisma.BoolFilter<"SsoUser"> | boolean
+  lastLoginTime?: Prisma.DateTimeNullableFilter<"SsoUser"> | Date | string | null
+  createdAt?: Prisma.DateTimeFilter<"SsoUser"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"SsoUser"> | Date | string
+}
+
+export type SsoUserCreateWithoutSalesSupportMappingsInput = {
+  employeeId?: string | null
+  employeeName?: string | null
+  position?: string | null
+  dateOfBirth?: Date | string | null
+  gender?: string | null
+  mobileNo?: string | null
+  email: string
+  passwordHash: string
+  mustChangePassword?: boolean
+  isActive?: boolean
+  lastLoginTime?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  bank: Prisma.BankCreateNestedOneWithoutSsoUsersInput
+  role: Prisma.SsoRoleCreateNestedOneWithoutSsoUsersInput
+  sessions?: Prisma.SsoAuthSessionCreateNestedManyWithoutSsoUserInput
+}
+
+export type SsoUserUncheckedCreateWithoutSalesSupportMappingsInput = {
+  id?: number
+  bankId: number
+  roleId: number
+  employeeId?: string | null
+  employeeName?: string | null
+  position?: string | null
+  dateOfBirth?: Date | string | null
+  gender?: string | null
+  mobileNo?: string | null
+  email: string
+  passwordHash: string
+  mustChangePassword?: boolean
+  isActive?: boolean
+  lastLoginTime?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SsoAuthSessionUncheckedCreateNestedManyWithoutSsoUserInput
+}
+
+export type SsoUserCreateOrConnectWithoutSalesSupportMappingsInput = {
+  where: Prisma.SsoUserWhereUniqueInput
+  create: Prisma.XOR<Prisma.SsoUserCreateWithoutSalesSupportMappingsInput, Prisma.SsoUserUncheckedCreateWithoutSalesSupportMappingsInput>
+}
+
+export type SsoUserUpsertWithoutSalesSupportMappingsInput = {
+  update: Prisma.XOR<Prisma.SsoUserUpdateWithoutSalesSupportMappingsInput, Prisma.SsoUserUncheckedUpdateWithoutSalesSupportMappingsInput>
+  create: Prisma.XOR<Prisma.SsoUserCreateWithoutSalesSupportMappingsInput, Prisma.SsoUserUncheckedCreateWithoutSalesSupportMappingsInput>
+  where?: Prisma.SsoUserWhereInput
+}
+
+export type SsoUserUpdateToOneWithWhereWithoutSalesSupportMappingsInput = {
+  where?: Prisma.SsoUserWhereInput
+  data: Prisma.XOR<Prisma.SsoUserUpdateWithoutSalesSupportMappingsInput, Prisma.SsoUserUncheckedUpdateWithoutSalesSupportMappingsInput>
+}
+
+export type SsoUserUpdateWithoutSalesSupportMappingsInput = {
+  employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobileNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bank?: Prisma.BankUpdateOneRequiredWithoutSsoUsersNestedInput
+  role?: Prisma.SsoRoleUpdateOneRequiredWithoutSsoUsersNestedInput
+  sessions?: Prisma.SsoAuthSessionUpdateManyWithoutSsoUserNestedInput
+}
+
+export type SsoUserUncheckedUpdateWithoutSalesSupportMappingsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  bankId?: Prisma.IntFieldUpdateOperationsInput | number
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobileNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SsoAuthSessionUncheckedUpdateManyWithoutSsoUserNestedInput
+}
+
 export type SsoUserCreateWithoutSessionsInput = {
   employeeId?: string | null
   employeeName?: string | null
@@ -983,14 +960,13 @@ export type SsoUserCreateWithoutSessionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   bank: Prisma.BankCreateNestedOneWithoutSsoUsersInput
-  branch?: Prisma.BankBranchCreateNestedOneWithoutSsoUsersInput
   role: Prisma.SsoRoleCreateNestedOneWithoutSsoUsersInput
+  salesSupportMappings?: Prisma.SalesSupportUsersMapCreateNestedManyWithoutSsoUserInput
 }
 
 export type SsoUserUncheckedCreateWithoutSessionsInput = {
   id?: number
   bankId: number
-  branchId?: number | null
   roleId: number
   employeeId?: string | null
   employeeName?: string | null
@@ -1005,6 +981,7 @@ export type SsoUserUncheckedCreateWithoutSessionsInput = {
   lastLoginTime?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  salesSupportMappings?: Prisma.SalesSupportUsersMapUncheckedCreateNestedManyWithoutSsoUserInput
 }
 
 export type SsoUserCreateOrConnectWithoutSessionsInput = {
@@ -1038,14 +1015,13 @@ export type SsoUserUpdateWithoutSessionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bank?: Prisma.BankUpdateOneRequiredWithoutSsoUsersNestedInput
-  branch?: Prisma.BankBranchUpdateOneWithoutSsoUsersNestedInput
   role?: Prisma.SsoRoleUpdateOneRequiredWithoutSsoUsersNestedInput
+  salesSupportMappings?: Prisma.SalesSupportUsersMapUpdateManyWithoutSsoUserNestedInput
 }
 
 export type SsoUserUncheckedUpdateWithoutSessionsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   bankId?: Prisma.IntFieldUpdateOperationsInput | number
-  branchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1060,6 +1036,7 @@ export type SsoUserUncheckedUpdateWithoutSessionsInput = {
   lastLoginTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  salesSupportMappings?: Prisma.SalesSupportUsersMapUncheckedUpdateManyWithoutSsoUserNestedInput
 }
 
 export type SsoUserCreateWithoutRoleInput = {
@@ -1077,14 +1054,13 @@ export type SsoUserCreateWithoutRoleInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   bank: Prisma.BankCreateNestedOneWithoutSsoUsersInput
-  branch?: Prisma.BankBranchCreateNestedOneWithoutSsoUsersInput
   sessions?: Prisma.SsoAuthSessionCreateNestedManyWithoutSsoUserInput
+  salesSupportMappings?: Prisma.SalesSupportUsersMapCreateNestedManyWithoutSsoUserInput
 }
 
 export type SsoUserUncheckedCreateWithoutRoleInput = {
   id?: number
   bankId: number
-  branchId?: number | null
   employeeId?: string | null
   employeeName?: string | null
   position?: string | null
@@ -1099,6 +1075,7 @@ export type SsoUserUncheckedCreateWithoutRoleInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SsoAuthSessionUncheckedCreateNestedManyWithoutSsoUserInput
+  salesSupportMappings?: Prisma.SalesSupportUsersMapUncheckedCreateNestedManyWithoutSsoUserInput
 }
 
 export type SsoUserCreateOrConnectWithoutRoleInput = {
@@ -1127,86 +1104,8 @@ export type SsoUserUpdateManyWithWhereWithoutRoleInput = {
   data: Prisma.XOR<Prisma.SsoUserUpdateManyMutationInput, Prisma.SsoUserUncheckedUpdateManyWithoutRoleInput>
 }
 
-export type SsoUserCreateManyBranchInput = {
-  id?: number
-  bankId: number
-  roleId: number
-  employeeId?: string | null
-  employeeName?: string | null
-  position?: string | null
-  dateOfBirth?: Date | string | null
-  gender?: string | null
-  mobileNo?: string | null
-  email: string
-  passwordHash: string
-  mustChangePassword?: boolean
-  isActive?: boolean
-  lastLoginTime?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type SsoUserUpdateWithoutBranchInput = {
-  employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mobileNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  lastLoginTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  bank?: Prisma.BankUpdateOneRequiredWithoutSsoUsersNestedInput
-  role?: Prisma.SsoRoleUpdateOneRequiredWithoutSsoUsersNestedInput
-  sessions?: Prisma.SsoAuthSessionUpdateManyWithoutSsoUserNestedInput
-}
-
-export type SsoUserUncheckedUpdateWithoutBranchInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  bankId?: Prisma.IntFieldUpdateOperationsInput | number
-  roleId?: Prisma.IntFieldUpdateOperationsInput | number
-  employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mobileNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  lastLoginTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  sessions?: Prisma.SsoAuthSessionUncheckedUpdateManyWithoutSsoUserNestedInput
-}
-
-export type SsoUserUncheckedUpdateManyWithoutBranchInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  bankId?: Prisma.IntFieldUpdateOperationsInput | number
-  roleId?: Prisma.IntFieldUpdateOperationsInput | number
-  employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mobileNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  lastLoginTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
 export type SsoUserCreateManyBankInput = {
   id?: number
-  branchId?: number | null
   roleId: number
   employeeId?: string | null
   employeeName?: string | null
@@ -1237,14 +1136,13 @@ export type SsoUserUpdateWithoutBankInput = {
   lastLoginTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  branch?: Prisma.BankBranchUpdateOneWithoutSsoUsersNestedInput
   role?: Prisma.SsoRoleUpdateOneRequiredWithoutSsoUsersNestedInput
   sessions?: Prisma.SsoAuthSessionUpdateManyWithoutSsoUserNestedInput
+  salesSupportMappings?: Prisma.SalesSupportUsersMapUpdateManyWithoutSsoUserNestedInput
 }
 
 export type SsoUserUncheckedUpdateWithoutBankInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  branchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1260,11 +1158,11 @@ export type SsoUserUncheckedUpdateWithoutBankInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SsoAuthSessionUncheckedUpdateManyWithoutSsoUserNestedInput
+  salesSupportMappings?: Prisma.SalesSupportUsersMapUncheckedUpdateManyWithoutSsoUserNestedInput
 }
 
 export type SsoUserUncheckedUpdateManyWithoutBankInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  branchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
   employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1284,7 +1182,6 @@ export type SsoUserUncheckedUpdateManyWithoutBankInput = {
 export type SsoUserCreateManyRoleInput = {
   id?: number
   bankId: number
-  branchId?: number | null
   employeeId?: string | null
   employeeName?: string | null
   position?: string | null
@@ -1315,14 +1212,13 @@ export type SsoUserUpdateWithoutRoleInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bank?: Prisma.BankUpdateOneRequiredWithoutSsoUsersNestedInput
-  branch?: Prisma.BankBranchUpdateOneWithoutSsoUsersNestedInput
   sessions?: Prisma.SsoAuthSessionUpdateManyWithoutSsoUserNestedInput
+  salesSupportMappings?: Prisma.SalesSupportUsersMapUpdateManyWithoutSsoUserNestedInput
 }
 
 export type SsoUserUncheckedUpdateWithoutRoleInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   bankId?: Prisma.IntFieldUpdateOperationsInput | number
-  branchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1337,12 +1233,12 @@ export type SsoUserUncheckedUpdateWithoutRoleInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SsoAuthSessionUncheckedUpdateManyWithoutSsoUserNestedInput
+  salesSupportMappings?: Prisma.SalesSupportUsersMapUncheckedUpdateManyWithoutSsoUserNestedInput
 }
 
 export type SsoUserUncheckedUpdateManyWithoutRoleInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   bankId?: Prisma.IntFieldUpdateOperationsInput | number
-  branchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1365,10 +1261,12 @@ export type SsoUserUncheckedUpdateManyWithoutRoleInput = {
 
 export type SsoUserCountOutputType = {
   sessions: number
+  salesSupportMappings: number
 }
 
 export type SsoUserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sessions?: boolean | SsoUserCountOutputTypeCountSessionsArgs
+  salesSupportMappings?: boolean | SsoUserCountOutputTypeCountSalesSupportMappingsArgs
 }
 
 /**
@@ -1388,11 +1286,17 @@ export type SsoUserCountOutputTypeCountSessionsArgs<ExtArgs extends runtime.Type
   where?: Prisma.SsoAuthSessionWhereInput
 }
 
+/**
+ * SsoUserCountOutputType without action
+ */
+export type SsoUserCountOutputTypeCountSalesSupportMappingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SalesSupportUsersMapWhereInput
+}
+
 
 export type SsoUserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   bankId?: boolean
-  branchId?: boolean
   roleId?: boolean
   employeeId?: boolean
   employeeName?: boolean
@@ -1408,9 +1312,9 @@ export type SsoUserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   createdAt?: boolean
   updatedAt?: boolean
   bank?: boolean | Prisma.BankDefaultArgs<ExtArgs>
-  branch?: boolean | Prisma.SsoUser$branchArgs<ExtArgs>
   role?: boolean | Prisma.SsoRoleDefaultArgs<ExtArgs>
   sessions?: boolean | Prisma.SsoUser$sessionsArgs<ExtArgs>
+  salesSupportMappings?: boolean | Prisma.SsoUser$salesSupportMappingsArgs<ExtArgs>
   _count?: boolean | Prisma.SsoUserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ssoUser"]>
 
@@ -1419,7 +1323,6 @@ export type SsoUserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 export type SsoUserSelectScalar = {
   id?: boolean
   bankId?: boolean
-  branchId?: boolean
   roleId?: boolean
   employeeId?: boolean
   employeeName?: boolean
@@ -1436,12 +1339,12 @@ export type SsoUserSelectScalar = {
   updatedAt?: boolean
 }
 
-export type SsoUserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "bankId" | "branchId" | "roleId" | "employeeId" | "employeeName" | "position" | "dateOfBirth" | "gender" | "mobileNo" | "email" | "passwordHash" | "mustChangePassword" | "isActive" | "lastLoginTime" | "createdAt" | "updatedAt", ExtArgs["result"]["ssoUser"]>
+export type SsoUserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "bankId" | "roleId" | "employeeId" | "employeeName" | "position" | "dateOfBirth" | "gender" | "mobileNo" | "email" | "passwordHash" | "mustChangePassword" | "isActive" | "lastLoginTime" | "createdAt" | "updatedAt", ExtArgs["result"]["ssoUser"]>
 export type SsoUserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   bank?: boolean | Prisma.BankDefaultArgs<ExtArgs>
-  branch?: boolean | Prisma.SsoUser$branchArgs<ExtArgs>
   role?: boolean | Prisma.SsoRoleDefaultArgs<ExtArgs>
   sessions?: boolean | Prisma.SsoUser$sessionsArgs<ExtArgs>
+  salesSupportMappings?: boolean | Prisma.SsoUser$salesSupportMappingsArgs<ExtArgs>
   _count?: boolean | Prisma.SsoUserCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -1449,14 +1352,13 @@ export type $SsoUserPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   name: "SsoUser"
   objects: {
     bank: Prisma.$BankPayload<ExtArgs>
-    branch: Prisma.$BankBranchPayload<ExtArgs> | null
     role: Prisma.$SsoRolePayload<ExtArgs>
     sessions: Prisma.$SsoAuthSessionPayload<ExtArgs>[]
+    salesSupportMappings: Prisma.$SalesSupportUsersMapPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     bankId: number
-    branchId: number | null
     roleId: number
     employeeId: string | null
     employeeName: string | null
@@ -1812,9 +1714,9 @@ readonly fields: SsoUserFieldRefs;
 export interface Prisma__SsoUserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   bank<T extends Prisma.BankDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BankDefaultArgs<ExtArgs>>): Prisma.Prisma__BankClient<runtime.Types.Result.GetResult<Prisma.$BankPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  branch<T extends Prisma.SsoUser$branchArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SsoUser$branchArgs<ExtArgs>>): Prisma.Prisma__BankBranchClient<runtime.Types.Result.GetResult<Prisma.$BankBranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   role<T extends Prisma.SsoRoleDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SsoRoleDefaultArgs<ExtArgs>>): Prisma.Prisma__SsoRoleClient<runtime.Types.Result.GetResult<Prisma.$SsoRolePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   sessions<T extends Prisma.SsoUser$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SsoUser$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SsoAuthSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  salesSupportMappings<T extends Prisma.SsoUser$salesSupportMappingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SsoUser$salesSupportMappingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalesSupportUsersMapPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1846,7 +1748,6 @@ export interface Prisma__SsoUserClient<T, Null = never, ExtArgs extends runtime.
 export interface SsoUserFieldRefs {
   readonly id: Prisma.FieldRef<"SsoUser", 'Int'>
   readonly bankId: Prisma.FieldRef<"SsoUser", 'Int'>
-  readonly branchId: Prisma.FieldRef<"SsoUser", 'Int'>
   readonly roleId: Prisma.FieldRef<"SsoUser", 'Int'>
   readonly employeeId: Prisma.FieldRef<"SsoUser", 'String'>
   readonly employeeName: Prisma.FieldRef<"SsoUser", 'String'>
@@ -2209,25 +2110,6 @@ export type SsoUserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
- * SsoUser.branch
- */
-export type SsoUser$branchArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the BankBranch
-   */
-  select?: Prisma.BankBranchSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the BankBranch
-   */
-  omit?: Prisma.BankBranchOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.BankBranchInclude<ExtArgs> | null
-  where?: Prisma.BankBranchWhereInput
-}
-
-/**
  * SsoUser.sessions
  */
 export type SsoUser$sessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2249,6 +2131,30 @@ export type SsoUser$sessionsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.SsoAuthSessionScalarFieldEnum | Prisma.SsoAuthSessionScalarFieldEnum[]
+}
+
+/**
+ * SsoUser.salesSupportMappings
+ */
+export type SsoUser$salesSupportMappingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SalesSupportUsersMap
+   */
+  select?: Prisma.SalesSupportUsersMapSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SalesSupportUsersMap
+   */
+  omit?: Prisma.SalesSupportUsersMapOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SalesSupportUsersMapInclude<ExtArgs> | null
+  where?: Prisma.SalesSupportUsersMapWhereInput
+  orderBy?: Prisma.SalesSupportUsersMapOrderByWithRelationInput | Prisma.SalesSupportUsersMapOrderByWithRelationInput[]
+  cursor?: Prisma.SalesSupportUsersMapWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SalesSupportUsersMapScalarFieldEnum | Prisma.SalesSupportUsersMapScalarFieldEnum[]
 }
 
 /**

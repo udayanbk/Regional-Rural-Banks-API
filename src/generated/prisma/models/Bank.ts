@@ -38,6 +38,7 @@ export type BankMinAggregateOutputType = {
   id: number | null
   bankName: string | null
   bankCode: string | null
+  domain: string | null
   address: string | null
   isActive: boolean | null
   createdAt: Date | null
@@ -48,6 +49,7 @@ export type BankMaxAggregateOutputType = {
   id: number | null
   bankName: string | null
   bankCode: string | null
+  domain: string | null
   address: string | null
   isActive: boolean | null
   createdAt: Date | null
@@ -58,6 +60,7 @@ export type BankCountAggregateOutputType = {
   id: number
   bankName: number
   bankCode: number
+  domain: number
   address: number
   isActive: number
   createdAt: number
@@ -78,6 +81,7 @@ export type BankMinAggregateInputType = {
   id?: true
   bankName?: true
   bankCode?: true
+  domain?: true
   address?: true
   isActive?: true
   createdAt?: true
@@ -88,6 +92,7 @@ export type BankMaxAggregateInputType = {
   id?: true
   bankName?: true
   bankCode?: true
+  domain?: true
   address?: true
   isActive?: true
   createdAt?: true
@@ -98,6 +103,7 @@ export type BankCountAggregateInputType = {
   id?: true
   bankName?: true
   bankCode?: true
+  domain?: true
   address?: true
   isActive?: true
   createdAt?: true
@@ -195,6 +201,7 @@ export type BankGroupByOutputType = {
   id: number
   bankName: string
   bankCode: string
+  domain: string | null
   address: string | null
   isActive: boolean
   createdAt: Date
@@ -228,6 +235,7 @@ export type BankWhereInput = {
   id?: Prisma.IntFilter<"Bank"> | number
   bankName?: Prisma.StringFilter<"Bank"> | string
   bankCode?: Prisma.StringFilter<"Bank"> | string
+  domain?: Prisma.StringNullableFilter<"Bank"> | string | null
   address?: Prisma.StringNullableFilter<"Bank"> | string | null
   isActive?: Prisma.BoolFilter<"Bank"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Bank"> | Date | string
@@ -243,6 +251,7 @@ export type BankOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   bankName?: Prisma.SortOrder
   bankCode?: Prisma.SortOrder
+  domain?: Prisma.SortOrderInput | Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -262,6 +271,7 @@ export type BankWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.BankWhereInput[]
   NOT?: Prisma.BankWhereInput | Prisma.BankWhereInput[]
   bankName?: Prisma.StringFilter<"Bank"> | string
+  domain?: Prisma.StringNullableFilter<"Bank"> | string | null
   address?: Prisma.StringNullableFilter<"Bank"> | string | null
   isActive?: Prisma.BoolFilter<"Bank"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Bank"> | Date | string
@@ -277,6 +287,7 @@ export type BankOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   bankName?: Prisma.SortOrder
   bankCode?: Prisma.SortOrder
+  domain?: Prisma.SortOrderInput | Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -295,6 +306,7 @@ export type BankScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"Bank"> | number
   bankName?: Prisma.StringWithAggregatesFilter<"Bank"> | string
   bankCode?: Prisma.StringWithAggregatesFilter<"Bank"> | string
+  domain?: Prisma.StringNullableWithAggregatesFilter<"Bank"> | string | null
   address?: Prisma.StringNullableWithAggregatesFilter<"Bank"> | string | null
   isActive?: Prisma.BoolWithAggregatesFilter<"Bank"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Bank"> | Date | string
@@ -304,6 +316,7 @@ export type BankScalarWhereWithAggregatesInput = {
 export type BankCreateInput = {
   bankName: string
   bankCode: string
+  domain?: string | null
   address?: string | null
   isActive?: boolean
   createdAt?: Date | string
@@ -319,6 +332,7 @@ export type BankUncheckedCreateInput = {
   id?: number
   bankName: string
   bankCode: string
+  domain?: string | null
   address?: string | null
   isActive?: boolean
   createdAt?: Date | string
@@ -333,6 +347,7 @@ export type BankUncheckedCreateInput = {
 export type BankUpdateInput = {
   bankName?: Prisma.StringFieldUpdateOperationsInput | string
   bankCode?: Prisma.StringFieldUpdateOperationsInput | string
+  domain?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -348,6 +363,7 @@ export type BankUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   bankName?: Prisma.StringFieldUpdateOperationsInput | string
   bankCode?: Prisma.StringFieldUpdateOperationsInput | string
+  domain?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -363,6 +379,7 @@ export type BankCreateManyInput = {
   id?: number
   bankName: string
   bankCode: string
+  domain?: string | null
   address?: string | null
   isActive?: boolean
   createdAt?: Date | string
@@ -372,6 +389,7 @@ export type BankCreateManyInput = {
 export type BankUpdateManyMutationInput = {
   bankName?: Prisma.StringFieldUpdateOperationsInput | string
   bankCode?: Prisma.StringFieldUpdateOperationsInput | string
+  domain?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -382,6 +400,7 @@ export type BankUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   bankName?: Prisma.StringFieldUpdateOperationsInput | string
   bankCode?: Prisma.StringFieldUpdateOperationsInput | string
+  domain?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -403,6 +422,7 @@ export type BankCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   bankName?: Prisma.SortOrder
   bankCode?: Prisma.SortOrder
+  domain?: Prisma.SortOrder
   address?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -417,6 +437,7 @@ export type BankMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   bankName?: Prisma.SortOrder
   bankCode?: Prisma.SortOrder
+  domain?: Prisma.SortOrder
   address?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -427,6 +448,7 @@ export type BankMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   bankName?: Prisma.SortOrder
   bankCode?: Prisma.SortOrder
+  domain?: Prisma.SortOrder
   address?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -510,6 +532,7 @@ export type BankUpdateOneRequiredWithoutSsoUsersNestedInput = {
 export type BankCreateWithoutBranchesInput = {
   bankName: string
   bankCode: string
+  domain?: string | null
   address?: string | null
   isActive?: boolean
   createdAt?: Date | string
@@ -524,6 +547,7 @@ export type BankUncheckedCreateWithoutBranchesInput = {
   id?: number
   bankName: string
   bankCode: string
+  domain?: string | null
   address?: string | null
   isActive?: boolean
   createdAt?: Date | string
@@ -553,6 +577,7 @@ export type BankUpdateToOneWithWhereWithoutBranchesInput = {
 export type BankUpdateWithoutBranchesInput = {
   bankName?: Prisma.StringFieldUpdateOperationsInput | string
   bankCode?: Prisma.StringFieldUpdateOperationsInput | string
+  domain?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -567,6 +592,7 @@ export type BankUncheckedUpdateWithoutBranchesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   bankName?: Prisma.StringFieldUpdateOperationsInput | string
   bankCode?: Prisma.StringFieldUpdateOperationsInput | string
+  domain?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -580,6 +606,7 @@ export type BankUncheckedUpdateWithoutBranchesInput = {
 export type BankCreateWithoutEmailDomainsInput = {
   bankName: string
   bankCode: string
+  domain?: string | null
   address?: string | null
   isActive?: boolean
   createdAt?: Date | string
@@ -594,6 +621,7 @@ export type BankUncheckedCreateWithoutEmailDomainsInput = {
   id?: number
   bankName: string
   bankCode: string
+  domain?: string | null
   address?: string | null
   isActive?: boolean
   createdAt?: Date | string
@@ -623,6 +651,7 @@ export type BankUpdateToOneWithWhereWithoutEmailDomainsInput = {
 export type BankUpdateWithoutEmailDomainsInput = {
   bankName?: Prisma.StringFieldUpdateOperationsInput | string
   bankCode?: Prisma.StringFieldUpdateOperationsInput | string
+  domain?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -637,6 +666,7 @@ export type BankUncheckedUpdateWithoutEmailDomainsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   bankName?: Prisma.StringFieldUpdateOperationsInput | string
   bankCode?: Prisma.StringFieldUpdateOperationsInput | string
+  domain?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -650,6 +680,7 @@ export type BankUncheckedUpdateWithoutEmailDomainsInput = {
 export type BankCreateWithoutRrbRegistrationsInput = {
   bankName: string
   bankCode: string
+  domain?: string | null
   address?: string | null
   isActive?: boolean
   createdAt?: Date | string
@@ -664,6 +695,7 @@ export type BankUncheckedCreateWithoutRrbRegistrationsInput = {
   id?: number
   bankName: string
   bankCode: string
+  domain?: string | null
   address?: string | null
   isActive?: boolean
   createdAt?: Date | string
@@ -693,6 +725,7 @@ export type BankUpdateToOneWithWhereWithoutRrbRegistrationsInput = {
 export type BankUpdateWithoutRrbRegistrationsInput = {
   bankName?: Prisma.StringFieldUpdateOperationsInput | string
   bankCode?: Prisma.StringFieldUpdateOperationsInput | string
+  domain?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -707,6 +740,7 @@ export type BankUncheckedUpdateWithoutRrbRegistrationsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   bankName?: Prisma.StringFieldUpdateOperationsInput | string
   bankCode?: Prisma.StringFieldUpdateOperationsInput | string
+  domain?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -720,6 +754,7 @@ export type BankUncheckedUpdateWithoutRrbRegistrationsInput = {
 export type BankCreateWithoutRrbUsersInput = {
   bankName: string
   bankCode: string
+  domain?: string | null
   address?: string | null
   isActive?: boolean
   createdAt?: Date | string
@@ -734,6 +769,7 @@ export type BankUncheckedCreateWithoutRrbUsersInput = {
   id?: number
   bankName: string
   bankCode: string
+  domain?: string | null
   address?: string | null
   isActive?: boolean
   createdAt?: Date | string
@@ -763,6 +799,7 @@ export type BankUpdateToOneWithWhereWithoutRrbUsersInput = {
 export type BankUpdateWithoutRrbUsersInput = {
   bankName?: Prisma.StringFieldUpdateOperationsInput | string
   bankCode?: Prisma.StringFieldUpdateOperationsInput | string
+  domain?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -777,6 +814,7 @@ export type BankUncheckedUpdateWithoutRrbUsersInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   bankName?: Prisma.StringFieldUpdateOperationsInput | string
   bankCode?: Prisma.StringFieldUpdateOperationsInput | string
+  domain?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -790,6 +828,7 @@ export type BankUncheckedUpdateWithoutRrbUsersInput = {
 export type BankCreateWithoutSsoUsersInput = {
   bankName: string
   bankCode: string
+  domain?: string | null
   address?: string | null
   isActive?: boolean
   createdAt?: Date | string
@@ -804,6 +843,7 @@ export type BankUncheckedCreateWithoutSsoUsersInput = {
   id?: number
   bankName: string
   bankCode: string
+  domain?: string | null
   address?: string | null
   isActive?: boolean
   createdAt?: Date | string
@@ -833,6 +873,7 @@ export type BankUpdateToOneWithWhereWithoutSsoUsersInput = {
 export type BankUpdateWithoutSsoUsersInput = {
   bankName?: Prisma.StringFieldUpdateOperationsInput | string
   bankCode?: Prisma.StringFieldUpdateOperationsInput | string
+  domain?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -847,6 +888,7 @@ export type BankUncheckedUpdateWithoutSsoUsersInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   bankName?: Prisma.StringFieldUpdateOperationsInput | string
   bankCode?: Prisma.StringFieldUpdateOperationsInput | string
+  domain?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -928,6 +970,7 @@ export type BankSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   id?: boolean
   bankName?: boolean
   bankCode?: boolean
+  domain?: boolean
   address?: boolean
   isActive?: boolean
   createdAt?: boolean
@@ -946,13 +989,14 @@ export type BankSelectScalar = {
   id?: boolean
   bankName?: boolean
   bankCode?: boolean
+  domain?: boolean
   address?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type BankOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "bankName" | "bankCode" | "address" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["bank"]>
+export type BankOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "bankName" | "bankCode" | "domain" | "address" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["bank"]>
 export type BankInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   emailDomains?: boolean | Prisma.Bank$emailDomainsArgs<ExtArgs>
   branches?: boolean | Prisma.Bank$branchesArgs<ExtArgs>
@@ -975,6 +1019,7 @@ export type $BankPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     id: number
     bankName: string
     bankCode: string
+    domain: string | null
     address: string | null
     isActive: boolean
     createdAt: Date
@@ -1356,6 +1401,7 @@ export interface BankFieldRefs {
   readonly id: Prisma.FieldRef<"Bank", 'Int'>
   readonly bankName: Prisma.FieldRef<"Bank", 'String'>
   readonly bankCode: Prisma.FieldRef<"Bank", 'String'>
+  readonly domain: Prisma.FieldRef<"Bank", 'String'>
   readonly address: Prisma.FieldRef<"Bank", 'String'>
   readonly isActive: Prisma.FieldRef<"Bank", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Bank", 'DateTime'>

@@ -1,0 +1,37 @@
+model MilestoneLog {
+  id                  Int       @id @default(autoincrement()) @db.UnsignedInt
+  pfNo                String    @map("pf_no") @db.VarChar(15)
+  spId                Int?      @map("sp_id")
+  pan                 String?   @db.VarChar(20)
+  urn                 String?   @db.VarChar(40)
+  insurerType         String?   @map("insurer_type") @db.VarChar(20)
+  branchId            Int?      @map("branch_id")
+  sbigBranchId        Int?      @map("sbig_branch_id") @db.UnsignedInt
+  sponsorshipDate     DateTime? @map("sponsorship_date") @db.Date
+  registrationRequest DateTime? @map("registration_request") @db.DateTime(0)
+  accountCreate       DateTime? @map("account_create") @db.DateTime(0)
+  accountDiscard      DateTime? @map("account_discard") @db.DateTime(0)
+  formSubmit          DateTime? @map("form_submit") @db.DateTime(0)
+  formApprove         DateTime? @map("form_approve") @db.DateTime(0)
+  formDelete          DateTime? @map("form_delete") @db.DateTime(0)
+  spDelete            DateTime? @map("sp_delete") @db.DateTime(0)
+  urnGenerate         DateTime? @map("urn_generate") @db.DateTime(0)
+  trainingPayment     DateTime? @map("training_payment") @db.DateTime(0)
+  trainingStart       DateTime? @map("training_start") @db.DateTime(0)
+  trainingComplete    DateTime? @map("training_complete") @db.DateTime(0)
+  examFormSubmit      DateTime? @map("exam_form_submit") @db.DateTime(0)
+  examPayment         DateTime? @map("exam_payment") @db.DateTime(0)
+  batchidGenerate     DateTime? @map("batchid_generate") @db.DateTime(0)
+  examConfirm         DateTime? @map("exam_confirm") @db.DateTime(0)
+  examDate            DateTime? @map("exam_date") @db.DateTime(0)
+  examPass            DateTime? @map("exam_pass") @db.DateTime(0)
+  examFail            DateTime? @map("exam_fail") @db.DateTime(0)
+  corNoGenerate       DateTime? @map("cor_no_generate") @db.DateTime(0)
+  partyIdGenerate     DateTime? @map("party_id_generate") @db.DateTime(0)
+  createdAt           DateTime? @map("created_at") @db.DateTime(0)
+  updatedAt           DateTime? @map("updated_at") @db.DateTime(0)
+
+  @@unique([pan, urn], map: "uniq_pan_urn")
+  @@index([pan], map: "idx_pan")
+  @@map("milestone_logs")
+}

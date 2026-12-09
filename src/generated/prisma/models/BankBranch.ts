@@ -29,11 +29,15 @@ export type AggregateBankBranch = {
 export type BankBranchAvgAggregateOutputType = {
   id: number | null
   bankId: number | null
+  rmUserId: number | null
+  sbigBranchId: number | null
 }
 
 export type BankBranchSumAggregateOutputType = {
   id: number | null
   bankId: number | null
+  rmUserId: number | null
+  sbigBranchId: number | null
 }
 
 export type BankBranchMinAggregateOutputType = {
@@ -41,10 +45,44 @@ export type BankBranchMinAggregateOutputType = {
   bankId: number | null
   branchCode: string | null
   branchName: string | null
+  circleCode: string | null
+  circleName: string | null
   network: string | null
+  modCode: string | null
+  module: string | null
   zone: string | null
   region: string | null
-  sbiGiBranch: string | null
+  mergedBranchCd: string | null
+  popGroup: string | null
+  popDesc: string | null
+  openClose: string | null
+  openDt: string | null
+  stateCode: string | null
+  stateDesc: string | null
+  distCode: string | null
+  distDesc: string | null
+  address1: string | null
+  address2: string | null
+  address3: string | null
+  address4: string | null
+  pincode: string | null
+  stdCode: string | null
+  phone: string | null
+  fax: string | null
+  micrCode: string | null
+  ifsc: string | null
+  center: string | null
+  email: string | null
+  branchManagerName: string | null
+  rmUserId: number | null
+  sbigBranchId: number | null
+  imdCode: string | null
+  agreementCode: string | null
+  regionName: string | null
+  branchManagerMobile: string | null
+  branchManagerGrade: string | null
+  officeType: string | null
+  active: string | null
   circle: string | null
   isActive: boolean | null
   createdAt: Date | null
@@ -56,10 +94,44 @@ export type BankBranchMaxAggregateOutputType = {
   bankId: number | null
   branchCode: string | null
   branchName: string | null
+  circleCode: string | null
+  circleName: string | null
   network: string | null
+  modCode: string | null
+  module: string | null
   zone: string | null
   region: string | null
-  sbiGiBranch: string | null
+  mergedBranchCd: string | null
+  popGroup: string | null
+  popDesc: string | null
+  openClose: string | null
+  openDt: string | null
+  stateCode: string | null
+  stateDesc: string | null
+  distCode: string | null
+  distDesc: string | null
+  address1: string | null
+  address2: string | null
+  address3: string | null
+  address4: string | null
+  pincode: string | null
+  stdCode: string | null
+  phone: string | null
+  fax: string | null
+  micrCode: string | null
+  ifsc: string | null
+  center: string | null
+  email: string | null
+  branchManagerName: string | null
+  rmUserId: number | null
+  sbigBranchId: number | null
+  imdCode: string | null
+  agreementCode: string | null
+  regionName: string | null
+  branchManagerMobile: string | null
+  branchManagerGrade: string | null
+  officeType: string | null
+  active: string | null
   circle: string | null
   isActive: boolean | null
   createdAt: Date | null
@@ -71,10 +143,44 @@ export type BankBranchCountAggregateOutputType = {
   bankId: number
   branchCode: number
   branchName: number
+  circleCode: number
+  circleName: number
   network: number
+  modCode: number
+  module: number
   zone: number
   region: number
-  sbiGiBranch: number
+  mergedBranchCd: number
+  popGroup: number
+  popDesc: number
+  openClose: number
+  openDt: number
+  stateCode: number
+  stateDesc: number
+  distCode: number
+  distDesc: number
+  address1: number
+  address2: number
+  address3: number
+  address4: number
+  pincode: number
+  stdCode: number
+  phone: number
+  fax: number
+  micrCode: number
+  ifsc: number
+  center: number
+  email: number
+  branchManagerName: number
+  rmUserId: number
+  sbigBranchId: number
+  imdCode: number
+  agreementCode: number
+  regionName: number
+  branchManagerMobile: number
+  branchManagerGrade: number
+  officeType: number
+  active: number
   circle: number
   isActive: number
   createdAt: number
@@ -86,11 +192,15 @@ export type BankBranchCountAggregateOutputType = {
 export type BankBranchAvgAggregateInputType = {
   id?: true
   bankId?: true
+  rmUserId?: true
+  sbigBranchId?: true
 }
 
 export type BankBranchSumAggregateInputType = {
   id?: true
   bankId?: true
+  rmUserId?: true
+  sbigBranchId?: true
 }
 
 export type BankBranchMinAggregateInputType = {
@@ -98,10 +208,44 @@ export type BankBranchMinAggregateInputType = {
   bankId?: true
   branchCode?: true
   branchName?: true
+  circleCode?: true
+  circleName?: true
   network?: true
+  modCode?: true
+  module?: true
   zone?: true
   region?: true
-  sbiGiBranch?: true
+  mergedBranchCd?: true
+  popGroup?: true
+  popDesc?: true
+  openClose?: true
+  openDt?: true
+  stateCode?: true
+  stateDesc?: true
+  distCode?: true
+  distDesc?: true
+  address1?: true
+  address2?: true
+  address3?: true
+  address4?: true
+  pincode?: true
+  stdCode?: true
+  phone?: true
+  fax?: true
+  micrCode?: true
+  ifsc?: true
+  center?: true
+  email?: true
+  branchManagerName?: true
+  rmUserId?: true
+  sbigBranchId?: true
+  imdCode?: true
+  agreementCode?: true
+  regionName?: true
+  branchManagerMobile?: true
+  branchManagerGrade?: true
+  officeType?: true
+  active?: true
   circle?: true
   isActive?: true
   createdAt?: true
@@ -113,10 +257,44 @@ export type BankBranchMaxAggregateInputType = {
   bankId?: true
   branchCode?: true
   branchName?: true
+  circleCode?: true
+  circleName?: true
   network?: true
+  modCode?: true
+  module?: true
   zone?: true
   region?: true
-  sbiGiBranch?: true
+  mergedBranchCd?: true
+  popGroup?: true
+  popDesc?: true
+  openClose?: true
+  openDt?: true
+  stateCode?: true
+  stateDesc?: true
+  distCode?: true
+  distDesc?: true
+  address1?: true
+  address2?: true
+  address3?: true
+  address4?: true
+  pincode?: true
+  stdCode?: true
+  phone?: true
+  fax?: true
+  micrCode?: true
+  ifsc?: true
+  center?: true
+  email?: true
+  branchManagerName?: true
+  rmUserId?: true
+  sbigBranchId?: true
+  imdCode?: true
+  agreementCode?: true
+  regionName?: true
+  branchManagerMobile?: true
+  branchManagerGrade?: true
+  officeType?: true
+  active?: true
   circle?: true
   isActive?: true
   createdAt?: true
@@ -128,10 +306,44 @@ export type BankBranchCountAggregateInputType = {
   bankId?: true
   branchCode?: true
   branchName?: true
+  circleCode?: true
+  circleName?: true
   network?: true
+  modCode?: true
+  module?: true
   zone?: true
   region?: true
-  sbiGiBranch?: true
+  mergedBranchCd?: true
+  popGroup?: true
+  popDesc?: true
+  openClose?: true
+  openDt?: true
+  stateCode?: true
+  stateDesc?: true
+  distCode?: true
+  distDesc?: true
+  address1?: true
+  address2?: true
+  address3?: true
+  address4?: true
+  pincode?: true
+  stdCode?: true
+  phone?: true
+  fax?: true
+  micrCode?: true
+  ifsc?: true
+  center?: true
+  email?: true
+  branchManagerName?: true
+  rmUserId?: true
+  sbigBranchId?: true
+  imdCode?: true
+  agreementCode?: true
+  regionName?: true
+  branchManagerMobile?: true
+  branchManagerGrade?: true
+  officeType?: true
+  active?: true
   circle?: true
   isActive?: true
   createdAt?: true
@@ -230,10 +442,44 @@ export type BankBranchGroupByOutputType = {
   bankId: number
   branchCode: string
   branchName: string
+  circleCode: string | null
+  circleName: string | null
   network: string | null
+  modCode: string | null
+  module: string | null
   zone: string | null
   region: string | null
-  sbiGiBranch: string | null
+  mergedBranchCd: string | null
+  popGroup: string | null
+  popDesc: string | null
+  openClose: string | null
+  openDt: string | null
+  stateCode: string | null
+  stateDesc: string | null
+  distCode: string | null
+  distDesc: string | null
+  address1: string | null
+  address2: string | null
+  address3: string | null
+  address4: string | null
+  pincode: string | null
+  stdCode: string | null
+  phone: string | null
+  fax: string | null
+  micrCode: string | null
+  ifsc: string | null
+  center: string | null
+  email: string | null
+  branchManagerName: string | null
+  rmUserId: number | null
+  sbigBranchId: number | null
+  imdCode: string | null
+  agreementCode: string | null
+  regionName: string | null
+  branchManagerMobile: string | null
+  branchManagerGrade: string | null
+  officeType: string | null
+  active: string | null
   circle: string | null
   isActive: boolean
   createdAt: Date
@@ -268,19 +514,52 @@ export type BankBranchWhereInput = {
   bankId?: Prisma.IntFilter<"BankBranch"> | number
   branchCode?: Prisma.StringFilter<"BankBranch"> | string
   branchName?: Prisma.StringFilter<"BankBranch"> | string
+  circleCode?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  circleName?: Prisma.StringNullableFilter<"BankBranch"> | string | null
   network?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  modCode?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  module?: Prisma.StringNullableFilter<"BankBranch"> | string | null
   zone?: Prisma.StringNullableFilter<"BankBranch"> | string | null
   region?: Prisma.StringNullableFilter<"BankBranch"> | string | null
-  sbiGiBranch?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  mergedBranchCd?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  popGroup?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  popDesc?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  openClose?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  openDt?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  stateCode?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  stateDesc?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  distCode?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  distDesc?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  address1?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  address2?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  address3?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  address4?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  pincode?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  stdCode?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  phone?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  fax?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  micrCode?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  ifsc?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  center?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  email?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  branchManagerName?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  rmUserId?: Prisma.IntNullableFilter<"BankBranch"> | number | null
+  sbigBranchId?: Prisma.IntNullableFilter<"BankBranch"> | number | null
+  imdCode?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  agreementCode?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  regionName?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  branchManagerMobile?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  branchManagerGrade?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  officeType?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  active?: Prisma.StringNullableFilter<"BankBranch"> | string | null
   circle?: Prisma.StringNullableFilter<"BankBranch"> | string | null
   isActive?: Prisma.BoolFilter<"BankBranch"> | boolean
   createdAt?: Prisma.DateTimeFilter<"BankBranch"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BankBranch"> | Date | string
   bank?: Prisma.XOR<Prisma.BankScalarRelationFilter, Prisma.BankWhereInput>
   spForms?: Prisma.SpFormListRelationFilter
-  rrbRegistrations?: Prisma.RrbRegistrationListRelationFilter
-  rrbUsers?: Prisma.RrbUserListRelationFilter
-  ssoUsers?: Prisma.SsoUserListRelationFilter
+  users?: Prisma.RrbUserListRelationFilter
+  registrations?: Prisma.RrbRegistrationListRelationFilter
 }
 
 export type BankBranchOrderByWithRelationInput = {
@@ -288,19 +567,52 @@ export type BankBranchOrderByWithRelationInput = {
   bankId?: Prisma.SortOrder
   branchCode?: Prisma.SortOrder
   branchName?: Prisma.SortOrder
+  circleCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  circleName?: Prisma.SortOrderInput | Prisma.SortOrder
   network?: Prisma.SortOrderInput | Prisma.SortOrder
+  modCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  module?: Prisma.SortOrderInput | Prisma.SortOrder
   zone?: Prisma.SortOrderInput | Prisma.SortOrder
   region?: Prisma.SortOrderInput | Prisma.SortOrder
-  sbiGiBranch?: Prisma.SortOrderInput | Prisma.SortOrder
+  mergedBranchCd?: Prisma.SortOrderInput | Prisma.SortOrder
+  popGroup?: Prisma.SortOrderInput | Prisma.SortOrder
+  popDesc?: Prisma.SortOrderInput | Prisma.SortOrder
+  openClose?: Prisma.SortOrderInput | Prisma.SortOrder
+  openDt?: Prisma.SortOrderInput | Prisma.SortOrder
+  stateCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  stateDesc?: Prisma.SortOrderInput | Prisma.SortOrder
+  distCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  distDesc?: Prisma.SortOrderInput | Prisma.SortOrder
+  address1?: Prisma.SortOrderInput | Prisma.SortOrder
+  address2?: Prisma.SortOrderInput | Prisma.SortOrder
+  address3?: Prisma.SortOrderInput | Prisma.SortOrder
+  address4?: Prisma.SortOrderInput | Prisma.SortOrder
+  pincode?: Prisma.SortOrderInput | Prisma.SortOrder
+  stdCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  fax?: Prisma.SortOrderInput | Prisma.SortOrder
+  micrCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  ifsc?: Prisma.SortOrderInput | Prisma.SortOrder
+  center?: Prisma.SortOrderInput | Prisma.SortOrder
+  email?: Prisma.SortOrderInput | Prisma.SortOrder
+  branchManagerName?: Prisma.SortOrderInput | Prisma.SortOrder
+  rmUserId?: Prisma.SortOrderInput | Prisma.SortOrder
+  sbigBranchId?: Prisma.SortOrderInput | Prisma.SortOrder
+  imdCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  agreementCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  regionName?: Prisma.SortOrderInput | Prisma.SortOrder
+  branchManagerMobile?: Prisma.SortOrderInput | Prisma.SortOrder
+  branchManagerGrade?: Prisma.SortOrderInput | Prisma.SortOrder
+  officeType?: Prisma.SortOrderInput | Prisma.SortOrder
+  active?: Prisma.SortOrderInput | Prisma.SortOrder
   circle?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   bank?: Prisma.BankOrderByWithRelationInput
   spForms?: Prisma.SpFormOrderByRelationAggregateInput
-  rrbRegistrations?: Prisma.RrbRegistrationOrderByRelationAggregateInput
-  rrbUsers?: Prisma.RrbUserOrderByRelationAggregateInput
-  ssoUsers?: Prisma.SsoUserOrderByRelationAggregateInput
+  users?: Prisma.RrbUserOrderByRelationAggregateInput
+  registrations?: Prisma.RrbRegistrationOrderByRelationAggregateInput
   _relevance?: Prisma.BankBranchOrderByRelevanceInput
 }
 
@@ -313,19 +625,52 @@ export type BankBranchWhereUniqueInput = Prisma.AtLeast<{
   bankId?: Prisma.IntFilter<"BankBranch"> | number
   branchCode?: Prisma.StringFilter<"BankBranch"> | string
   branchName?: Prisma.StringFilter<"BankBranch"> | string
+  circleCode?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  circleName?: Prisma.StringNullableFilter<"BankBranch"> | string | null
   network?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  modCode?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  module?: Prisma.StringNullableFilter<"BankBranch"> | string | null
   zone?: Prisma.StringNullableFilter<"BankBranch"> | string | null
   region?: Prisma.StringNullableFilter<"BankBranch"> | string | null
-  sbiGiBranch?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  mergedBranchCd?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  popGroup?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  popDesc?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  openClose?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  openDt?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  stateCode?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  stateDesc?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  distCode?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  distDesc?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  address1?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  address2?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  address3?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  address4?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  pincode?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  stdCode?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  phone?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  fax?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  micrCode?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  ifsc?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  center?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  email?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  branchManagerName?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  rmUserId?: Prisma.IntNullableFilter<"BankBranch"> | number | null
+  sbigBranchId?: Prisma.IntNullableFilter<"BankBranch"> | number | null
+  imdCode?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  agreementCode?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  regionName?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  branchManagerMobile?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  branchManagerGrade?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  officeType?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  active?: Prisma.StringNullableFilter<"BankBranch"> | string | null
   circle?: Prisma.StringNullableFilter<"BankBranch"> | string | null
   isActive?: Prisma.BoolFilter<"BankBranch"> | boolean
   createdAt?: Prisma.DateTimeFilter<"BankBranch"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BankBranch"> | Date | string
   bank?: Prisma.XOR<Prisma.BankScalarRelationFilter, Prisma.BankWhereInput>
   spForms?: Prisma.SpFormListRelationFilter
-  rrbRegistrations?: Prisma.RrbRegistrationListRelationFilter
-  rrbUsers?: Prisma.RrbUserListRelationFilter
-  ssoUsers?: Prisma.SsoUserListRelationFilter
+  users?: Prisma.RrbUserListRelationFilter
+  registrations?: Prisma.RrbRegistrationListRelationFilter
 }, "id" | "bankId_branchCode">
 
 export type BankBranchOrderByWithAggregationInput = {
@@ -333,10 +678,44 @@ export type BankBranchOrderByWithAggregationInput = {
   bankId?: Prisma.SortOrder
   branchCode?: Prisma.SortOrder
   branchName?: Prisma.SortOrder
+  circleCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  circleName?: Prisma.SortOrderInput | Prisma.SortOrder
   network?: Prisma.SortOrderInput | Prisma.SortOrder
+  modCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  module?: Prisma.SortOrderInput | Prisma.SortOrder
   zone?: Prisma.SortOrderInput | Prisma.SortOrder
   region?: Prisma.SortOrderInput | Prisma.SortOrder
-  sbiGiBranch?: Prisma.SortOrderInput | Prisma.SortOrder
+  mergedBranchCd?: Prisma.SortOrderInput | Prisma.SortOrder
+  popGroup?: Prisma.SortOrderInput | Prisma.SortOrder
+  popDesc?: Prisma.SortOrderInput | Prisma.SortOrder
+  openClose?: Prisma.SortOrderInput | Prisma.SortOrder
+  openDt?: Prisma.SortOrderInput | Prisma.SortOrder
+  stateCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  stateDesc?: Prisma.SortOrderInput | Prisma.SortOrder
+  distCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  distDesc?: Prisma.SortOrderInput | Prisma.SortOrder
+  address1?: Prisma.SortOrderInput | Prisma.SortOrder
+  address2?: Prisma.SortOrderInput | Prisma.SortOrder
+  address3?: Prisma.SortOrderInput | Prisma.SortOrder
+  address4?: Prisma.SortOrderInput | Prisma.SortOrder
+  pincode?: Prisma.SortOrderInput | Prisma.SortOrder
+  stdCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  fax?: Prisma.SortOrderInput | Prisma.SortOrder
+  micrCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  ifsc?: Prisma.SortOrderInput | Prisma.SortOrder
+  center?: Prisma.SortOrderInput | Prisma.SortOrder
+  email?: Prisma.SortOrderInput | Prisma.SortOrder
+  branchManagerName?: Prisma.SortOrderInput | Prisma.SortOrder
+  rmUserId?: Prisma.SortOrderInput | Prisma.SortOrder
+  sbigBranchId?: Prisma.SortOrderInput | Prisma.SortOrder
+  imdCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  agreementCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  regionName?: Prisma.SortOrderInput | Prisma.SortOrder
+  branchManagerMobile?: Prisma.SortOrderInput | Prisma.SortOrder
+  branchManagerGrade?: Prisma.SortOrderInput | Prisma.SortOrder
+  officeType?: Prisma.SortOrderInput | Prisma.SortOrder
+  active?: Prisma.SortOrderInput | Prisma.SortOrder
   circle?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -356,10 +735,44 @@ export type BankBranchScalarWhereWithAggregatesInput = {
   bankId?: Prisma.IntWithAggregatesFilter<"BankBranch"> | number
   branchCode?: Prisma.StringWithAggregatesFilter<"BankBranch"> | string
   branchName?: Prisma.StringWithAggregatesFilter<"BankBranch"> | string
+  circleCode?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  circleName?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
   network?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  modCode?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  module?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
   zone?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
   region?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
-  sbiGiBranch?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  mergedBranchCd?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  popGroup?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  popDesc?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  openClose?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  openDt?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  stateCode?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  stateDesc?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  distCode?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  distDesc?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  address1?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  address2?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  address3?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  address4?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  pincode?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  stdCode?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  phone?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  fax?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  micrCode?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  ifsc?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  center?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  email?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  branchManagerName?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  rmUserId?: Prisma.IntNullableWithAggregatesFilter<"BankBranch"> | number | null
+  sbigBranchId?: Prisma.IntNullableWithAggregatesFilter<"BankBranch"> | number | null
+  imdCode?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  agreementCode?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  regionName?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  branchManagerMobile?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  branchManagerGrade?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  officeType?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
+  active?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
   circle?: Prisma.StringNullableWithAggregatesFilter<"BankBranch"> | string | null
   isActive?: Prisma.BoolWithAggregatesFilter<"BankBranch"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"BankBranch"> | Date | string
@@ -369,19 +782,52 @@ export type BankBranchScalarWhereWithAggregatesInput = {
 export type BankBranchCreateInput = {
   branchCode: string
   branchName: string
+  circleCode?: string | null
+  circleName?: string | null
   network?: string | null
+  modCode?: string | null
+  module?: string | null
   zone?: string | null
   region?: string | null
-  sbiGiBranch?: string | null
+  mergedBranchCd?: string | null
+  popGroup?: string | null
+  popDesc?: string | null
+  openClose?: string | null
+  openDt?: string | null
+  stateCode?: string | null
+  stateDesc?: string | null
+  distCode?: string | null
+  distDesc?: string | null
+  address1?: string | null
+  address2?: string | null
+  address3?: string | null
+  address4?: string | null
+  pincode?: string | null
+  stdCode?: string | null
+  phone?: string | null
+  fax?: string | null
+  micrCode?: string | null
+  ifsc?: string | null
+  center?: string | null
+  email?: string | null
+  branchManagerName?: string | null
+  rmUserId?: number | null
+  sbigBranchId?: number | null
+  imdCode?: string | null
+  agreementCode?: string | null
+  regionName?: string | null
+  branchManagerMobile?: string | null
+  branchManagerGrade?: string | null
+  officeType?: string | null
+  active?: string | null
   circle?: string | null
   isActive?: boolean
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt: Date | string
   bank: Prisma.BankCreateNestedOneWithoutBranchesInput
   spForms?: Prisma.SpFormCreateNestedManyWithoutBranchInput
-  rrbRegistrations?: Prisma.RrbRegistrationCreateNestedManyWithoutBranchInput
-  rrbUsers?: Prisma.RrbUserCreateNestedManyWithoutBranchInput
-  ssoUsers?: Prisma.SsoUserCreateNestedManyWithoutBranchInput
+  users?: Prisma.RrbUserCreateNestedManyWithoutBranchInput
+  registrations?: Prisma.RrbRegistrationCreateNestedManyWithoutBranchInput
 }
 
 export type BankBranchUncheckedCreateInput = {
@@ -389,36 +835,102 @@ export type BankBranchUncheckedCreateInput = {
   bankId: number
   branchCode: string
   branchName: string
+  circleCode?: string | null
+  circleName?: string | null
   network?: string | null
+  modCode?: string | null
+  module?: string | null
   zone?: string | null
   region?: string | null
-  sbiGiBranch?: string | null
+  mergedBranchCd?: string | null
+  popGroup?: string | null
+  popDesc?: string | null
+  openClose?: string | null
+  openDt?: string | null
+  stateCode?: string | null
+  stateDesc?: string | null
+  distCode?: string | null
+  distDesc?: string | null
+  address1?: string | null
+  address2?: string | null
+  address3?: string | null
+  address4?: string | null
+  pincode?: string | null
+  stdCode?: string | null
+  phone?: string | null
+  fax?: string | null
+  micrCode?: string | null
+  ifsc?: string | null
+  center?: string | null
+  email?: string | null
+  branchManagerName?: string | null
+  rmUserId?: number | null
+  sbigBranchId?: number | null
+  imdCode?: string | null
+  agreementCode?: string | null
+  regionName?: string | null
+  branchManagerMobile?: string | null
+  branchManagerGrade?: string | null
+  officeType?: string | null
+  active?: string | null
   circle?: string | null
   isActive?: boolean
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt: Date | string
   spForms?: Prisma.SpFormUncheckedCreateNestedManyWithoutBranchInput
-  rrbRegistrations?: Prisma.RrbRegistrationUncheckedCreateNestedManyWithoutBranchInput
-  rrbUsers?: Prisma.RrbUserUncheckedCreateNestedManyWithoutBranchInput
-  ssoUsers?: Prisma.SsoUserUncheckedCreateNestedManyWithoutBranchInput
+  users?: Prisma.RrbUserUncheckedCreateNestedManyWithoutBranchInput
+  registrations?: Prisma.RrbRegistrationUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BankBranchUpdateInput = {
   branchCode?: Prisma.StringFieldUpdateOperationsInput | string
   branchName?: Prisma.StringFieldUpdateOperationsInput | string
+  circleCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  circleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   network?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  module?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   zone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sbiGiBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mergedBranchCd?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  popGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  popDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openClose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openDt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  distCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  distDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address4?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stdCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fax?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  micrCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ifsc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  center?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rmUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  imdCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agreementCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  regionName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerGrade?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  officeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  active?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   circle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bank?: Prisma.BankUpdateOneRequiredWithoutBranchesNestedInput
   spForms?: Prisma.SpFormUpdateManyWithoutBranchNestedInput
-  rrbRegistrations?: Prisma.RrbRegistrationUpdateManyWithoutBranchNestedInput
-  rrbUsers?: Prisma.RrbUserUpdateManyWithoutBranchNestedInput
-  ssoUsers?: Prisma.SsoUserUpdateManyWithoutBranchNestedInput
+  users?: Prisma.RrbUserUpdateManyWithoutBranchNestedInput
+  registrations?: Prisma.RrbRegistrationUpdateManyWithoutBranchNestedInput
 }
 
 export type BankBranchUncheckedUpdateInput = {
@@ -426,18 +938,51 @@ export type BankBranchUncheckedUpdateInput = {
   bankId?: Prisma.IntFieldUpdateOperationsInput | number
   branchCode?: Prisma.StringFieldUpdateOperationsInput | string
   branchName?: Prisma.StringFieldUpdateOperationsInput | string
+  circleCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  circleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   network?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  module?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   zone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sbiGiBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mergedBranchCd?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  popGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  popDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openClose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openDt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  distCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  distDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address4?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stdCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fax?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  micrCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ifsc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  center?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rmUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  imdCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agreementCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  regionName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerGrade?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  officeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  active?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   circle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   spForms?: Prisma.SpFormUncheckedUpdateManyWithoutBranchNestedInput
-  rrbRegistrations?: Prisma.RrbRegistrationUncheckedUpdateManyWithoutBranchNestedInput
-  rrbUsers?: Prisma.RrbUserUncheckedUpdateManyWithoutBranchNestedInput
-  ssoUsers?: Prisma.SsoUserUncheckedUpdateManyWithoutBranchNestedInput
+  users?: Prisma.RrbUserUncheckedUpdateManyWithoutBranchNestedInput
+  registrations?: Prisma.RrbRegistrationUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BankBranchCreateManyInput = {
@@ -445,23 +990,91 @@ export type BankBranchCreateManyInput = {
   bankId: number
   branchCode: string
   branchName: string
+  circleCode?: string | null
+  circleName?: string | null
   network?: string | null
+  modCode?: string | null
+  module?: string | null
   zone?: string | null
   region?: string | null
-  sbiGiBranch?: string | null
+  mergedBranchCd?: string | null
+  popGroup?: string | null
+  popDesc?: string | null
+  openClose?: string | null
+  openDt?: string | null
+  stateCode?: string | null
+  stateDesc?: string | null
+  distCode?: string | null
+  distDesc?: string | null
+  address1?: string | null
+  address2?: string | null
+  address3?: string | null
+  address4?: string | null
+  pincode?: string | null
+  stdCode?: string | null
+  phone?: string | null
+  fax?: string | null
+  micrCode?: string | null
+  ifsc?: string | null
+  center?: string | null
+  email?: string | null
+  branchManagerName?: string | null
+  rmUserId?: number | null
+  sbigBranchId?: number | null
+  imdCode?: string | null
+  agreementCode?: string | null
+  regionName?: string | null
+  branchManagerMobile?: string | null
+  branchManagerGrade?: string | null
+  officeType?: string | null
+  active?: string | null
   circle?: string | null
   isActive?: boolean
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt: Date | string
 }
 
 export type BankBranchUpdateManyMutationInput = {
   branchCode?: Prisma.StringFieldUpdateOperationsInput | string
   branchName?: Prisma.StringFieldUpdateOperationsInput | string
+  circleCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  circleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   network?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  module?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   zone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sbiGiBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mergedBranchCd?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  popGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  popDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openClose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openDt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  distCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  distDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address4?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stdCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fax?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  micrCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ifsc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  center?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rmUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  imdCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agreementCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  regionName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerGrade?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  officeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  active?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   circle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -473,10 +1086,44 @@ export type BankBranchUncheckedUpdateManyInput = {
   bankId?: Prisma.IntFieldUpdateOperationsInput | number
   branchCode?: Prisma.StringFieldUpdateOperationsInput | string
   branchName?: Prisma.StringFieldUpdateOperationsInput | string
+  circleCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  circleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   network?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  module?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   zone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sbiGiBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mergedBranchCd?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  popGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  popDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openClose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openDt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  distCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  distDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address4?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stdCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fax?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  micrCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ifsc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  center?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rmUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  imdCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agreementCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  regionName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerGrade?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  officeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  active?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   circle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -499,10 +1146,44 @@ export type BankBranchCountOrderByAggregateInput = {
   bankId?: Prisma.SortOrder
   branchCode?: Prisma.SortOrder
   branchName?: Prisma.SortOrder
+  circleCode?: Prisma.SortOrder
+  circleName?: Prisma.SortOrder
   network?: Prisma.SortOrder
+  modCode?: Prisma.SortOrder
+  module?: Prisma.SortOrder
   zone?: Prisma.SortOrder
   region?: Prisma.SortOrder
-  sbiGiBranch?: Prisma.SortOrder
+  mergedBranchCd?: Prisma.SortOrder
+  popGroup?: Prisma.SortOrder
+  popDesc?: Prisma.SortOrder
+  openClose?: Prisma.SortOrder
+  openDt?: Prisma.SortOrder
+  stateCode?: Prisma.SortOrder
+  stateDesc?: Prisma.SortOrder
+  distCode?: Prisma.SortOrder
+  distDesc?: Prisma.SortOrder
+  address1?: Prisma.SortOrder
+  address2?: Prisma.SortOrder
+  address3?: Prisma.SortOrder
+  address4?: Prisma.SortOrder
+  pincode?: Prisma.SortOrder
+  stdCode?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
+  fax?: Prisma.SortOrder
+  micrCode?: Prisma.SortOrder
+  ifsc?: Prisma.SortOrder
+  center?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  branchManagerName?: Prisma.SortOrder
+  rmUserId?: Prisma.SortOrder
+  sbigBranchId?: Prisma.SortOrder
+  imdCode?: Prisma.SortOrder
+  agreementCode?: Prisma.SortOrder
+  regionName?: Prisma.SortOrder
+  branchManagerMobile?: Prisma.SortOrder
+  branchManagerGrade?: Prisma.SortOrder
+  officeType?: Prisma.SortOrder
+  active?: Prisma.SortOrder
   circle?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -512,6 +1193,8 @@ export type BankBranchCountOrderByAggregateInput = {
 export type BankBranchAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   bankId?: Prisma.SortOrder
+  rmUserId?: Prisma.SortOrder
+  sbigBranchId?: Prisma.SortOrder
 }
 
 export type BankBranchMaxOrderByAggregateInput = {
@@ -519,10 +1202,44 @@ export type BankBranchMaxOrderByAggregateInput = {
   bankId?: Prisma.SortOrder
   branchCode?: Prisma.SortOrder
   branchName?: Prisma.SortOrder
+  circleCode?: Prisma.SortOrder
+  circleName?: Prisma.SortOrder
   network?: Prisma.SortOrder
+  modCode?: Prisma.SortOrder
+  module?: Prisma.SortOrder
   zone?: Prisma.SortOrder
   region?: Prisma.SortOrder
-  sbiGiBranch?: Prisma.SortOrder
+  mergedBranchCd?: Prisma.SortOrder
+  popGroup?: Prisma.SortOrder
+  popDesc?: Prisma.SortOrder
+  openClose?: Prisma.SortOrder
+  openDt?: Prisma.SortOrder
+  stateCode?: Prisma.SortOrder
+  stateDesc?: Prisma.SortOrder
+  distCode?: Prisma.SortOrder
+  distDesc?: Prisma.SortOrder
+  address1?: Prisma.SortOrder
+  address2?: Prisma.SortOrder
+  address3?: Prisma.SortOrder
+  address4?: Prisma.SortOrder
+  pincode?: Prisma.SortOrder
+  stdCode?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
+  fax?: Prisma.SortOrder
+  micrCode?: Prisma.SortOrder
+  ifsc?: Prisma.SortOrder
+  center?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  branchManagerName?: Prisma.SortOrder
+  rmUserId?: Prisma.SortOrder
+  sbigBranchId?: Prisma.SortOrder
+  imdCode?: Prisma.SortOrder
+  agreementCode?: Prisma.SortOrder
+  regionName?: Prisma.SortOrder
+  branchManagerMobile?: Prisma.SortOrder
+  branchManagerGrade?: Prisma.SortOrder
+  officeType?: Prisma.SortOrder
+  active?: Prisma.SortOrder
   circle?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -534,10 +1251,44 @@ export type BankBranchMinOrderByAggregateInput = {
   bankId?: Prisma.SortOrder
   branchCode?: Prisma.SortOrder
   branchName?: Prisma.SortOrder
+  circleCode?: Prisma.SortOrder
+  circleName?: Prisma.SortOrder
   network?: Prisma.SortOrder
+  modCode?: Prisma.SortOrder
+  module?: Prisma.SortOrder
   zone?: Prisma.SortOrder
   region?: Prisma.SortOrder
-  sbiGiBranch?: Prisma.SortOrder
+  mergedBranchCd?: Prisma.SortOrder
+  popGroup?: Prisma.SortOrder
+  popDesc?: Prisma.SortOrder
+  openClose?: Prisma.SortOrder
+  openDt?: Prisma.SortOrder
+  stateCode?: Prisma.SortOrder
+  stateDesc?: Prisma.SortOrder
+  distCode?: Prisma.SortOrder
+  distDesc?: Prisma.SortOrder
+  address1?: Prisma.SortOrder
+  address2?: Prisma.SortOrder
+  address3?: Prisma.SortOrder
+  address4?: Prisma.SortOrder
+  pincode?: Prisma.SortOrder
+  stdCode?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
+  fax?: Prisma.SortOrder
+  micrCode?: Prisma.SortOrder
+  ifsc?: Prisma.SortOrder
+  center?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  branchManagerName?: Prisma.SortOrder
+  rmUserId?: Prisma.SortOrder
+  sbigBranchId?: Prisma.SortOrder
+  imdCode?: Prisma.SortOrder
+  agreementCode?: Prisma.SortOrder
+  regionName?: Prisma.SortOrder
+  branchManagerMobile?: Prisma.SortOrder
+  branchManagerGrade?: Prisma.SortOrder
+  officeType?: Prisma.SortOrder
+  active?: Prisma.SortOrder
   circle?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -547,6 +1298,8 @@ export type BankBranchMinOrderByAggregateInput = {
 export type BankBranchSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   bankId?: Prisma.SortOrder
+  rmUserId?: Prisma.SortOrder
+  sbigBranchId?: Prisma.SortOrder
 }
 
 export type BankBranchListRelationFilter = {
@@ -570,6 +1323,14 @@ export type StringFieldUpdateOperationsInput = {
 
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type BoolFieldUpdateOperationsInput = {
@@ -630,36 +1391,36 @@ export type BankBranchUncheckedUpdateManyWithoutBankNestedInput = {
   deleteMany?: Prisma.BankBranchScalarWhereInput | Prisma.BankBranchScalarWhereInput[]
 }
 
-export type BankBranchCreateNestedOneWithoutRrbRegistrationsInput = {
-  create?: Prisma.XOR<Prisma.BankBranchCreateWithoutRrbRegistrationsInput, Prisma.BankBranchUncheckedCreateWithoutRrbRegistrationsInput>
-  connectOrCreate?: Prisma.BankBranchCreateOrConnectWithoutRrbRegistrationsInput
+export type BankBranchCreateNestedOneWithoutRegistrationsInput = {
+  create?: Prisma.XOR<Prisma.BankBranchCreateWithoutRegistrationsInput, Prisma.BankBranchUncheckedCreateWithoutRegistrationsInput>
+  connectOrCreate?: Prisma.BankBranchCreateOrConnectWithoutRegistrationsInput
   connect?: Prisma.BankBranchWhereUniqueInput
 }
 
-export type BankBranchUpdateOneWithoutRrbRegistrationsNestedInput = {
-  create?: Prisma.XOR<Prisma.BankBranchCreateWithoutRrbRegistrationsInput, Prisma.BankBranchUncheckedCreateWithoutRrbRegistrationsInput>
-  connectOrCreate?: Prisma.BankBranchCreateOrConnectWithoutRrbRegistrationsInput
-  upsert?: Prisma.BankBranchUpsertWithoutRrbRegistrationsInput
+export type BankBranchUpdateOneWithoutRegistrationsNestedInput = {
+  create?: Prisma.XOR<Prisma.BankBranchCreateWithoutRegistrationsInput, Prisma.BankBranchUncheckedCreateWithoutRegistrationsInput>
+  connectOrCreate?: Prisma.BankBranchCreateOrConnectWithoutRegistrationsInput
+  upsert?: Prisma.BankBranchUpsertWithoutRegistrationsInput
   disconnect?: Prisma.BankBranchWhereInput | boolean
   delete?: Prisma.BankBranchWhereInput | boolean
   connect?: Prisma.BankBranchWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.BankBranchUpdateToOneWithWhereWithoutRrbRegistrationsInput, Prisma.BankBranchUpdateWithoutRrbRegistrationsInput>, Prisma.BankBranchUncheckedUpdateWithoutRrbRegistrationsInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BankBranchUpdateToOneWithWhereWithoutRegistrationsInput, Prisma.BankBranchUpdateWithoutRegistrationsInput>, Prisma.BankBranchUncheckedUpdateWithoutRegistrationsInput>
 }
 
-export type BankBranchCreateNestedOneWithoutRrbUsersInput = {
-  create?: Prisma.XOR<Prisma.BankBranchCreateWithoutRrbUsersInput, Prisma.BankBranchUncheckedCreateWithoutRrbUsersInput>
-  connectOrCreate?: Prisma.BankBranchCreateOrConnectWithoutRrbUsersInput
+export type BankBranchCreateNestedOneWithoutUsersInput = {
+  create?: Prisma.XOR<Prisma.BankBranchCreateWithoutUsersInput, Prisma.BankBranchUncheckedCreateWithoutUsersInput>
+  connectOrCreate?: Prisma.BankBranchCreateOrConnectWithoutUsersInput
   connect?: Prisma.BankBranchWhereUniqueInput
 }
 
-export type BankBranchUpdateOneWithoutRrbUsersNestedInput = {
-  create?: Prisma.XOR<Prisma.BankBranchCreateWithoutRrbUsersInput, Prisma.BankBranchUncheckedCreateWithoutRrbUsersInput>
-  connectOrCreate?: Prisma.BankBranchCreateOrConnectWithoutRrbUsersInput
-  upsert?: Prisma.BankBranchUpsertWithoutRrbUsersInput
+export type BankBranchUpdateOneWithoutUsersNestedInput = {
+  create?: Prisma.XOR<Prisma.BankBranchCreateWithoutUsersInput, Prisma.BankBranchUncheckedCreateWithoutUsersInput>
+  connectOrCreate?: Prisma.BankBranchCreateOrConnectWithoutUsersInput
+  upsert?: Prisma.BankBranchUpsertWithoutUsersInput
   disconnect?: Prisma.BankBranchWhereInput | boolean
   delete?: Prisma.BankBranchWhereInput | boolean
   connect?: Prisma.BankBranchWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.BankBranchUpdateToOneWithWhereWithoutRrbUsersInput, Prisma.BankBranchUpdateWithoutRrbUsersInput>, Prisma.BankBranchUncheckedUpdateWithoutRrbUsersInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BankBranchUpdateToOneWithWhereWithoutUsersInput, Prisma.BankBranchUpdateWithoutUsersInput>, Prisma.BankBranchUncheckedUpdateWithoutUsersInput>
 }
 
 export type BankBranchCreateNestedOneWithoutSpFormsInput = {
@@ -678,55 +1439,105 @@ export type BankBranchUpdateOneWithoutSpFormsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BankBranchUpdateToOneWithWhereWithoutSpFormsInput, Prisma.BankBranchUpdateWithoutSpFormsInput>, Prisma.BankBranchUncheckedUpdateWithoutSpFormsInput>
 }
 
-export type BankBranchCreateNestedOneWithoutSsoUsersInput = {
-  create?: Prisma.XOR<Prisma.BankBranchCreateWithoutSsoUsersInput, Prisma.BankBranchUncheckedCreateWithoutSsoUsersInput>
-  connectOrCreate?: Prisma.BankBranchCreateOrConnectWithoutSsoUsersInput
-  connect?: Prisma.BankBranchWhereUniqueInput
-}
-
-export type BankBranchUpdateOneWithoutSsoUsersNestedInput = {
-  create?: Prisma.XOR<Prisma.BankBranchCreateWithoutSsoUsersInput, Prisma.BankBranchUncheckedCreateWithoutSsoUsersInput>
-  connectOrCreate?: Prisma.BankBranchCreateOrConnectWithoutSsoUsersInput
-  upsert?: Prisma.BankBranchUpsertWithoutSsoUsersInput
-  disconnect?: Prisma.BankBranchWhereInput | boolean
-  delete?: Prisma.BankBranchWhereInput | boolean
-  connect?: Prisma.BankBranchWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.BankBranchUpdateToOneWithWhereWithoutSsoUsersInput, Prisma.BankBranchUpdateWithoutSsoUsersInput>, Prisma.BankBranchUncheckedUpdateWithoutSsoUsersInput>
-}
-
 export type BankBranchCreateWithoutBankInput = {
   branchCode: string
   branchName: string
+  circleCode?: string | null
+  circleName?: string | null
   network?: string | null
+  modCode?: string | null
+  module?: string | null
   zone?: string | null
   region?: string | null
-  sbiGiBranch?: string | null
+  mergedBranchCd?: string | null
+  popGroup?: string | null
+  popDesc?: string | null
+  openClose?: string | null
+  openDt?: string | null
+  stateCode?: string | null
+  stateDesc?: string | null
+  distCode?: string | null
+  distDesc?: string | null
+  address1?: string | null
+  address2?: string | null
+  address3?: string | null
+  address4?: string | null
+  pincode?: string | null
+  stdCode?: string | null
+  phone?: string | null
+  fax?: string | null
+  micrCode?: string | null
+  ifsc?: string | null
+  center?: string | null
+  email?: string | null
+  branchManagerName?: string | null
+  rmUserId?: number | null
+  sbigBranchId?: number | null
+  imdCode?: string | null
+  agreementCode?: string | null
+  regionName?: string | null
+  branchManagerMobile?: string | null
+  branchManagerGrade?: string | null
+  officeType?: string | null
+  active?: string | null
   circle?: string | null
   isActive?: boolean
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt: Date | string
   spForms?: Prisma.SpFormCreateNestedManyWithoutBranchInput
-  rrbRegistrations?: Prisma.RrbRegistrationCreateNestedManyWithoutBranchInput
-  rrbUsers?: Prisma.RrbUserCreateNestedManyWithoutBranchInput
-  ssoUsers?: Prisma.SsoUserCreateNestedManyWithoutBranchInput
+  users?: Prisma.RrbUserCreateNestedManyWithoutBranchInput
+  registrations?: Prisma.RrbRegistrationCreateNestedManyWithoutBranchInput
 }
 
 export type BankBranchUncheckedCreateWithoutBankInput = {
   id?: number
   branchCode: string
   branchName: string
+  circleCode?: string | null
+  circleName?: string | null
   network?: string | null
+  modCode?: string | null
+  module?: string | null
   zone?: string | null
   region?: string | null
-  sbiGiBranch?: string | null
+  mergedBranchCd?: string | null
+  popGroup?: string | null
+  popDesc?: string | null
+  openClose?: string | null
+  openDt?: string | null
+  stateCode?: string | null
+  stateDesc?: string | null
+  distCode?: string | null
+  distDesc?: string | null
+  address1?: string | null
+  address2?: string | null
+  address3?: string | null
+  address4?: string | null
+  pincode?: string | null
+  stdCode?: string | null
+  phone?: string | null
+  fax?: string | null
+  micrCode?: string | null
+  ifsc?: string | null
+  center?: string | null
+  email?: string | null
+  branchManagerName?: string | null
+  rmUserId?: number | null
+  sbigBranchId?: number | null
+  imdCode?: string | null
+  agreementCode?: string | null
+  regionName?: string | null
+  branchManagerMobile?: string | null
+  branchManagerGrade?: string | null
+  officeType?: string | null
+  active?: string | null
   circle?: string | null
   isActive?: boolean
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt: Date | string
   spForms?: Prisma.SpFormUncheckedCreateNestedManyWithoutBranchInput
-  rrbRegistrations?: Prisma.RrbRegistrationUncheckedCreateNestedManyWithoutBranchInput
-  rrbUsers?: Prisma.RrbUserUncheckedCreateNestedManyWithoutBranchInput
-  ssoUsers?: Prisma.SsoUserUncheckedCreateNestedManyWithoutBranchInput
+  users?: Prisma.RrbUserUncheckedCreateNestedManyWithoutBranchInput
+  registrations?: Prisma.RrbRegistrationUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BankBranchCreateOrConnectWithoutBankInput = {
@@ -763,203 +1574,534 @@ export type BankBranchScalarWhereInput = {
   bankId?: Prisma.IntFilter<"BankBranch"> | number
   branchCode?: Prisma.StringFilter<"BankBranch"> | string
   branchName?: Prisma.StringFilter<"BankBranch"> | string
+  circleCode?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  circleName?: Prisma.StringNullableFilter<"BankBranch"> | string | null
   network?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  modCode?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  module?: Prisma.StringNullableFilter<"BankBranch"> | string | null
   zone?: Prisma.StringNullableFilter<"BankBranch"> | string | null
   region?: Prisma.StringNullableFilter<"BankBranch"> | string | null
-  sbiGiBranch?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  mergedBranchCd?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  popGroup?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  popDesc?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  openClose?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  openDt?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  stateCode?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  stateDesc?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  distCode?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  distDesc?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  address1?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  address2?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  address3?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  address4?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  pincode?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  stdCode?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  phone?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  fax?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  micrCode?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  ifsc?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  center?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  email?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  branchManagerName?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  rmUserId?: Prisma.IntNullableFilter<"BankBranch"> | number | null
+  sbigBranchId?: Prisma.IntNullableFilter<"BankBranch"> | number | null
+  imdCode?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  agreementCode?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  regionName?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  branchManagerMobile?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  branchManagerGrade?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  officeType?: Prisma.StringNullableFilter<"BankBranch"> | string | null
+  active?: Prisma.StringNullableFilter<"BankBranch"> | string | null
   circle?: Prisma.StringNullableFilter<"BankBranch"> | string | null
   isActive?: Prisma.BoolFilter<"BankBranch"> | boolean
   createdAt?: Prisma.DateTimeFilter<"BankBranch"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BankBranch"> | Date | string
 }
 
-export type BankBranchCreateWithoutRrbRegistrationsInput = {
+export type BankBranchCreateWithoutRegistrationsInput = {
   branchCode: string
   branchName: string
+  circleCode?: string | null
+  circleName?: string | null
   network?: string | null
+  modCode?: string | null
+  module?: string | null
   zone?: string | null
   region?: string | null
-  sbiGiBranch?: string | null
+  mergedBranchCd?: string | null
+  popGroup?: string | null
+  popDesc?: string | null
+  openClose?: string | null
+  openDt?: string | null
+  stateCode?: string | null
+  stateDesc?: string | null
+  distCode?: string | null
+  distDesc?: string | null
+  address1?: string | null
+  address2?: string | null
+  address3?: string | null
+  address4?: string | null
+  pincode?: string | null
+  stdCode?: string | null
+  phone?: string | null
+  fax?: string | null
+  micrCode?: string | null
+  ifsc?: string | null
+  center?: string | null
+  email?: string | null
+  branchManagerName?: string | null
+  rmUserId?: number | null
+  sbigBranchId?: number | null
+  imdCode?: string | null
+  agreementCode?: string | null
+  regionName?: string | null
+  branchManagerMobile?: string | null
+  branchManagerGrade?: string | null
+  officeType?: string | null
+  active?: string | null
   circle?: string | null
   isActive?: boolean
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt: Date | string
   bank: Prisma.BankCreateNestedOneWithoutBranchesInput
   spForms?: Prisma.SpFormCreateNestedManyWithoutBranchInput
-  rrbUsers?: Prisma.RrbUserCreateNestedManyWithoutBranchInput
-  ssoUsers?: Prisma.SsoUserCreateNestedManyWithoutBranchInput
+  users?: Prisma.RrbUserCreateNestedManyWithoutBranchInput
 }
 
-export type BankBranchUncheckedCreateWithoutRrbRegistrationsInput = {
+export type BankBranchUncheckedCreateWithoutRegistrationsInput = {
   id?: number
   bankId: number
   branchCode: string
   branchName: string
+  circleCode?: string | null
+  circleName?: string | null
   network?: string | null
+  modCode?: string | null
+  module?: string | null
   zone?: string | null
   region?: string | null
-  sbiGiBranch?: string | null
+  mergedBranchCd?: string | null
+  popGroup?: string | null
+  popDesc?: string | null
+  openClose?: string | null
+  openDt?: string | null
+  stateCode?: string | null
+  stateDesc?: string | null
+  distCode?: string | null
+  distDesc?: string | null
+  address1?: string | null
+  address2?: string | null
+  address3?: string | null
+  address4?: string | null
+  pincode?: string | null
+  stdCode?: string | null
+  phone?: string | null
+  fax?: string | null
+  micrCode?: string | null
+  ifsc?: string | null
+  center?: string | null
+  email?: string | null
+  branchManagerName?: string | null
+  rmUserId?: number | null
+  sbigBranchId?: number | null
+  imdCode?: string | null
+  agreementCode?: string | null
+  regionName?: string | null
+  branchManagerMobile?: string | null
+  branchManagerGrade?: string | null
+  officeType?: string | null
+  active?: string | null
   circle?: string | null
   isActive?: boolean
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt: Date | string
   spForms?: Prisma.SpFormUncheckedCreateNestedManyWithoutBranchInput
-  rrbUsers?: Prisma.RrbUserUncheckedCreateNestedManyWithoutBranchInput
-  ssoUsers?: Prisma.SsoUserUncheckedCreateNestedManyWithoutBranchInput
+  users?: Prisma.RrbUserUncheckedCreateNestedManyWithoutBranchInput
 }
 
-export type BankBranchCreateOrConnectWithoutRrbRegistrationsInput = {
+export type BankBranchCreateOrConnectWithoutRegistrationsInput = {
   where: Prisma.BankBranchWhereUniqueInput
-  create: Prisma.XOR<Prisma.BankBranchCreateWithoutRrbRegistrationsInput, Prisma.BankBranchUncheckedCreateWithoutRrbRegistrationsInput>
+  create: Prisma.XOR<Prisma.BankBranchCreateWithoutRegistrationsInput, Prisma.BankBranchUncheckedCreateWithoutRegistrationsInput>
 }
 
-export type BankBranchUpsertWithoutRrbRegistrationsInput = {
-  update: Prisma.XOR<Prisma.BankBranchUpdateWithoutRrbRegistrationsInput, Prisma.BankBranchUncheckedUpdateWithoutRrbRegistrationsInput>
-  create: Prisma.XOR<Prisma.BankBranchCreateWithoutRrbRegistrationsInput, Prisma.BankBranchUncheckedCreateWithoutRrbRegistrationsInput>
+export type BankBranchUpsertWithoutRegistrationsInput = {
+  update: Prisma.XOR<Prisma.BankBranchUpdateWithoutRegistrationsInput, Prisma.BankBranchUncheckedUpdateWithoutRegistrationsInput>
+  create: Prisma.XOR<Prisma.BankBranchCreateWithoutRegistrationsInput, Prisma.BankBranchUncheckedCreateWithoutRegistrationsInput>
   where?: Prisma.BankBranchWhereInput
 }
 
-export type BankBranchUpdateToOneWithWhereWithoutRrbRegistrationsInput = {
+export type BankBranchUpdateToOneWithWhereWithoutRegistrationsInput = {
   where?: Prisma.BankBranchWhereInput
-  data: Prisma.XOR<Prisma.BankBranchUpdateWithoutRrbRegistrationsInput, Prisma.BankBranchUncheckedUpdateWithoutRrbRegistrationsInput>
+  data: Prisma.XOR<Prisma.BankBranchUpdateWithoutRegistrationsInput, Prisma.BankBranchUncheckedUpdateWithoutRegistrationsInput>
 }
 
-export type BankBranchUpdateWithoutRrbRegistrationsInput = {
+export type BankBranchUpdateWithoutRegistrationsInput = {
   branchCode?: Prisma.StringFieldUpdateOperationsInput | string
   branchName?: Prisma.StringFieldUpdateOperationsInput | string
+  circleCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  circleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   network?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  module?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   zone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sbiGiBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mergedBranchCd?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  popGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  popDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openClose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openDt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  distCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  distDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address4?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stdCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fax?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  micrCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ifsc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  center?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rmUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  imdCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agreementCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  regionName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerGrade?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  officeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  active?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   circle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bank?: Prisma.BankUpdateOneRequiredWithoutBranchesNestedInput
   spForms?: Prisma.SpFormUpdateManyWithoutBranchNestedInput
-  rrbUsers?: Prisma.RrbUserUpdateManyWithoutBranchNestedInput
-  ssoUsers?: Prisma.SsoUserUpdateManyWithoutBranchNestedInput
+  users?: Prisma.RrbUserUpdateManyWithoutBranchNestedInput
 }
 
-export type BankBranchUncheckedUpdateWithoutRrbRegistrationsInput = {
+export type BankBranchUncheckedUpdateWithoutRegistrationsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   bankId?: Prisma.IntFieldUpdateOperationsInput | number
   branchCode?: Prisma.StringFieldUpdateOperationsInput | string
   branchName?: Prisma.StringFieldUpdateOperationsInput | string
+  circleCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  circleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   network?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  module?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   zone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sbiGiBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mergedBranchCd?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  popGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  popDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openClose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openDt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  distCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  distDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address4?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stdCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fax?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  micrCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ifsc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  center?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rmUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  imdCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agreementCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  regionName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerGrade?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  officeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  active?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   circle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   spForms?: Prisma.SpFormUncheckedUpdateManyWithoutBranchNestedInput
-  rrbUsers?: Prisma.RrbUserUncheckedUpdateManyWithoutBranchNestedInput
-  ssoUsers?: Prisma.SsoUserUncheckedUpdateManyWithoutBranchNestedInput
+  users?: Prisma.RrbUserUncheckedUpdateManyWithoutBranchNestedInput
 }
 
-export type BankBranchCreateWithoutRrbUsersInput = {
+export type BankBranchCreateWithoutUsersInput = {
   branchCode: string
   branchName: string
+  circleCode?: string | null
+  circleName?: string | null
   network?: string | null
+  modCode?: string | null
+  module?: string | null
   zone?: string | null
   region?: string | null
-  sbiGiBranch?: string | null
+  mergedBranchCd?: string | null
+  popGroup?: string | null
+  popDesc?: string | null
+  openClose?: string | null
+  openDt?: string | null
+  stateCode?: string | null
+  stateDesc?: string | null
+  distCode?: string | null
+  distDesc?: string | null
+  address1?: string | null
+  address2?: string | null
+  address3?: string | null
+  address4?: string | null
+  pincode?: string | null
+  stdCode?: string | null
+  phone?: string | null
+  fax?: string | null
+  micrCode?: string | null
+  ifsc?: string | null
+  center?: string | null
+  email?: string | null
+  branchManagerName?: string | null
+  rmUserId?: number | null
+  sbigBranchId?: number | null
+  imdCode?: string | null
+  agreementCode?: string | null
+  regionName?: string | null
+  branchManagerMobile?: string | null
+  branchManagerGrade?: string | null
+  officeType?: string | null
+  active?: string | null
   circle?: string | null
   isActive?: boolean
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt: Date | string
   bank: Prisma.BankCreateNestedOneWithoutBranchesInput
   spForms?: Prisma.SpFormCreateNestedManyWithoutBranchInput
-  rrbRegistrations?: Prisma.RrbRegistrationCreateNestedManyWithoutBranchInput
-  ssoUsers?: Prisma.SsoUserCreateNestedManyWithoutBranchInput
+  registrations?: Prisma.RrbRegistrationCreateNestedManyWithoutBranchInput
 }
 
-export type BankBranchUncheckedCreateWithoutRrbUsersInput = {
+export type BankBranchUncheckedCreateWithoutUsersInput = {
   id?: number
   bankId: number
   branchCode: string
   branchName: string
+  circleCode?: string | null
+  circleName?: string | null
   network?: string | null
+  modCode?: string | null
+  module?: string | null
   zone?: string | null
   region?: string | null
-  sbiGiBranch?: string | null
+  mergedBranchCd?: string | null
+  popGroup?: string | null
+  popDesc?: string | null
+  openClose?: string | null
+  openDt?: string | null
+  stateCode?: string | null
+  stateDesc?: string | null
+  distCode?: string | null
+  distDesc?: string | null
+  address1?: string | null
+  address2?: string | null
+  address3?: string | null
+  address4?: string | null
+  pincode?: string | null
+  stdCode?: string | null
+  phone?: string | null
+  fax?: string | null
+  micrCode?: string | null
+  ifsc?: string | null
+  center?: string | null
+  email?: string | null
+  branchManagerName?: string | null
+  rmUserId?: number | null
+  sbigBranchId?: number | null
+  imdCode?: string | null
+  agreementCode?: string | null
+  regionName?: string | null
+  branchManagerMobile?: string | null
+  branchManagerGrade?: string | null
+  officeType?: string | null
+  active?: string | null
   circle?: string | null
   isActive?: boolean
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt: Date | string
   spForms?: Prisma.SpFormUncheckedCreateNestedManyWithoutBranchInput
-  rrbRegistrations?: Prisma.RrbRegistrationUncheckedCreateNestedManyWithoutBranchInput
-  ssoUsers?: Prisma.SsoUserUncheckedCreateNestedManyWithoutBranchInput
+  registrations?: Prisma.RrbRegistrationUncheckedCreateNestedManyWithoutBranchInput
 }
 
-export type BankBranchCreateOrConnectWithoutRrbUsersInput = {
+export type BankBranchCreateOrConnectWithoutUsersInput = {
   where: Prisma.BankBranchWhereUniqueInput
-  create: Prisma.XOR<Prisma.BankBranchCreateWithoutRrbUsersInput, Prisma.BankBranchUncheckedCreateWithoutRrbUsersInput>
+  create: Prisma.XOR<Prisma.BankBranchCreateWithoutUsersInput, Prisma.BankBranchUncheckedCreateWithoutUsersInput>
 }
 
-export type BankBranchUpsertWithoutRrbUsersInput = {
-  update: Prisma.XOR<Prisma.BankBranchUpdateWithoutRrbUsersInput, Prisma.BankBranchUncheckedUpdateWithoutRrbUsersInput>
-  create: Prisma.XOR<Prisma.BankBranchCreateWithoutRrbUsersInput, Prisma.BankBranchUncheckedCreateWithoutRrbUsersInput>
+export type BankBranchUpsertWithoutUsersInput = {
+  update: Prisma.XOR<Prisma.BankBranchUpdateWithoutUsersInput, Prisma.BankBranchUncheckedUpdateWithoutUsersInput>
+  create: Prisma.XOR<Prisma.BankBranchCreateWithoutUsersInput, Prisma.BankBranchUncheckedCreateWithoutUsersInput>
   where?: Prisma.BankBranchWhereInput
 }
 
-export type BankBranchUpdateToOneWithWhereWithoutRrbUsersInput = {
+export type BankBranchUpdateToOneWithWhereWithoutUsersInput = {
   where?: Prisma.BankBranchWhereInput
-  data: Prisma.XOR<Prisma.BankBranchUpdateWithoutRrbUsersInput, Prisma.BankBranchUncheckedUpdateWithoutRrbUsersInput>
+  data: Prisma.XOR<Prisma.BankBranchUpdateWithoutUsersInput, Prisma.BankBranchUncheckedUpdateWithoutUsersInput>
 }
 
-export type BankBranchUpdateWithoutRrbUsersInput = {
+export type BankBranchUpdateWithoutUsersInput = {
   branchCode?: Prisma.StringFieldUpdateOperationsInput | string
   branchName?: Prisma.StringFieldUpdateOperationsInput | string
+  circleCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  circleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   network?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  module?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   zone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sbiGiBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mergedBranchCd?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  popGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  popDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openClose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openDt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  distCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  distDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address4?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stdCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fax?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  micrCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ifsc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  center?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rmUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  imdCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agreementCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  regionName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerGrade?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  officeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  active?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   circle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bank?: Prisma.BankUpdateOneRequiredWithoutBranchesNestedInput
   spForms?: Prisma.SpFormUpdateManyWithoutBranchNestedInput
-  rrbRegistrations?: Prisma.RrbRegistrationUpdateManyWithoutBranchNestedInput
-  ssoUsers?: Prisma.SsoUserUpdateManyWithoutBranchNestedInput
+  registrations?: Prisma.RrbRegistrationUpdateManyWithoutBranchNestedInput
 }
 
-export type BankBranchUncheckedUpdateWithoutRrbUsersInput = {
+export type BankBranchUncheckedUpdateWithoutUsersInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   bankId?: Prisma.IntFieldUpdateOperationsInput | number
   branchCode?: Prisma.StringFieldUpdateOperationsInput | string
   branchName?: Prisma.StringFieldUpdateOperationsInput | string
+  circleCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  circleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   network?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  module?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   zone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sbiGiBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mergedBranchCd?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  popGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  popDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openClose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openDt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  distCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  distDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address4?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stdCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fax?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  micrCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ifsc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  center?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rmUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  imdCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agreementCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  regionName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerGrade?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  officeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  active?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   circle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   spForms?: Prisma.SpFormUncheckedUpdateManyWithoutBranchNestedInput
-  rrbRegistrations?: Prisma.RrbRegistrationUncheckedUpdateManyWithoutBranchNestedInput
-  ssoUsers?: Prisma.SsoUserUncheckedUpdateManyWithoutBranchNestedInput
+  registrations?: Prisma.RrbRegistrationUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BankBranchCreateWithoutSpFormsInput = {
   branchCode: string
   branchName: string
+  circleCode?: string | null
+  circleName?: string | null
   network?: string | null
+  modCode?: string | null
+  module?: string | null
   zone?: string | null
   region?: string | null
-  sbiGiBranch?: string | null
+  mergedBranchCd?: string | null
+  popGroup?: string | null
+  popDesc?: string | null
+  openClose?: string | null
+  openDt?: string | null
+  stateCode?: string | null
+  stateDesc?: string | null
+  distCode?: string | null
+  distDesc?: string | null
+  address1?: string | null
+  address2?: string | null
+  address3?: string | null
+  address4?: string | null
+  pincode?: string | null
+  stdCode?: string | null
+  phone?: string | null
+  fax?: string | null
+  micrCode?: string | null
+  ifsc?: string | null
+  center?: string | null
+  email?: string | null
+  branchManagerName?: string | null
+  rmUserId?: number | null
+  sbigBranchId?: number | null
+  imdCode?: string | null
+  agreementCode?: string | null
+  regionName?: string | null
+  branchManagerMobile?: string | null
+  branchManagerGrade?: string | null
+  officeType?: string | null
+  active?: string | null
   circle?: string | null
   isActive?: boolean
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt: Date | string
   bank: Prisma.BankCreateNestedOneWithoutBranchesInput
-  rrbRegistrations?: Prisma.RrbRegistrationCreateNestedManyWithoutBranchInput
-  rrbUsers?: Prisma.RrbUserCreateNestedManyWithoutBranchInput
-  ssoUsers?: Prisma.SsoUserCreateNestedManyWithoutBranchInput
+  users?: Prisma.RrbUserCreateNestedManyWithoutBranchInput
+  registrations?: Prisma.RrbRegistrationCreateNestedManyWithoutBranchInput
 }
 
 export type BankBranchUncheckedCreateWithoutSpFormsInput = {
@@ -967,17 +2109,50 @@ export type BankBranchUncheckedCreateWithoutSpFormsInput = {
   bankId: number
   branchCode: string
   branchName: string
+  circleCode?: string | null
+  circleName?: string | null
   network?: string | null
+  modCode?: string | null
+  module?: string | null
   zone?: string | null
   region?: string | null
-  sbiGiBranch?: string | null
+  mergedBranchCd?: string | null
+  popGroup?: string | null
+  popDesc?: string | null
+  openClose?: string | null
+  openDt?: string | null
+  stateCode?: string | null
+  stateDesc?: string | null
+  distCode?: string | null
+  distDesc?: string | null
+  address1?: string | null
+  address2?: string | null
+  address3?: string | null
+  address4?: string | null
+  pincode?: string | null
+  stdCode?: string | null
+  phone?: string | null
+  fax?: string | null
+  micrCode?: string | null
+  ifsc?: string | null
+  center?: string | null
+  email?: string | null
+  branchManagerName?: string | null
+  rmUserId?: number | null
+  sbigBranchId?: number | null
+  imdCode?: string | null
+  agreementCode?: string | null
+  regionName?: string | null
+  branchManagerMobile?: string | null
+  branchManagerGrade?: string | null
+  officeType?: string | null
+  active?: string | null
   circle?: string | null
   isActive?: boolean
   createdAt?: Date | string
-  updatedAt?: Date | string
-  rrbRegistrations?: Prisma.RrbRegistrationUncheckedCreateNestedManyWithoutBranchInput
-  rrbUsers?: Prisma.RrbUserUncheckedCreateNestedManyWithoutBranchInput
-  ssoUsers?: Prisma.SsoUserUncheckedCreateNestedManyWithoutBranchInput
+  updatedAt: Date | string
+  users?: Prisma.RrbUserUncheckedCreateNestedManyWithoutBranchInput
+  registrations?: Prisma.RrbRegistrationUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BankBranchCreateOrConnectWithoutSpFormsInput = {
@@ -999,18 +2174,51 @@ export type BankBranchUpdateToOneWithWhereWithoutSpFormsInput = {
 export type BankBranchUpdateWithoutSpFormsInput = {
   branchCode?: Prisma.StringFieldUpdateOperationsInput | string
   branchName?: Prisma.StringFieldUpdateOperationsInput | string
+  circleCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  circleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   network?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  module?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   zone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sbiGiBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mergedBranchCd?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  popGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  popDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openClose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openDt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  distCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  distDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address4?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stdCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fax?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  micrCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ifsc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  center?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rmUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  imdCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agreementCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  regionName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerGrade?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  officeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  active?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   circle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bank?: Prisma.BankUpdateOneRequiredWithoutBranchesNestedInput
-  rrbRegistrations?: Prisma.RrbRegistrationUpdateManyWithoutBranchNestedInput
-  rrbUsers?: Prisma.RrbUserUpdateManyWithoutBranchNestedInput
-  ssoUsers?: Prisma.SsoUserUpdateManyWithoutBranchNestedInput
+  users?: Prisma.RrbUserUpdateManyWithoutBranchNestedInput
+  registrations?: Prisma.RrbRegistrationUpdateManyWithoutBranchNestedInput
 }
 
 export type BankBranchUncheckedUpdateWithoutSpFormsInput = {
@@ -1018,162 +2226,243 @@ export type BankBranchUncheckedUpdateWithoutSpFormsInput = {
   bankId?: Prisma.IntFieldUpdateOperationsInput | number
   branchCode?: Prisma.StringFieldUpdateOperationsInput | string
   branchName?: Prisma.StringFieldUpdateOperationsInput | string
+  circleCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  circleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   network?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  module?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   zone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sbiGiBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mergedBranchCd?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  popGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  popDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openClose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openDt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  distCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  distDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address4?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stdCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fax?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  micrCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ifsc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  center?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rmUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  imdCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agreementCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  regionName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerGrade?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  officeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  active?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   circle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  rrbRegistrations?: Prisma.RrbRegistrationUncheckedUpdateManyWithoutBranchNestedInput
-  rrbUsers?: Prisma.RrbUserUncheckedUpdateManyWithoutBranchNestedInput
-  ssoUsers?: Prisma.SsoUserUncheckedUpdateManyWithoutBranchNestedInput
-}
-
-export type BankBranchCreateWithoutSsoUsersInput = {
-  branchCode: string
-  branchName: string
-  network?: string | null
-  zone?: string | null
-  region?: string | null
-  sbiGiBranch?: string | null
-  circle?: string | null
-  isActive?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  bank: Prisma.BankCreateNestedOneWithoutBranchesInput
-  spForms?: Prisma.SpFormCreateNestedManyWithoutBranchInput
-  rrbRegistrations?: Prisma.RrbRegistrationCreateNestedManyWithoutBranchInput
-  rrbUsers?: Prisma.RrbUserCreateNestedManyWithoutBranchInput
-}
-
-export type BankBranchUncheckedCreateWithoutSsoUsersInput = {
-  id?: number
-  bankId: number
-  branchCode: string
-  branchName: string
-  network?: string | null
-  zone?: string | null
-  region?: string | null
-  sbiGiBranch?: string | null
-  circle?: string | null
-  isActive?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  spForms?: Prisma.SpFormUncheckedCreateNestedManyWithoutBranchInput
-  rrbRegistrations?: Prisma.RrbRegistrationUncheckedCreateNestedManyWithoutBranchInput
-  rrbUsers?: Prisma.RrbUserUncheckedCreateNestedManyWithoutBranchInput
-}
-
-export type BankBranchCreateOrConnectWithoutSsoUsersInput = {
-  where: Prisma.BankBranchWhereUniqueInput
-  create: Prisma.XOR<Prisma.BankBranchCreateWithoutSsoUsersInput, Prisma.BankBranchUncheckedCreateWithoutSsoUsersInput>
-}
-
-export type BankBranchUpsertWithoutSsoUsersInput = {
-  update: Prisma.XOR<Prisma.BankBranchUpdateWithoutSsoUsersInput, Prisma.BankBranchUncheckedUpdateWithoutSsoUsersInput>
-  create: Prisma.XOR<Prisma.BankBranchCreateWithoutSsoUsersInput, Prisma.BankBranchUncheckedCreateWithoutSsoUsersInput>
-  where?: Prisma.BankBranchWhereInput
-}
-
-export type BankBranchUpdateToOneWithWhereWithoutSsoUsersInput = {
-  where?: Prisma.BankBranchWhereInput
-  data: Prisma.XOR<Prisma.BankBranchUpdateWithoutSsoUsersInput, Prisma.BankBranchUncheckedUpdateWithoutSsoUsersInput>
-}
-
-export type BankBranchUpdateWithoutSsoUsersInput = {
-  branchCode?: Prisma.StringFieldUpdateOperationsInput | string
-  branchName?: Prisma.StringFieldUpdateOperationsInput | string
-  network?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  zone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sbiGiBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  circle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  bank?: Prisma.BankUpdateOneRequiredWithoutBranchesNestedInput
-  spForms?: Prisma.SpFormUpdateManyWithoutBranchNestedInput
-  rrbRegistrations?: Prisma.RrbRegistrationUpdateManyWithoutBranchNestedInput
-  rrbUsers?: Prisma.RrbUserUpdateManyWithoutBranchNestedInput
-}
-
-export type BankBranchUncheckedUpdateWithoutSsoUsersInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  bankId?: Prisma.IntFieldUpdateOperationsInput | number
-  branchCode?: Prisma.StringFieldUpdateOperationsInput | string
-  branchName?: Prisma.StringFieldUpdateOperationsInput | string
-  network?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  zone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sbiGiBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  circle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  spForms?: Prisma.SpFormUncheckedUpdateManyWithoutBranchNestedInput
-  rrbRegistrations?: Prisma.RrbRegistrationUncheckedUpdateManyWithoutBranchNestedInput
-  rrbUsers?: Prisma.RrbUserUncheckedUpdateManyWithoutBranchNestedInput
+  users?: Prisma.RrbUserUncheckedUpdateManyWithoutBranchNestedInput
+  registrations?: Prisma.RrbRegistrationUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BankBranchCreateManyBankInput = {
   id?: number
   branchCode: string
   branchName: string
+  circleCode?: string | null
+  circleName?: string | null
   network?: string | null
+  modCode?: string | null
+  module?: string | null
   zone?: string | null
   region?: string | null
-  sbiGiBranch?: string | null
+  mergedBranchCd?: string | null
+  popGroup?: string | null
+  popDesc?: string | null
+  openClose?: string | null
+  openDt?: string | null
+  stateCode?: string | null
+  stateDesc?: string | null
+  distCode?: string | null
+  distDesc?: string | null
+  address1?: string | null
+  address2?: string | null
+  address3?: string | null
+  address4?: string | null
+  pincode?: string | null
+  stdCode?: string | null
+  phone?: string | null
+  fax?: string | null
+  micrCode?: string | null
+  ifsc?: string | null
+  center?: string | null
+  email?: string | null
+  branchManagerName?: string | null
+  rmUserId?: number | null
+  sbigBranchId?: number | null
+  imdCode?: string | null
+  agreementCode?: string | null
+  regionName?: string | null
+  branchManagerMobile?: string | null
+  branchManagerGrade?: string | null
+  officeType?: string | null
+  active?: string | null
   circle?: string | null
   isActive?: boolean
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt: Date | string
 }
 
 export type BankBranchUpdateWithoutBankInput = {
   branchCode?: Prisma.StringFieldUpdateOperationsInput | string
   branchName?: Prisma.StringFieldUpdateOperationsInput | string
+  circleCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  circleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   network?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  module?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   zone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sbiGiBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mergedBranchCd?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  popGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  popDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openClose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openDt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  distCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  distDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address4?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stdCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fax?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  micrCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ifsc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  center?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rmUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  imdCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agreementCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  regionName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerGrade?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  officeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  active?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   circle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   spForms?: Prisma.SpFormUpdateManyWithoutBranchNestedInput
-  rrbRegistrations?: Prisma.RrbRegistrationUpdateManyWithoutBranchNestedInput
-  rrbUsers?: Prisma.RrbUserUpdateManyWithoutBranchNestedInput
-  ssoUsers?: Prisma.SsoUserUpdateManyWithoutBranchNestedInput
+  users?: Prisma.RrbUserUpdateManyWithoutBranchNestedInput
+  registrations?: Prisma.RrbRegistrationUpdateManyWithoutBranchNestedInput
 }
 
 export type BankBranchUncheckedUpdateWithoutBankInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   branchCode?: Prisma.StringFieldUpdateOperationsInput | string
   branchName?: Prisma.StringFieldUpdateOperationsInput | string
+  circleCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  circleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   network?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  module?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   zone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sbiGiBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mergedBranchCd?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  popGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  popDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openClose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openDt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  distCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  distDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address4?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stdCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fax?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  micrCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ifsc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  center?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rmUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  imdCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agreementCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  regionName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerGrade?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  officeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  active?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   circle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   spForms?: Prisma.SpFormUncheckedUpdateManyWithoutBranchNestedInput
-  rrbRegistrations?: Prisma.RrbRegistrationUncheckedUpdateManyWithoutBranchNestedInput
-  rrbUsers?: Prisma.RrbUserUncheckedUpdateManyWithoutBranchNestedInput
-  ssoUsers?: Prisma.SsoUserUncheckedUpdateManyWithoutBranchNestedInput
+  users?: Prisma.RrbUserUncheckedUpdateManyWithoutBranchNestedInput
+  registrations?: Prisma.RrbRegistrationUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BankBranchUncheckedUpdateManyWithoutBankInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   branchCode?: Prisma.StringFieldUpdateOperationsInput | string
   branchName?: Prisma.StringFieldUpdateOperationsInput | string
+  circleCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  circleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   network?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  module?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   zone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sbiGiBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mergedBranchCd?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  popGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  popDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openClose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openDt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  distCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  distDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address4?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stdCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fax?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  micrCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ifsc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  center?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rmUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  imdCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agreementCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  regionName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchManagerGrade?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  officeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  active?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   circle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1187,16 +2476,14 @@ export type BankBranchUncheckedUpdateManyWithoutBankInput = {
 
 export type BankBranchCountOutputType = {
   spForms: number
-  rrbRegistrations: number
-  rrbUsers: number
-  ssoUsers: number
+  users: number
+  registrations: number
 }
 
 export type BankBranchCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   spForms?: boolean | BankBranchCountOutputTypeCountSpFormsArgs
-  rrbRegistrations?: boolean | BankBranchCountOutputTypeCountRrbRegistrationsArgs
-  rrbUsers?: boolean | BankBranchCountOutputTypeCountRrbUsersArgs
-  ssoUsers?: boolean | BankBranchCountOutputTypeCountSsoUsersArgs
+  users?: boolean | BankBranchCountOutputTypeCountUsersArgs
+  registrations?: boolean | BankBranchCountOutputTypeCountRegistrationsArgs
 }
 
 /**
@@ -1219,22 +2506,15 @@ export type BankBranchCountOutputTypeCountSpFormsArgs<ExtArgs extends runtime.Ty
 /**
  * BankBranchCountOutputType without action
  */
-export type BankBranchCountOutputTypeCountRrbRegistrationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.RrbRegistrationWhereInput
-}
-
-/**
- * BankBranchCountOutputType without action
- */
-export type BankBranchCountOutputTypeCountRrbUsersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type BankBranchCountOutputTypeCountUsersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.RrbUserWhereInput
 }
 
 /**
  * BankBranchCountOutputType without action
  */
-export type BankBranchCountOutputTypeCountSsoUsersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.SsoUserWhereInput
+export type BankBranchCountOutputTypeCountRegistrationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RrbRegistrationWhereInput
 }
 
 
@@ -1243,19 +2523,52 @@ export type BankBranchSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   bankId?: boolean
   branchCode?: boolean
   branchName?: boolean
+  circleCode?: boolean
+  circleName?: boolean
   network?: boolean
+  modCode?: boolean
+  module?: boolean
   zone?: boolean
   region?: boolean
-  sbiGiBranch?: boolean
+  mergedBranchCd?: boolean
+  popGroup?: boolean
+  popDesc?: boolean
+  openClose?: boolean
+  openDt?: boolean
+  stateCode?: boolean
+  stateDesc?: boolean
+  distCode?: boolean
+  distDesc?: boolean
+  address1?: boolean
+  address2?: boolean
+  address3?: boolean
+  address4?: boolean
+  pincode?: boolean
+  stdCode?: boolean
+  phone?: boolean
+  fax?: boolean
+  micrCode?: boolean
+  ifsc?: boolean
+  center?: boolean
+  email?: boolean
+  branchManagerName?: boolean
+  rmUserId?: boolean
+  sbigBranchId?: boolean
+  imdCode?: boolean
+  agreementCode?: boolean
+  regionName?: boolean
+  branchManagerMobile?: boolean
+  branchManagerGrade?: boolean
+  officeType?: boolean
+  active?: boolean
   circle?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   bank?: boolean | Prisma.BankDefaultArgs<ExtArgs>
   spForms?: boolean | Prisma.BankBranch$spFormsArgs<ExtArgs>
-  rrbRegistrations?: boolean | Prisma.BankBranch$rrbRegistrationsArgs<ExtArgs>
-  rrbUsers?: boolean | Prisma.BankBranch$rrbUsersArgs<ExtArgs>
-  ssoUsers?: boolean | Prisma.BankBranch$ssoUsersArgs<ExtArgs>
+  users?: boolean | Prisma.BankBranch$usersArgs<ExtArgs>
+  registrations?: boolean | Prisma.BankBranch$registrationsArgs<ExtArgs>
   _count?: boolean | Prisma.BankBranchCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["bankBranch"]>
 
@@ -1266,23 +2579,56 @@ export type BankBranchSelectScalar = {
   bankId?: boolean
   branchCode?: boolean
   branchName?: boolean
+  circleCode?: boolean
+  circleName?: boolean
   network?: boolean
+  modCode?: boolean
+  module?: boolean
   zone?: boolean
   region?: boolean
-  sbiGiBranch?: boolean
+  mergedBranchCd?: boolean
+  popGroup?: boolean
+  popDesc?: boolean
+  openClose?: boolean
+  openDt?: boolean
+  stateCode?: boolean
+  stateDesc?: boolean
+  distCode?: boolean
+  distDesc?: boolean
+  address1?: boolean
+  address2?: boolean
+  address3?: boolean
+  address4?: boolean
+  pincode?: boolean
+  stdCode?: boolean
+  phone?: boolean
+  fax?: boolean
+  micrCode?: boolean
+  ifsc?: boolean
+  center?: boolean
+  email?: boolean
+  branchManagerName?: boolean
+  rmUserId?: boolean
+  sbigBranchId?: boolean
+  imdCode?: boolean
+  agreementCode?: boolean
+  regionName?: boolean
+  branchManagerMobile?: boolean
+  branchManagerGrade?: boolean
+  officeType?: boolean
+  active?: boolean
   circle?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type BankBranchOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "bankId" | "branchCode" | "branchName" | "network" | "zone" | "region" | "sbiGiBranch" | "circle" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["bankBranch"]>
+export type BankBranchOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "bankId" | "branchCode" | "branchName" | "circleCode" | "circleName" | "network" | "modCode" | "module" | "zone" | "region" | "mergedBranchCd" | "popGroup" | "popDesc" | "openClose" | "openDt" | "stateCode" | "stateDesc" | "distCode" | "distDesc" | "address1" | "address2" | "address3" | "address4" | "pincode" | "stdCode" | "phone" | "fax" | "micrCode" | "ifsc" | "center" | "email" | "branchManagerName" | "rmUserId" | "sbigBranchId" | "imdCode" | "agreementCode" | "regionName" | "branchManagerMobile" | "branchManagerGrade" | "officeType" | "active" | "circle" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["bankBranch"]>
 export type BankBranchInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   bank?: boolean | Prisma.BankDefaultArgs<ExtArgs>
   spForms?: boolean | Prisma.BankBranch$spFormsArgs<ExtArgs>
-  rrbRegistrations?: boolean | Prisma.BankBranch$rrbRegistrationsArgs<ExtArgs>
-  rrbUsers?: boolean | Prisma.BankBranch$rrbUsersArgs<ExtArgs>
-  ssoUsers?: boolean | Prisma.BankBranch$ssoUsersArgs<ExtArgs>
+  users?: boolean | Prisma.BankBranch$usersArgs<ExtArgs>
+  registrations?: boolean | Prisma.BankBranch$registrationsArgs<ExtArgs>
   _count?: boolean | Prisma.BankBranchCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -1291,19 +2637,52 @@ export type $BankBranchPayload<ExtArgs extends runtime.Types.Extensions.Internal
   objects: {
     bank: Prisma.$BankPayload<ExtArgs>
     spForms: Prisma.$SpFormPayload<ExtArgs>[]
-    rrbRegistrations: Prisma.$RrbRegistrationPayload<ExtArgs>[]
-    rrbUsers: Prisma.$RrbUserPayload<ExtArgs>[]
-    ssoUsers: Prisma.$SsoUserPayload<ExtArgs>[]
+    users: Prisma.$RrbUserPayload<ExtArgs>[]
+    registrations: Prisma.$RrbRegistrationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     bankId: number
     branchCode: string
     branchName: string
+    circleCode: string | null
+    circleName: string | null
     network: string | null
+    modCode: string | null
+    module: string | null
     zone: string | null
     region: string | null
-    sbiGiBranch: string | null
+    mergedBranchCd: string | null
+    popGroup: string | null
+    popDesc: string | null
+    openClose: string | null
+    openDt: string | null
+    stateCode: string | null
+    stateDesc: string | null
+    distCode: string | null
+    distDesc: string | null
+    address1: string | null
+    address2: string | null
+    address3: string | null
+    address4: string | null
+    pincode: string | null
+    stdCode: string | null
+    phone: string | null
+    fax: string | null
+    micrCode: string | null
+    ifsc: string | null
+    center: string | null
+    email: string | null
+    branchManagerName: string | null
+    rmUserId: number | null
+    sbigBranchId: number | null
+    imdCode: string | null
+    agreementCode: string | null
+    regionName: string | null
+    branchManagerMobile: string | null
+    branchManagerGrade: string | null
+    officeType: string | null
+    active: string | null
     circle: string | null
     isActive: boolean
     createdAt: Date
@@ -1650,9 +3029,8 @@ export interface Prisma__BankBranchClient<T, Null = never, ExtArgs extends runti
   readonly [Symbol.toStringTag]: "PrismaPromise"
   bank<T extends Prisma.BankDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BankDefaultArgs<ExtArgs>>): Prisma.Prisma__BankClient<runtime.Types.Result.GetResult<Prisma.$BankPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   spForms<T extends Prisma.BankBranch$spFormsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BankBranch$spFormsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SpFormPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  rrbRegistrations<T extends Prisma.BankBranch$rrbRegistrationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BankBranch$rrbRegistrationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RrbRegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  rrbUsers<T extends Prisma.BankBranch$rrbUsersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BankBranch$rrbUsersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RrbUserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  ssoUsers<T extends Prisma.BankBranch$ssoUsersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BankBranch$ssoUsersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SsoUserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  users<T extends Prisma.BankBranch$usersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BankBranch$usersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RrbUserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  registrations<T extends Prisma.BankBranch$registrationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BankBranch$registrationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RrbRegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1686,10 +3064,44 @@ export interface BankBranchFieldRefs {
   readonly bankId: Prisma.FieldRef<"BankBranch", 'Int'>
   readonly branchCode: Prisma.FieldRef<"BankBranch", 'String'>
   readonly branchName: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly circleCode: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly circleName: Prisma.FieldRef<"BankBranch", 'String'>
   readonly network: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly modCode: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly module: Prisma.FieldRef<"BankBranch", 'String'>
   readonly zone: Prisma.FieldRef<"BankBranch", 'String'>
   readonly region: Prisma.FieldRef<"BankBranch", 'String'>
-  readonly sbiGiBranch: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly mergedBranchCd: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly popGroup: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly popDesc: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly openClose: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly openDt: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly stateCode: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly stateDesc: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly distCode: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly distDesc: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly address1: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly address2: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly address3: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly address4: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly pincode: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly stdCode: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly phone: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly fax: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly micrCode: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly ifsc: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly center: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly email: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly branchManagerName: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly rmUserId: Prisma.FieldRef<"BankBranch", 'Int'>
+  readonly sbigBranchId: Prisma.FieldRef<"BankBranch", 'Int'>
+  readonly imdCode: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly agreementCode: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly regionName: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly branchManagerMobile: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly branchManagerGrade: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly officeType: Prisma.FieldRef<"BankBranch", 'String'>
+  readonly active: Prisma.FieldRef<"BankBranch", 'String'>
   readonly circle: Prisma.FieldRef<"BankBranch", 'String'>
   readonly isActive: Prisma.FieldRef<"BankBranch", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"BankBranch", 'DateTime'>
@@ -2066,33 +3478,9 @@ export type BankBranch$spFormsArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
- * BankBranch.rrbRegistrations
+ * BankBranch.users
  */
-export type BankBranch$rrbRegistrationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the RrbRegistration
-   */
-  select?: Prisma.RrbRegistrationSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the RrbRegistration
-   */
-  omit?: Prisma.RrbRegistrationOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.RrbRegistrationInclude<ExtArgs> | null
-  where?: Prisma.RrbRegistrationWhereInput
-  orderBy?: Prisma.RrbRegistrationOrderByWithRelationInput | Prisma.RrbRegistrationOrderByWithRelationInput[]
-  cursor?: Prisma.RrbRegistrationWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.RrbRegistrationScalarFieldEnum | Prisma.RrbRegistrationScalarFieldEnum[]
-}
-
-/**
- * BankBranch.rrbUsers
- */
-export type BankBranch$rrbUsersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type BankBranch$usersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the RrbUser
    */
@@ -2114,27 +3502,27 @@ export type BankBranch$rrbUsersArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
- * BankBranch.ssoUsers
+ * BankBranch.registrations
  */
-export type BankBranch$ssoUsersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type BankBranch$registrationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the SsoUser
+   * Select specific fields to fetch from the RrbRegistration
    */
-  select?: Prisma.SsoUserSelect<ExtArgs> | null
+  select?: Prisma.RrbRegistrationSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the SsoUser
+   * Omit specific fields from the RrbRegistration
    */
-  omit?: Prisma.SsoUserOmit<ExtArgs> | null
+  omit?: Prisma.RrbRegistrationOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.SsoUserInclude<ExtArgs> | null
-  where?: Prisma.SsoUserWhereInput
-  orderBy?: Prisma.SsoUserOrderByWithRelationInput | Prisma.SsoUserOrderByWithRelationInput[]
-  cursor?: Prisma.SsoUserWhereUniqueInput
+  include?: Prisma.RrbRegistrationInclude<ExtArgs> | null
+  where?: Prisma.RrbRegistrationWhereInput
+  orderBy?: Prisma.RrbRegistrationOrderByWithRelationInput | Prisma.RrbRegistrationOrderByWithRelationInput[]
+  cursor?: Prisma.RrbRegistrationWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.SsoUserScalarFieldEnum | Prisma.SsoUserScalarFieldEnum[]
+  distinct?: Prisma.RrbRegistrationScalarFieldEnum | Prisma.RrbRegistrationScalarFieldEnum[]
 }
 
 /**

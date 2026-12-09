@@ -1,0 +1,20 @@
+// ==========================================
+// SALES SUPPORT USER - SBIG BRANCH MAPPING
+// ==========================================
+
+model SalesSupportUsersMap {
+  id           Int     @id @default(autoincrement()) @db.UnsignedInt
+  ssoUserId    Int     @map("sso_user_id") @db.UnsignedInt
+  sbiBranchId  Int?    @map("sbi_branch_id") @db.UnsignedInt
+  sbigBranchId Int     @unique @map("sbig_branch_id") @db.UnsignedInt
+  mappingType  String? @map("type") @db.VarChar(190)
+
+  createdAt DateTime? @map("created_at") @db.DateTime(0)
+  updatedAt DateTime? @map("updated_at") @db.DateTime(0)
+
+  ssoUser    SsoUser    @relation(fields: [ssoUserId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  sbigBranch SbigBranch @relation(fields: [sbigBranchId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([ssoUserId], map: "sales_support_users_map_sso_user_id_index")
+  @@map("sales_support_users_map")
+}

@@ -1,0 +1,101 @@
+model IiiDump {
+  id              Int       @id @default(autoincrement()) @db.UnsignedInt
+  spFormId        Int?      @map("sp_form_id")
+  irdaUrn         String?   @map("IRDA_URN") @db.VarChar(30)
+  sponsorshipDate DateTime? @map("sponsorship_date") @db.Date
+  nameInitial     String?   @map("name_initial") @db.VarChar(12)
+  candidateName   String?   @map("candidate_name") @db.VarChar(70)
+  fatherName      String?   @map("father_name") @db.VarChar(70)
+  freshRenewal    String?   @map("fresh_renewal") @db.VarChar(10)
+  category        String?   @db.VarChar(20)
+
+  currentHouseNumber String? @map("current_house_number") @db.VarChar(150)
+  currentStreet      String? @map("current_street") @db.VarChar(150)
+  currentTown        String? @map("current_town") @db.VarChar(100)
+  currentState       String? @map("current_state") @db.VarChar(50)
+  currentDistrict    String? @map("current_district") @db.VarChar(50)
+  currentPincode     String? @map("current_pincode") @db.VarChar(10)
+
+  permanentHouseNumber String? @map("permanent_house_number") @db.VarChar(150)
+  permanentStreet      String? @map("permanent_street") @db.VarChar(150)
+  permanentTown        String? @map("permanent_town") @db.VarChar(100)
+  permanentState       String? @map("permanent_state") @db.VarChar(50)
+  permanentDistrict    String? @map("permanent_district") @db.VarChar(50)
+  permanentPincode     String? @map("permanent_pincode") @db.VarChar(10)
+
+  area                 String?   @db.VarChar(20)
+  qualification        String?   @db.VarChar(100)
+  dateOfBirth          DateTime? @map("date_of_birth") @db.Date
+  sex                  String?   @db.VarChar(10)
+  phoneNo              String?   @map("phone_no") @db.VarChar(15)
+  mobileNo             String?   @map("mobile_no") @db.VarChar(15)
+  emailId              String?   @map("email_id") @db.VarChar(80)
+  contactPersonEmailId String?   @map("contact_person_email_id") @db.VarChar(80)
+
+  pan              String? @db.VarChar(20)
+  voterId          String? @map("voter_id") @db.VarChar(30)
+  drivingLicenseNo String? @map("driving_license_no") @db.VarChar(30)
+  passportNo       String? @map("passport_no") @db.VarChar(30)
+  photoIdCard      String? @map("photo_id_card") @db.VarChar(30)
+
+  trainingTransactionDate DateTime? @map("training_transaction_date") @db.Date
+  trainingTransactionId   String?   @map("training_transaction_id") @db.VarChar(33)
+  trainingPayment         Int?      @default(0) @map("training_payment")
+  loginId                 String?   @map("login_id") @db.VarChar(150)
+  pwd                     String?   @db.Text
+  selectedTrainingHours   String?   @map("selected_training_hours") @db.VarChar(3)
+  completedTrainingHours  String?   @map("completed_training_hours") @db.VarChar(3)
+  trainingLanguage        String?   @map("training_language") @db.VarChar(20)
+  trainingMode            String?   @map("training_mode") @db.VarChar(20)
+  trainingStartDate       DateTime? @map("training_start_date") @db.Date
+  trainingEndDate         DateTime? @map("training_end_date") @db.Date
+  tccGenDate              DateTime? @map("tcc_gen_date") @db.Date
+  tccExpiryDate           DateTime? @map("tcc_expiry_date") @db.Date
+  trainingCertificateNo   String?   @map("training_certificate_no") @db.VarChar(30)
+  trainingStatus          String?   @map("training_status") @db.VarChar(30)
+  corValidityDate         DateTime? @map("cor_validity_date") @db.Date
+
+  examTransactionDate DateTime? @map("exam_transaction_date") @db.Date
+  examTransactionId   String?   @map("exam_transaction_id") @db.VarChar(30)
+  examPayment         Int?      @default(0) @map("exam_payment")
+  examLanguage        String?   @map("exam_language") @db.VarChar(30)
+  examBatchNo         String?   @map("exam_batch_no") @db.VarChar(50)
+  examCenterLocation  String?   @map("exam_center_location") @db.VarChar(70)
+  examEnrollmentNo    String?   @map("exam_enrollment_no") @db.VarChar(30)
+  examDate            DateTime? @map("exam_date") @db.Date
+  examTime            DateTime? @map("exam_time") @db.Time(0)
+  examResultDate      DateTime? @map("exam_result_date") @db.Date
+  examMarks           String?   @map("exam_marks") @db.VarChar(3)
+
+  insurerRefNo       String? @map("insurer_ref_no") @db.VarChar(50)
+  insurerType        String? @map("insurer_type") @db.VarChar(40)
+  insurer            String? @db.VarChar(30)
+  applicationStatus  String? @map("application_status") @db.VarChar(50)
+  insurerPaymentMode String? @map("insurer_payment_mode") @db.VarChar(30)
+
+  aadhaarNo        String? @map("aadhaar_no") @db.VarChar(20)
+  corType          String? @map("cor_type") @db.VarChar(20)
+  schedulingMode   String? @map("scheduling_mode") @db.VarChar(30)
+  branchCode       String? @map("branch_code") @db.VarChar(10)
+  branchName       String? @map("branch_name") @db.VarChar(100)
+  examResultStatus String? @map("exam_result_status") @db.VarChar(30)
+  statusDetail     String? @map("status_detail") @db.VarChar(100)
+
+  corNo         String?   @map("cor_no") @db.VarChar(30)
+  corGenDate    DateTime? @map("cor_gen_date") @db.Date
+  certValidFrom DateTime? @map("cert_valid_from") @db.Date
+  certValidTill DateTime? @map("cert_valid_till") @db.Date
+
+  partyId        String?   @map("party_id") @db.VarChar(30)
+  partyIdGenDate DateTime? @map("party_id_gen_date") @db.Date
+  liveSpBrCode   String?   @map("live_sp_br_code") @db.VarChar(10)
+  liveSpPf       String?   @map("live_sp_pf") @db.VarChar(15)
+  liveSpCode     String?   @map("live_sp_code") @db.VarChar(15)
+
+  createdAt DateTime? @map("created_at") @db.DateTime(0)
+  updatedAt DateTime? @map("updated_at") @db.DateTime(0)
+
+  @@unique([pan, irdaUrn], map: "unique_pan_urn")
+  @@index([pan], map: "iii_dump_pan_index")
+  @@map("iii_dump")
+}

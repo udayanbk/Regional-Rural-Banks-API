@@ -1,0 +1,14 @@
+model CorDump {
+  id                  Int       @id @default(autoincrement()) @db.UnsignedInt
+  name                String    @db.VarChar(80)
+  pan                 String?   @db.VarChar(20)
+  insurerType         String?   @map("insurer_type") @db.VarChar(20)
+  corNo               String?   @map("cor_no") @db.VarChar(30)
+  certificateIssuedOn DateTime? @map("certificate_issued_on") @db.Date
+  validFrom           DateTime? @map("valid_from") @db.Date
+  validTill           DateTime? @map("valid_till") @db.Date
+  createdAt           DateTime? @map("created_at") @db.DateTime(0)
+  updatedAt           DateTime? @map("updated_at") @db.DateTime(0)
+
+  @@map("cor_dump")
+}

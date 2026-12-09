@@ -31,6 +31,11 @@ const roles = [
     roleName: 'Regional Manager',
     description: 'SSO user responsible for regional management.',
   },
+  {
+    roleCode: 'SALES_SUPPORT_EXECUTIVE',
+    roleName: 'Sales Support Executive',
+    description: 'SSO user responssible for URN and Batch ID Generation.',
+  },
 ];
 
 async function main() {

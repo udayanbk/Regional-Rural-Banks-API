@@ -1,0 +1,17 @@
+model ExamCenter {
+  id         Int     @id @default(autoincrement()) @db.UnsignedInt
+  center     String  @unique @db.VarChar(190)
+  district   String? @db.VarChar(190)
+  state      String? @db.VarChar(190)
+  pincode    String? @db.VarChar(10)
+  isActive   String? @map("is_active") @db.VarChar(20)
+  centerType String? @map("center_type") @db.VarChar(50)
+  address1   String? @map("address_line_1") @db.VarChar(255)
+  address2   String? @map("address_line_2") @db.VarChar(255)
+  address3   String? @map("address_line_3") @db.VarChar(255)
+
+  createdAt DateTime? @map("created_at") @db.DateTime(0)
+  updatedAt DateTime? @map("updated_at") @db.DateTime(0)
+
+  @@map("exam_centers")
+}

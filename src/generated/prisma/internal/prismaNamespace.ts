@@ -400,11 +400,22 @@ export const ModelName = {
   BankBranch: 'BankBranch',
   BankEmailDomain: 'BankEmailDomain',
   Bank: 'Bank',
+  CorDump: 'CorDump',
+  ExamCenter: 'ExamCenter',
+  ExamLanguage: 'ExamLanguage',
+  FreshTraining: 'FreshTraining',
+  IiiDump: 'IiiDump',
+  LiveSpMis: 'LiveSpMis',
+  MilestoneLog: 'MilestoneLog',
   RrbRegistration: 'RrbRegistration',
+  RenewalTraining: 'RenewalTraining',
   RrbUser: 'RrbUser',
   RrbAuthSession: 'RrbAuthSession',
+  SalesSupportUsersMap: 'SalesSupportUsersMap',
+  SbigBranch: 'SbigBranch',
   SpDiscrepancy: 'SpDiscrepancy',
   DiscrepancyDetails: 'DiscrepancyDetails',
+  SpExam: 'SpExam',
   SpFormDocument: 'SpFormDocument',
   SpForm: 'SpForm',
   SsoAuthSession: 'SsoAuthSession',
@@ -426,7 +437,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "bankBranch" | "bankEmailDomain" | "bank" | "rrbRegistration" | "rrbUser" | "rrbAuthSession" | "spDiscrepancy" | "discrepancyDetails" | "spFormDocument" | "spForm" | "ssoAuthSession" | "ssoRegistration" | "ssoRole" | "ssoUser"
+    modelProps: "bankBranch" | "bankEmailDomain" | "bank" | "corDump" | "examCenter" | "examLanguage" | "freshTraining" | "iiiDump" | "liveSpMis" | "milestoneLog" | "rrbRegistration" | "renewalTraining" | "rrbUser" | "rrbAuthSession" | "salesSupportUsersMap" | "sbigBranch" | "spDiscrepancy" | "discrepancyDetails" | "spExam" | "spFormDocument" | "spForm" | "ssoAuthSession" | "ssoRegistration" | "ssoRole" | "ssoUser"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -628,6 +639,468 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CorDump: {
+      payload: Prisma.$CorDumpPayload<ExtArgs>
+      fields: Prisma.CorDumpFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CorDumpFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorDumpPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CorDumpFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorDumpPayload>
+        }
+        findFirst: {
+          args: Prisma.CorDumpFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorDumpPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CorDumpFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorDumpPayload>
+        }
+        findMany: {
+          args: Prisma.CorDumpFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorDumpPayload>[]
+        }
+        create: {
+          args: Prisma.CorDumpCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorDumpPayload>
+        }
+        createMany: {
+          args: Prisma.CorDumpCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.CorDumpDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorDumpPayload>
+        }
+        update: {
+          args: Prisma.CorDumpUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorDumpPayload>
+        }
+        deleteMany: {
+          args: Prisma.CorDumpDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CorDumpUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.CorDumpUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorDumpPayload>
+        }
+        aggregate: {
+          args: Prisma.CorDumpAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCorDump>
+        }
+        groupBy: {
+          args: Prisma.CorDumpGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CorDumpGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CorDumpCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CorDumpCountAggregateOutputType> | number
+        }
+      }
+    }
+    ExamCenter: {
+      payload: Prisma.$ExamCenterPayload<ExtArgs>
+      fields: Prisma.ExamCenterFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ExamCenterFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamCenterPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ExamCenterFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamCenterPayload>
+        }
+        findFirst: {
+          args: Prisma.ExamCenterFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamCenterPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ExamCenterFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamCenterPayload>
+        }
+        findMany: {
+          args: Prisma.ExamCenterFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamCenterPayload>[]
+        }
+        create: {
+          args: Prisma.ExamCenterCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamCenterPayload>
+        }
+        createMany: {
+          args: Prisma.ExamCenterCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.ExamCenterDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamCenterPayload>
+        }
+        update: {
+          args: Prisma.ExamCenterUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamCenterPayload>
+        }
+        deleteMany: {
+          args: Prisma.ExamCenterDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ExamCenterUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.ExamCenterUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamCenterPayload>
+        }
+        aggregate: {
+          args: Prisma.ExamCenterAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateExamCenter>
+        }
+        groupBy: {
+          args: Prisma.ExamCenterGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExamCenterGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ExamCenterCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExamCenterCountAggregateOutputType> | number
+        }
+      }
+    }
+    ExamLanguage: {
+      payload: Prisma.$ExamLanguagePayload<ExtArgs>
+      fields: Prisma.ExamLanguageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ExamLanguageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamLanguagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ExamLanguageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamLanguagePayload>
+        }
+        findFirst: {
+          args: Prisma.ExamLanguageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamLanguagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ExamLanguageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamLanguagePayload>
+        }
+        findMany: {
+          args: Prisma.ExamLanguageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamLanguagePayload>[]
+        }
+        create: {
+          args: Prisma.ExamLanguageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamLanguagePayload>
+        }
+        createMany: {
+          args: Prisma.ExamLanguageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.ExamLanguageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamLanguagePayload>
+        }
+        update: {
+          args: Prisma.ExamLanguageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamLanguagePayload>
+        }
+        deleteMany: {
+          args: Prisma.ExamLanguageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ExamLanguageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.ExamLanguageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamLanguagePayload>
+        }
+        aggregate: {
+          args: Prisma.ExamLanguageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateExamLanguage>
+        }
+        groupBy: {
+          args: Prisma.ExamLanguageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExamLanguageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ExamLanguageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExamLanguageCountAggregateOutputType> | number
+        }
+      }
+    }
+    FreshTraining: {
+      payload: Prisma.$FreshTrainingPayload<ExtArgs>
+      fields: Prisma.FreshTrainingFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FreshTrainingFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FreshTrainingPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FreshTrainingFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FreshTrainingPayload>
+        }
+        findFirst: {
+          args: Prisma.FreshTrainingFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FreshTrainingPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FreshTrainingFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FreshTrainingPayload>
+        }
+        findMany: {
+          args: Prisma.FreshTrainingFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FreshTrainingPayload>[]
+        }
+        create: {
+          args: Prisma.FreshTrainingCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FreshTrainingPayload>
+        }
+        createMany: {
+          args: Prisma.FreshTrainingCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.FreshTrainingDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FreshTrainingPayload>
+        }
+        update: {
+          args: Prisma.FreshTrainingUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FreshTrainingPayload>
+        }
+        deleteMany: {
+          args: Prisma.FreshTrainingDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FreshTrainingUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.FreshTrainingUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FreshTrainingPayload>
+        }
+        aggregate: {
+          args: Prisma.FreshTrainingAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFreshTraining>
+        }
+        groupBy: {
+          args: Prisma.FreshTrainingGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FreshTrainingGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FreshTrainingCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FreshTrainingCountAggregateOutputType> | number
+        }
+      }
+    }
+    IiiDump: {
+      payload: Prisma.$IiiDumpPayload<ExtArgs>
+      fields: Prisma.IiiDumpFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.IiiDumpFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IiiDumpPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.IiiDumpFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IiiDumpPayload>
+        }
+        findFirst: {
+          args: Prisma.IiiDumpFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IiiDumpPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.IiiDumpFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IiiDumpPayload>
+        }
+        findMany: {
+          args: Prisma.IiiDumpFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IiiDumpPayload>[]
+        }
+        create: {
+          args: Prisma.IiiDumpCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IiiDumpPayload>
+        }
+        createMany: {
+          args: Prisma.IiiDumpCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.IiiDumpDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IiiDumpPayload>
+        }
+        update: {
+          args: Prisma.IiiDumpUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IiiDumpPayload>
+        }
+        deleteMany: {
+          args: Prisma.IiiDumpDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.IiiDumpUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.IiiDumpUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IiiDumpPayload>
+        }
+        aggregate: {
+          args: Prisma.IiiDumpAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateIiiDump>
+        }
+        groupBy: {
+          args: Prisma.IiiDumpGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.IiiDumpGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.IiiDumpCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.IiiDumpCountAggregateOutputType> | number
+        }
+      }
+    }
+    LiveSpMis: {
+      payload: Prisma.$LiveSpMisPayload<ExtArgs>
+      fields: Prisma.LiveSpMisFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LiveSpMisFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveSpMisPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LiveSpMisFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveSpMisPayload>
+        }
+        findFirst: {
+          args: Prisma.LiveSpMisFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveSpMisPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LiveSpMisFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveSpMisPayload>
+        }
+        findMany: {
+          args: Prisma.LiveSpMisFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveSpMisPayload>[]
+        }
+        create: {
+          args: Prisma.LiveSpMisCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveSpMisPayload>
+        }
+        createMany: {
+          args: Prisma.LiveSpMisCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.LiveSpMisDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveSpMisPayload>
+        }
+        update: {
+          args: Prisma.LiveSpMisUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveSpMisPayload>
+        }
+        deleteMany: {
+          args: Prisma.LiveSpMisDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LiveSpMisUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.LiveSpMisUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveSpMisPayload>
+        }
+        aggregate: {
+          args: Prisma.LiveSpMisAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLiveSpMis>
+        }
+        groupBy: {
+          args: Prisma.LiveSpMisGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LiveSpMisGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LiveSpMisCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LiveSpMisCountAggregateOutputType> | number
+        }
+      }
+    }
+    MilestoneLog: {
+      payload: Prisma.$MilestoneLogPayload<ExtArgs>
+      fields: Prisma.MilestoneLogFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MilestoneLogFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MilestoneLogPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MilestoneLogFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MilestoneLogPayload>
+        }
+        findFirst: {
+          args: Prisma.MilestoneLogFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MilestoneLogPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MilestoneLogFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MilestoneLogPayload>
+        }
+        findMany: {
+          args: Prisma.MilestoneLogFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MilestoneLogPayload>[]
+        }
+        create: {
+          args: Prisma.MilestoneLogCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MilestoneLogPayload>
+        }
+        createMany: {
+          args: Prisma.MilestoneLogCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.MilestoneLogDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MilestoneLogPayload>
+        }
+        update: {
+          args: Prisma.MilestoneLogUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MilestoneLogPayload>
+        }
+        deleteMany: {
+          args: Prisma.MilestoneLogDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MilestoneLogUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.MilestoneLogUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MilestoneLogPayload>
+        }
+        aggregate: {
+          args: Prisma.MilestoneLogAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMilestoneLog>
+        }
+        groupBy: {
+          args: Prisma.MilestoneLogGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MilestoneLogGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MilestoneLogCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MilestoneLogCountAggregateOutputType> | number
+        }
+      }
+    }
     RrbRegistration: {
       payload: Prisma.$RrbRegistrationPayload<ExtArgs>
       fields: Prisma.RrbRegistrationFieldRefs
@@ -691,6 +1164,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.RrbRegistrationCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.RrbRegistrationCountAggregateOutputType> | number
+        }
+      }
+    }
+    RenewalTraining: {
+      payload: Prisma.$RenewalTrainingPayload<ExtArgs>
+      fields: Prisma.RenewalTrainingFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RenewalTrainingFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RenewalTrainingPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RenewalTrainingFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RenewalTrainingPayload>
+        }
+        findFirst: {
+          args: Prisma.RenewalTrainingFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RenewalTrainingPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RenewalTrainingFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RenewalTrainingPayload>
+        }
+        findMany: {
+          args: Prisma.RenewalTrainingFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RenewalTrainingPayload>[]
+        }
+        create: {
+          args: Prisma.RenewalTrainingCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RenewalTrainingPayload>
+        }
+        createMany: {
+          args: Prisma.RenewalTrainingCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.RenewalTrainingDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RenewalTrainingPayload>
+        }
+        update: {
+          args: Prisma.RenewalTrainingUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RenewalTrainingPayload>
+        }
+        deleteMany: {
+          args: Prisma.RenewalTrainingDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RenewalTrainingUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.RenewalTrainingUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RenewalTrainingPayload>
+        }
+        aggregate: {
+          args: Prisma.RenewalTrainingAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRenewalTraining>
+        }
+        groupBy: {
+          args: Prisma.RenewalTrainingGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RenewalTrainingGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RenewalTrainingCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RenewalTrainingCountAggregateOutputType> | number
         }
       }
     }
@@ -826,6 +1365,138 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SalesSupportUsersMap: {
+      payload: Prisma.$SalesSupportUsersMapPayload<ExtArgs>
+      fields: Prisma.SalesSupportUsersMapFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SalesSupportUsersMapFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesSupportUsersMapPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SalesSupportUsersMapFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesSupportUsersMapPayload>
+        }
+        findFirst: {
+          args: Prisma.SalesSupportUsersMapFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesSupportUsersMapPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SalesSupportUsersMapFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesSupportUsersMapPayload>
+        }
+        findMany: {
+          args: Prisma.SalesSupportUsersMapFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesSupportUsersMapPayload>[]
+        }
+        create: {
+          args: Prisma.SalesSupportUsersMapCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesSupportUsersMapPayload>
+        }
+        createMany: {
+          args: Prisma.SalesSupportUsersMapCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.SalesSupportUsersMapDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesSupportUsersMapPayload>
+        }
+        update: {
+          args: Prisma.SalesSupportUsersMapUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesSupportUsersMapPayload>
+        }
+        deleteMany: {
+          args: Prisma.SalesSupportUsersMapDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SalesSupportUsersMapUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.SalesSupportUsersMapUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesSupportUsersMapPayload>
+        }
+        aggregate: {
+          args: Prisma.SalesSupportUsersMapAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSalesSupportUsersMap>
+        }
+        groupBy: {
+          args: Prisma.SalesSupportUsersMapGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SalesSupportUsersMapGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SalesSupportUsersMapCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SalesSupportUsersMapCountAggregateOutputType> | number
+        }
+      }
+    }
+    SbigBranch: {
+      payload: Prisma.$SbigBranchPayload<ExtArgs>
+      fields: Prisma.SbigBranchFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SbigBranchFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SbigBranchPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SbigBranchFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SbigBranchPayload>
+        }
+        findFirst: {
+          args: Prisma.SbigBranchFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SbigBranchPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SbigBranchFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SbigBranchPayload>
+        }
+        findMany: {
+          args: Prisma.SbigBranchFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SbigBranchPayload>[]
+        }
+        create: {
+          args: Prisma.SbigBranchCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SbigBranchPayload>
+        }
+        createMany: {
+          args: Prisma.SbigBranchCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.SbigBranchDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SbigBranchPayload>
+        }
+        update: {
+          args: Prisma.SbigBranchUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SbigBranchPayload>
+        }
+        deleteMany: {
+          args: Prisma.SbigBranchDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SbigBranchUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.SbigBranchUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SbigBranchPayload>
+        }
+        aggregate: {
+          args: Prisma.SbigBranchAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSbigBranch>
+        }
+        groupBy: {
+          args: Prisma.SbigBranchGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SbigBranchGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SbigBranchCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SbigBranchCountAggregateOutputType> | number
+        }
+      }
+    }
     SpDiscrepancy: {
       payload: Prisma.$SpDiscrepancyPayload<ExtArgs>
       fields: Prisma.SpDiscrepancyFieldRefs
@@ -955,6 +1626,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.DiscrepancyDetailsCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.DiscrepancyDetailsCountAggregateOutputType> | number
+        }
+      }
+    }
+    SpExam: {
+      payload: Prisma.$SpExamPayload<ExtArgs>
+      fields: Prisma.SpExamFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SpExamFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpExamPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SpExamFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpExamPayload>
+        }
+        findFirst: {
+          args: Prisma.SpExamFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpExamPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SpExamFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpExamPayload>
+        }
+        findMany: {
+          args: Prisma.SpExamFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpExamPayload>[]
+        }
+        create: {
+          args: Prisma.SpExamCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpExamPayload>
+        }
+        createMany: {
+          args: Prisma.SpExamCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.SpExamDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpExamPayload>
+        }
+        update: {
+          args: Prisma.SpExamUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpExamPayload>
+        }
+        deleteMany: {
+          args: Prisma.SpExamDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SpExamUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.SpExamUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpExamPayload>
+        }
+        aggregate: {
+          args: Prisma.SpExamAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSpExam>
+        }
+        groupBy: {
+          args: Prisma.SpExamGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SpExamGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SpExamCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SpExamCountAggregateOutputType> | number
         }
       }
     }
@@ -1398,10 +2135,44 @@ export const BankBranchScalarFieldEnum = {
   bankId: 'bankId',
   branchCode: 'branchCode',
   branchName: 'branchName',
+  circleCode: 'circleCode',
+  circleName: 'circleName',
   network: 'network',
+  modCode: 'modCode',
+  module: 'module',
   zone: 'zone',
   region: 'region',
-  sbiGiBranch: 'sbiGiBranch',
+  mergedBranchCd: 'mergedBranchCd',
+  popGroup: 'popGroup',
+  popDesc: 'popDesc',
+  openClose: 'openClose',
+  openDt: 'openDt',
+  stateCode: 'stateCode',
+  stateDesc: 'stateDesc',
+  distCode: 'distCode',
+  distDesc: 'distDesc',
+  address1: 'address1',
+  address2: 'address2',
+  address3: 'address3',
+  address4: 'address4',
+  pincode: 'pincode',
+  stdCode: 'stdCode',
+  phone: 'phone',
+  fax: 'fax',
+  micrCode: 'micrCode',
+  ifsc: 'ifsc',
+  center: 'center',
+  email: 'email',
+  branchManagerName: 'branchManagerName',
+  rmUserId: 'rmUserId',
+  sbigBranchId: 'sbigBranchId',
+  imdCode: 'imdCode',
+  agreementCode: 'agreementCode',
+  regionName: 'regionName',
+  branchManagerMobile: 'branchManagerMobile',
+  branchManagerGrade: 'branchManagerGrade',
+  officeType: 'officeType',
+  active: 'active',
   circle: 'circle',
   isActive: 'isActive',
   createdAt: 'createdAt',
@@ -1427,6 +2198,7 @@ export const BankScalarFieldEnum = {
   id: 'id',
   bankName: 'bankName',
   bankCode: 'bankCode',
+  domain: 'domain',
   address: 'address',
   isActive: 'isActive',
   createdAt: 'createdAt',
@@ -1434,6 +2206,215 @@ export const BankScalarFieldEnum = {
 } as const
 
 export type BankScalarFieldEnum = (typeof BankScalarFieldEnum)[keyof typeof BankScalarFieldEnum]
+
+
+export const CorDumpScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  pan: 'pan',
+  insurerType: 'insurerType',
+  corNo: 'corNo',
+  certificateIssuedOn: 'certificateIssuedOn',
+  validFrom: 'validFrom',
+  validTill: 'validTill',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CorDumpScalarFieldEnum = (typeof CorDumpScalarFieldEnum)[keyof typeof CorDumpScalarFieldEnum]
+
+
+export const ExamCenterScalarFieldEnum = {
+  id: 'id',
+  center: 'center',
+  district: 'district',
+  state: 'state',
+  pincode: 'pincode',
+  isActive: 'isActive',
+  centerType: 'centerType',
+  address1: 'address1',
+  address2: 'address2',
+  address3: 'address3',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ExamCenterScalarFieldEnum = (typeof ExamCenterScalarFieldEnum)[keyof typeof ExamCenterScalarFieldEnum]
+
+
+export const ExamLanguageScalarFieldEnum = {
+  id: 'id',
+  language: 'language',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ExamLanguageScalarFieldEnum = (typeof ExamLanguageScalarFieldEnum)[keyof typeof ExamLanguageScalarFieldEnum]
+
+
+export const FreshTrainingScalarFieldEnum = {
+  id: 'id',
+  traUrn: 'traUrn',
+  pan: 'pan',
+  hrsSel: 'hrsSel',
+  hrsComp: 'hrsComp',
+  insurerType: 'insurerType',
+  refId: 'refId',
+  transactionDt: 'transactionDt',
+  compDt: 'compDt',
+  tccGenDt: 'tccGenDt',
+  expiryDt: 'expiryDt',
+  trainId: 'trainId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FreshTrainingScalarFieldEnum = (typeof FreshTrainingScalarFieldEnum)[keyof typeof FreshTrainingScalarFieldEnum]
+
+
+export const IiiDumpScalarFieldEnum = {
+  id: 'id',
+  spFormId: 'spFormId',
+  irdaUrn: 'irdaUrn',
+  sponsorshipDate: 'sponsorshipDate',
+  nameInitial: 'nameInitial',
+  candidateName: 'candidateName',
+  fatherName: 'fatherName',
+  freshRenewal: 'freshRenewal',
+  category: 'category',
+  currentHouseNumber: 'currentHouseNumber',
+  currentStreet: 'currentStreet',
+  currentTown: 'currentTown',
+  currentState: 'currentState',
+  currentDistrict: 'currentDistrict',
+  currentPincode: 'currentPincode',
+  permanentHouseNumber: 'permanentHouseNumber',
+  permanentStreet: 'permanentStreet',
+  permanentTown: 'permanentTown',
+  permanentState: 'permanentState',
+  permanentDistrict: 'permanentDistrict',
+  permanentPincode: 'permanentPincode',
+  area: 'area',
+  qualification: 'qualification',
+  dateOfBirth: 'dateOfBirth',
+  sex: 'sex',
+  phoneNo: 'phoneNo',
+  mobileNo: 'mobileNo',
+  emailId: 'emailId',
+  contactPersonEmailId: 'contactPersonEmailId',
+  pan: 'pan',
+  voterId: 'voterId',
+  drivingLicenseNo: 'drivingLicenseNo',
+  passportNo: 'passportNo',
+  photoIdCard: 'photoIdCard',
+  trainingTransactionDate: 'trainingTransactionDate',
+  trainingTransactionId: 'trainingTransactionId',
+  trainingPayment: 'trainingPayment',
+  loginId: 'loginId',
+  pwd: 'pwd',
+  selectedTrainingHours: 'selectedTrainingHours',
+  completedTrainingHours: 'completedTrainingHours',
+  trainingLanguage: 'trainingLanguage',
+  trainingMode: 'trainingMode',
+  trainingStartDate: 'trainingStartDate',
+  trainingEndDate: 'trainingEndDate',
+  tccGenDate: 'tccGenDate',
+  tccExpiryDate: 'tccExpiryDate',
+  trainingCertificateNo: 'trainingCertificateNo',
+  trainingStatus: 'trainingStatus',
+  corValidityDate: 'corValidityDate',
+  examTransactionDate: 'examTransactionDate',
+  examTransactionId: 'examTransactionId',
+  examPayment: 'examPayment',
+  examLanguage: 'examLanguage',
+  examBatchNo: 'examBatchNo',
+  examCenterLocation: 'examCenterLocation',
+  examEnrollmentNo: 'examEnrollmentNo',
+  examDate: 'examDate',
+  examTime: 'examTime',
+  examResultDate: 'examResultDate',
+  examMarks: 'examMarks',
+  insurerRefNo: 'insurerRefNo',
+  insurerType: 'insurerType',
+  insurer: 'insurer',
+  applicationStatus: 'applicationStatus',
+  insurerPaymentMode: 'insurerPaymentMode',
+  aadhaarNo: 'aadhaarNo',
+  corType: 'corType',
+  schedulingMode: 'schedulingMode',
+  branchCode: 'branchCode',
+  branchName: 'branchName',
+  examResultStatus: 'examResultStatus',
+  statusDetail: 'statusDetail',
+  corNo: 'corNo',
+  corGenDate: 'corGenDate',
+  certValidFrom: 'certValidFrom',
+  certValidTill: 'certValidTill',
+  partyId: 'partyId',
+  partyIdGenDate: 'partyIdGenDate',
+  liveSpBrCode: 'liveSpBrCode',
+  liveSpPf: 'liveSpPf',
+  liveSpCode: 'liveSpCode',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type IiiDumpScalarFieldEnum = (typeof IiiDumpScalarFieldEnum)[keyof typeof IiiDumpScalarFieldEnum]
+
+
+export const LiveSpMisScalarFieldEnum = {
+  id: 'id',
+  panHrms: 'panHrms',
+  pfHrms: 'pfHrms',
+  spCode: 'spCode',
+  branchCodeHrms: 'branchCodeHrms',
+  sbigBranchId: 'sbigBranchId',
+  joiningDt: 'joiningDt',
+  sponDate: 'sponDate',
+  employerName: 'employerName',
+  mdmPartyId: 'mdmPartyId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LiveSpMisScalarFieldEnum = (typeof LiveSpMisScalarFieldEnum)[keyof typeof LiveSpMisScalarFieldEnum]
+
+
+export const MilestoneLogScalarFieldEnum = {
+  id: 'id',
+  pfNo: 'pfNo',
+  spId: 'spId',
+  pan: 'pan',
+  urn: 'urn',
+  insurerType: 'insurerType',
+  branchId: 'branchId',
+  sbigBranchId: 'sbigBranchId',
+  sponsorshipDate: 'sponsorshipDate',
+  registrationRequest: 'registrationRequest',
+  accountCreate: 'accountCreate',
+  accountDiscard: 'accountDiscard',
+  formSubmit: 'formSubmit',
+  formApprove: 'formApprove',
+  formDelete: 'formDelete',
+  spDelete: 'spDelete',
+  urnGenerate: 'urnGenerate',
+  trainingPayment: 'trainingPayment',
+  trainingStart: 'trainingStart',
+  trainingComplete: 'trainingComplete',
+  examFormSubmit: 'examFormSubmit',
+  examPayment: 'examPayment',
+  batchidGenerate: 'batchidGenerate',
+  examConfirm: 'examConfirm',
+  examDate: 'examDate',
+  examPass: 'examPass',
+  examFail: 'examFail',
+  corNoGenerate: 'corNoGenerate',
+  partyIdGenerate: 'partyIdGenerate',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MilestoneLogScalarFieldEnum = (typeof MilestoneLogScalarFieldEnum)[keyof typeof MilestoneLogScalarFieldEnum]
 
 
 export const RrbRegistrationScalarFieldEnum = {
@@ -1459,18 +2440,49 @@ export const RrbRegistrationScalarFieldEnum = {
 export type RrbRegistrationScalarFieldEnum = (typeof RrbRegistrationScalarFieldEnum)[keyof typeof RrbRegistrationScalarFieldEnum]
 
 
+export const RenewalTrainingScalarFieldEnum = {
+  id: 'id',
+  traUrn: 'traUrn',
+  pan: 'pan',
+  hrsSel: 'hrsSel',
+  hrsComp: 'hrsComp',
+  insurerType: 'insurerType',
+  refId: 'refId',
+  transactionDt: 'transactionDt',
+  compDt: 'compDt',
+  tccGenDt: 'tccGenDt',
+  expiryDt: 'expiryDt',
+  trainId: 'trainId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RenewalTrainingScalarFieldEnum = (typeof RenewalTrainingScalarFieldEnum)[keyof typeof RenewalTrainingScalarFieldEnum]
+
+
 export const RrbUserScalarFieldEnum = {
   id: 'id',
   bankId: 'bankId',
   branchId: 'branchId',
   employeeId: 'employeeId',
   employeeName: 'employeeName',
+  userName: 'userName',
+  firstName: 'firstName',
+  middleName: 'middleName',
+  lastName: 'lastName',
   position: 'position',
+  rmAtEnroll: 'rmAtEnroll',
+  pfNumber: 'pfNumber',
+  panNo: 'panNo',
   dateOfBirth: 'dateOfBirth',
   gender: 'gender',
   mobileNo: 'mobileNo',
   email: 'email',
+  otp: 'otp',
+  otpExpiresAt: 'otpExpiresAt',
+  otpRetry: 'otpRetry',
   isActive: 'isActive',
+  spStatus: 'spStatus',
   lastLoginTime: 'lastLoginTime',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1492,6 +2504,30 @@ export const RrbAuthSessionScalarFieldEnum = {
 } as const
 
 export type RrbAuthSessionScalarFieldEnum = (typeof RrbAuthSessionScalarFieldEnum)[keyof typeof RrbAuthSessionScalarFieldEnum]
+
+
+export const SalesSupportUsersMapScalarFieldEnum = {
+  id: 'id',
+  ssoUserId: 'ssoUserId',
+  sbiBranchId: 'sbiBranchId',
+  sbigBranchId: 'sbigBranchId',
+  mappingType: 'mappingType',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SalesSupportUsersMapScalarFieldEnum = (typeof SalesSupportUsersMapScalarFieldEnum)[keyof typeof SalesSupportUsersMapScalarFieldEnum]
+
+
+export const SbigBranchScalarFieldEnum = {
+  id: 'id',
+  branchName: 'branchName',
+  region: 'region',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SbigBranchScalarFieldEnum = (typeof SbigBranchScalarFieldEnum)[keyof typeof SbigBranchScalarFieldEnum]
 
 
 export const SpDiscrepancyScalarFieldEnum = {
@@ -1531,6 +2567,51 @@ export const DiscrepancyDetailsScalarFieldEnum = {
 } as const
 
 export type DiscrepancyDetailsScalarFieldEnum = (typeof DiscrepancyDetailsScalarFieldEnum)[keyof typeof DiscrepancyDetailsScalarFieldEnum]
+
+
+export const SpExamScalarFieldEnum = {
+  id: 'id',
+  spFormId: 'spFormId',
+  spUserId: 'spUserId',
+  urn: 'urn',
+  spLanguageId: 'spLanguageId',
+  preferredLanguageId: 'preferredLanguageId',
+  examDate1: 'examDate1',
+  examDate2: 'examDate2',
+  examDate3: 'examDate3',
+  examEndDate: 'examEndDate',
+  examAppearedDate: 'examAppearedDate',
+  preSelectLocation: 'preSelectLocation',
+  preferredLocation: 'preferredLocation',
+  spRemarks: 'spRemarks',
+  paymentMode: 'paymentMode',
+  examStatus: 'examStatus',
+  sbigBranchId: 'sbigBranchId',
+  examEnrollmentNo: 'examEnrollmentNo',
+  examinationBatchNo: 'examinationBatchNo',
+  batchId: 'batchId',
+  batchIdGenDate: 'batchIdGenDate',
+  examResultDate: 'examResultDate',
+  examResult: 'examResult',
+  scoreCardRegNo: 'scoreCardRegNo',
+  examMarks: 'examMarks',
+  reqReceivedDate: 'reqReceivedDate',
+  reqUserType: 'reqUserType',
+  reqUserId: 'reqUserId',
+  rejDate: 'rejDate',
+  rejSso: 'rejSso',
+  rejReason: 'rejReason',
+  apprDate: 'apprDate',
+  apprSso: 'apprSso',
+  apprStatus: 'apprStatus',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  dateSharedWithSpoc: 'dateSharedWithSpoc',
+  dateReceivedFromSpoc: 'dateReceivedFromSpoc',
+  batchSsoId: 'batchSsoId'
+} as const
+
+export type SpExamScalarFieldEnum = (typeof SpExamScalarFieldEnum)[keyof typeof SpExamScalarFieldEnum]
 
 
 export const SpFormDocumentScalarFieldEnum = {
@@ -1664,7 +2745,6 @@ export type SsoRoleScalarFieldEnum = (typeof SsoRoleScalarFieldEnum)[keyof typeo
 export const SsoUserScalarFieldEnum = {
   id: 'id',
   bankId: 'bankId',
-  branchId: 'branchId',
   roleId: 'roleId',
   employeeId: 'employeeId',
   employeeName: 'employeeName',
@@ -1703,10 +2783,42 @@ export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 export const BankBranchOrderByRelevanceFieldEnum = {
   branchCode: 'branchCode',
   branchName: 'branchName',
+  circleCode: 'circleCode',
+  circleName: 'circleName',
   network: 'network',
+  modCode: 'modCode',
+  module: 'module',
   zone: 'zone',
   region: 'region',
-  sbiGiBranch: 'sbiGiBranch',
+  mergedBranchCd: 'mergedBranchCd',
+  popGroup: 'popGroup',
+  popDesc: 'popDesc',
+  openClose: 'openClose',
+  openDt: 'openDt',
+  stateCode: 'stateCode',
+  stateDesc: 'stateDesc',
+  distCode: 'distCode',
+  distDesc: 'distDesc',
+  address1: 'address1',
+  address2: 'address2',
+  address3: 'address3',
+  address4: 'address4',
+  pincode: 'pincode',
+  stdCode: 'stdCode',
+  phone: 'phone',
+  fax: 'fax',
+  micrCode: 'micrCode',
+  ifsc: 'ifsc',
+  center: 'center',
+  email: 'email',
+  branchManagerName: 'branchManagerName',
+  imdCode: 'imdCode',
+  agreementCode: 'agreementCode',
+  regionName: 'regionName',
+  branchManagerMobile: 'branchManagerMobile',
+  branchManagerGrade: 'branchManagerGrade',
+  officeType: 'officeType',
+  active: 'active',
   circle: 'circle'
 } as const
 
@@ -1723,10 +2835,144 @@ export type BankEmailDomainOrderByRelevanceFieldEnum = (typeof BankEmailDomainOr
 export const BankOrderByRelevanceFieldEnum = {
   bankName: 'bankName',
   bankCode: 'bankCode',
+  domain: 'domain',
   address: 'address'
 } as const
 
 export type BankOrderByRelevanceFieldEnum = (typeof BankOrderByRelevanceFieldEnum)[keyof typeof BankOrderByRelevanceFieldEnum]
+
+
+export const CorDumpOrderByRelevanceFieldEnum = {
+  name: 'name',
+  pan: 'pan',
+  insurerType: 'insurerType',
+  corNo: 'corNo'
+} as const
+
+export type CorDumpOrderByRelevanceFieldEnum = (typeof CorDumpOrderByRelevanceFieldEnum)[keyof typeof CorDumpOrderByRelevanceFieldEnum]
+
+
+export const ExamCenterOrderByRelevanceFieldEnum = {
+  center: 'center',
+  district: 'district',
+  state: 'state',
+  pincode: 'pincode',
+  isActive: 'isActive',
+  centerType: 'centerType',
+  address1: 'address1',
+  address2: 'address2',
+  address3: 'address3'
+} as const
+
+export type ExamCenterOrderByRelevanceFieldEnum = (typeof ExamCenterOrderByRelevanceFieldEnum)[keyof typeof ExamCenterOrderByRelevanceFieldEnum]
+
+
+export const ExamLanguageOrderByRelevanceFieldEnum = {
+  language: 'language'
+} as const
+
+export type ExamLanguageOrderByRelevanceFieldEnum = (typeof ExamLanguageOrderByRelevanceFieldEnum)[keyof typeof ExamLanguageOrderByRelevanceFieldEnum]
+
+
+export const FreshTrainingOrderByRelevanceFieldEnum = {
+  traUrn: 'traUrn',
+  pan: 'pan',
+  insurerType: 'insurerType',
+  refId: 'refId',
+  trainId: 'trainId'
+} as const
+
+export type FreshTrainingOrderByRelevanceFieldEnum = (typeof FreshTrainingOrderByRelevanceFieldEnum)[keyof typeof FreshTrainingOrderByRelevanceFieldEnum]
+
+
+export const IiiDumpOrderByRelevanceFieldEnum = {
+  irdaUrn: 'irdaUrn',
+  nameInitial: 'nameInitial',
+  candidateName: 'candidateName',
+  fatherName: 'fatherName',
+  freshRenewal: 'freshRenewal',
+  category: 'category',
+  currentHouseNumber: 'currentHouseNumber',
+  currentStreet: 'currentStreet',
+  currentTown: 'currentTown',
+  currentState: 'currentState',
+  currentDistrict: 'currentDistrict',
+  currentPincode: 'currentPincode',
+  permanentHouseNumber: 'permanentHouseNumber',
+  permanentStreet: 'permanentStreet',
+  permanentTown: 'permanentTown',
+  permanentState: 'permanentState',
+  permanentDistrict: 'permanentDistrict',
+  permanentPincode: 'permanentPincode',
+  area: 'area',
+  qualification: 'qualification',
+  sex: 'sex',
+  phoneNo: 'phoneNo',
+  mobileNo: 'mobileNo',
+  emailId: 'emailId',
+  contactPersonEmailId: 'contactPersonEmailId',
+  pan: 'pan',
+  voterId: 'voterId',
+  drivingLicenseNo: 'drivingLicenseNo',
+  passportNo: 'passportNo',
+  photoIdCard: 'photoIdCard',
+  trainingTransactionId: 'trainingTransactionId',
+  loginId: 'loginId',
+  pwd: 'pwd',
+  selectedTrainingHours: 'selectedTrainingHours',
+  completedTrainingHours: 'completedTrainingHours',
+  trainingLanguage: 'trainingLanguage',
+  trainingMode: 'trainingMode',
+  trainingCertificateNo: 'trainingCertificateNo',
+  trainingStatus: 'trainingStatus',
+  examTransactionId: 'examTransactionId',
+  examLanguage: 'examLanguage',
+  examBatchNo: 'examBatchNo',
+  examCenterLocation: 'examCenterLocation',
+  examEnrollmentNo: 'examEnrollmentNo',
+  examMarks: 'examMarks',
+  insurerRefNo: 'insurerRefNo',
+  insurerType: 'insurerType',
+  insurer: 'insurer',
+  applicationStatus: 'applicationStatus',
+  insurerPaymentMode: 'insurerPaymentMode',
+  aadhaarNo: 'aadhaarNo',
+  corType: 'corType',
+  schedulingMode: 'schedulingMode',
+  branchCode: 'branchCode',
+  branchName: 'branchName',
+  examResultStatus: 'examResultStatus',
+  statusDetail: 'statusDetail',
+  corNo: 'corNo',
+  partyId: 'partyId',
+  liveSpBrCode: 'liveSpBrCode',
+  liveSpPf: 'liveSpPf',
+  liveSpCode: 'liveSpCode'
+} as const
+
+export type IiiDumpOrderByRelevanceFieldEnum = (typeof IiiDumpOrderByRelevanceFieldEnum)[keyof typeof IiiDumpOrderByRelevanceFieldEnum]
+
+
+export const LiveSpMisOrderByRelevanceFieldEnum = {
+  panHrms: 'panHrms',
+  pfHrms: 'pfHrms',
+  spCode: 'spCode',
+  branchCodeHrms: 'branchCodeHrms',
+  employerName: 'employerName',
+  mdmPartyId: 'mdmPartyId'
+} as const
+
+export type LiveSpMisOrderByRelevanceFieldEnum = (typeof LiveSpMisOrderByRelevanceFieldEnum)[keyof typeof LiveSpMisOrderByRelevanceFieldEnum]
+
+
+export const MilestoneLogOrderByRelevanceFieldEnum = {
+  pfNo: 'pfNo',
+  pan: 'pan',
+  urn: 'urn',
+  insurerType: 'insurerType'
+} as const
+
+export type MilestoneLogOrderByRelevanceFieldEnum = (typeof MilestoneLogOrderByRelevanceFieldEnum)[keyof typeof MilestoneLogOrderByRelevanceFieldEnum]
 
 
 export const RrbRegistrationOrderByRelevanceFieldEnum = {
@@ -1742,13 +2988,32 @@ export const RrbRegistrationOrderByRelevanceFieldEnum = {
 export type RrbRegistrationOrderByRelevanceFieldEnum = (typeof RrbRegistrationOrderByRelevanceFieldEnum)[keyof typeof RrbRegistrationOrderByRelevanceFieldEnum]
 
 
+export const RenewalTrainingOrderByRelevanceFieldEnum = {
+  traUrn: 'traUrn',
+  pan: 'pan',
+  insurerType: 'insurerType',
+  refId: 'refId',
+  trainId: 'trainId'
+} as const
+
+export type RenewalTrainingOrderByRelevanceFieldEnum = (typeof RenewalTrainingOrderByRelevanceFieldEnum)[keyof typeof RenewalTrainingOrderByRelevanceFieldEnum]
+
+
 export const RrbUserOrderByRelevanceFieldEnum = {
   employeeId: 'employeeId',
   employeeName: 'employeeName',
+  userName: 'userName',
+  firstName: 'firstName',
+  middleName: 'middleName',
+  lastName: 'lastName',
   position: 'position',
+  rmAtEnroll: 'rmAtEnroll',
+  pfNumber: 'pfNumber',
+  panNo: 'panNo',
   gender: 'gender',
   mobileNo: 'mobileNo',
-  email: 'email'
+  email: 'email',
+  otp: 'otp'
 } as const
 
 export type RrbUserOrderByRelevanceFieldEnum = (typeof RrbUserOrderByRelevanceFieldEnum)[keyof typeof RrbUserOrderByRelevanceFieldEnum]
@@ -1761,6 +3026,21 @@ export const RrbAuthSessionOrderByRelevanceFieldEnum = {
 } as const
 
 export type RrbAuthSessionOrderByRelevanceFieldEnum = (typeof RrbAuthSessionOrderByRelevanceFieldEnum)[keyof typeof RrbAuthSessionOrderByRelevanceFieldEnum]
+
+
+export const SalesSupportUsersMapOrderByRelevanceFieldEnum = {
+  mappingType: 'mappingType'
+} as const
+
+export type SalesSupportUsersMapOrderByRelevanceFieldEnum = (typeof SalesSupportUsersMapOrderByRelevanceFieldEnum)[keyof typeof SalesSupportUsersMapOrderByRelevanceFieldEnum]
+
+
+export const SbigBranchOrderByRelevanceFieldEnum = {
+  branchName: 'branchName',
+  region: 'region'
+} as const
+
+export type SbigBranchOrderByRelevanceFieldEnum = (typeof SbigBranchOrderByRelevanceFieldEnum)[keyof typeof SbigBranchOrderByRelevanceFieldEnum]
 
 
 export const SpDiscrepancyOrderByRelevanceFieldEnum = {
@@ -1782,6 +3062,27 @@ export const DiscrepancyDetailsOrderByRelevanceFieldEnum = {
 } as const
 
 export type DiscrepancyDetailsOrderByRelevanceFieldEnum = (typeof DiscrepancyDetailsOrderByRelevanceFieldEnum)[keyof typeof DiscrepancyDetailsOrderByRelevanceFieldEnum]
+
+
+export const SpExamOrderByRelevanceFieldEnum = {
+  spUserId: 'spUserId',
+  urn: 'urn',
+  preSelectLocation: 'preSelectLocation',
+  preferredLocation: 'preferredLocation',
+  spRemarks: 'spRemarks',
+  paymentMode: 'paymentMode',
+  examStatus: 'examStatus',
+  examEnrollmentNo: 'examEnrollmentNo',
+  examinationBatchNo: 'examinationBatchNo',
+  batchId: 'batchId',
+  examResult: 'examResult',
+  scoreCardRegNo: 'scoreCardRegNo',
+  reqUserType: 'reqUserType',
+  rejReason: 'rejReason',
+  apprStatus: 'apprStatus'
+} as const
+
+export type SpExamOrderByRelevanceFieldEnum = (typeof SpExamOrderByRelevanceFieldEnum)[keyof typeof SpExamOrderByRelevanceFieldEnum]
 
 
 export const SpFormDocumentOrderByRelevanceFieldEnum = {
@@ -2101,11 +3402,22 @@ export type GlobalOmitConfig = {
   bankBranch?: Prisma.BankBranchOmit
   bankEmailDomain?: Prisma.BankEmailDomainOmit
   bank?: Prisma.BankOmit
+  corDump?: Prisma.CorDumpOmit
+  examCenter?: Prisma.ExamCenterOmit
+  examLanguage?: Prisma.ExamLanguageOmit
+  freshTraining?: Prisma.FreshTrainingOmit
+  iiiDump?: Prisma.IiiDumpOmit
+  liveSpMis?: Prisma.LiveSpMisOmit
+  milestoneLog?: Prisma.MilestoneLogOmit
   rrbRegistration?: Prisma.RrbRegistrationOmit
+  renewalTraining?: Prisma.RenewalTrainingOmit
   rrbUser?: Prisma.RrbUserOmit
   rrbAuthSession?: Prisma.RrbAuthSessionOmit
+  salesSupportUsersMap?: Prisma.SalesSupportUsersMapOmit
+  sbigBranch?: Prisma.SbigBranchOmit
   spDiscrepancy?: Prisma.SpDiscrepancyOmit
   discrepancyDetails?: Prisma.DiscrepancyDetailsOmit
+  spExam?: Prisma.SpExamOmit
   spFormDocument?: Prisma.SpFormDocumentOmit
   spForm?: Prisma.SpFormOmit
   ssoAuthSession?: Prisma.SsoAuthSessionOmit

@@ -4,17 +4,7 @@ import type { Request } from 'express';
 import { AuthService } from '../../auth/auth.service.js';
 import { SsoAuthService } from '../../auth/sso/sso-auth.service.js';
 import { getCookieValue } from '../helpers/cookie.helper.js';
-
-const SSO_VIEWER_ROLES = [
-  'LICENSING_EXECUTIVE',
-  'SALES_SUPPORT_OFFICER',
-  'REGIONAL_MANAGER',
-];
-
-const SSO_EDITOR_ROLES = [
-  'SALES_SUPPORT_OFFICER',
-  'REGIONAL_MANAGER',
-];
+import { SSO_EDITOR_ROLES, SSO_VIEWER_ROLES } from '../constants/roles.constant.js';
 
 @Injectable()
 export class SessionAuthService {

@@ -440,7 +440,7 @@ export type RrbRegistrationCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   bank: Prisma.BankCreateNestedOneWithoutRrbRegistrationsInput
-  branch?: Prisma.BankBranchCreateNestedOneWithoutRrbRegistrationsInput
+  branch?: Prisma.BankBranchCreateNestedOneWithoutRegistrationsInput
 }
 
 export type RrbRegistrationUncheckedCreateInput = {
@@ -479,7 +479,7 @@ export type RrbRegistrationUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bank?: Prisma.BankUpdateOneRequiredWithoutRrbRegistrationsNestedInput
-  branch?: Prisma.BankBranchUpdateOneWithoutRrbRegistrationsNestedInput
+  branch?: Prisma.BankBranchUpdateOneWithoutRegistrationsNestedInput
 }
 
 export type RrbRegistrationUncheckedUpdateInput = {
@@ -737,20 +737,8 @@ export type EnumRegistrationUserTypeFieldUpdateOperationsInput = {
   set?: $Enums.RegistrationUserType
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type EnumRegistrationStatusFieldUpdateOperationsInput = {
   set?: $Enums.RegistrationStatus
-}
-
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
 }
 
 export type RrbRegistrationCreateWithoutBranchInput = {
@@ -854,7 +842,7 @@ export type RrbRegistrationCreateWithoutBankInput = {
   approvedRejectUserId?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  branch?: Prisma.BankBranchCreateNestedOneWithoutRrbRegistrationsInput
+  branch?: Prisma.BankBranchCreateNestedOneWithoutRegistrationsInput
 }
 
 export type RrbRegistrationUncheckedCreateWithoutBankInput = {
@@ -1011,7 +999,7 @@ export type RrbRegistrationUpdateWithoutBankInput = {
   approvedRejectUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  branch?: Prisma.BankBranchUpdateOneWithoutRrbRegistrationsNestedInput
+  branch?: Prisma.BankBranchUpdateOneWithoutRegistrationsNestedInput
 }
 
 export type RrbRegistrationUncheckedUpdateWithoutBankInput = {

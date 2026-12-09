@@ -1,0 +1,18 @@
+model FreshTraining {
+  id            Int       @id @default(autoincrement()) @db.UnsignedInt
+  traUrn        String?   @map("tra_urn") @db.VarChar(30)
+  pan           String?   @db.VarChar(11)
+  hrsSel        Int?      @map("hrs_sel")
+  hrsComp       Int?      @map("hrs_comp")
+  insurerType   String?   @map("insurer_type") @db.VarChar(15)
+  refId         String?   @map("ref_id") @db.VarChar(15)
+  transactionDt DateTime? @map("transaction_dt") @db.Date
+  compDt        DateTime? @map("comp_dt") @db.Date
+  tccGenDt      DateTime? @map("tcc_gen_dt") @db.Date
+  expiryDt      DateTime? @map("expiry_dt") @db.Date
+  trainId       String?   @map("train_id") @db.VarChar(255)
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt     DateTime  @default(now()) @map("updated_at") @db.Timestamp(0)
+
+  @@map("fresh_training_report")
+}
