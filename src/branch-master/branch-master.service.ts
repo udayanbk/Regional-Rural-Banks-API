@@ -304,4 +304,96 @@ for (const record of records) {
       summary: result,
     };
   }
+
+  async getStatistics() {
+  const [
+    totalBranches,
+    totalBanks,
+    activeBranches,
+    inactiveBranches,
+    networks,
+    zones,
+  ] = await Promise.all([
+    this.prisma.bankBranch.count(),
+    this.prisma.bank.count(),
+    this.prisma.bankBranch.count({
+      where: { isActive: true },
+    }),
+    this.prisma.bankBranch.count({
+      where: { isActive: false },
+    }),
+    this.prisma.bankBranch.groupBy({
+      by: ['network'],
+      where: { network: { not: null } },
+    }),
+    this.prisma.bankBranch.groupBy({
+      by: ['zone'],
+      where: { zone: { not: null } },
+    }),
+  ]);
+
+  return {
+    totalBranches,
+    totalBanks,
+    totalNetworks: networks.filter((item) => item.network?.trim()).length,
+    totalZones: zones.filter((item) => item.zone?.trim()).length,
+    activeBranches,
+    inactiveBranches,
+  };
+}
+
+async searchBranches(search: string) {
+  const query = search?.trim();
+
+  if (!query) return [];
+
+  const branches = await this.prisma.bankBranch.findMany({
+    where: {
+      OR: [
+        { branchName: { contains: query } },
+        { branchCode: { contains: query } },
+        {
+          bank: {
+            is: {
+              bankName: { contains: query },
+            },
+          },
+        },
+      ],
+    },
+    take: 5,
+    orderBy: {
+      branchName: 'asc',
+    },
+    select: {
+      id: true,
+      branchCode: true,
+      branchName: true,
+      network: true,
+      zone: true,
+      region: true,
+      circle: true,
+      sbigBranchId: true,
+      isActive: true,
+      bank: {
+        select: {
+          bankName: true,
+        },
+      },
+    },
+  });
+
+  return branches.map((branch) => ({
+    id: branch.id,
+    branchCode: branch.branchCode,
+    branchName: branch.branchName,
+    bankName: branch.bank.bankName,
+    network: branch.network,
+    zone: branch.zone,
+    region: branch.region,
+    circle: branch.circle,
+    sbigBranchId: branch.sbigBranchId,
+    isActive: branch.isActive,
+  }));
+}
 }

@@ -1,7 +1,9 @@
 
 import {
   Controller,
+  Get,
   Post,
+  Query,
   UploadedFile,
   UseInterceptors,
 } from '@nestjs/common';
@@ -26,4 +28,14 @@ export class BranchMasterController {
   async upload(@UploadedFile() file: Express.Multer.File) {
     return this.branchMasterService.upload(file);
   }
+
+  @Get('statistics')
+getStatistics() {
+  return this.branchMasterService.getStatistics();
+}
+
+@Get('search')
+searchBranches(@Query('q') query: string) {
+  return this.branchMasterService.searchBranches(query);
+}
 }
