@@ -77,8 +77,7 @@ export class RegistrationsController {
     @Param("id", ParseIntPipe) id: number,
     @Body("reason") reason: string,
   ) {
-    const user =
-      await this.sessionAuthService.validateSSOSalesSupportOfficer(request);
+    const user = await this.sessionAuthService.validateSSOSalesSupportOfficer(request);
 
     return this.registrationsService.rejectRrbRegistration(
       id,

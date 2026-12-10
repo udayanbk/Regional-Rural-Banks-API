@@ -25,7 +25,7 @@ export class RegistrationsService {
       SP: [RegistrationUserType.SP_EMPLOYEE],
       SSO: [
         RegistrationUserType.LICENSING_USER,
-        RegistrationUserType.SALES_SUPPORT_OFFICER,
+        RegistrationUserType.SALES_OPERATIONS_EXECUTIVE,
         RegistrationUserType.REGIONAL_MANAGER,
       ],
     };
@@ -327,7 +327,7 @@ export class RegistrationsService {
         );
       }
 
-      await tx.rrbUser.create({
+      const createdUser = await tx.rrbUser.create({
         data: {
           bankId: registration.bankId,
           branchId: registration.branchId,
@@ -347,6 +347,17 @@ export class RegistrationsService {
           status: 'APPROVED',
           approvedRejectDate: new Date(),
           approvedRejectUserId: userId,
+        },
+      });
+
+      await tx.milestoneLog.create({
+        data: {
+          pfNo: null,
+          spUserId: createdUser.id,
+          employeeId: createdUser.employeeId || null,
+          branchId: registration.branchId,
+          registrationRequest: registration.createdAt,
+          accountCreate: createdUser.createdAt,
         },
       });
 

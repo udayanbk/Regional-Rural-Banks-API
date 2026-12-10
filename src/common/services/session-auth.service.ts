@@ -62,7 +62,7 @@ export class SessionAuthService {
   async validateSSOSalesSupportOfficer(req: Request) {
   const user = await this.validateSSO(req);
 
-  if (user.role !== "SALES_SUPPORT_OFFICER") {
+  if (user.role !== "SALES_OPERATIONS_EXECUTIVE") {
     throw new ForbiddenException(
       "Only Sales Support Officers can manage RRB registrations.",
     );

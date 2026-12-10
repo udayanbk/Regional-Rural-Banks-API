@@ -95,6 +95,7 @@ export class SpApplicationsController {
     return this.spApplicationsService.submitApplication(
       applicationId,
       rrbUser.id,
+      rrbUser.employeeId,
     );
   }
 
@@ -223,7 +224,7 @@ export class SpApplicationsController {
     @Body() dto: CreateSpApplicationDto,
   ) {
     const ssoUser = await this.sessionAuthService.validateSSO(req);
-    if (!['SALES_SUPPORT_OFFICER', 'REGIONAL_MANAGER'].includes(ssoUser.role)) {
+    if (!['SALES_OPERATIONS_EXECUTIVE', 'REGIONAL_MANAGER'].includes(ssoUser.role)) {
       throw new ForbiddenException('You are not authorized to edit this application.');
     }
     return this.spApplicationsService.updatePrimaryBySso(
@@ -238,7 +239,7 @@ export class SpApplicationsController {
     @Req() req: Request,
   ) {
     const ssoUser = await this.sessionAuthService.validateSSO(req);
-    if (!['SALES_SUPPORT_OFFICER', 'REGIONAL_MANAGER'].includes(ssoUser.role)) {
+    if (!['SALES_OPERATIONS_EXECUTIVE', 'REGIONAL_MANAGER'].includes(ssoUser.role)) {
       throw new ForbiddenException('You are not authorized to edit this application.');
     }
     return this.spApplicationsService.getApplicationForSsoEdit(
@@ -266,7 +267,7 @@ export class SpApplicationsController {
     @Body() dto: UpdateSpApplicationDetailsDto,
   ) {
     const ssoUser = await this.sessionAuthService.validateSSO(req);
-    if (!['SALES_SUPPORT_OFFICER', 'REGIONAL_MANAGER'].includes(ssoUser.role)) {
+    if (!['SALES_OPERATIONS_EXECUTIVE', 'REGIONAL_MANAGER'].includes(ssoUser.role)) {
       throw new ForbiddenException('You are not authorized to edit this application.');
     }
     return this.spApplicationsService.updateDetailsBySso(
@@ -281,7 +282,7 @@ export class SpApplicationsController {
     @Req() req: Request,
   ) {
     const ssoUser = await this.sessionAuthService.validateSSO(req);
-    if (!['SALES_SUPPORT_OFFICER', 'REGIONAL_MANAGER'].includes(ssoUser.role)) {
+    if (!['SALES_OPERATIONS_EXECUTIVE', 'REGIONAL_MANAGER'].includes(ssoUser.role)) {
       throw new ForbiddenException('You are not authorized to edit this application.');
     }
     return this.spApplicationsService.submitApplicationBySso(applicationId);
@@ -297,6 +298,7 @@ export class SpApplicationsController {
     if (!SSO_URN_BATCH_ID_ROLES.includes(ssoUser.role)) {
       throw new ForbiddenException('You are not authorized to generate URN.');
     }
-    return this.spApplicationsService.generateSPUrn(body);
+
+    return this.spApplicationsService.generateSPUrn(body, ssoUser.id);
   }
 }

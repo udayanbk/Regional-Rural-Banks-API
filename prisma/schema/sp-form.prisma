@@ -98,7 +98,9 @@ model SpForm {
   // ==========================================
 
   applicationStatus String    @default("DRAFT") @map("application_status") @db.VarChar(30)
+  spUpdateDate      DateTime? @map("sp_update_date") @db.DateTime(0)
   soeUpdateDate     DateTime? @map("soe_update_date") @db.DateTime(0)
+  rmUpdateDate      DateTime? @map("rm_update_date") @db.DateTime(0)
   hoUpdateDate      DateTime? @map("ho_approve_date") @db.DateTime(0)
 
   createdAt DateTime @default(now()) @map("created_at") @db.DateTime(0)
@@ -112,6 +114,7 @@ model SpForm {
   createdBy          RrbUser              @relation(fields: [createdByUserId], references: [id], onDelete: Restrict)
   discrepancyDetails DiscrepancyDetails[]
   spExams            SpExam[]
+  milestoneLogs      MilestoneLog[]
 
   @@index([branchId])
   @@index([applicationStatus])

@@ -117,7 +117,7 @@ export class SsoAuthService {
   if(user.role.roleCode==="LICENSING_EXECUTIVE"){
     permissions = ["sp-applications", "branch-master", "rrb-employees", "sbig-sso"]
   }
-  else if(user.role.roleCode==="SALES_SUPPORT_OFFICER"){
+  else if(user.role.roleCode==="SALES_OPERATIONS_EXECUTIVE"){
     permissions = ["sp-registrations", "sp-applications", "sp-exams", "branch-master", "rrb-employees"]
   }
   else if(user.role.roleCode==="REGIONAL_MANAGER"){

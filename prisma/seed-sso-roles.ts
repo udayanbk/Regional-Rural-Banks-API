@@ -22,7 +22,7 @@ const roles = [
     description: 'SSO user responsible for licensing operations.',
   },
   {
-    roleCode: 'SALES_SUPPORT_OFFICER',
+    roleCode: 'SALES_OPERATIONS_EXECUTIVE',
     roleName: 'Sales Support Officer',
     description: 'SSO user responsible for sales support operations.',
   },

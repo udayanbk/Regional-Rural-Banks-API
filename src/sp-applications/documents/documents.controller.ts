@@ -108,7 +108,7 @@ export class DocumentsController {
   }
 
   if (
-    !['SALES_SUPPORT_OFFICER', 'REGIONAL_MANAGER'].includes(
+    !['SALES_OPERATIONS_EXECUTIVE', 'REGIONAL_MANAGER'].includes(
       session.user.role,
     )
   ) {

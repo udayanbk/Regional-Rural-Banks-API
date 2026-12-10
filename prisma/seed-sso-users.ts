@@ -42,7 +42,7 @@ const sampleUsers = [
     mobileNo: '9000000001',
   },
   {
-    roleCode: 'SALES_SUPPORT_OFFICER',
+    roleCode: 'SALES_OPERATIONS_EXECUTIVE',
     employeeId: 'SSO-SSO-001',
     employeeName: 'Sample Sales Support Officer',
     position: 'Sales Support Officer',

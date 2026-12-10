@@ -647,7 +647,7 @@ export class SpApplicationsService {
         };
     }
 
-    async submitApplication(applicationId: number, userId: number) {
+    async submitApplication(applicationId: number, userId: number, employeeId: string | null) {
         const mandatoryDocumentTypes = [
             'candidate_photo',
             'candidate_signature',
@@ -721,6 +721,17 @@ export class SpApplicationsService {
                 },
                 data: {
                     applicationStatus: 'SUBMITTED',
+                    spUpdateDate: new Date()
+                },
+            });
+
+            await tx.milestoneLog.updateMany({
+                where: {
+                    spUserId: userId,
+                    employeeId: employeeId,
+                },
+                data: {
+                    formSubmit: new Date(),
                 },
             });
 
@@ -779,8 +790,8 @@ export class SpApplicationsService {
         console.log("filters", filters);
         console.log("userRole", userRole);
         const statusCondition =
-            userRole === 'LICENSING_EXECUTIVE'
-                ? { notIn: ['DRAFT', 'DISCREPANCY'] as never }
+            userRole === 'LICENSING_EXECUTIVE' ? { notIn: ['DRAFT', 'DISCREPANCY'] as never }
+                : userRole === 'SALES_SUPPORT_EXECUTIVE' ? { notIn: ['DRAFT', 'DISCREPANCY'] as never }
                 : { equals: 'DISCREPANCY' as never };
 
         const where = {
@@ -897,6 +908,7 @@ export class SpApplicationsService {
                 },
                 select: {
                     id: true,
+                    // createdByUserId: true,
                     applicationNumber: true,
                     rrbSpNumber: true,
                     applicationStatus: true,
@@ -961,7 +973,7 @@ export class SpApplicationsService {
             });
 
             // 6. Update application status and discrepancy count.
-            await tx.spForm.update({
+            const spFormUpdate = await tx.spForm.update({
                 where: {
                     id: application.id,
                 },
@@ -991,6 +1003,9 @@ export class SpApplicationsService {
                 where: { id: applicationId },
                 select: {
                     id: true,
+                    createdByUserId: true,
+                    branchId: true,
+                    pan: true,
                     applicationNumber: true,
                     applicationStatus: true,
                 },
@@ -1012,6 +1027,7 @@ export class SpApplicationsService {
                 where: { id: applicationId },
                 data: {
                     applicationStatus: "APPROVED",
+                    hoUpdateDate: now
                 },
             });
 
@@ -1037,6 +1053,29 @@ export class SpApplicationsService {
                     data: {
                         hoApproveDate: now,
                         updatedAt: now,
+                    },
+                });
+            }
+
+            const milestone = await tx.milestoneLog.findFirst({
+                where: {
+                    spFormId: application.id,
+                    spUserId: application.createdByUserId,
+                },
+                select: {
+                    id: true,
+                },
+            });
+
+            if (milestone) {
+                await tx.milestoneLog.update({
+                    where: {
+                        id: milestone.id,
+                    },
+                    data: {
+                        pan: application.pan,
+                        branchId: application.branchId,
+                        formApprove: new Date()
                     },
                 });
             }
@@ -1332,154 +1371,190 @@ export class SpApplicationsService {
     }
 
     async submitApplicationBySso(applicationId: number) {
-  const mandatoryDocumentTypes = [
-    'candidate_photo',
-    'candidate_signature',
-    'pan_card',
-    'address_proof',
-    'education_proof',
-    'emp_id_card',
-  ] as const;
+        const mandatoryDocumentTypes = [
+            'candidate_photo',
+            'candidate_signature',
+            'pan_card',
+            'address_proof',
+            'education_proof',
+            'emp_id_card',
+        ] as const;
 
-  return this.prisma.$transaction(async (tx) => {
-    // 1. Verify application exists and is in DISCREPANCY status.
-    const application = await tx.spForm.findFirst({
-      where: {
-        id: applicationId,
-        applicationStatus: 'DISCREPANCY',
-      },
-      select: {
-        id: true,
-        applicationNumber: true,
-        applicationStatus: true,
-      },
-    });
+        return this.prisma.$transaction(async (tx) => {
+            // 1. Verify application exists and is in DISCREPANCY status.
+            const application = await tx.spForm.findFirst({
+                where: {
+                    id: applicationId,
+                    applicationStatus: 'DISCREPANCY',
+                },
+                select: {
+                    id: true,
+                    applicationNumber: true,
+                    applicationStatus: true,
+                },
+            });
 
-    if (!application) {
-      throw new NotFoundException(
-        'Application not found or is not available for SSO submission.',
-      );
+            if (!application) {
+                throw new NotFoundException(
+                    'Application not found or is not available for SSO submission.',
+                );
+            }
+
+            // 2. Retrieve distinct mandatory document types uploaded.
+            const uploadedDocuments = await tx.spFormDocument.findMany({
+                where: {
+                    spFormId: applicationId,
+                    documentType: {
+                        in: [...mandatoryDocumentTypes],
+                    },
+                },
+                select: {
+                    documentType: true,
+                },
+                distinct: ['documentType'],
+            });
+
+            const uploadedTypes = new Set(
+                uploadedDocuments.map((document) => document.documentType),
+            );
+
+            const missingDocuments = mandatoryDocumentTypes.filter(
+                (type) => !uploadedTypes.has(type),
+            );
+
+            if (missingDocuments.length > 0) {
+                throw new BadRequestException({
+                    message:
+                        'Please upload all mandatory documents before submission.',
+                    missingDocuments,
+                });
+            }
+
+            // 3. Change status only if the application is still in DISCREPANCY.
+            const updateResult = await tx.spForm.updateMany({
+                where: {
+                    id: applicationId,
+                    applicationStatus: 'DISCREPANCY',
+                },
+                data: {
+                    applicationStatus: 'SUBMITTED',
+                    soeUpdateDate: new Date(),
+                },
+            });
+
+            if (updateResult.count !== 1) {
+                throw new ConflictException(
+                    'Application could not be submitted. Its status may have changed.',
+                );
+            }
+
+
+            // 4. Return submitted application details.
+            const submittedApplication = await tx.spForm.findUnique({
+                where: {
+                    id: applicationId,
+                },
+                select: {
+                    id: true,
+                    applicationNumber: true,
+                    applicationStatus: true,
+                    soeUpdateDate: true,
+                    updatedAt: true,
+                },
+            });
+
+            return {
+                message: 'Application submitted successfully.',
+                data: submittedApplication,
+            };
+        });
     }
 
-    // 2. Retrieve distinct mandatory document types uploaded.
-    const uploadedDocuments = await tx.spFormDocument.findMany({
-      where: {
-        spFormId: applicationId,
-        documentType: {
-          in: [...mandatoryDocumentTypes],
-        },
-      },
-      select: {
-        documentType: true,
-      },
-      distinct: ['documentType'],
-    });
+    async generateSPUrn(body: GenerateUrnDto, ssoUserId: number) {
+        const { applicationId, urnNumber } = body;
 
-    const uploadedTypes = new Set(
-      uploadedDocuments.map((document) => document.documentType),
-    );
+        const normalizedUrn = urnNumber?.trim()?.toUpperCase();
 
-    const missingDocuments = mandatoryDocumentTypes.filter(
-      (type) => !uploadedTypes.has(type),
-    );
+        if (!applicationId || !normalizedUrn) {
+            throw new BadRequestException(
+                'Application ID and URN number are required.',
+            );
+        }
 
-    if (missingDocuments.length > 0) {
-      throw new BadRequestException({
-        message:
-          'Please upload all mandatory documents before submission.',
-        missingDocuments,
-      });
+        // 1. Verify application exists
+        const application = await this.prisma.spForm.findUnique({
+            where: { id: applicationId },
+        });
+
+        if (!application) {
+            throw new NotFoundException('Application not found.');
+        }
+
+        // 2. Check whether URN is already assigned to another application
+        const existingUrn = await this.prisma.spExam.findFirst({
+            where: {
+                urn: normalizedUrn,
+                // id: { not: applicationId },
+            },
+            select: { id: true },
+        });
+
+        if (existingUrn) {
+            throw new ConflictException(
+                'This URN number is already assigned to another application.',
+            );
+        }
+
+        await this.prisma.spForm.update({
+            where: {
+                id: applicationId,
+                createdByUserId: application.createdByUserId,
+            },
+            data: {
+                applicationStatus: "URN_GENERATED"
+            }
+        });
+
+        // 3. Create URN
+        await this.prisma.spExam.create({
+            data: {
+                spFormId: applicationId,
+                spUserId: application.createdByUserId.toString(),
+                urn: normalizedUrn,
+                reqUserId: ssoUserId
+            }
+        });
+
+        const milestone = await this.prisma.milestoneLog.findFirst({
+                where: {
+                    spFormId: application.id,
+                    spUserId: application.createdByUserId,
+                },
+                select: {
+                    id: true,
+                },
+            });
+
+            if (milestone) {
+                await this.prisma.milestoneLog.update({
+                    where: {
+                        id: milestone.id,
+                    },
+                    data: {
+                        urn: normalizedUrn,
+                        insurerType: application?.compositeOrGeneral?.toUpperCase(),
+                        urnGenerate: new Date()
+                    },
+                });
+            }
+
+        // 4. Return success
+        return {
+            success: true,
+            message: 'URN generated successfully.',
+            applicationId,
+            urnNumber: normalizedUrn,
+        };
     }
-
-    // 3. Change status only if the application is still in DISCREPANCY.
-    const updateResult = await tx.spForm.updateMany({
-      where: {
-        id: applicationId,
-        applicationStatus: 'DISCREPANCY',
-      },
-      data: {
-        applicationStatus: 'SUBMITTED',
-        soeUpdateDate: new Date(),
-      },
-    });
-
-    if (updateResult.count !== 1) {
-      throw new ConflictException(
-        'Application could not be submitted. Its status may have changed.',
-      );
-    }
-
-    // 4. Return submitted application details.
-    const submittedApplication = await tx.spForm.findUnique({
-      where: {
-        id: applicationId,
-      },
-      select: {
-        id: true,
-        applicationNumber: true,
-        applicationStatus: true,
-        soeUpdateDate: true,
-        updatedAt: true,
-      },
-    });
-
-    return {
-      message: 'Application submitted successfully.',
-      data: submittedApplication,
-    };
-  });
-}
-
-async generateSPUrn(body: GenerateUrnDto) {
-  const { applicationId, urnNumber } = body;
-
-  const normalizedUrn = urnNumber?.trim();
-
-  if (!applicationId || !normalizedUrn) {
-    throw new BadRequestException(
-      'Application ID and URN number are required.',
-    );
-  }
-
-  // 1. Verify application exists
-  const application = await this.prisma.spForm.findUnique({
-    where: { id: applicationId },
-  });
-
-  if (!application) {
-    throw new NotFoundException('Application not found.');
-  }
-
-  // 2. Check whether URN is already assigned to another application
-  const existingUrn = await this.prisma.spForm.findFirst({
-    where: {
-      urnNumber: normalizedUrn,
-      id: { not: applicationId },
-    },
-    select: { id: true },
-  });
-
-  if (existingUrn) {
-    throw new ConflictException(
-      'This URN number is already assigned to another application.',
-    );
-  }
-
-  // 3. Update URN
-  await this.prisma.spForm.update({
-    where: { id: applicationId },
-    data: {
-      urnNumber: normalizedUrn,
-    },
-  });
-
-  // 4. Return success
-  return {
-    success: true,
-    message: 'URN generated successfully.',
-    applicationId,
-    urnNumber: normalizedUrn,
-  };
-}
 
 }

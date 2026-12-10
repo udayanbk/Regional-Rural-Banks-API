@@ -2383,7 +2383,9 @@ export type LiveSpMisScalarFieldEnum = (typeof LiveSpMisScalarFieldEnum)[keyof t
 export const MilestoneLogScalarFieldEnum = {
   id: 'id',
   pfNo: 'pfNo',
-  spId: 'spId',
+  spUserId: 'spUserId',
+  employeeId: 'employeeId',
+  spFormId: 'spFormId',
   pan: 'pan',
   urn: 'urn',
   insurerType: 'insurerType',
@@ -2685,7 +2687,9 @@ export const SpFormScalarFieldEnum = {
   examCenterLocation: 'examCenterLocation',
   examLanguage: 'examLanguage',
   applicationStatus: 'applicationStatus',
+  spUpdateDate: 'spUpdateDate',
   soeUpdateDate: 'soeUpdateDate',
+  rmUpdateDate: 'rmUpdateDate',
   hoUpdateDate: 'hoUpdateDate',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -2967,6 +2971,7 @@ export type LiveSpMisOrderByRelevanceFieldEnum = (typeof LiveSpMisOrderByRelevan
 
 export const MilestoneLogOrderByRelevanceFieldEnum = {
   pfNo: 'pfNo',
+  employeeId: 'employeeId',
   pan: 'pan',
   urn: 'urn',
   insurerType: 'insurerType'

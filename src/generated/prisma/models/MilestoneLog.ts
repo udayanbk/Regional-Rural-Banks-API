@@ -28,14 +28,16 @@ export type AggregateMilestoneLog = {
 
 export type MilestoneLogAvgAggregateOutputType = {
   id: number | null
-  spId: number | null
+  spUserId: number | null
+  spFormId: number | null
   branchId: number | null
   sbigBranchId: number | null
 }
 
 export type MilestoneLogSumAggregateOutputType = {
   id: number | null
-  spId: number | null
+  spUserId: number | null
+  spFormId: number | null
   branchId: number | null
   sbigBranchId: number | null
 }
@@ -43,7 +45,9 @@ export type MilestoneLogSumAggregateOutputType = {
 export type MilestoneLogMinAggregateOutputType = {
   id: number | null
   pfNo: string | null
-  spId: number | null
+  spUserId: number | null
+  employeeId: string | null
+  spFormId: number | null
   pan: string | null
   urn: string | null
   insurerType: string | null
@@ -77,7 +81,9 @@ export type MilestoneLogMinAggregateOutputType = {
 export type MilestoneLogMaxAggregateOutputType = {
   id: number | null
   pfNo: string | null
-  spId: number | null
+  spUserId: number | null
+  employeeId: string | null
+  spFormId: number | null
   pan: string | null
   urn: string | null
   insurerType: string | null
@@ -111,7 +117,9 @@ export type MilestoneLogMaxAggregateOutputType = {
 export type MilestoneLogCountAggregateOutputType = {
   id: number
   pfNo: number
-  spId: number
+  spUserId: number
+  employeeId: number
+  spFormId: number
   pan: number
   urn: number
   insurerType: number
@@ -146,14 +154,16 @@ export type MilestoneLogCountAggregateOutputType = {
 
 export type MilestoneLogAvgAggregateInputType = {
   id?: true
-  spId?: true
+  spUserId?: true
+  spFormId?: true
   branchId?: true
   sbigBranchId?: true
 }
 
 export type MilestoneLogSumAggregateInputType = {
   id?: true
-  spId?: true
+  spUserId?: true
+  spFormId?: true
   branchId?: true
   sbigBranchId?: true
 }
@@ -161,7 +171,9 @@ export type MilestoneLogSumAggregateInputType = {
 export type MilestoneLogMinAggregateInputType = {
   id?: true
   pfNo?: true
-  spId?: true
+  spUserId?: true
+  employeeId?: true
+  spFormId?: true
   pan?: true
   urn?: true
   insurerType?: true
@@ -195,7 +207,9 @@ export type MilestoneLogMinAggregateInputType = {
 export type MilestoneLogMaxAggregateInputType = {
   id?: true
   pfNo?: true
-  spId?: true
+  spUserId?: true
+  employeeId?: true
+  spFormId?: true
   pan?: true
   urn?: true
   insurerType?: true
@@ -229,7 +243,9 @@ export type MilestoneLogMaxAggregateInputType = {
 export type MilestoneLogCountAggregateInputType = {
   id?: true
   pfNo?: true
-  spId?: true
+  spUserId?: true
+  employeeId?: true
+  spFormId?: true
   pan?: true
   urn?: true
   insurerType?: true
@@ -349,8 +365,10 @@ export type MilestoneLogGroupByArgs<ExtArgs extends runtime.Types.Extensions.Int
 
 export type MilestoneLogGroupByOutputType = {
   id: number
-  pfNo: string
-  spId: number | null
+  pfNo: string | null
+  spUserId: number | null
+  employeeId: string | null
+  spFormId: number | null
   pan: string | null
   urn: string | null
   insurerType: string | null
@@ -406,8 +424,10 @@ export type MilestoneLogWhereInput = {
   OR?: Prisma.MilestoneLogWhereInput[]
   NOT?: Prisma.MilestoneLogWhereInput | Prisma.MilestoneLogWhereInput[]
   id?: Prisma.IntFilter<"MilestoneLog"> | number
-  pfNo?: Prisma.StringFilter<"MilestoneLog"> | string
-  spId?: Prisma.IntNullableFilter<"MilestoneLog"> | number | null
+  pfNo?: Prisma.StringNullableFilter<"MilestoneLog"> | string | null
+  spUserId?: Prisma.IntNullableFilter<"MilestoneLog"> | number | null
+  employeeId?: Prisma.StringNullableFilter<"MilestoneLog"> | string | null
+  spFormId?: Prisma.IntNullableFilter<"MilestoneLog"> | number | null
   pan?: Prisma.StringNullableFilter<"MilestoneLog"> | string | null
   urn?: Prisma.StringNullableFilter<"MilestoneLog"> | string | null
   insurerType?: Prisma.StringNullableFilter<"MilestoneLog"> | string | null
@@ -436,12 +456,15 @@ export type MilestoneLogWhereInput = {
   partyIdGenerate?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
   updatedAt?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
+  spForm?: Prisma.XOR<Prisma.SpFormNullableScalarRelationFilter, Prisma.SpFormWhereInput> | null
 }
 
 export type MilestoneLogOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  pfNo?: Prisma.SortOrder
-  spId?: Prisma.SortOrderInput | Prisma.SortOrder
+  pfNo?: Prisma.SortOrderInput | Prisma.SortOrder
+  spUserId?: Prisma.SortOrderInput | Prisma.SortOrder
+  employeeId?: Prisma.SortOrderInput | Prisma.SortOrder
+  spFormId?: Prisma.SortOrderInput | Prisma.SortOrder
   pan?: Prisma.SortOrderInput | Prisma.SortOrder
   urn?: Prisma.SortOrderInput | Prisma.SortOrder
   insurerType?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -470,6 +493,7 @@ export type MilestoneLogOrderByWithRelationInput = {
   partyIdGenerate?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  spForm?: Prisma.SpFormOrderByWithRelationInput
   _relevance?: Prisma.MilestoneLogOrderByRelevanceInput
 }
 
@@ -479,8 +503,10 @@ export type MilestoneLogWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.MilestoneLogWhereInput | Prisma.MilestoneLogWhereInput[]
   OR?: Prisma.MilestoneLogWhereInput[]
   NOT?: Prisma.MilestoneLogWhereInput | Prisma.MilestoneLogWhereInput[]
-  pfNo?: Prisma.StringFilter<"MilestoneLog"> | string
-  spId?: Prisma.IntNullableFilter<"MilestoneLog"> | number | null
+  pfNo?: Prisma.StringNullableFilter<"MilestoneLog"> | string | null
+  spUserId?: Prisma.IntNullableFilter<"MilestoneLog"> | number | null
+  employeeId?: Prisma.StringNullableFilter<"MilestoneLog"> | string | null
+  spFormId?: Prisma.IntNullableFilter<"MilestoneLog"> | number | null
   pan?: Prisma.StringNullableFilter<"MilestoneLog"> | string | null
   urn?: Prisma.StringNullableFilter<"MilestoneLog"> | string | null
   insurerType?: Prisma.StringNullableFilter<"MilestoneLog"> | string | null
@@ -509,12 +535,15 @@ export type MilestoneLogWhereUniqueInput = Prisma.AtLeast<{
   partyIdGenerate?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
   updatedAt?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
+  spForm?: Prisma.XOR<Prisma.SpFormNullableScalarRelationFilter, Prisma.SpFormWhereInput> | null
 }, "id" | "pan_urn">
 
 export type MilestoneLogOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  pfNo?: Prisma.SortOrder
-  spId?: Prisma.SortOrderInput | Prisma.SortOrder
+  pfNo?: Prisma.SortOrderInput | Prisma.SortOrder
+  spUserId?: Prisma.SortOrderInput | Prisma.SortOrder
+  employeeId?: Prisma.SortOrderInput | Prisma.SortOrder
+  spFormId?: Prisma.SortOrderInput | Prisma.SortOrder
   pan?: Prisma.SortOrderInput | Prisma.SortOrder
   urn?: Prisma.SortOrderInput | Prisma.SortOrder
   insurerType?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -555,8 +584,10 @@ export type MilestoneLogScalarWhereWithAggregatesInput = {
   OR?: Prisma.MilestoneLogScalarWhereWithAggregatesInput[]
   NOT?: Prisma.MilestoneLogScalarWhereWithAggregatesInput | Prisma.MilestoneLogScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"MilestoneLog"> | number
-  pfNo?: Prisma.StringWithAggregatesFilter<"MilestoneLog"> | string
-  spId?: Prisma.IntNullableWithAggregatesFilter<"MilestoneLog"> | number | null
+  pfNo?: Prisma.StringNullableWithAggregatesFilter<"MilestoneLog"> | string | null
+  spUserId?: Prisma.IntNullableWithAggregatesFilter<"MilestoneLog"> | number | null
+  employeeId?: Prisma.StringNullableWithAggregatesFilter<"MilestoneLog"> | string | null
+  spFormId?: Prisma.IntNullableWithAggregatesFilter<"MilestoneLog"> | number | null
   pan?: Prisma.StringNullableWithAggregatesFilter<"MilestoneLog"> | string | null
   urn?: Prisma.StringNullableWithAggregatesFilter<"MilestoneLog"> | string | null
   insurerType?: Prisma.StringNullableWithAggregatesFilter<"MilestoneLog"> | string | null
@@ -588,8 +619,9 @@ export type MilestoneLogScalarWhereWithAggregatesInput = {
 }
 
 export type MilestoneLogCreateInput = {
-  pfNo: string
-  spId?: number | null
+  pfNo?: string | null
+  spUserId?: number | null
+  employeeId?: string | null
   pan?: string | null
   urn?: string | null
   insurerType?: string | null
@@ -618,12 +650,15 @@ export type MilestoneLogCreateInput = {
   partyIdGenerate?: Date | string | null
   createdAt?: Date | string | null
   updatedAt?: Date | string | null
+  spForm?: Prisma.SpFormCreateNestedOneWithoutMilestoneLogsInput
 }
 
 export type MilestoneLogUncheckedCreateInput = {
   id?: number
-  pfNo: string
-  spId?: number | null
+  pfNo?: string | null
+  spUserId?: number | null
+  employeeId?: string | null
+  spFormId?: number | null
   pan?: string | null
   urn?: string | null
   insurerType?: string | null
@@ -655,8 +690,9 @@ export type MilestoneLogUncheckedCreateInput = {
 }
 
 export type MilestoneLogUpdateInput = {
-  pfNo?: Prisma.StringFieldUpdateOperationsInput | string
-  spId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pfNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   urn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   insurerType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -685,12 +721,15 @@ export type MilestoneLogUpdateInput = {
   partyIdGenerate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  spForm?: Prisma.SpFormUpdateOneWithoutMilestoneLogsNestedInput
 }
 
 export type MilestoneLogUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  pfNo?: Prisma.StringFieldUpdateOperationsInput | string
-  spId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pfNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spFormId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   pan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   urn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   insurerType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -723,8 +762,10 @@ export type MilestoneLogUncheckedUpdateInput = {
 
 export type MilestoneLogCreateManyInput = {
   id?: number
-  pfNo: string
-  spId?: number | null
+  pfNo?: string | null
+  spUserId?: number | null
+  employeeId?: string | null
+  spFormId?: number | null
   pan?: string | null
   urn?: string | null
   insurerType?: string | null
@@ -756,8 +797,9 @@ export type MilestoneLogCreateManyInput = {
 }
 
 export type MilestoneLogUpdateManyMutationInput = {
-  pfNo?: Prisma.StringFieldUpdateOperationsInput | string
-  spId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pfNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   urn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   insurerType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -790,8 +832,10 @@ export type MilestoneLogUpdateManyMutationInput = {
 
 export type MilestoneLogUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  pfNo?: Prisma.StringFieldUpdateOperationsInput | string
-  spId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pfNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spFormId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   pan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   urn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   insurerType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -836,7 +880,9 @@ export type MilestoneLogPanUrnCompoundUniqueInput = {
 export type MilestoneLogCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   pfNo?: Prisma.SortOrder
-  spId?: Prisma.SortOrder
+  spUserId?: Prisma.SortOrder
+  employeeId?: Prisma.SortOrder
+  spFormId?: Prisma.SortOrder
   pan?: Prisma.SortOrder
   urn?: Prisma.SortOrder
   insurerType?: Prisma.SortOrder
@@ -869,7 +915,8 @@ export type MilestoneLogCountOrderByAggregateInput = {
 
 export type MilestoneLogAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  spId?: Prisma.SortOrder
+  spUserId?: Prisma.SortOrder
+  spFormId?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
   sbigBranchId?: Prisma.SortOrder
 }
@@ -877,7 +924,9 @@ export type MilestoneLogAvgOrderByAggregateInput = {
 export type MilestoneLogMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   pfNo?: Prisma.SortOrder
-  spId?: Prisma.SortOrder
+  spUserId?: Prisma.SortOrder
+  employeeId?: Prisma.SortOrder
+  spFormId?: Prisma.SortOrder
   pan?: Prisma.SortOrder
   urn?: Prisma.SortOrder
   insurerType?: Prisma.SortOrder
@@ -911,7 +960,9 @@ export type MilestoneLogMaxOrderByAggregateInput = {
 export type MilestoneLogMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   pfNo?: Prisma.SortOrder
-  spId?: Prisma.SortOrder
+  spUserId?: Prisma.SortOrder
+  employeeId?: Prisma.SortOrder
+  spFormId?: Prisma.SortOrder
   pan?: Prisma.SortOrder
   urn?: Prisma.SortOrder
   insurerType?: Prisma.SortOrder
@@ -944,9 +995,335 @@ export type MilestoneLogMinOrderByAggregateInput = {
 
 export type MilestoneLogSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  spId?: Prisma.SortOrder
+  spUserId?: Prisma.SortOrder
+  spFormId?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
   sbigBranchId?: Prisma.SortOrder
+}
+
+export type MilestoneLogListRelationFilter = {
+  every?: Prisma.MilestoneLogWhereInput
+  some?: Prisma.MilestoneLogWhereInput
+  none?: Prisma.MilestoneLogWhereInput
+}
+
+export type MilestoneLogOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
+export type MilestoneLogCreateNestedManyWithoutSpFormInput = {
+  create?: Prisma.XOR<Prisma.MilestoneLogCreateWithoutSpFormInput, Prisma.MilestoneLogUncheckedCreateWithoutSpFormInput> | Prisma.MilestoneLogCreateWithoutSpFormInput[] | Prisma.MilestoneLogUncheckedCreateWithoutSpFormInput[]
+  connectOrCreate?: Prisma.MilestoneLogCreateOrConnectWithoutSpFormInput | Prisma.MilestoneLogCreateOrConnectWithoutSpFormInput[]
+  createMany?: Prisma.MilestoneLogCreateManySpFormInputEnvelope
+  connect?: Prisma.MilestoneLogWhereUniqueInput | Prisma.MilestoneLogWhereUniqueInput[]
+}
+
+export type MilestoneLogUncheckedCreateNestedManyWithoutSpFormInput = {
+  create?: Prisma.XOR<Prisma.MilestoneLogCreateWithoutSpFormInput, Prisma.MilestoneLogUncheckedCreateWithoutSpFormInput> | Prisma.MilestoneLogCreateWithoutSpFormInput[] | Prisma.MilestoneLogUncheckedCreateWithoutSpFormInput[]
+  connectOrCreate?: Prisma.MilestoneLogCreateOrConnectWithoutSpFormInput | Prisma.MilestoneLogCreateOrConnectWithoutSpFormInput[]
+  createMany?: Prisma.MilestoneLogCreateManySpFormInputEnvelope
+  connect?: Prisma.MilestoneLogWhereUniqueInput | Prisma.MilestoneLogWhereUniqueInput[]
+}
+
+export type MilestoneLogUpdateManyWithoutSpFormNestedInput = {
+  create?: Prisma.XOR<Prisma.MilestoneLogCreateWithoutSpFormInput, Prisma.MilestoneLogUncheckedCreateWithoutSpFormInput> | Prisma.MilestoneLogCreateWithoutSpFormInput[] | Prisma.MilestoneLogUncheckedCreateWithoutSpFormInput[]
+  connectOrCreate?: Prisma.MilestoneLogCreateOrConnectWithoutSpFormInput | Prisma.MilestoneLogCreateOrConnectWithoutSpFormInput[]
+  upsert?: Prisma.MilestoneLogUpsertWithWhereUniqueWithoutSpFormInput | Prisma.MilestoneLogUpsertWithWhereUniqueWithoutSpFormInput[]
+  createMany?: Prisma.MilestoneLogCreateManySpFormInputEnvelope
+  set?: Prisma.MilestoneLogWhereUniqueInput | Prisma.MilestoneLogWhereUniqueInput[]
+  disconnect?: Prisma.MilestoneLogWhereUniqueInput | Prisma.MilestoneLogWhereUniqueInput[]
+  delete?: Prisma.MilestoneLogWhereUniqueInput | Prisma.MilestoneLogWhereUniqueInput[]
+  connect?: Prisma.MilestoneLogWhereUniqueInput | Prisma.MilestoneLogWhereUniqueInput[]
+  update?: Prisma.MilestoneLogUpdateWithWhereUniqueWithoutSpFormInput | Prisma.MilestoneLogUpdateWithWhereUniqueWithoutSpFormInput[]
+  updateMany?: Prisma.MilestoneLogUpdateManyWithWhereWithoutSpFormInput | Prisma.MilestoneLogUpdateManyWithWhereWithoutSpFormInput[]
+  deleteMany?: Prisma.MilestoneLogScalarWhereInput | Prisma.MilestoneLogScalarWhereInput[]
+}
+
+export type MilestoneLogUncheckedUpdateManyWithoutSpFormNestedInput = {
+  create?: Prisma.XOR<Prisma.MilestoneLogCreateWithoutSpFormInput, Prisma.MilestoneLogUncheckedCreateWithoutSpFormInput> | Prisma.MilestoneLogCreateWithoutSpFormInput[] | Prisma.MilestoneLogUncheckedCreateWithoutSpFormInput[]
+  connectOrCreate?: Prisma.MilestoneLogCreateOrConnectWithoutSpFormInput | Prisma.MilestoneLogCreateOrConnectWithoutSpFormInput[]
+  upsert?: Prisma.MilestoneLogUpsertWithWhereUniqueWithoutSpFormInput | Prisma.MilestoneLogUpsertWithWhereUniqueWithoutSpFormInput[]
+  createMany?: Prisma.MilestoneLogCreateManySpFormInputEnvelope
+  set?: Prisma.MilestoneLogWhereUniqueInput | Prisma.MilestoneLogWhereUniqueInput[]
+  disconnect?: Prisma.MilestoneLogWhereUniqueInput | Prisma.MilestoneLogWhereUniqueInput[]
+  delete?: Prisma.MilestoneLogWhereUniqueInput | Prisma.MilestoneLogWhereUniqueInput[]
+  connect?: Prisma.MilestoneLogWhereUniqueInput | Prisma.MilestoneLogWhereUniqueInput[]
+  update?: Prisma.MilestoneLogUpdateWithWhereUniqueWithoutSpFormInput | Prisma.MilestoneLogUpdateWithWhereUniqueWithoutSpFormInput[]
+  updateMany?: Prisma.MilestoneLogUpdateManyWithWhereWithoutSpFormInput | Prisma.MilestoneLogUpdateManyWithWhereWithoutSpFormInput[]
+  deleteMany?: Prisma.MilestoneLogScalarWhereInput | Prisma.MilestoneLogScalarWhereInput[]
+}
+
+export type MilestoneLogCreateWithoutSpFormInput = {
+  pfNo?: string | null
+  spUserId?: number | null
+  employeeId?: string | null
+  pan?: string | null
+  urn?: string | null
+  insurerType?: string | null
+  branchId?: number | null
+  sbigBranchId?: number | null
+  sponsorshipDate?: Date | string | null
+  registrationRequest?: Date | string | null
+  accountCreate?: Date | string | null
+  accountDiscard?: Date | string | null
+  formSubmit?: Date | string | null
+  formApprove?: Date | string | null
+  formDelete?: Date | string | null
+  spDelete?: Date | string | null
+  urnGenerate?: Date | string | null
+  trainingPayment?: Date | string | null
+  trainingStart?: Date | string | null
+  trainingComplete?: Date | string | null
+  examFormSubmit?: Date | string | null
+  examPayment?: Date | string | null
+  batchidGenerate?: Date | string | null
+  examConfirm?: Date | string | null
+  examDate?: Date | string | null
+  examPass?: Date | string | null
+  examFail?: Date | string | null
+  corNoGenerate?: Date | string | null
+  partyIdGenerate?: Date | string | null
+  createdAt?: Date | string | null
+  updatedAt?: Date | string | null
+}
+
+export type MilestoneLogUncheckedCreateWithoutSpFormInput = {
+  id?: number
+  pfNo?: string | null
+  spUserId?: number | null
+  employeeId?: string | null
+  pan?: string | null
+  urn?: string | null
+  insurerType?: string | null
+  branchId?: number | null
+  sbigBranchId?: number | null
+  sponsorshipDate?: Date | string | null
+  registrationRequest?: Date | string | null
+  accountCreate?: Date | string | null
+  accountDiscard?: Date | string | null
+  formSubmit?: Date | string | null
+  formApprove?: Date | string | null
+  formDelete?: Date | string | null
+  spDelete?: Date | string | null
+  urnGenerate?: Date | string | null
+  trainingPayment?: Date | string | null
+  trainingStart?: Date | string | null
+  trainingComplete?: Date | string | null
+  examFormSubmit?: Date | string | null
+  examPayment?: Date | string | null
+  batchidGenerate?: Date | string | null
+  examConfirm?: Date | string | null
+  examDate?: Date | string | null
+  examPass?: Date | string | null
+  examFail?: Date | string | null
+  corNoGenerate?: Date | string | null
+  partyIdGenerate?: Date | string | null
+  createdAt?: Date | string | null
+  updatedAt?: Date | string | null
+}
+
+export type MilestoneLogCreateOrConnectWithoutSpFormInput = {
+  where: Prisma.MilestoneLogWhereUniqueInput
+  create: Prisma.XOR<Prisma.MilestoneLogCreateWithoutSpFormInput, Prisma.MilestoneLogUncheckedCreateWithoutSpFormInput>
+}
+
+export type MilestoneLogCreateManySpFormInputEnvelope = {
+  data: Prisma.MilestoneLogCreateManySpFormInput | Prisma.MilestoneLogCreateManySpFormInput[]
+  skipDuplicates?: boolean
+}
+
+export type MilestoneLogUpsertWithWhereUniqueWithoutSpFormInput = {
+  where: Prisma.MilestoneLogWhereUniqueInput
+  update: Prisma.XOR<Prisma.MilestoneLogUpdateWithoutSpFormInput, Prisma.MilestoneLogUncheckedUpdateWithoutSpFormInput>
+  create: Prisma.XOR<Prisma.MilestoneLogCreateWithoutSpFormInput, Prisma.MilestoneLogUncheckedCreateWithoutSpFormInput>
+}
+
+export type MilestoneLogUpdateWithWhereUniqueWithoutSpFormInput = {
+  where: Prisma.MilestoneLogWhereUniqueInput
+  data: Prisma.XOR<Prisma.MilestoneLogUpdateWithoutSpFormInput, Prisma.MilestoneLogUncheckedUpdateWithoutSpFormInput>
+}
+
+export type MilestoneLogUpdateManyWithWhereWithoutSpFormInput = {
+  where: Prisma.MilestoneLogScalarWhereInput
+  data: Prisma.XOR<Prisma.MilestoneLogUpdateManyMutationInput, Prisma.MilestoneLogUncheckedUpdateManyWithoutSpFormInput>
+}
+
+export type MilestoneLogScalarWhereInput = {
+  AND?: Prisma.MilestoneLogScalarWhereInput | Prisma.MilestoneLogScalarWhereInput[]
+  OR?: Prisma.MilestoneLogScalarWhereInput[]
+  NOT?: Prisma.MilestoneLogScalarWhereInput | Prisma.MilestoneLogScalarWhereInput[]
+  id?: Prisma.IntFilter<"MilestoneLog"> | number
+  pfNo?: Prisma.StringNullableFilter<"MilestoneLog"> | string | null
+  spUserId?: Prisma.IntNullableFilter<"MilestoneLog"> | number | null
+  employeeId?: Prisma.StringNullableFilter<"MilestoneLog"> | string | null
+  spFormId?: Prisma.IntNullableFilter<"MilestoneLog"> | number | null
+  pan?: Prisma.StringNullableFilter<"MilestoneLog"> | string | null
+  urn?: Prisma.StringNullableFilter<"MilestoneLog"> | string | null
+  insurerType?: Prisma.StringNullableFilter<"MilestoneLog"> | string | null
+  branchId?: Prisma.IntNullableFilter<"MilestoneLog"> | number | null
+  sbigBranchId?: Prisma.IntNullableFilter<"MilestoneLog"> | number | null
+  sponsorshipDate?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
+  registrationRequest?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
+  accountCreate?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
+  accountDiscard?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
+  formSubmit?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
+  formApprove?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
+  formDelete?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
+  spDelete?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
+  urnGenerate?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
+  trainingPayment?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
+  trainingStart?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
+  trainingComplete?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
+  examFormSubmit?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
+  examPayment?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
+  batchidGenerate?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
+  examConfirm?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
+  examDate?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
+  examPass?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
+  examFail?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
+  corNoGenerate?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
+  partyIdGenerate?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
+  createdAt?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
+  updatedAt?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
+}
+
+export type MilestoneLogCreateManySpFormInput = {
+  id?: number
+  pfNo?: string | null
+  spUserId?: number | null
+  employeeId?: string | null
+  pan?: string | null
+  urn?: string | null
+  insurerType?: string | null
+  branchId?: number | null
+  sbigBranchId?: number | null
+  sponsorshipDate?: Date | string | null
+  registrationRequest?: Date | string | null
+  accountCreate?: Date | string | null
+  accountDiscard?: Date | string | null
+  formSubmit?: Date | string | null
+  formApprove?: Date | string | null
+  formDelete?: Date | string | null
+  spDelete?: Date | string | null
+  urnGenerate?: Date | string | null
+  trainingPayment?: Date | string | null
+  trainingStart?: Date | string | null
+  trainingComplete?: Date | string | null
+  examFormSubmit?: Date | string | null
+  examPayment?: Date | string | null
+  batchidGenerate?: Date | string | null
+  examConfirm?: Date | string | null
+  examDate?: Date | string | null
+  examPass?: Date | string | null
+  examFail?: Date | string | null
+  corNoGenerate?: Date | string | null
+  partyIdGenerate?: Date | string | null
+  createdAt?: Date | string | null
+  updatedAt?: Date | string | null
+}
+
+export type MilestoneLogUpdateWithoutSpFormInput = {
+  pfNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  urn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insurerType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sponsorshipDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationRequest?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  accountCreate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  accountDiscard?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  formSubmit?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  formApprove?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  formDelete?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  spDelete?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  urnGenerate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingPayment?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingStart?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingComplete?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examFormSubmit?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examPayment?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  batchidGenerate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examConfirm?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examPass?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examFail?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  corNoGenerate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  partyIdGenerate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type MilestoneLogUncheckedUpdateWithoutSpFormInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  pfNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  urn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insurerType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sponsorshipDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationRequest?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  accountCreate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  accountDiscard?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  formSubmit?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  formApprove?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  formDelete?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  spDelete?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  urnGenerate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingPayment?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingStart?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingComplete?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examFormSubmit?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examPayment?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  batchidGenerate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examConfirm?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examPass?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examFail?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  corNoGenerate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  partyIdGenerate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type MilestoneLogUncheckedUpdateManyWithoutSpFormInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  pfNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  urn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  insurerType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sponsorshipDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationRequest?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  accountCreate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  accountDiscard?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  formSubmit?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  formApprove?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  formDelete?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  spDelete?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  urnGenerate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingPayment?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingStart?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingComplete?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examFormSubmit?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examPayment?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  batchidGenerate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examConfirm?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examPass?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examFail?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  corNoGenerate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  partyIdGenerate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -954,7 +1331,9 @@ export type MilestoneLogSumOrderByAggregateInput = {
 export type MilestoneLogSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   pfNo?: boolean
-  spId?: boolean
+  spUserId?: boolean
+  employeeId?: boolean
+  spFormId?: boolean
   pan?: boolean
   urn?: boolean
   insurerType?: boolean
@@ -983,6 +1362,7 @@ export type MilestoneLogSelect<ExtArgs extends runtime.Types.Extensions.Internal
   partyIdGenerate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  spForm?: boolean | Prisma.MilestoneLog$spFormArgs<ExtArgs>
 }, ExtArgs["result"]["milestoneLog"]>
 
 
@@ -990,7 +1370,9 @@ export type MilestoneLogSelect<ExtArgs extends runtime.Types.Extensions.Internal
 export type MilestoneLogSelectScalar = {
   id?: boolean
   pfNo?: boolean
-  spId?: boolean
+  spUserId?: boolean
+  employeeId?: boolean
+  spFormId?: boolean
   pan?: boolean
   urn?: boolean
   insurerType?: boolean
@@ -1021,15 +1403,22 @@ export type MilestoneLogSelectScalar = {
   updatedAt?: boolean
 }
 
-export type MilestoneLogOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "pfNo" | "spId" | "pan" | "urn" | "insurerType" | "branchId" | "sbigBranchId" | "sponsorshipDate" | "registrationRequest" | "accountCreate" | "accountDiscard" | "formSubmit" | "formApprove" | "formDelete" | "spDelete" | "urnGenerate" | "trainingPayment" | "trainingStart" | "trainingComplete" | "examFormSubmit" | "examPayment" | "batchidGenerate" | "examConfirm" | "examDate" | "examPass" | "examFail" | "corNoGenerate" | "partyIdGenerate" | "createdAt" | "updatedAt", ExtArgs["result"]["milestoneLog"]>
+export type MilestoneLogOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "pfNo" | "spUserId" | "employeeId" | "spFormId" | "pan" | "urn" | "insurerType" | "branchId" | "sbigBranchId" | "sponsorshipDate" | "registrationRequest" | "accountCreate" | "accountDiscard" | "formSubmit" | "formApprove" | "formDelete" | "spDelete" | "urnGenerate" | "trainingPayment" | "trainingStart" | "trainingComplete" | "examFormSubmit" | "examPayment" | "batchidGenerate" | "examConfirm" | "examDate" | "examPass" | "examFail" | "corNoGenerate" | "partyIdGenerate" | "createdAt" | "updatedAt", ExtArgs["result"]["milestoneLog"]>
+export type MilestoneLogInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  spForm?: boolean | Prisma.MilestoneLog$spFormArgs<ExtArgs>
+}
 
 export type $MilestoneLogPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "MilestoneLog"
-  objects: {}
+  objects: {
+    spForm: Prisma.$SpFormPayload<ExtArgs> | null
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
-    pfNo: string
-    spId: number | null
+    pfNo: string | null
+    spUserId: number | null
+    employeeId: string | null
+    spFormId: number | null
     pan: string | null
     urn: string | null
     insurerType: string | null
@@ -1398,6 +1787,7 @@ readonly fields: MilestoneLogFieldRefs;
  */
 export interface Prisma__MilestoneLogClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  spForm<T extends Prisma.MilestoneLog$spFormArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MilestoneLog$spFormArgs<ExtArgs>>): Prisma.Prisma__SpFormClient<runtime.Types.Result.GetResult<Prisma.$SpFormPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1429,7 +1819,9 @@ export interface Prisma__MilestoneLogClient<T, Null = never, ExtArgs extends run
 export interface MilestoneLogFieldRefs {
   readonly id: Prisma.FieldRef<"MilestoneLog", 'Int'>
   readonly pfNo: Prisma.FieldRef<"MilestoneLog", 'String'>
-  readonly spId: Prisma.FieldRef<"MilestoneLog", 'Int'>
+  readonly spUserId: Prisma.FieldRef<"MilestoneLog", 'Int'>
+  readonly employeeId: Prisma.FieldRef<"MilestoneLog", 'String'>
+  readonly spFormId: Prisma.FieldRef<"MilestoneLog", 'Int'>
   readonly pan: Prisma.FieldRef<"MilestoneLog", 'String'>
   readonly urn: Prisma.FieldRef<"MilestoneLog", 'String'>
   readonly insurerType: Prisma.FieldRef<"MilestoneLog", 'String'>
@@ -1475,6 +1867,10 @@ export type MilestoneLogFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.
    */
   omit?: Prisma.MilestoneLogOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MilestoneLogInclude<ExtArgs> | null
+  /**
    * Filter, which MilestoneLog to fetch.
    */
   where: Prisma.MilestoneLogWhereUniqueInput
@@ -1493,6 +1889,10 @@ export type MilestoneLogFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Exte
    */
   omit?: Prisma.MilestoneLogOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MilestoneLogInclude<ExtArgs> | null
+  /**
    * Filter, which MilestoneLog to fetch.
    */
   where: Prisma.MilestoneLogWhereUniqueInput
@@ -1510,6 +1910,10 @@ export type MilestoneLogFindFirstArgs<ExtArgs extends runtime.Types.Extensions.I
    * Omit specific fields from the MilestoneLog
    */
   omit?: Prisma.MilestoneLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MilestoneLogInclude<ExtArgs> | null
   /**
    * Filter, which MilestoneLog to fetch.
    */
@@ -1559,6 +1963,10 @@ export type MilestoneLogFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Exten
    */
   omit?: Prisma.MilestoneLogOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MilestoneLogInclude<ExtArgs> | null
+  /**
    * Filter, which MilestoneLog to fetch.
    */
   where?: Prisma.MilestoneLogWhereInput
@@ -1606,6 +2014,10 @@ export type MilestoneLogFindManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Omit specific fields from the MilestoneLog
    */
   omit?: Prisma.MilestoneLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MilestoneLogInclude<ExtArgs> | null
   /**
    * Filter, which MilestoneLogs to fetch.
    */
@@ -1655,9 +2067,13 @@ export type MilestoneLogCreateArgs<ExtArgs extends runtime.Types.Extensions.Inte
    */
   omit?: Prisma.MilestoneLogOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MilestoneLogInclude<ExtArgs> | null
+  /**
    * The data needed to create a MilestoneLog.
    */
-  data: Prisma.XOR<Prisma.MilestoneLogCreateInput, Prisma.MilestoneLogUncheckedCreateInput>
+  data?: Prisma.XOR<Prisma.MilestoneLogCreateInput, Prisma.MilestoneLogUncheckedCreateInput>
 }
 
 /**
@@ -1683,6 +2099,10 @@ export type MilestoneLogUpdateArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Omit specific fields from the MilestoneLog
    */
   omit?: Prisma.MilestoneLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MilestoneLogInclude<ExtArgs> | null
   /**
    * The data needed to update a MilestoneLog.
    */
@@ -1724,6 +2144,10 @@ export type MilestoneLogUpsertArgs<ExtArgs extends runtime.Types.Extensions.Inte
    */
   omit?: Prisma.MilestoneLogOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MilestoneLogInclude<ExtArgs> | null
+  /**
    * The filter to search for the MilestoneLog to update in case it exists.
    */
   where: Prisma.MilestoneLogWhereUniqueInput
@@ -1750,6 +2174,10 @@ export type MilestoneLogDeleteArgs<ExtArgs extends runtime.Types.Extensions.Inte
    */
   omit?: Prisma.MilestoneLogOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MilestoneLogInclude<ExtArgs> | null
+  /**
    * Filter which MilestoneLog to delete.
    */
   where: Prisma.MilestoneLogWhereUniqueInput
@@ -1770,6 +2198,25 @@ export type MilestoneLogDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.
 }
 
 /**
+ * MilestoneLog.spForm
+ */
+export type MilestoneLog$spFormArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SpForm
+   */
+  select?: Prisma.SpFormSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SpForm
+   */
+  omit?: Prisma.SpFormOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SpFormInclude<ExtArgs> | null
+  where?: Prisma.SpFormWhereInput
+}
+
+/**
  * MilestoneLog without action
  */
 export type MilestoneLogDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1781,4 +2228,8 @@ export type MilestoneLogDefaultArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Omit specific fields from the MilestoneLog
    */
   omit?: Prisma.MilestoneLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MilestoneLogInclude<ExtArgs> | null
 }
