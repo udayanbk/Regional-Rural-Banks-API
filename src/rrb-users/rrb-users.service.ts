@@ -3,6 +3,7 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 import type { Express } from 'express';
 import * as XLSX from 'xlsx';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { SP_STATUS, SP_STATUS_LABELS } from '../common/constants/sp-status.js';
 
 interface BankBranchRecord {
   corporate: string;
@@ -18,7 +19,7 @@ interface BankBranchRecord {
 
 @Injectable()
 export class RrbUsersService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) { }
 
   private normalize(value: string): string {
     return value.trim().replace(/\s+/g, ' ').toLowerCase();
@@ -285,7 +286,7 @@ export class RrbUsersService {
       if (
         existingName &&
         this.normalize(existingName) !==
-          this.normalize(record.corporateName)
+        this.normalize(record.corporateName)
       ) {
         throw new BadRequestException(
           `Corporate "${record.corporate}" has multiple Corporate Names in the uploaded file.`,
@@ -605,5 +606,102 @@ export class RrbUsersService {
       message: 'RRB Users Excel upload completed.',
       summary,
     };
+  }
+
+  async getStatistics() {
+    const [
+      totalSPs,
+      totalBanks,
+      totalBranches,
+      activeSPs,
+      transferredSPs,
+      retiredSPs,
+      inactiveSPs,
+      resignedSPs,
+    ] = await Promise.all([
+      this.prisma.rrbUser.count(),
+      this.prisma.bank.count(),
+      this.prisma.bankBranch.count(),
+      this.prisma.rrbUser.count({
+        where: { spStatus: SP_STATUS.ACTIVE },
+      }),
+      this.prisma.rrbUser.count({
+        where: { spStatus: SP_STATUS.TRANSFERRED },
+      }),
+      this.prisma.rrbUser.count({
+        where: { spStatus: SP_STATUS.RETIRED },
+      }),
+      this.prisma.rrbUser.count({
+        where: { spStatus: SP_STATUS.INACTIVE },
+      }),
+      this.prisma.rrbUser.count({
+        where: { spStatus: SP_STATUS.RESIGNED },
+      }),
+    ]);
+
+    return {
+      totalSPs,
+      totalBanks,
+      totalBranches,
+      activeSPs,
+      transferredSPs,
+      retiredSPs,
+      inactiveSPs,
+      resignedSPs,
+    };
+  }
+
+  async searchUsers(search: string) {
+    const query = search?.trim();
+
+    if (!query) return [];
+
+    const users = await this.prisma.rrbUser.findMany({
+      where: {
+        OR: [
+          { employeeName: { contains: query } },
+          { mobileNo: { contains: query } },
+        ],
+      },
+      take: 5,
+      orderBy: {
+        employeeName: 'asc',
+      },
+      select: {
+        id: true,
+        employeeId: true,
+        employeeName: true,
+        mobileNo: true,
+        email: true,
+        isActive: true,
+        spStatus: true,
+        bank: {
+          select: {
+            bankName: true,
+          },
+        },
+        branch: {
+          select: {
+            branchCode: true,
+            branchName: true,
+          },
+        },
+      },
+    });
+
+    return users.map((user) => ({
+      id: user.id,
+      employeeId: user.employeeId,
+      employeeName: user.employeeName,
+      mobileNo: user.mobileNo,
+      email: user.email,
+      isActive: user.isActive,
+      spStatus: user.spStatus,
+      spStatusLabel: SP_STATUS_LABELS
+      [user.spStatus] ?? 'Unknown',
+      bankName: user.bank.bankName,
+      branchCode: user.branch?.branchCode ?? null,
+      branchName: user.branch?.branchName ?? null,
+    }));
   }
 }

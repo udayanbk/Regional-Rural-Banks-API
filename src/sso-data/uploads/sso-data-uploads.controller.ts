@@ -1,0 +1,63 @@
+
+import {
+  Controller,
+  Post,
+  Req,
+  UploadedFile,
+  UseInterceptors,
+} from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
+import type { Request } from 'express';
+
+import { SessionAuthService } from '../../common/services/session-auth.service.js';
+import { SsoDataUploadsService } from './sso-data-uploads.service.js';
+
+@Controller('sso-data/uploads')
+export class SsoDataUploadsController {
+  constructor(
+    private readonly uploadsService: SsoDataUploadsService,
+    private readonly sessionAuthService: SessionAuthService,
+  ) {}
+
+  @Post('bulk-urn')
+  @UseInterceptors(FileInterceptor('file'))
+  async bulkUrn(@UploadedFile() file: Express.Multer.File, @Req() req: Request) {
+    await this.sessionAuthService.validateSSO(req);
+    return this.uploadsService.bulkUrn(file);
+  }
+
+  @Post('iii-status')
+  @UseInterceptors(FileInterceptor('file'))
+  async iiiStatus(@UploadedFile() file: Express.Multer.File, @Req() req: Request) {
+    await this.sessionAuthService.validateSSO(req);
+    return this.uploadsService.iiiStatus(file);
+  }
+
+  @Post('cor')
+  @UseInterceptors(FileInterceptor('file'))
+  async cor(@UploadedFile() file: Express.Multer.File, @Req() req: Request) {
+    await this.sessionAuthService.validateSSO(req);
+    return this.uploadsService.cor(file);
+  }
+
+  @Post('fresh-training')
+  @UseInterceptors(FileInterceptor('file'))
+  async freshTraining(@UploadedFile() file: Express.Multer.File, @Req() req: Request) {
+    await this.sessionAuthService.validateSSO(req);
+    return this.uploadsService.freshTraining(file);
+  }
+
+  @Post('renewal-training')
+  @UseInterceptors(FileInterceptor('file'))
+  async renewalTraining(@UploadedFile() file: Express.Multer.File, @Req() req: Request) {
+    await this.sessionAuthService.validateSSO(req);
+    return this.uploadsService.renewalTraining(file);
+  }
+
+  @Post('exam-centers')
+  @UseInterceptors(FileInterceptor('file'))
+  async examCenters(@UploadedFile() file: Express.Multer.File, @Req() req: Request) {
+    await this.sessionAuthService.validateSSO(req);
+    return this.uploadsService.examCenters(file);
+  }
+}

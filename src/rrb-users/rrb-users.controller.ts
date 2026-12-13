@@ -2,6 +2,8 @@
 import {
   Controller,
   Post,
+  Get,
+  Query,
   UploadedFile,
   UseInterceptors,
 } from '@nestjs/common';
@@ -36,4 +38,14 @@ export class RrbUsersController {
   async uploadUsers(@UploadedFile() file?: Express.Multer.File) {
     return this.rrbUsersService.uploadUsers(file);
   }
+
+  @Get('statistics')
+getStatistics() {
+  return this.rrbUsersService.getStatistics();
+}
+
+@Get('search')
+searchUsers(@Query('q') query: string) {
+  return this.rrbUsersService.searchUsers(query);
+}
 }
