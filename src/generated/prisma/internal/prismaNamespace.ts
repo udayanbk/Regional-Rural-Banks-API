@@ -2686,6 +2686,13 @@ export const SpFormScalarFieldEnum = {
   areaOfOperations: 'areaOfOperations',
   examCenterLocation: 'examCenterLocation',
   examLanguage: 'examLanguage',
+  trainingPayment: 'trainingPayment',
+  trainingComplete: 'trainingComplete',
+  trainingStartDate: 'trainingStartDate',
+  trainingEndDate: 'trainingEndDate',
+  trainingHrsSelected: 'trainingHrsSelected',
+  trainingHrsCompleted: 'trainingHrsCompleted',
+  trainingStatus: 'trainingStatus',
   applicationStatus: 'applicationStatus',
   spUpdateDate: 'spUpdateDate',
   soeUpdateDate: 'soeUpdateDate',
@@ -3149,6 +3156,7 @@ export const SpFormOrderByRelevanceFieldEnum = {
   areaOfOperations: 'areaOfOperations',
   examCenterLocation: 'examCenterLocation',
   examLanguage: 'examLanguage',
+  trainingStatus: 'trainingStatus',
   applicationStatus: 'applicationStatus'
 } as const
 

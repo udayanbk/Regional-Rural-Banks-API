@@ -14,6 +14,7 @@ import type { Request } from "express";
 import { RegistrationsService } from "./registrations.service.js";
 import { SessionAuthService } from "../common/services/session-auth.service.js";
 import { CreateRegistrationDto } from "./dto/create-registration.dto.js";
+import { SSO_ROLES } from "../common/constants/roles.constant.js";
 
 @Controller("registrations")
 export class RegistrationsController {
@@ -35,7 +36,8 @@ export class RegistrationsController {
     @Query("status") status?: string,
   ) {
     const user =
-      await this.sessionAuthService.validateSSOSalesSupportOfficer(request);
+      // await this.sessionAuthService.validateSSOSalesSupportOfficer(request);
+      await this.sessionAuthService.validateSSO(request, SSO_ROLES.SOE);
 
     return this.registrationsService.getRrbRegistrations(
       user.bankId,
@@ -51,7 +53,8 @@ export class RegistrationsController {
     @Param("id", ParseIntPipe) id: number,
   ) {
     const user =
-      await this.sessionAuthService.validateSSOSalesSupportOfficer(request);
+      // await this.sessionAuthService.validateSSOSalesSupportOfficer(request);
+      await this.sessionAuthService.validateSSO(request, SSO_ROLES.SOE);
 
     return this.registrationsService.getRrbRegistration(id, user.bankId);
   }
@@ -62,7 +65,8 @@ export class RegistrationsController {
     @Param("id", ParseIntPipe) id: number,
   ) {
     const user =
-      await this.sessionAuthService.validateSSOSalesSupportOfficer(request);
+      // await this.sessionAuthService.validateSSOSalesSupportOfficer(request);
+      await this.sessionAuthService.validateSSO(request, SSO_ROLES.SOE);
 
     return this.registrationsService.approveRrbRegistration(
       id,
@@ -77,7 +81,8 @@ export class RegistrationsController {
     @Param("id", ParseIntPipe) id: number,
     @Body("reason") reason: string,
   ) {
-    const user = await this.sessionAuthService.validateSSOSalesSupportOfficer(request);
+    // const user = await this.sessionAuthService.validateSSOSalesSupportOfficer(request);
+    const user = await this.sessionAuthService.validateSSO(request, SSO_ROLES.SOE);
 
     return this.registrationsService.rejectRrbRegistration(
       id,

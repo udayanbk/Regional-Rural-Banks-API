@@ -31,6 +31,8 @@ export type SpFormAvgAggregateOutputType = {
   createdByUserId: number | null
   branchId: number | null
   discrepancyCount: number | null
+  trainingHrsSelected: number | null
+  trainingHrsCompleted: number | null
 }
 
 export type SpFormSumAggregateOutputType = {
@@ -38,6 +40,8 @@ export type SpFormSumAggregateOutputType = {
   createdByUserId: number | null
   branchId: number | null
   discrepancyCount: number | null
+  trainingHrsSelected: number | null
+  trainingHrsCompleted: number | null
 }
 
 export type SpFormMinAggregateOutputType = {
@@ -96,6 +100,13 @@ export type SpFormMinAggregateOutputType = {
   areaOfOperations: string | null
   examCenterLocation: string | null
   examLanguage: string | null
+  trainingPayment: boolean | null
+  trainingComplete: boolean | null
+  trainingStartDate: Date | null
+  trainingEndDate: Date | null
+  trainingHrsSelected: number | null
+  trainingHrsCompleted: number | null
+  trainingStatus: string | null
   applicationStatus: string | null
   spUpdateDate: Date | null
   soeUpdateDate: Date | null
@@ -161,6 +172,13 @@ export type SpFormMaxAggregateOutputType = {
   areaOfOperations: string | null
   examCenterLocation: string | null
   examLanguage: string | null
+  trainingPayment: boolean | null
+  trainingComplete: boolean | null
+  trainingStartDate: Date | null
+  trainingEndDate: Date | null
+  trainingHrsSelected: number | null
+  trainingHrsCompleted: number | null
+  trainingStatus: string | null
   applicationStatus: string | null
   spUpdateDate: Date | null
   soeUpdateDate: Date | null
@@ -226,6 +244,13 @@ export type SpFormCountAggregateOutputType = {
   areaOfOperations: number
   examCenterLocation: number
   examLanguage: number
+  trainingPayment: number
+  trainingComplete: number
+  trainingStartDate: number
+  trainingEndDate: number
+  trainingHrsSelected: number
+  trainingHrsCompleted: number
+  trainingStatus: number
   applicationStatus: number
   spUpdateDate: number
   soeUpdateDate: number
@@ -242,6 +267,8 @@ export type SpFormAvgAggregateInputType = {
   createdByUserId?: true
   branchId?: true
   discrepancyCount?: true
+  trainingHrsSelected?: true
+  trainingHrsCompleted?: true
 }
 
 export type SpFormSumAggregateInputType = {
@@ -249,6 +276,8 @@ export type SpFormSumAggregateInputType = {
   createdByUserId?: true
   branchId?: true
   discrepancyCount?: true
+  trainingHrsSelected?: true
+  trainingHrsCompleted?: true
 }
 
 export type SpFormMinAggregateInputType = {
@@ -307,6 +336,13 @@ export type SpFormMinAggregateInputType = {
   areaOfOperations?: true
   examCenterLocation?: true
   examLanguage?: true
+  trainingPayment?: true
+  trainingComplete?: true
+  trainingStartDate?: true
+  trainingEndDate?: true
+  trainingHrsSelected?: true
+  trainingHrsCompleted?: true
+  trainingStatus?: true
   applicationStatus?: true
   spUpdateDate?: true
   soeUpdateDate?: true
@@ -372,6 +408,13 @@ export type SpFormMaxAggregateInputType = {
   areaOfOperations?: true
   examCenterLocation?: true
   examLanguage?: true
+  trainingPayment?: true
+  trainingComplete?: true
+  trainingStartDate?: true
+  trainingEndDate?: true
+  trainingHrsSelected?: true
+  trainingHrsCompleted?: true
+  trainingStatus?: true
   applicationStatus?: true
   spUpdateDate?: true
   soeUpdateDate?: true
@@ -437,6 +480,13 @@ export type SpFormCountAggregateInputType = {
   areaOfOperations?: true
   examCenterLocation?: true
   examLanguage?: true
+  trainingPayment?: true
+  trainingComplete?: true
+  trainingStartDate?: true
+  trainingEndDate?: true
+  trainingHrsSelected?: true
+  trainingHrsCompleted?: true
+  trainingStatus?: true
   applicationStatus?: true
   spUpdateDate?: true
   soeUpdateDate?: true
@@ -589,6 +639,13 @@ export type SpFormGroupByOutputType = {
   areaOfOperations: string | null
   examCenterLocation: string | null
   examLanguage: string | null
+  trainingPayment: boolean | null
+  trainingComplete: boolean | null
+  trainingStartDate: Date | null
+  trainingEndDate: Date | null
+  trainingHrsSelected: number | null
+  trainingHrsCompleted: number | null
+  trainingStatus: string | null
   applicationStatus: string
   spUpdateDate: Date | null
   soeUpdateDate: Date | null
@@ -677,6 +734,13 @@ export type SpFormWhereInput = {
   areaOfOperations?: Prisma.StringNullableFilter<"SpForm"> | string | null
   examCenterLocation?: Prisma.StringNullableFilter<"SpForm"> | string | null
   examLanguage?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  trainingPayment?: Prisma.BoolNullableFilter<"SpForm"> | boolean | null
+  trainingComplete?: Prisma.BoolNullableFilter<"SpForm"> | boolean | null
+  trainingStartDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  trainingEndDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  trainingHrsSelected?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  trainingHrsCompleted?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  trainingStatus?: Prisma.StringNullableFilter<"SpForm"> | string | null
   applicationStatus?: Prisma.StringFilter<"SpForm"> | string
   spUpdateDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
   soeUpdateDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
@@ -747,6 +811,13 @@ export type SpFormOrderByWithRelationInput = {
   areaOfOperations?: Prisma.SortOrderInput | Prisma.SortOrder
   examCenterLocation?: Prisma.SortOrderInput | Prisma.SortOrder
   examLanguage?: Prisma.SortOrderInput | Prisma.SortOrder
+  trainingPayment?: Prisma.SortOrderInput | Prisma.SortOrder
+  trainingComplete?: Prisma.SortOrderInput | Prisma.SortOrder
+  trainingStartDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  trainingEndDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  trainingHrsSelected?: Prisma.SortOrderInput | Prisma.SortOrder
+  trainingHrsCompleted?: Prisma.SortOrderInput | Prisma.SortOrder
+  trainingStatus?: Prisma.SortOrderInput | Prisma.SortOrder
   applicationStatus?: Prisma.SortOrder
   spUpdateDate?: Prisma.SortOrderInput | Prisma.SortOrder
   soeUpdateDate?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -821,6 +892,13 @@ export type SpFormWhereUniqueInput = Prisma.AtLeast<{
   areaOfOperations?: Prisma.StringNullableFilter<"SpForm"> | string | null
   examCenterLocation?: Prisma.StringNullableFilter<"SpForm"> | string | null
   examLanguage?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  trainingPayment?: Prisma.BoolNullableFilter<"SpForm"> | boolean | null
+  trainingComplete?: Prisma.BoolNullableFilter<"SpForm"> | boolean | null
+  trainingStartDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  trainingEndDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  trainingHrsSelected?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  trainingHrsCompleted?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  trainingStatus?: Prisma.StringNullableFilter<"SpForm"> | string | null
   applicationStatus?: Prisma.StringFilter<"SpForm"> | string
   spUpdateDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
   soeUpdateDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
@@ -891,6 +969,13 @@ export type SpFormOrderByWithAggregationInput = {
   areaOfOperations?: Prisma.SortOrderInput | Prisma.SortOrder
   examCenterLocation?: Prisma.SortOrderInput | Prisma.SortOrder
   examLanguage?: Prisma.SortOrderInput | Prisma.SortOrder
+  trainingPayment?: Prisma.SortOrderInput | Prisma.SortOrder
+  trainingComplete?: Prisma.SortOrderInput | Prisma.SortOrder
+  trainingStartDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  trainingEndDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  trainingHrsSelected?: Prisma.SortOrderInput | Prisma.SortOrder
+  trainingHrsCompleted?: Prisma.SortOrderInput | Prisma.SortOrder
+  trainingStatus?: Prisma.SortOrderInput | Prisma.SortOrder
   applicationStatus?: Prisma.SortOrder
   spUpdateDate?: Prisma.SortOrderInput | Prisma.SortOrder
   soeUpdateDate?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -964,6 +1049,13 @@ export type SpFormScalarWhereWithAggregatesInput = {
   areaOfOperations?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
   examCenterLocation?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
   examLanguage?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
+  trainingPayment?: Prisma.BoolNullableWithAggregatesFilter<"SpForm"> | boolean | null
+  trainingComplete?: Prisma.BoolNullableWithAggregatesFilter<"SpForm"> | boolean | null
+  trainingStartDate?: Prisma.DateTimeNullableWithAggregatesFilter<"SpForm"> | Date | string | null
+  trainingEndDate?: Prisma.DateTimeNullableWithAggregatesFilter<"SpForm"> | Date | string | null
+  trainingHrsSelected?: Prisma.IntNullableWithAggregatesFilter<"SpForm"> | number | null
+  trainingHrsCompleted?: Prisma.IntNullableWithAggregatesFilter<"SpForm"> | number | null
+  trainingStatus?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
   applicationStatus?: Prisma.StringWithAggregatesFilter<"SpForm"> | string
   spUpdateDate?: Prisma.DateTimeNullableWithAggregatesFilter<"SpForm"> | Date | string | null
   soeUpdateDate?: Prisma.DateTimeNullableWithAggregatesFilter<"SpForm"> | Date | string | null
@@ -1026,6 +1118,13 @@ export type SpFormCreateInput = {
   areaOfOperations?: string | null
   examCenterLocation?: string | null
   examLanguage?: string | null
+  trainingPayment?: boolean | null
+  trainingComplete?: boolean | null
+  trainingStartDate?: Date | string | null
+  trainingEndDate?: Date | string | null
+  trainingHrsSelected?: number | null
+  trainingHrsCompleted?: number | null
+  trainingStatus?: string | null
   applicationStatus?: string
   spUpdateDate?: Date | string | null
   soeUpdateDate?: Date | string | null
@@ -1096,6 +1195,13 @@ export type SpFormUncheckedCreateInput = {
   areaOfOperations?: string | null
   examCenterLocation?: string | null
   examLanguage?: string | null
+  trainingPayment?: boolean | null
+  trainingComplete?: boolean | null
+  trainingStartDate?: Date | string | null
+  trainingEndDate?: Date | string | null
+  trainingHrsSelected?: number | null
+  trainingHrsCompleted?: number | null
+  trainingStatus?: string | null
   applicationStatus?: string
   spUpdateDate?: Date | string | null
   soeUpdateDate?: Date | string | null
@@ -1161,6 +1267,13 @@ export type SpFormUpdateInput = {
   areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingPayment?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingComplete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
   spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1231,6 +1344,13 @@ export type SpFormUncheckedUpdateInput = {
   areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingPayment?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingComplete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
   spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1299,6 +1419,13 @@ export type SpFormCreateManyInput = {
   areaOfOperations?: string | null
   examCenterLocation?: string | null
   examLanguage?: string | null
+  trainingPayment?: boolean | null
+  trainingComplete?: boolean | null
+  trainingStartDate?: Date | string | null
+  trainingEndDate?: Date | string | null
+  trainingHrsSelected?: number | null
+  trainingHrsCompleted?: number | null
+  trainingStatus?: string | null
   applicationStatus?: string
   spUpdateDate?: Date | string | null
   soeUpdateDate?: Date | string | null
@@ -1361,6 +1488,13 @@ export type SpFormUpdateManyMutationInput = {
   areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingPayment?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingComplete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
   spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1426,6 +1560,13 @@ export type SpFormUncheckedUpdateManyInput = {
   areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingPayment?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingComplete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
   spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1512,6 +1653,13 @@ export type SpFormCountOrderByAggregateInput = {
   areaOfOperations?: Prisma.SortOrder
   examCenterLocation?: Prisma.SortOrder
   examLanguage?: Prisma.SortOrder
+  trainingPayment?: Prisma.SortOrder
+  trainingComplete?: Prisma.SortOrder
+  trainingStartDate?: Prisma.SortOrder
+  trainingEndDate?: Prisma.SortOrder
+  trainingHrsSelected?: Prisma.SortOrder
+  trainingHrsCompleted?: Prisma.SortOrder
+  trainingStatus?: Prisma.SortOrder
   applicationStatus?: Prisma.SortOrder
   spUpdateDate?: Prisma.SortOrder
   soeUpdateDate?: Prisma.SortOrder
@@ -1526,6 +1674,8 @@ export type SpFormAvgOrderByAggregateInput = {
   createdByUserId?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
   discrepancyCount?: Prisma.SortOrder
+  trainingHrsSelected?: Prisma.SortOrder
+  trainingHrsCompleted?: Prisma.SortOrder
 }
 
 export type SpFormMaxOrderByAggregateInput = {
@@ -1584,6 +1734,13 @@ export type SpFormMaxOrderByAggregateInput = {
   areaOfOperations?: Prisma.SortOrder
   examCenterLocation?: Prisma.SortOrder
   examLanguage?: Prisma.SortOrder
+  trainingPayment?: Prisma.SortOrder
+  trainingComplete?: Prisma.SortOrder
+  trainingStartDate?: Prisma.SortOrder
+  trainingEndDate?: Prisma.SortOrder
+  trainingHrsSelected?: Prisma.SortOrder
+  trainingHrsCompleted?: Prisma.SortOrder
+  trainingStatus?: Prisma.SortOrder
   applicationStatus?: Prisma.SortOrder
   spUpdateDate?: Prisma.SortOrder
   soeUpdateDate?: Prisma.SortOrder
@@ -1649,6 +1806,13 @@ export type SpFormMinOrderByAggregateInput = {
   areaOfOperations?: Prisma.SortOrder
   examCenterLocation?: Prisma.SortOrder
   examLanguage?: Prisma.SortOrder
+  trainingPayment?: Prisma.SortOrder
+  trainingComplete?: Prisma.SortOrder
+  trainingStartDate?: Prisma.SortOrder
+  trainingEndDate?: Prisma.SortOrder
+  trainingHrsSelected?: Prisma.SortOrder
+  trainingHrsCompleted?: Prisma.SortOrder
+  trainingStatus?: Prisma.SortOrder
   applicationStatus?: Prisma.SortOrder
   spUpdateDate?: Prisma.SortOrder
   soeUpdateDate?: Prisma.SortOrder
@@ -1663,6 +1827,8 @@ export type SpFormSumOrderByAggregateInput = {
   createdByUserId?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
   discrepancyCount?: Prisma.SortOrder
+  trainingHrsSelected?: Prisma.SortOrder
+  trainingHrsCompleted?: Prisma.SortOrder
 }
 
 export type SpFormCreateNestedManyWithoutBranchInput = {
@@ -1854,6 +2020,13 @@ export type SpFormCreateWithoutBranchInput = {
   areaOfOperations?: string | null
   examCenterLocation?: string | null
   examLanguage?: string | null
+  trainingPayment?: boolean | null
+  trainingComplete?: boolean | null
+  trainingStartDate?: Date | string | null
+  trainingEndDate?: Date | string | null
+  trainingHrsSelected?: number | null
+  trainingHrsCompleted?: number | null
+  trainingStatus?: string | null
   applicationStatus?: string
   spUpdateDate?: Date | string | null
   soeUpdateDate?: Date | string | null
@@ -1922,6 +2095,13 @@ export type SpFormUncheckedCreateWithoutBranchInput = {
   areaOfOperations?: string | null
   examCenterLocation?: string | null
   examLanguage?: string | null
+  trainingPayment?: boolean | null
+  trainingComplete?: boolean | null
+  trainingStartDate?: Date | string | null
+  trainingEndDate?: Date | string | null
+  trainingHrsSelected?: number | null
+  trainingHrsCompleted?: number | null
+  trainingStatus?: string | null
   applicationStatus?: string
   spUpdateDate?: Date | string | null
   soeUpdateDate?: Date | string | null
@@ -2019,6 +2199,13 @@ export type SpFormScalarWhereInput = {
   areaOfOperations?: Prisma.StringNullableFilter<"SpForm"> | string | null
   examCenterLocation?: Prisma.StringNullableFilter<"SpForm"> | string | null
   examLanguage?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  trainingPayment?: Prisma.BoolNullableFilter<"SpForm"> | boolean | null
+  trainingComplete?: Prisma.BoolNullableFilter<"SpForm"> | boolean | null
+  trainingStartDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  trainingEndDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  trainingHrsSelected?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  trainingHrsCompleted?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  trainingStatus?: Prisma.StringNullableFilter<"SpForm"> | string | null
   applicationStatus?: Prisma.StringFilter<"SpForm"> | string
   spUpdateDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
   soeUpdateDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
@@ -2081,6 +2268,13 @@ export type SpFormCreateWithoutMilestoneLogsInput = {
   areaOfOperations?: string | null
   examCenterLocation?: string | null
   examLanguage?: string | null
+  trainingPayment?: boolean | null
+  trainingComplete?: boolean | null
+  trainingStartDate?: Date | string | null
+  trainingEndDate?: Date | string | null
+  trainingHrsSelected?: number | null
+  trainingHrsCompleted?: number | null
+  trainingStatus?: string | null
   applicationStatus?: string
   spUpdateDate?: Date | string | null
   soeUpdateDate?: Date | string | null
@@ -2150,6 +2344,13 @@ export type SpFormUncheckedCreateWithoutMilestoneLogsInput = {
   areaOfOperations?: string | null
   examCenterLocation?: string | null
   examLanguage?: string | null
+  trainingPayment?: boolean | null
+  trainingComplete?: boolean | null
+  trainingStartDate?: Date | string | null
+  trainingEndDate?: Date | string | null
+  trainingHrsSelected?: number | null
+  trainingHrsCompleted?: number | null
+  trainingStatus?: string | null
   applicationStatus?: string
   spUpdateDate?: Date | string | null
   soeUpdateDate?: Date | string | null
@@ -2230,6 +2431,13 @@ export type SpFormUpdateWithoutMilestoneLogsInput = {
   areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingPayment?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingComplete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
   spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2299,6 +2507,13 @@ export type SpFormUncheckedUpdateWithoutMilestoneLogsInput = {
   areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingPayment?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingComplete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
   spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2363,6 +2578,13 @@ export type SpFormCreateWithoutCreatedByInput = {
   areaOfOperations?: string | null
   examCenterLocation?: string | null
   examLanguage?: string | null
+  trainingPayment?: boolean | null
+  trainingComplete?: boolean | null
+  trainingStartDate?: Date | string | null
+  trainingEndDate?: Date | string | null
+  trainingHrsSelected?: number | null
+  trainingHrsCompleted?: number | null
+  trainingStatus?: string | null
   applicationStatus?: string
   spUpdateDate?: Date | string | null
   soeUpdateDate?: Date | string | null
@@ -2431,6 +2653,13 @@ export type SpFormUncheckedCreateWithoutCreatedByInput = {
   areaOfOperations?: string | null
   examCenterLocation?: string | null
   examLanguage?: string | null
+  trainingPayment?: boolean | null
+  trainingComplete?: boolean | null
+  trainingStartDate?: Date | string | null
+  trainingEndDate?: Date | string | null
+  trainingHrsSelected?: number | null
+  trainingHrsCompleted?: number | null
+  trainingStatus?: string | null
   applicationStatus?: string
   spUpdateDate?: Date | string | null
   soeUpdateDate?: Date | string | null
@@ -2522,6 +2751,13 @@ export type SpFormCreateWithoutDiscrepancyDetailsInput = {
   areaOfOperations?: string | null
   examCenterLocation?: string | null
   examLanguage?: string | null
+  trainingPayment?: boolean | null
+  trainingComplete?: boolean | null
+  trainingStartDate?: Date | string | null
+  trainingEndDate?: Date | string | null
+  trainingHrsSelected?: number | null
+  trainingHrsCompleted?: number | null
+  trainingStatus?: string | null
   applicationStatus?: string
   spUpdateDate?: Date | string | null
   soeUpdateDate?: Date | string | null
@@ -2591,6 +2827,13 @@ export type SpFormUncheckedCreateWithoutDiscrepancyDetailsInput = {
   areaOfOperations?: string | null
   examCenterLocation?: string | null
   examLanguage?: string | null
+  trainingPayment?: boolean | null
+  trainingComplete?: boolean | null
+  trainingStartDate?: Date | string | null
+  trainingEndDate?: Date | string | null
+  trainingHrsSelected?: number | null
+  trainingHrsCompleted?: number | null
+  trainingStatus?: string | null
   applicationStatus?: string
   spUpdateDate?: Date | string | null
   soeUpdateDate?: Date | string | null
@@ -2671,6 +2914,13 @@ export type SpFormUpdateWithoutDiscrepancyDetailsInput = {
   areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingPayment?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingComplete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
   spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2740,6 +2990,13 @@ export type SpFormUncheckedUpdateWithoutDiscrepancyDetailsInput = {
   areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingPayment?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingComplete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
   spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2804,6 +3061,13 @@ export type SpFormCreateWithoutSpExamsInput = {
   areaOfOperations?: string | null
   examCenterLocation?: string | null
   examLanguage?: string | null
+  trainingPayment?: boolean | null
+  trainingComplete?: boolean | null
+  trainingStartDate?: Date | string | null
+  trainingEndDate?: Date | string | null
+  trainingHrsSelected?: number | null
+  trainingHrsCompleted?: number | null
+  trainingStatus?: string | null
   applicationStatus?: string
   spUpdateDate?: Date | string | null
   soeUpdateDate?: Date | string | null
@@ -2873,6 +3137,13 @@ export type SpFormUncheckedCreateWithoutSpExamsInput = {
   areaOfOperations?: string | null
   examCenterLocation?: string | null
   examLanguage?: string | null
+  trainingPayment?: boolean | null
+  trainingComplete?: boolean | null
+  trainingStartDate?: Date | string | null
+  trainingEndDate?: Date | string | null
+  trainingHrsSelected?: number | null
+  trainingHrsCompleted?: number | null
+  trainingStatus?: string | null
   applicationStatus?: string
   spUpdateDate?: Date | string | null
   soeUpdateDate?: Date | string | null
@@ -2953,6 +3224,13 @@ export type SpFormUpdateWithoutSpExamsInput = {
   areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingPayment?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingComplete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
   spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3022,6 +3300,13 @@ export type SpFormUncheckedUpdateWithoutSpExamsInput = {
   areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingPayment?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingComplete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
   spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3088,6 +3373,13 @@ export type SpFormCreateManyBranchInput = {
   areaOfOperations?: string | null
   examCenterLocation?: string | null
   examLanguage?: string | null
+  trainingPayment?: boolean | null
+  trainingComplete?: boolean | null
+  trainingStartDate?: Date | string | null
+  trainingEndDate?: Date | string | null
+  trainingHrsSelected?: number | null
+  trainingHrsCompleted?: number | null
+  trainingStatus?: string | null
   applicationStatus?: string
   spUpdateDate?: Date | string | null
   soeUpdateDate?: Date | string | null
@@ -3150,6 +3442,13 @@ export type SpFormUpdateWithoutBranchInput = {
   areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingPayment?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingComplete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
   spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3218,6 +3517,13 @@ export type SpFormUncheckedUpdateWithoutBranchInput = {
   areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingPayment?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingComplete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
   spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3285,6 +3591,13 @@ export type SpFormUncheckedUpdateManyWithoutBranchInput = {
   areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingPayment?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingComplete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
   spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3349,6 +3662,13 @@ export type SpFormCreateManyCreatedByInput = {
   areaOfOperations?: string | null
   examCenterLocation?: string | null
   examLanguage?: string | null
+  trainingPayment?: boolean | null
+  trainingComplete?: boolean | null
+  trainingStartDate?: Date | string | null
+  trainingEndDate?: Date | string | null
+  trainingHrsSelected?: number | null
+  trainingHrsCompleted?: number | null
+  trainingStatus?: string | null
   applicationStatus?: string
   spUpdateDate?: Date | string | null
   soeUpdateDate?: Date | string | null
@@ -3411,6 +3731,13 @@ export type SpFormUpdateWithoutCreatedByInput = {
   areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingPayment?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingComplete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
   spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3479,6 +3806,13 @@ export type SpFormUncheckedUpdateWithoutCreatedByInput = {
   areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingPayment?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingComplete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
   spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3546,6 +3880,13 @@ export type SpFormUncheckedUpdateManyWithoutCreatedByInput = {
   areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingPayment?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingComplete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
   spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3660,6 +4001,13 @@ export type SpFormSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   areaOfOperations?: boolean
   examCenterLocation?: boolean
   examLanguage?: boolean
+  trainingPayment?: boolean
+  trainingComplete?: boolean
+  trainingStartDate?: boolean
+  trainingEndDate?: boolean
+  trainingHrsSelected?: boolean
+  trainingHrsCompleted?: boolean
+  trainingStatus?: boolean
   applicationStatus?: boolean
   spUpdateDate?: boolean
   soeUpdateDate?: boolean
@@ -3733,6 +4081,13 @@ export type SpFormSelectScalar = {
   areaOfOperations?: boolean
   examCenterLocation?: boolean
   examLanguage?: boolean
+  trainingPayment?: boolean
+  trainingComplete?: boolean
+  trainingStartDate?: boolean
+  trainingEndDate?: boolean
+  trainingHrsSelected?: boolean
+  trainingHrsCompleted?: boolean
+  trainingStatus?: boolean
   applicationStatus?: boolean
   spUpdateDate?: boolean
   soeUpdateDate?: boolean
@@ -3742,7 +4097,7 @@ export type SpFormSelectScalar = {
   updatedAt?: boolean
 }
 
-export type SpFormOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "applicationNumber" | "createdByUserId" | "candidateName" | "rrbSpNumber" | "custEmail" | "secondEmail" | "branchId" | "cifNo" | "mobileNo" | "place" | "step1Date" | "corpAgentName" | "contactPersonEmail" | "title" | "firstName" | "middleName" | "lastName" | "dob" | "birthPlace" | "pan" | "gender" | "casteCategory" | "nationality" | "education" | "rollNo" | "board" | "monthOfPassing" | "yearOfPassing" | "profession" | "otherQualification" | "commHouseNo" | "commStreet" | "commCity" | "commState" | "commDistrict" | "commPincode" | "commContactNo" | "commMobile" | "commEmail" | "sameAsCommunication" | "discrepancyCount" | "permHouseNo" | "permStreet" | "permCity" | "permState" | "permDistrict" | "permPincode" | "permContactNo" | "permMobile" | "permEmail" | "compositeOrGeneral" | "areaOfOperations" | "examCenterLocation" | "examLanguage" | "applicationStatus" | "spUpdateDate" | "soeUpdateDate" | "rmUpdateDate" | "hoUpdateDate" | "createdAt" | "updatedAt", ExtArgs["result"]["spForm"]>
+export type SpFormOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "applicationNumber" | "createdByUserId" | "candidateName" | "rrbSpNumber" | "custEmail" | "secondEmail" | "branchId" | "cifNo" | "mobileNo" | "place" | "step1Date" | "corpAgentName" | "contactPersonEmail" | "title" | "firstName" | "middleName" | "lastName" | "dob" | "birthPlace" | "pan" | "gender" | "casteCategory" | "nationality" | "education" | "rollNo" | "board" | "monthOfPassing" | "yearOfPassing" | "profession" | "otherQualification" | "commHouseNo" | "commStreet" | "commCity" | "commState" | "commDistrict" | "commPincode" | "commContactNo" | "commMobile" | "commEmail" | "sameAsCommunication" | "discrepancyCount" | "permHouseNo" | "permStreet" | "permCity" | "permState" | "permDistrict" | "permPincode" | "permContactNo" | "permMobile" | "permEmail" | "compositeOrGeneral" | "areaOfOperations" | "examCenterLocation" | "examLanguage" | "trainingPayment" | "trainingComplete" | "trainingStartDate" | "trainingEndDate" | "trainingHrsSelected" | "trainingHrsCompleted" | "trainingStatus" | "applicationStatus" | "spUpdateDate" | "soeUpdateDate" | "rmUpdateDate" | "hoUpdateDate" | "createdAt" | "updatedAt", ExtArgs["result"]["spForm"]>
 export type SpFormInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   branch?: boolean | Prisma.SpForm$branchArgs<ExtArgs>
   createdBy?: boolean | Prisma.RrbUserDefaultArgs<ExtArgs>
@@ -3817,6 +4172,13 @@ export type $SpFormPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     areaOfOperations: string | null
     examCenterLocation: string | null
     examLanguage: string | null
+    trainingPayment: boolean | null
+    trainingComplete: boolean | null
+    trainingStartDate: Date | null
+    trainingEndDate: Date | null
+    trainingHrsSelected: number | null
+    trainingHrsCompleted: number | null
+    trainingStatus: string | null
     applicationStatus: string
     spUpdateDate: Date | null
     soeUpdateDate: Date | null
@@ -4253,6 +4615,13 @@ export interface SpFormFieldRefs {
   readonly areaOfOperations: Prisma.FieldRef<"SpForm", 'String'>
   readonly examCenterLocation: Prisma.FieldRef<"SpForm", 'String'>
   readonly examLanguage: Prisma.FieldRef<"SpForm", 'String'>
+  readonly trainingPayment: Prisma.FieldRef<"SpForm", 'Boolean'>
+  readonly trainingComplete: Prisma.FieldRef<"SpForm", 'Boolean'>
+  readonly trainingStartDate: Prisma.FieldRef<"SpForm", 'DateTime'>
+  readonly trainingEndDate: Prisma.FieldRef<"SpForm", 'DateTime'>
+  readonly trainingHrsSelected: Prisma.FieldRef<"SpForm", 'Int'>
+  readonly trainingHrsCompleted: Prisma.FieldRef<"SpForm", 'Int'>
+  readonly trainingStatus: Prisma.FieldRef<"SpForm", 'String'>
   readonly applicationStatus: Prisma.FieldRef<"SpForm", 'String'>
   readonly spUpdateDate: Prisma.FieldRef<"SpForm", 'DateTime'>
   readonly soeUpdateDate: Prisma.FieldRef<"SpForm", 'DateTime'>

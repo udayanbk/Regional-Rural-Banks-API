@@ -204,8 +204,8 @@ export class DocumentsService {
         mimeType: true,
         fileName: true,
         actualFileName: true,
-        createdAt: true,
-        updatedAt: true,
+        // createdAt: true,
+        // updatedAt: true,
       },
     });
 
@@ -233,8 +233,8 @@ export class DocumentsService {
               mimeType: saved.mimeType,
               fileName: saved.fileName,
               actualFileName: saved.actualFileName,
-              createdAt: saved.createdAt,
-              updatedAt: saved.updatedAt,
+              // createdAt: saved.createdAt,
+              // updatedAt: saved.updatedAt,
             }
             : { uploaded: false },
         ];
@@ -472,6 +472,11 @@ export class DocumentsService {
         id: true,
         applicationNumber: true,
         applicationStatus: true,
+        trainingComplete: true,
+        trainingHrsCompleted: true,
+        trainingHrsSelected: true,
+        trainingPayment: true,
+        trainingStatus: true
       },
     });
 
@@ -487,6 +492,13 @@ export class DocumentsService {
         applicationId,
         applicationNumber: application.applicationNumber,
         applicationStatus: application.applicationStatus,
+        training: {
+          trainingHrsSelected: application.trainingHrsSelected,
+          trainingHrsCompleted: application.trainingHrsCompleted,
+          trainingComplete: application.trainingComplete,
+          trainingPayment: application.trainingPayment,
+          trainingStatus: application.trainingStatus
+        },
         ...status,
       },
     };

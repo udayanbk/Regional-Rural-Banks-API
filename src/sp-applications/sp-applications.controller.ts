@@ -18,8 +18,10 @@ import { SpApplicationsService } from './sp-applications.service.js';
 import { SpApplicationPdfService } from './sp-application-pdf.service.js';
 import { DocumentsService } from './documents/documents.service.js';
 import { SessionAuthService } from '../common/services/session-auth.service.js';
-import { SSO_URN_BATCH_ID_ROLES } from '../common/constants/roles.constant.js';
+import { SSO_ROLES, SSO_URN_BATCH_ID_ROLES } from '../common/constants/roles.constant.js';
 import { GenerateUrnDto } from './dto/generate-urn.dto.js';
+import { TrainingUpdateDto } from './dto/training.dto.js';
+import { SubmitSpExamRequestDto } from './dto/submit-sp-exam-request.dto.js';
 
 @Controller('sp-applications')
 export class SpApplicationsController {
@@ -177,10 +179,7 @@ export class SpApplicationsController {
   async getDiscrepancyReasons(
     @Req() req: Request,
   ) {
-    const ssoUser = await this.sessionAuthService.validateSSO(req);
-    if (ssoUser.role !== "LICENSING_EXECUTIVE") {
-      throw new ForbiddenException('You are not authorized to perform this action.');
-    }
+    await this.sessionAuthService.validateSSO(req, SSO_ROLES.LE);
     return this.spApplicationsService.getDiscrepancyReasons();
   }
 
@@ -194,10 +193,7 @@ export class SpApplicationsController {
       otherRemarks?: string;
     },
   ) {
-    const ssoUser = await this.sessionAuthService.validateSSO(req);
-    if (ssoUser.role !== "LICENSING_EXECUTIVE") {
-      throw new ForbiddenException('You are not authorized to perform this action.');
-    }
+    const ssoUser = await this.sessionAuthService.validateSSO(req, SSO_ROLES.LE);
     return this.spApplicationsService.raiseDiscrepancy(
       applicationId,
       ssoUser.id,
@@ -210,10 +206,7 @@ export class SpApplicationsController {
     @Param("id", ParseIntPipe) id: number,
     @Req() req: Request,
   ) {
-    const ssoUser = await this.sessionAuthService.validateSSO(req);
-    if (ssoUser.role !== "LICENSING_EXECUTIVE") {
-      throw new ForbiddenException('You are not authorized to perform this action.');
-    }
+    const ssoUser = await this.sessionAuthService.validateSSO(req, SSO_ROLES.LE);
     return this.spApplicationsService.approveApplication(id);
   }
 
@@ -223,10 +216,7 @@ export class SpApplicationsController {
     @Req() req: Request,
     @Body() dto: CreateSpApplicationDto,
   ) {
-    const ssoUser = await this.sessionAuthService.validateSSO(req);
-    if (!['SALES_OPERATIONS_EXECUTIVE', 'REGIONAL_MANAGER'].includes(ssoUser.role)) {
-      throw new ForbiddenException('You are not authorized to edit this application.');
-    }
+    await this.sessionAuthService.validateSSO(req, [SSO_ROLES.SOE, SSO_ROLES.RM]);
     return this.spApplicationsService.updatePrimaryBySso(
       applicationId,
       dto,
@@ -238,10 +228,7 @@ export class SpApplicationsController {
     @Param('id', ParseIntPipe) applicationId: number,
     @Req() req: Request,
   ) {
-    const ssoUser = await this.sessionAuthService.validateSSO(req);
-    if (!['SALES_OPERATIONS_EXECUTIVE', 'REGIONAL_MANAGER'].includes(ssoUser.role)) {
-      throw new ForbiddenException('You are not authorized to edit this application.');
-    }
+    await this.sessionAuthService.validateSSO(req, [SSO_ROLES.SOE, SSO_ROLES.RM]);
     return this.spApplicationsService.getApplicationForSsoEdit(
       applicationId,
     );
@@ -266,10 +253,7 @@ export class SpApplicationsController {
     @Req() req: Request,
     @Body() dto: UpdateSpApplicationDetailsDto,
   ) {
-    const ssoUser = await this.sessionAuthService.validateSSO(req);
-    if (!['SALES_OPERATIONS_EXECUTIVE', 'REGIONAL_MANAGER'].includes(ssoUser.role)) {
-      throw new ForbiddenException('You are not authorized to edit this application.');
-    }
+    await this.sessionAuthService.validateSSO(req, [SSO_ROLES.SOE, SSO_ROLES.RM]);
     return this.spApplicationsService.updateDetailsBySso(
       applicationId,
       dto,
@@ -281,10 +265,7 @@ export class SpApplicationsController {
     @Param('id', ParseIntPipe) applicationId: number,
     @Req() req: Request,
   ) {
-    const ssoUser = await this.sessionAuthService.validateSSO(req);
-    if (!['SALES_OPERATIONS_EXECUTIVE', 'REGIONAL_MANAGER'].includes(ssoUser.role)) {
-      throw new ForbiddenException('You are not authorized to edit this application.');
-    }
+    await this.sessionAuthService.validateSSO(req, [SSO_ROLES.SOE, SSO_ROLES.RM]);
     return this.spApplicationsService.submitApplicationBySso(applicationId);
   }
 
@@ -294,11 +275,73 @@ export class SpApplicationsController {
     @Body() body: GenerateUrnDto,
   ) {
     console.log("body", body)
-    const ssoUser = await this.sessionAuthService.validateSSO(req);
-    if (!SSO_URN_BATCH_ID_ROLES.includes(ssoUser.role)) {
-      throw new ForbiddenException('You are not authorized to generate URN.');
-    }
-
+    const ssoUser = await this.sessionAuthService.validateSSO(req, SSO_ROLES.SSE);
     return this.spApplicationsService.generateSPUrn(body, ssoUser.id);
   }
+
+  @Post('sso/update-sp-training')
+  async updateSPTraining(
+    @Req() req: Request,
+    @Body() body: TrainingUpdateDto,
+  ) {
+    const ssoUser = await this.sessionAuthService.validateSSO(req, SSO_ROLES.LE);
+    const response = this.spApplicationsService.ssoUpdateSpTraining(body);
+    return {
+      success: true,
+      message: "Training updated successfully.",
+      data: response,
+    };
+  }
+
+  @Get('/sp/training')
+  async getSpTrainingData(@Req() req: Request) {
+    const rrbUser = await this.sessionAuthService.validateRRB(req);
+
+    const response = await this.spApplicationsService.getSpTrainingDetails(
+      rrbUser.id,
+    );
+
+    return {
+      success: true,
+      message: 'SP Training data fetched.',
+      data: response,
+    };
+  }
+
+  @Get('sp/examination')
+  async getSpExaminationData(@Req() req: Request) {
+    const rrbUser = await this.sessionAuthService.validateRRB(req);
+
+    const response = await this.spApplicationsService.getSpExaminationDetails(
+      rrbUser.id,
+    );
+
+    return {
+      success: true,
+      message: 'SP Examination data fetched.',
+      data: response,
+    };
+  }
+
+
+@Post('sp/examination/request')
+async submitSpExamRequest(
+    @Req() req: Request,
+    @Body() body: SubmitSpExamRequestDto,
+) {
+    const rrbUser = await this.sessionAuthService.validateRRB(req);
+
+    const response =
+        await this.spApplicationsService.submitSpExaminationRequest(
+            rrbUser,
+            body,
+        );
+
+    return {
+        success: true,
+        message: 'SP Examination request submitted.',
+        data: response,
+    };
+}
+
 }

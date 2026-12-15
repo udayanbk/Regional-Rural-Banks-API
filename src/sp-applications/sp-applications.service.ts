@@ -10,6 +10,9 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateSpApplicationDto } from './dto/create-sp-application.dto.js';
 import { UpdateSpApplicationDetailsDto } from './dto/update-sp-application-details.dto.js';
 import { GenerateUrnDto } from './dto/generate-urn.dto.js';
+import { SSO_ROLES } from '../common/constants/roles.constant.js';
+import { TrainingUpdateDto } from './dto/training.dto.js';
+import { SubmitSpExamRequestDto } from './dto/submit-sp-exam-request.dto.js';
 
 @Injectable()
 export class SpApplicationsService {
@@ -790,9 +793,9 @@ export class SpApplicationsService {
         console.log("filters", filters);
         console.log("userRole", userRole);
         const statusCondition =
-            userRole === 'LICENSING_EXECUTIVE' ? { notIn: ['DRAFT', 'DISCREPANCY'] as never }
-                : userRole === 'SALES_SUPPORT_EXECUTIVE' ? { notIn: ['DRAFT', 'DISCREPANCY'] as never }
-                : { equals: 'DISCREPANCY' as never };
+            userRole === SSO_ROLES.LE ? { notIn: ['DRAFT', 'DISCREPANCY'] as never }
+                : userRole === SSO_ROLES.SSE ? { notIn: ['DRAFT', 'DISCREPANCY'] as never }
+                    : { equals: 'DISCREPANCY' as never };
 
         const where = {
             AND: [
@@ -1526,27 +1529,27 @@ export class SpApplicationsService {
         });
 
         const milestone = await this.prisma.milestoneLog.findFirst({
+            where: {
+                spFormId: application.id,
+                spUserId: application.createdByUserId,
+            },
+            select: {
+                id: true,
+            },
+        });
+
+        if (milestone) {
+            await this.prisma.milestoneLog.update({
                 where: {
-                    spFormId: application.id,
-                    spUserId: application.createdByUserId,
+                    id: milestone.id,
                 },
-                select: {
-                    id: true,
+                data: {
+                    urn: normalizedUrn,
+                    insurerType: application?.compositeOrGeneral?.toUpperCase(),
+                    urnGenerate: new Date()
                 },
             });
-
-            if (milestone) {
-                await this.prisma.milestoneLog.update({
-                    where: {
-                        id: milestone.id,
-                    },
-                    data: {
-                        urn: normalizedUrn,
-                        insurerType: application?.compositeOrGeneral?.toUpperCase(),
-                        urnGenerate: new Date()
-                    },
-                });
-            }
+        }
 
         // 4. Return success
         return {
@@ -1555,6 +1558,426 @@ export class SpApplicationsService {
             applicationId,
             urnNumber: normalizedUrn,
         };
+    }
+
+
+    async ssoUpdateSpTraining(body: TrainingUpdateDto) {
+        const {
+            applicationId,
+            trainingHrsCompleted,
+            trainingPayment,
+            trainingStatus,
+        } = body;
+
+        return this.prisma.$transaction(async (tx) => {
+            // 1. Find application and its examination details.
+            const spForm = await tx.spForm.findUnique({
+                where: {
+                    id: applicationId,
+                },
+                include: {
+                    spExams: {
+                        select: {
+                            urn: true,
+                        },
+                    },
+                },
+            });
+
+            if (!spForm) {
+                throw new NotFoundException('SP application not found.');
+            }
+
+            if (
+                spForm.trainingHrsSelected !== null &&
+                trainingHrsCompleted > spForm.trainingHrsSelected
+            ) {
+                throw new BadRequestException(
+                    'Completed training hours cannot exceed selected training hours.',
+                );
+            }
+
+            const now = new Date();
+            const trainingComplete = trainingStatus === 'COMPLETED';
+
+            // 2. Update SP application training details.
+            await tx.spForm.update({
+                where: {
+                    id: applicationId,
+                },
+                data: {
+                    trainingPayment,
+                    trainingHrsCompleted,
+                    trainingStatus,
+                    trainingComplete,
+                },
+            });
+
+            // 3. Find corresponding milestone using PAN + URN.
+            const urn = spForm.spExams.find((exam) => exam.urn)?.urn;
+
+            if (!spForm.pan || !urn) {
+                throw new BadRequestException(
+                    'PAN or URN is missing for this application.',
+                );
+            }
+
+            const milestone = await tx.milestoneLog.findFirst({
+                where: {
+                    pan: spForm.pan,
+                    urn,
+                },
+            });
+
+            const milestoneData = {
+                ...(trainingPayment && { trainingPayment: now }),
+                ...(trainingComplete && { trainingComplete: now }),
+            };
+            console.log("milestone", milestone)
+            if (milestone) {
+                // 4. Update existing milestone.
+                await tx.milestoneLog.update({
+                    where: {
+                        id: milestone.id,
+                    },
+                    data: {
+                        ...milestoneData,
+                        spFormId: spForm.id,
+                    },
+                });
+            } else {
+                // 5. Create milestone if not available.
+                await tx.milestoneLog.create({
+                    data: {
+                        spFormId: spForm.id,
+                        pan: spForm.pan,
+                        urn,
+                        ...milestoneData,
+                    },
+                });
+            }
+
+            return {
+                success: true,
+                message: 'Training details updated successfully.',
+            };
+        });
+    }
+
+    async getSpTrainingDetails(userId: number) {
+        const spForm = await this.prisma.spForm.findUnique({
+            where: {
+                createdByUserId: userId,
+            },
+            select: {
+                id: true,
+                applicationNumber: true,
+                applicationStatus: true,
+
+                trainingPayment: true,
+                trainingComplete: true,
+                trainingStartDate: true,
+                trainingEndDate: true,
+                trainingHrsSelected: true,
+                trainingHrsCompleted: true,
+                trainingStatus: true,
+
+                milestoneLogs: {
+                    select: {
+                        trainingPayment: true,
+                        trainingStart: true,
+                        trainingComplete: true,
+                    },
+                    orderBy: {
+                        createdAt: 'desc',
+                    },
+                    take: 1,
+                },
+            },
+        });
+
+        if (!spForm) {
+            throw new NotFoundException('SP application not found.');
+        }
+
+        const milestone = spForm.milestoneLogs[0] ?? null;
+
+        return {
+            applicationId: spForm.id,
+            applicationNumber: spForm.applicationNumber,
+            applicationStatus: spForm.applicationStatus,
+
+            training: {
+                trainingPayment: spForm.trainingPayment,
+                trainingComplete: spForm.trainingComplete,
+                trainingStartDate:
+                    spForm.trainingStartDate ?? milestone?.trainingStart ?? null,
+                trainingEndDate: spForm.trainingEndDate,
+                trainingHrsSelected: spForm.trainingHrsSelected,
+                trainingHrsCompleted: spForm.trainingHrsCompleted,
+                trainingStatus: spForm.trainingStatus,
+
+                paymentDate: milestone?.trainingPayment ?? null,
+                trainingStart: milestone?.trainingStart ?? null,
+                trainingCompletedDate: milestone?.trainingComplete ?? null,
+            },
+        };
+    }
+
+    async getSpExaminationDetails(userId: number) {
+        const spForm = await this.prisma.spForm.findUnique({
+            where: {
+                createdByUserId: userId,
+            },
+            select: {
+                id: true,
+                applicationNumber: true,
+                applicationStatus: true,
+                trainingComplete: true,
+
+                spExams: {
+                    orderBy: {
+                        createdAt: 'desc',
+                    },
+                    take: 1,
+                },
+            },
+        });
+
+        if (!spForm) {
+            throw new NotFoundException('SP application not found.');
+        }
+
+        const exam = spForm.spExams[0] ?? null;
+
+        const [examLanguages, examCenters] = await Promise.all([
+            this.prisma.examLanguage.findMany({
+                where: {
+                    language: {
+                        not: null,
+                    },
+                },
+                select: {
+                    id: true,
+                    language: true,
+                },
+                orderBy: {
+                    language: 'asc',
+                },
+            }),
+
+            this.prisma.examCenter.findMany({
+                select: {
+                    id: true,
+                    center: true,
+                    district: true,
+                    state: true,
+                    pincode: true,
+                    address1: true,
+                    address2: true,
+                    address3: true,
+                },
+                orderBy: {
+                    center: 'asc',
+                },
+            }),
+        ]);
+
+        return {
+            applicationId: spForm.id,
+            applicationNumber: spForm.applicationNumber,
+            applicationStatus: spForm.applicationStatus,
+            trainingComplete: spForm.trainingComplete,
+
+            examination: exam
+                ? {
+                    urn: exam.urn,
+                    examStatus: exam.examStatus,
+                    preferredLanguageId: exam.preferredLanguageId,
+                    spLanguageId: exam.spLanguageId,
+                    examDate1: exam.examDate1,
+                    examDate2: exam.examDate2,
+                    examDate3: exam.examDate3,
+                    preferredLocation: exam.preferredLocation,
+                    paymentMode: exam.paymentMode,
+                    spRemarks: exam.spRemarks,
+                    examAppearedDate: exam.examAppearedDate,
+                    examEndDate: exam.examEndDate,
+                    examEnrollmentNo: exam.examEnrollmentNo,
+                    examinationBatchNo: exam.examinationBatchNo,
+                    batchId: exam.batchId,
+                    examResultDate: exam.examResultDate,
+                    examResult: exam.examResult,
+                    examMarks: exam.examMarks,
+                    scoreCardRegNo: exam.scoreCardRegNo,
+                }
+                : null,
+
+            examLanguages,
+            examCenters,
+
+            requestSubmitted: Boolean(exam?.reqReceivedDate),
+        };
+    }
+
+    async submitSpExaminationRequest(
+        rrbUser: { id: number | string },
+        body: SubmitSpExamRequestDto,
+    ) {
+        const userId = Number(rrbUser.id);
+
+        if (!Number.isSafeInteger(userId) || userId <= 0) {
+            throw new BadRequestException('Invalid user session.');
+        }
+
+        const {
+            applicationId,
+            applicationNumber,
+            spLanguageId,
+            examDate1,
+            examDate2,
+            examDate3,
+            preferredLocation,
+            paymentMode,
+            spRemarks,
+        } = body;
+
+        return this.prisma.$transaction(async (tx) => {
+
+            // 1. Verify application and ownership.
+            const spForm = await tx.spForm.findFirst({
+                where: {
+                    id: applicationId,
+                    applicationNumber,
+                    createdByUserId: userId,
+                },
+                select: {
+                    id: true,
+                    applicationNumber: true,
+                    createdByUserId: true,
+                    pan: true,
+                },
+            });
+
+            if (!spForm) {
+                throw new NotFoundException(
+                    'Application not found or you are not authorized to submit this request.',
+                );
+            }
+
+            // 2. Verify selected exam language.
+            const examLanguage = await tx.examLanguage.findUnique({
+                where: {
+                    id: spLanguageId,
+                },
+            });
+
+            if (!examLanguage) {
+                throw new BadRequestException('Invalid examination language.');
+            }
+
+            // Convert date strings into MySQL DATE-compatible values.
+            const toDate = (value: string) =>
+                new Date(`${value}T00:00:00.000Z`);
+
+            const now = new Date();
+
+            const requestData = {
+                spFormId: spForm.id,
+                spUserId: String(userId),
+                spLanguageId,
+                examDate1: toDate(examDate1),
+                examDate2: toDate(examDate2),
+                examDate3: toDate(examDate3),
+                preferredLocation,
+                paymentMode,
+                spRemarks: spRemarks?.trim() || null,
+                reqReceivedDate: new Date(
+                    `${now.toISOString().slice(0, 10)}T00:00:00.000Z`,
+                ),
+                reqUserType: 'SP',
+                reqUserId: userId,
+                updatedAt: now,
+            };
+
+            // 3. Check whether an SP exam record already exists.
+            const existingExam = await tx.spExam.findFirst({
+                where: {
+                    spFormId: spForm.id,
+                },
+                orderBy: {
+                    id: 'desc',
+                },
+            });
+
+            let examRequest;
+
+            if (existingExam) {
+                // Update existing record without disturbing URN,
+                // examination results or batch-related fields.
+                examRequest = await tx.spExam.update({
+                    where: {
+                        id: existingExam.id,
+                    },
+                    data: requestData,
+                });
+            } else {
+                // Create new examination request.
+                examRequest = await tx.spExam.create({
+                    data: {
+                        ...requestData,
+                        createdAt: now,
+                    },
+                });
+            }
+
+            // 4. Update SP Form application status.
+            await tx.spForm.update({
+                where: {
+                    id: spForm.id,
+                },
+                data: {
+                    applicationStatus: 'Exam Request Submitted',
+                    updatedAt: now,
+                },
+            });
+
+            // 5. Update milestone_logs for this specific application.
+            const existingMilestone = await tx.milestoneLog.findFirst({
+                where: {
+                    spFormId: spForm.id,
+                },
+                orderBy: {
+                    id: 'desc',
+                },
+            });
+
+            if (existingMilestone) {
+                await tx.milestoneLog.update({
+                    where: {
+                        id: existingMilestone.id,
+                    },
+                    data: {
+                        examFormSubmit: now,
+                        updatedAt: now,
+                    },
+                });
+            } else {
+                await tx.milestoneLog.create({
+                    data: {
+                        spFormId: spForm.id,
+                        spUserId: userId,
+                        pan: spForm.pan,
+                        examFormSubmit: now,
+                        createdAt: now,
+                        updatedAt: now,
+                    },
+                });
+            }
+
+
+            return examRequest;
+        });
     }
 
 }

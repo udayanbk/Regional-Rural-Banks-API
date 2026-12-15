@@ -1,6 +1,7 @@
 import dotenv from 'dotenv';
 import { PrismaMariaDb } from '@prisma/adapter-mariadb';
 import { PrismaClient } from '../src/generated/prisma/client.js';
+import { SSO_ROLES } from '../src/common/constants/roles.constant.js';
 
 dotenv.config({
   path: `.env.${process.env.APP_ENV || 'local'}`,
@@ -17,22 +18,22 @@ const prisma = new PrismaClient({ adapter });
 
 const roles = [
   {
-    roleCode: 'LICENSING_EXECUTIVE',
+    roleCode: SSO_ROLES.LE,
     roleName: 'Licensing Executive',
     description: 'SSO user responsible for licensing operations.',
   },
   {
-    roleCode: 'SALES_OPERATIONS_EXECUTIVE',
+    roleCode: SSO_ROLES.SOE,
     roleName: 'Sales Support Officer',
     description: 'SSO user responsible for sales support operations.',
   },
   {
-    roleCode: 'REGIONAL_MANAGER',
+    roleCode: SSO_ROLES.RM,
     roleName: 'Regional Manager',
     description: 'SSO user responsible for regional management.',
   },
   {
-    roleCode: 'SALES_SUPPORT_EXECUTIVE',
+    roleCode: SSO_ROLES.SSE,
     roleName: 'Sales Support Executive',
     description: 'SSO user responssible for URN and Batch ID Generation.',
   },

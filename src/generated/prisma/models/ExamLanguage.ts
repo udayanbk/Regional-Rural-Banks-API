@@ -220,13 +220,13 @@ export type ExamLanguageOrderByWithRelationInput = {
 
 export type ExamLanguageWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  language?: string
   AND?: Prisma.ExamLanguageWhereInput | Prisma.ExamLanguageWhereInput[]
   OR?: Prisma.ExamLanguageWhereInput[]
   NOT?: Prisma.ExamLanguageWhereInput | Prisma.ExamLanguageWhereInput[]
-  language?: Prisma.StringNullableFilter<"ExamLanguage"> | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"ExamLanguage"> | Date | string | null
   updatedAt?: Prisma.DateTimeNullableFilter<"ExamLanguage"> | Date | string | null
-}, "id">
+}, "id" | "language">
 
 export type ExamLanguageOrderByWithAggregationInput = {
   id?: Prisma.SortOrder

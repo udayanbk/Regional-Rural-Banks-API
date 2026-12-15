@@ -7,10 +7,12 @@ import { SsoDataUploadsService } from './uploads/sso-data-uploads.service.js';
 import { SsoDataReportsController } from './reports/sso-data-reports.controller.js';
 import { SsoDataReportsService } from './reports/sso-data-reports.service.js';
 import { AuthModule } from '../auth/auth.module.js';
+import { ExcelModule } from '../common/services/excel/excel.module.js';
 
 @Module({
     imports: [
-        AuthModule
+        AuthModule,
+        ExcelModule
     ],
   controllers: [
     SsoDataUploadsController,

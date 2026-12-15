@@ -94,6 +94,18 @@ model SpForm {
   examLanguage       String? @map("exam_language") @db.VarChar(30)
 
   // ==========================================
+  // TRAINING DETAILS
+  // ==========================================
+
+  trainingPayment      Boolean?  @map("training_payment")
+  trainingComplete     Boolean?  @map("training_complete")
+  trainingStartDate    DateTime? @map("training_start_date") @db.Date
+  trainingEndDate      DateTime? @map("training_end_date") @db.Date
+  trainingHrsSelected  Int?      @map("training_hrs_selected") @db.UnsignedTinyInt
+  trainingHrsCompleted Int?      @map("training_hrs_completed") @db.UnsignedTinyInt
+  trainingStatus       String?   @map("training_status") @db.VarChar(30)
+
+  // ==========================================
   // APPLICATION STATUS & AUDIT
   // ==========================================
 

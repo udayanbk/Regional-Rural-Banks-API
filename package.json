@@ -31,6 +31,7 @@
     "seed:local:sso-roles": "cross-env APP_ENV=local tsx prisma/seed-sso-roles.ts",
     "seed:local:sso-users": "cross-env APP_ENV=local tsx prisma/seed-sso-users.ts",
     "seed:local:disc": "cross-env APP_ENV=local tsx prisma/seed-sp-discrepancies.ts",
+    "seed:local:language": "cross-env APP_ENV=local tsx prisma/exam-language.seed.ts",
     "build:uat": "cross-env APP_ENV=uat nest build",
     "build:prod": "cross-env APP_ENV=production nest build",
     "build-uat": "npm run build:uat",

@@ -2,6 +2,7 @@ import dotenv from 'dotenv';
 import * as bcrypt from 'bcrypt';
 import { PrismaMariaDb } from '@prisma/adapter-mariadb';
 import { PrismaClient } from '../src/generated/prisma/client.js';
+import { SSO_ROLES } from '../src/common/constants/roles.constant.js';
 
 const appEnv = process.env.APP_ENV || 'local';
 
@@ -34,7 +35,7 @@ const prisma = new PrismaClient({ adapter });
 
 const sampleUsers = [
   {
-    roleCode: 'LICENSING_EXECUTIVE',
+    roleCode: SSO_ROLES.LE,
     employeeId: 'SSO-LIC-001',
     employeeName: 'Sample Licensing User',
     position: 'Licensing Executive',
@@ -42,7 +43,7 @@ const sampleUsers = [
     mobileNo: '9000000001',
   },
   {
-    roleCode: 'SALES_OPERATIONS_EXECUTIVE',
+    roleCode: SSO_ROLES.SOE,
     employeeId: 'SSO-SSO-001',
     employeeName: 'Sample Sales Support Officer',
     position: 'Sales Support Officer',
@@ -50,7 +51,7 @@ const sampleUsers = [
     mobileNo: '9000000002',
   },
   {
-    roleCode: 'REGIONAL_MANAGER',
+    roleCode: SSO_ROLES.RM,
     employeeId: 'SSO-RM-001',
     employeeName: 'Sample Regional Manager',
     position: 'Regional Manager',

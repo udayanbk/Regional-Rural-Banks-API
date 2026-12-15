@@ -154,7 +154,6 @@ export class DocumentsController {
     @Req() req: Request,
   ) {
     const user = await this.validateSsoApplicationViewer(req);
-
     const result = await this.documentsService.getDocumentsForSso(id);
 
     return {

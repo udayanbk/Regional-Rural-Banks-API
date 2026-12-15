@@ -6,6 +6,7 @@ import { hashSessionToken } from "../../common/helpers/crypto.helper.js";
 import { SESSION_DURATION_MS } from "../../common/constants/session.constant.js";
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { SsoLoginDto } from './dto/sso-login.dto.js';
+import { SSO_ROLES } from '../../common/constants/roles.constant.js';
 
 @Injectable()
 export class SsoAuthService {
@@ -114,16 +115,16 @@ export class SsoAuthService {
   const user = session.ssoUser;
   let permissions = [ "branch-master"]
   console.log("user", user);
-  if(user.role.roleCode==="LICENSING_EXECUTIVE"){
+  if(user.role.roleCode===SSO_ROLES.LE){
     permissions = ["sp-applications", "branch-master", "rrb-employees", "sbig-sso"]
   }
-  else if(user.role.roleCode==="SALES_OPERATIONS_EXECUTIVE"){
+  else if(user.role.roleCode===SSO_ROLES.SOE){
     permissions = ["sp-registrations", "sp-applications", "sp-exams", "branch-master", "rrb-employees"]
   }
-  else if(user.role.roleCode==="REGIONAL_MANAGER"){
+  else if(user.role.roleCode===SSO_ROLES.RM){
     permissions = ["sp-applications", "rrb-employees", "sp-exams"]
   }
-  else if (user.role.roleCode==="SALES_SUPPORT_EXECUTIVE") {
+  else if (user.role.roleCode===SSO_ROLES.SSE) {
     permissions = ["urn-generations", "batch-id-generations", "branch-master"]
   }
 
