@@ -1,15 +1,21 @@
 
+import dotenv from 'dotenv';
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
-import { AppModule } from './app.module.js';
 import { ConfigService } from '@nestjs/config';
 
 async function bootstrap() {
+  const envFile = `.env.${process.env.APP_ENV || 'local'}`;
+  const result = dotenv.config({ path: envFile });
+
+  if (result.error) {
+    throw new Error(`Unable to load ${envFile}: ${result.error.message}`);
+  }
+
+  const { AppModule } = await import('./app.module.js');
+
   const app = await NestFactory.create(AppModule);
-console.log("Storage path:", process.env.storage_path);
   const configService = app.get(ConfigService);
-console.log("process.env:", process.env.storage_path);
-console.log("ConfigService:", configService.get("storage_path"));
   const port = configService.get<number>('PORT')!;
   const frontendUrl = configService.get<string>('FRONTEND_URL')!;
 

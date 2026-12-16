@@ -1,8 +1,10 @@
-import * as xlsx from 'xlsx';
-import * as fs from 'node:fs';
+import * as fs from 'node:fs/promises';
+import * as path from 'node:path';
+import * as XLSX from 'xlsx';
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { ExcelService } from '../../common/services/excel/excel.service.js';
+import { config } from '../../config/constants.js';
 
 const EXAM_CENTER_HEADERS = [
     'Center Name',
@@ -39,7 +41,7 @@ export class SsoDataUploadsService {
             const fileBuffer = file.buffer?.length
                 ? file.buffer
                 : file.path
-                    ? fs.readFileSync(file.path)
+                    ? fs.readFile(file.path)
                     : null;
 
             if (!fileBuffer) {
@@ -193,10 +195,485 @@ export class SsoDataUploadsService {
             };
         } finally {
             // Remove temporary uploaded file when disk storage is used.
-            if (file.path && fs.existsSync(file.path)) {
-                fs.unlinkSync(file.path);
+            if (file?.path) {
+                try {
+                    await fs.unlink(file.path);
+                } catch (error: any) {
+                    if (error.code !== 'ENOENT') {
+                        console.error('Failed to remove temporary uploaded file:', error);
+                    }
+                }
             }
         }
+    }
+
+    async bulkSpExamRequest(
+        file?: Express.Multer.File,
+        ssoUser?: {
+            id: number | string;
+            employeeId?: string | null;
+        },
+    ) {
+        if (!file) {
+            throw new BadRequestException('Please upload an Excel file.');
+        }
+        console.log("------------------------------------------ssoUser----------------------", ssoUser)
+        if (!ssoUser?.id || !ssoUser.employeeId?.trim()) {
+            throw new BadRequestException(
+                'Invalid SSO user session or employee ID.',
+            );
+        }
+
+        const requiredHeaders = [
+            'Corporate',
+            'App No',
+            'URN Ref No',
+            'Candidate/Corporate Name',
+            'Mobile No',
+            'Exam Center Location',
+            'Exam Language',
+            'Email ID',
+            'PAN',
+            'SBIGI Branch ID',
+            'SBIGI Branch Name',
+            'Circle',
+            'Exam Date 1',
+            'Exam Date 2',
+            'Exam Date 3',
+            'Payment mode',
+            'Batch ID',
+            'Request received From',
+            'Request received Date',
+        ];
+
+        const { headers, rows } = await this.excelService.parseFile(
+            file,
+            requiredHeaders,
+        );
+
+        if (!rows.length) {
+            throw new BadRequestException('No records found in uploaded Excel.');
+        }
+
+        const ssoUserId = Number(ssoUser.id);
+
+        if (!Number.isSafeInteger(ssoUserId) || ssoUserId <= 0) {
+            throw new BadRequestException('Invalid SSO user ID.');
+        }
+
+        const now = new Date();
+
+        // Always calculate the permitted date range using the Indian calendar.
+        const getISTDate = (date: Date): string =>
+            new Intl.DateTimeFormat('en-CA', {
+                timeZone: 'Asia/Kolkata',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+            }).format(date);
+
+        const addDays = (dateString: string, days: number): string => {
+            const [year, month, day] = dateString.split('-').map(Number);
+            const date = new Date(Date.UTC(year, month - 1, day + days));
+
+            return date.toISOString().slice(0, 10);
+        };
+
+        const todayIST = getISTDate(now);
+        const minExamDate = addDays(todayIST, 30);
+        const maxExamDate = addDays(todayIST, 60);
+
+        // Convert Excel date values into YYYY-MM-DD.
+        const parseExcelDate = (value: unknown): string => {
+            if (value instanceof Date && !Number.isNaN(value.getTime())) {
+                return getISTDate(value);
+            }
+
+            if (typeof value === 'number') {
+                const parsed = XLSX.SSF.parse_date_code(value);
+
+                if (!parsed) {
+                    throw new Error('Invalid examination date.');
+                }
+
+                return [
+                    parsed.y,
+                    String(parsed.m).padStart(2, '0'),
+                    String(parsed.d).padStart(2, '0'),
+                ].join('-');
+            }
+
+            const text = String(value ?? '').trim();
+
+            if (!text) {
+                throw new Error('Examination date is required.');
+            }
+
+            let year: number;
+            let month: number;
+            let day: number;
+
+            let match = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(text);
+
+            if (match) {
+                [, year, month, day] = match.map(Number);
+            } else {
+                match = /^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/.exec(text);
+
+                if (!match) {
+                    throw new Error(
+                        `Invalid date format "${text}". Use DD/MM/YYYY or YYYY-MM-DD.`,
+                    );
+                }
+
+                day = Number(match[1]);
+                month = Number(match[2]);
+                year = Number(match[3]);
+            }
+
+            const date = new Date(Date.UTC(year, month - 1, day));
+
+            if (
+                date.getUTCFullYear() !== year ||
+                date.getUTCMonth() !== month - 1 ||
+                date.getUTCDate() !== day
+            ) {
+                throw new Error(`Invalid examination date "${text}".`);
+            }
+
+            return date.toISOString().slice(0, 10);
+        };
+
+        const toDbDate = (date: string): Date =>
+            new Date(`${date}T00:00:00.000Z`);
+
+        const getText = (row: Record<string, unknown>, key: string): string =>
+            String(row[key] ?? '').trim();
+
+        const results: Record<string, unknown>[] = [];
+
+        let successCount = 0;
+        let failedCount = 0;
+
+        // Process records sequentially to avoid overwhelming the DB connection pool.
+        for (let index = 0; index < rows.length; index++) {
+            const row = rows[index];
+
+            // Header is Excel row 1, so first data row is Excel row 2.
+            const excelRowNumber = index + 2;
+
+            const appNumber = getText(row, 'App No');
+
+            try {
+                const corporate = getText(row, 'Corporate').toUpperCase();
+                const urn = getText(row, 'URN Ref No');
+                const candidateName = getText(row, 'Candidate/Corporate Name');
+                const mobileNo = getText(row, 'Mobile No');
+                const centerName = getText(row, 'Exam Center Location');
+                const languageName = getText(row, 'Exam Language');
+                const email = getText(row, 'Email ID');
+                const pan = getText(row, 'PAN');
+                const branchName = getText(row, 'SBIGI Branch Name');
+                const circle = getText(row, 'Circle');
+                const batchId = getText(row, 'Batch ID');
+                const requestedBy = getText(row, 'Request received From');
+
+                if (corporate !== 'RRB-SP') {
+                    throw new Error('Corporate must be RRB-SP.');
+                }
+
+                if (!appNumber) {
+                    throw new Error('App No is required.');
+                }
+
+                if (!urn) {
+                    throw new Error('URN Ref No is required.');
+                }
+
+                if (!pan) {
+                    throw new Error('PAN is required.');
+                }
+
+                if (!candidateName || !mobileNo || !email || !branchName || !circle) {
+                    throw new Error(
+                        'Candidate Name, Mobile No, Email ID, SBIGI Branch Name and Circle are required.',
+                    );
+                }
+
+                if (!centerName) {
+                    throw new Error('Exam Center Location is required.');
+                }
+
+                if (!languageName) {
+                    throw new Error('Exam Language is required.');
+                }
+
+                if (batchId) {
+                    throw new Error('Batch ID must be blank.');
+                }
+
+                if (requestedBy !== ssoUser.employeeId.trim()) {
+                    throw new Error(
+                        'Request received From does not match the logged-in SSO employee ID.',
+                    );
+                }
+
+                const paymentValue = getText(row, 'Payment mode').toLowerCase();
+
+                if (!['online', 'bank'].includes(paymentValue)) {
+                    throw new Error('Payment mode must be Online or Bank.');
+                }
+
+                const examDates = [
+                    parseExcelDate(row['Exam Date 1']),
+                    parseExcelDate(row['Exam Date 2']),
+                    parseExcelDate(row['Exam Date 3']),
+                ];
+
+                if (new Set(examDates).size !== 3) {
+                    throw new Error('All three examination dates must be different.');
+                }
+
+                for (const examDate of examDates) {
+                    if (examDate < minExamDate || examDate > maxExamDate) {
+                        throw new Error(
+                            `Examination dates must be between ${minExamDate} and ${maxExamDate}.`,
+                        );
+                    }
+                }
+
+                await this.prisma.$transaction(async (tx) => {
+                    // 1. Match the application number and PAN together.
+                    const spForm = await tx.spForm.findFirst({
+                        where: {
+                            applicationNumber: appNumber,
+                            pan: {
+                                equals: pan,
+                            },
+                        },
+                        select: {
+                            id: true,
+                            applicationNumber: true,
+                            createdByUserId: true,
+                            pan: true,
+                            trainingStatus: true,
+                            trainingComplete: true,
+                            applicationStatus: true,
+                        },
+                    });
+
+                    if (!spForm) {
+                        throw new Error(
+                            'Application not found for the supplied App No and PAN.',
+                        );
+                    }
+
+                    // 2. Find the exam record belonging to this application and URN.
+                    const existingExam = await tx.spExam.findFirst({
+                        where: {
+                            spFormId: spForm.id,
+                            urn,
+                        },
+                        orderBy: {
+                            id: 'desc',
+                        },
+                    });
+
+                    if (!existingExam) {
+                        throw new Error(
+                            'URN does not match the supplied application and PAN.',
+                        );
+                    }
+
+                    // 3. Check whether an examination request was already submitted.
+                    if (
+                        existingExam.reqReceivedDate ||
+                        spForm.applicationStatus === 'Exam Request Submitted'
+                    ) {
+                        throw new Error('Examination request already submitted.');
+                    }
+
+                    // 4. Check training completion.
+                    if (
+                        spForm.trainingStatus !== 'COMPLETED' ||
+                        spForm.trainingComplete !== true
+                    ) {
+                        throw new Error('Training not completed.');
+                    }
+
+                    // 5. Validate examination center.
+                    const examCenter = await tx.examCenter.findFirst({
+                        where: {
+                            center: centerName,
+                        },
+                        select: {
+                            id: true,
+                            center: true,
+                        },
+                    });
+
+                    if (!examCenter) {
+                        throw new Error(`Invalid examination center: ${centerName}.`);
+                    }
+
+                    // 6. Validate examination language.
+                    const examLanguage = await tx.examLanguage.findFirst({
+                        where: {
+                            language: languageName,
+                        },
+                        select: {
+                            id: true,
+                            language: true,
+                        },
+                    });
+
+                    if (!examLanguage) {
+                        throw new Error(`Invalid examination language: ${languageName}.`);
+                    }
+
+                    // 7. Update examination request.
+                    // Keep URN, result and batch-related fields unchanged.
+                    await tx.spExam.update({
+                        where: {
+                            id: existingExam.id,
+                        },
+                        data: {
+                            spFormId: spForm.id,
+                            spUserId: String(spForm.createdByUserId),
+                            spLanguageId: examLanguage.id,
+                            examDate1: toDbDate(examDates[0]),
+                            examDate2: toDbDate(examDates[1]),
+                            examDate3: toDbDate(examDates[2]),
+                            preferredLocation: examCenter.center,
+                            paymentMode: paymentValue,
+                            reqReceivedDate: toDbDate(todayIST),
+                            reqUserType: 'SSO',
+                            reqUserId: ssoUserId,
+                            updatedAt: now,
+                        },
+                    });
+
+                    // 8. Update application status.
+                    await tx.spForm.update({
+                        where: {
+                            id: spForm.id,
+                        },
+                        data: {
+                            applicationStatus: 'Exam Request Submitted',
+                            updatedAt: now,
+                        },
+                    });
+
+                    // 9. Update or create milestone log.
+                    // employeeId is deliberately not required.
+                    const milestone = await tx.milestoneLog.findFirst({
+                        where: {
+                            spFormId: spForm.id,
+                        },
+                        orderBy: {
+                            id: 'desc',
+                        },
+                    });
+
+                    if (milestone) {
+                        await tx.milestoneLog.update({
+                            where: {
+                                id: milestone.id,
+                            },
+                            data: {
+                                examFormSubmit: now,
+                                updatedAt: now,
+                            },
+                        });
+                    } else {
+                        await tx.milestoneLog.create({
+                            data: {
+                                spFormId: spForm.id,
+                                spUserId: spForm.createdByUserId,
+                                pan: spForm.pan,
+                                urn,
+                                examFormSubmit: now,
+                                createdAt: now,
+                                updatedAt: now,
+                            },
+                        });
+                    }
+                });
+
+                successCount++;
+
+                results.push({
+                    ...row,
+                    'Request received Date': todayIST,
+                    'Upload Status': 'SUCCESS',
+                    Remarks: 'Examination request submitted successfully.',
+                });
+            } catch (error) {
+                failedCount++;
+
+                results.push({
+                    ...row,
+                    'Request received Date': todayIST,
+                    'Upload Status': 'FAILED',
+                    Remarks:
+                        error instanceof Error
+                            ? error.message
+                            : 'Unknown error while processing row.',
+                });
+            }
+        }
+
+        // Generate the response workbook.
+        const responseWorkbook = this.excelService.createWorkbook(
+            results,
+            'Upload Response',
+        );
+
+        // Preserve the original column order and append response columns.
+        const responseSheet = responseWorkbook.Sheets['Upload Response'];
+
+        const responseHeaders = [
+            ...headers,
+            'Upload Status',
+            'Remarks',
+        ];
+
+        const responseRows = results.map((result) =>
+            responseHeaders.map((header) => result[header] ?? ''),
+        );
+
+        responseWorkbook.Sheets['Upload Response'] =
+            XLSX.utils.aoa_to_sheet([
+                responseHeaders,
+                ...responseRows,
+            ]);
+
+        const responseDirectory = config.storage.sp_exam;
+
+        await fs.mkdir(responseDirectory, { recursive: true });
+
+        // const responseFileId = randomUUID();
+        const responseFileName = `Bulk_Exam_Response.xlsx`;
+        const responseFilePath = path.join(
+            responseDirectory,
+            responseFileName,
+        );
+
+        const responseBuffer = this.excelService.exportExcel(responseWorkbook);
+
+        await fs.writeFile(responseFilePath, responseBuffer);
+
+        return {
+            success: true,
+            message: 'Bulk examination request processing completed.',
+            data: {
+                totalRows: rows.length,
+                successCount,
+                failedCount,
+                // responseFileId,
+                responseFileName,
+            },
+        };
     }
 
     async iiiStatus(file?: Express.Multer.File) {

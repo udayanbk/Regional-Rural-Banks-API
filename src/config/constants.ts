@@ -15,5 +15,6 @@ export const config = {
       downloads: path.resolve(storagePath, "sp-form", "downloads"),
       "sp-form-downloads": path.resolve(storagePath, "sp-form", "sp-form-downloads"),
     },
+    sp_exam: path.resolve(storagePath, "sp_exam"),
   },
 };

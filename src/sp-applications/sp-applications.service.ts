@@ -1980,4 +1980,405 @@ export class SpApplicationsService {
         });
     }
 
+
+
+async getSsoExaminationApplications() {
+    const [applications, examLanguages, examCenters] = await Promise.all([
+        this.prisma.spForm.findMany({
+            where: {
+                trainingStatus: {
+                    in: ['IN_PROGRESS', 'COMPLETED'],
+                },
+            },
+            select: {
+                id: true,
+                applicationNumber: true,
+                candidateName: true,
+                rrbSpNumber: true,
+                pan: true,
+                applicationStatus: true,
+                trainingStatus: true,
+                trainingComplete: true,
+                trainingHrsSelected: true,
+                trainingHrsCompleted: true,
+                trainingPayment: true,
+                trainingStartDate: true,
+                trainingEndDate: true,
+                createdByUserId: true,
+                createdAt: true,
+
+                spExams: {
+                    orderBy: {
+                        id: 'desc',
+                    },
+                    take: 1,
+                },
+            },
+            orderBy: {
+                createdAt: 'desc',
+            },
+        }),
+
+        this.prisma.examLanguage.findMany({
+            where: {
+                language: {
+                    not: null,
+                },
+            },
+            select: {
+                id: true,
+                language: true,
+            },
+            orderBy: {
+                language: 'asc',
+            },
+        }),
+
+        this.prisma.examCenter.findMany({
+            select: {
+                id: true,
+                center: true,
+                district: true,
+                state: true,
+                pincode: true,
+                address1: true,
+                address2: true,
+                address3: true,
+            },
+            orderBy: {
+                center: 'asc',
+            },
+        }),
+    ]);
+
+    const userIds = [
+        ...new Set(applications.map((application) => application.createdByUserId)),
+    ];
+
+    const rrbUsers = await this.prisma.rrbUser.findMany({
+        where: {
+            id: {
+                in: userIds,
+            },
+        },
+        select: {
+            id: true,
+            employeeId: true,
+            employeeName: true,
+        },
+    });
+
+    const userMap = new Map(
+        rrbUsers.map((user) => [user.id, user]),
+    );
+
+    const formattedApplications = applications.map((application) => {
+        const exam = application.spExams[0] ?? null;
+        const rrbUser = userMap.get(application.createdByUserId);
+
+        return {
+            applicationId: application.id,
+            applicationNumber: application.applicationNumber,
+            candidateName: application.candidateName,
+
+            // SP number and RRB employee details are separate fields.
+            rrbSpNumber: application.rrbSpNumber,
+            rrbEmployeeId: rrbUser?.employeeId ?? null,
+            rrbEmployeeName: rrbUser?.employeeName ?? null,
+
+            pan: application.pan,
+            applicationStatus: application.applicationStatus,
+
+            training: {
+                trainingStatus: application.trainingStatus,
+                trainingComplete: application.trainingComplete,
+                trainingHrsSelected: application.trainingHrsSelected,
+                trainingHrsCompleted: application.trainingHrsCompleted,
+                trainingPayment: application.trainingPayment,
+                trainingStartDate: application.trainingStartDate,
+                trainingEndDate: application.trainingEndDate,
+            },
+
+            examination: exam
+                ? {
+                    urn: exam.urn,
+                    examStatus: exam.examStatus,
+                    preferredLanguageId: exam.preferredLanguageId,
+                    spLanguageId: exam.spLanguageId,
+                    examDate1: exam.examDate1,
+                    examDate2: exam.examDate2,
+                    examDate3: exam.examDate3,
+                    preferredLocation: exam.preferredLocation,
+                    paymentMode: exam.paymentMode,
+                    spRemarks: exam.spRemarks,
+                    reqReceivedDate: exam.reqReceivedDate,
+                    examAppearedDate: exam.examAppearedDate,
+                    examEndDate: exam.examEndDate,
+                    examEnrollmentNo: exam.examEnrollmentNo,
+                    examinationBatchNo: exam.examinationBatchNo,
+                    batchId: exam.batchId,
+                    examResultDate: exam.examResultDate,
+                    examResult: exam.examResult,
+                    examMarks: exam.examMarks,
+                    scoreCardRegNo: exam.scoreCardRegNo,
+                }
+                : null,
+
+            requestSubmitted: Boolean(exam?.reqReceivedDate),
+            canSubmitExamRequest:
+                application.trainingStatus === 'COMPLETED' &&
+                Boolean(exam?.urn) &&
+                !exam?.reqReceivedDate,
+        };
+    });
+
+    return {
+        applications: formattedApplications,
+        examLanguages,
+        examCenters,
+        total: formattedApplications.length,
+    };
+}
+
+
+
+
+async submitSsoSpExaminationRequest(
+    ssoUser: { id: number | string },
+    body: SubmitSpExamRequestDto,
+) {
+    const ssoUserId = Number(ssoUser.id);
+
+    if (!Number.isSafeInteger(ssoUserId) || ssoUserId <= 0) {
+        throw new BadRequestException('Invalid SSO user session.');
+    }
+
+    const {
+        applicationId,
+        applicationNumber,
+        spLanguageId,
+        examDate1,
+        examDate2,
+        examDate3,
+        preferredLocation,
+        paymentMode,
+        spRemarks,
+    } = body;
+
+    return this.prisma.$transaction(async (tx) => {
+        // 1. Verify SP application.
+        const spForm = await tx.spForm.findFirst({
+            where: {
+                id: applicationId,
+                applicationNumber,
+            },
+            select: {
+                id: true,
+                applicationNumber: true,
+                createdByUserId: true,
+                pan: true,
+                trainingStatus: true,
+                applicationStatus: true,
+            },
+        });
+
+        if (!spForm) {
+            throw new NotFoundException('SP application not found.');
+        }
+
+        // 2. Training must be completed.
+        if (spForm.trainingStatus !== 'COMPLETED') {
+            throw new ConflictException(
+                'Examination request can only be submitted after training is completed.',
+            );
+        }
+
+        // 3. Find existing examination record and verify URN.
+        const existingExam = await tx.spExam.findFirst({
+            where: {
+                spFormId: spForm.id,
+            },
+            orderBy: {
+                id: 'desc',
+            },
+        });
+
+        if (!existingExam || !existingExam.urn) {
+            throw new BadRequestException(
+                'URN has not been generated for this SP application.',
+            );
+        }
+
+        // 4. Prevent duplicate examination requests.
+        if (
+            existingExam.reqReceivedDate ||
+            spForm.applicationStatus === 'Exam Request Submitted'
+        ) {
+            throw new ConflictException(
+                'Examination request has already been submitted.',
+            );
+        }
+
+        // 5. Verify examination language.
+        const examLanguage = await tx.examLanguage.findUnique({
+            where: {
+                id: spLanguageId,
+            },
+        });
+
+        if (!examLanguage) {
+            throw new BadRequestException(
+                'Invalid examination language.',
+            );
+        }
+
+        // 6. Validate examination dates.
+        const dateValues = [examDate1, examDate2, examDate3];
+
+        const toDate = (value: string): Date => {
+            const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+
+            if (!match) {
+                throw new BadRequestException(
+                    'Invalid examination date format.',
+                );
+            }
+
+            const year = Number(match[1]);
+            const month = Number(match[2]);
+            const day = Number(match[3]);
+
+            const date = new Date(Date.UTC(year, month - 1, day));
+
+            if (
+                date.getUTCFullYear() !== year ||
+                date.getUTCMonth() !== month - 1 ||
+                date.getUTCDate() !== day
+            ) {
+                throw new BadRequestException(
+                    'Invalid examination date.',
+                );
+            }
+
+            return date;
+        };
+
+        if (new Set(dateValues).size !== 3) {
+            throw new BadRequestException(
+                'Please select three different examination dates.',
+            );
+        }
+
+        const now = new Date();
+
+        const todayInIndia = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Asia/Kolkata',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+        }).format(now);
+
+        const today = toDate(todayInIndia);
+
+        const minDate = new Date(today);
+        minDate.setUTCDate(minDate.getUTCDate() + 30);
+
+        const maxDate = new Date(today);
+        maxDate.setUTCDate(maxDate.getUTCDate() + 60);
+
+        const minDateString = minDate.toISOString().slice(0, 10);
+        const maxDateString = maxDate.toISOString().slice(0, 10);
+
+        for (const value of dateValues) {
+            toDate(value);
+
+            if (value < minDateString || value > maxDateString) {
+                throw new BadRequestException(
+                    'All examination dates must be between 30 and 60 days from today.',
+                );
+            }
+        }
+
+        const examDates = dateValues.map(toDate);
+
+        // 7. Prepare examination request.
+        const requestData = {
+            spFormId: spForm.id,
+            spUserId: String(spForm.createdByUserId),
+            spLanguageId,
+            examDate1: examDates[0],
+            examDate2: examDates[1],
+            examDate3: examDates[2],
+            preferredLocation,
+            paymentMode,
+            spRemarks: spRemarks?.trim() || null,
+
+            reqReceivedDate: new Date(
+                `${todayInIndia}T00:00:00.000Z`,
+            ),
+
+            reqUserType: 'SSO',
+            reqUserId: ssoUserId,
+            updatedAt: now,
+        };
+
+        // 8. Update existing examination record.
+        // URN, result and batch details remain unchanged.
+        const examRequest = await tx.spExam.update({
+            where: {
+                id: existingExam.id,
+            },
+            data: requestData,
+        });
+
+        // 9. Update SP application status.
+        await tx.spForm.update({
+            where: {
+                id: spForm.id,
+            },
+            data: {
+                applicationStatus: 'Exam Request Submitted',
+                updatedAt: now,
+            },
+        });
+
+        // 10. Update milestone log for this application.
+        const existingMilestone = await tx.milestoneLog.findFirst({
+            where: {
+                spFormId: spForm.id,
+            },
+            orderBy: {
+                id: 'desc',
+            },
+        });
+
+        if (existingMilestone) {
+            await tx.milestoneLog.update({
+                where: {
+                    id: existingMilestone.id,
+                },
+                data: {
+                    examFormSubmit: now,
+                    updatedAt: now,
+                },
+            });
+        } else {
+            await tx.milestoneLog.create({
+                data: {
+                    spFormId: spForm.id,
+                    spUserId: spForm.createdByUserId,
+                    pan: spForm.pan,
+                    examFormSubmit: now,
+                    createdAt: now,
+                    updatedAt: now,
+                },
+            });
+        }
+
+        return examRequest;
+    });
+}
+
+
+
 }

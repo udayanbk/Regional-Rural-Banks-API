@@ -344,4 +344,42 @@ async submitSpExamRequest(
     };
 }
 
+
+
+@Get('sso/examinations')
+async getSsoExaminationApplications(@Req() req: Request) {
+  await this.sessionAuthService.validateSSO(req);
+
+  const response =
+    await this.spApplicationsService.getSsoExaminationApplications();
+
+  return {
+    success: true,
+    message: 'SP examination applications fetched successfully.',
+    data: response,
+  };
+}
+
+@Post('sso/examinations/request')
+async submitSsoSpExamRequest(
+  @Req() req: Request,
+  @Body() body: SubmitSpExamRequestDto,
+) {
+  const ssoUser = await this.sessionAuthService.validateSSO(req);
+
+  const response =
+    await this.spApplicationsService.submitSsoSpExaminationRequest(
+      ssoUser,
+      body,
+    );
+
+  return {
+    success: true,
+    message: 'SP examination request submitted successfully.',
+    data: response,
+  };
+}
+
+
+
 }

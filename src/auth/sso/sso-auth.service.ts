@@ -114,7 +114,6 @@ export class SsoAuthService {
 
   const user = session.ssoUser;
   let permissions = [ "branch-master"]
-  console.log("user", user);
   if(user.role.roleCode===SSO_ROLES.LE){
     permissions = ["sp-applications", "branch-master", "rrb-employees", "sbig-sso"]
   }
@@ -132,6 +131,7 @@ export class SsoAuthService {
     authenticated: true,
     user: {
       id: user.id,
+      employeeId: user.employeeId,
       employeeName: user.employeeName ?? '',
       email: user.email,
       bankId: user.bank.id,
