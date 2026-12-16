@@ -1,0 +1,25 @@
+export const monthOptions = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+]
+export const qualificationOptions = [
+    "ICWA/CFA/CS",
+    "MBA",
+    "Doctor",
+    "Engineer",
+    "LLB",
+    "Associate/Fellow of Institute of Actuaries of India",
+    "Associate/Fellow of CII London",
+    "Associate/Fellow of Insurance Institute of India",
+    "Post Graduate Qualification of Institute of Insurance and Risk Management Hyderabad",
+]

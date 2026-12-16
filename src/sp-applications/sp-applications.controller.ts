@@ -324,62 +324,81 @@ export class SpApplicationsController {
   }
 
 
-@Post('sp/examination/request')
-async submitSpExamRequest(
+  @Post('sp/examination/request')
+  async submitSpExamRequest(
     @Req() req: Request,
     @Body() body: SubmitSpExamRequestDto,
-) {
+  ) {
     const rrbUser = await this.sessionAuthService.validateRRB(req);
 
     const response =
-        await this.spApplicationsService.submitSpExaminationRequest(
-            rrbUser,
-            body,
-        );
+      await this.spApplicationsService.submitSpExaminationRequest(
+        rrbUser,
+        body,
+      );
 
     return {
-        success: true,
-        message: 'SP Examination request submitted.',
-        data: response,
+      success: true,
+      message: 'SP Examination request submitted.',
+      data: response,
     };
-}
+  }
 
 
 
-@Get('sso/examinations')
-async getSsoExaminationApplications(@Req() req: Request) {
-  await this.sessionAuthService.validateSSO(req);
+  @Get('sso/examinations')
+  async getSsoExaminationApplications(@Req() req: Request) {
+    await this.sessionAuthService.validateSSO(req);
 
-  const response =
-    await this.spApplicationsService.getSsoExaminationApplications();
+    const response =
+      await this.spApplicationsService.getSsoExaminationApplications();
 
-  return {
-    success: true,
-    message: 'SP examination applications fetched successfully.',
-    data: response,
-  };
-}
+    return {
+      success: true,
+      message: 'SP examination applications fetched successfully.',
+      data: response,
+    };
+  }
 
-@Post('sso/examinations/request')
-async submitSsoSpExamRequest(
-  @Req() req: Request,
-  @Body() body: SubmitSpExamRequestDto,
-) {
-  const ssoUser = await this.sessionAuthService.validateSSO(req);
+  @Post('sso/examinations/request')
+  async submitSsoSpExamRequest(
+    @Req() req: Request,
+    @Body() body: SubmitSpExamRequestDto,
+  ) {
+    const ssoUser = await this.sessionAuthService.validateSSO(req);
 
-  const response =
-    await this.spApplicationsService.submitSsoSpExaminationRequest(
-      ssoUser,
-      body,
-    );
+    const response =
+      await this.spApplicationsService.submitSsoSpExaminationRequest(
+        ssoUser,
+        body,
+      );
 
-  return {
-    success: true,
-    message: 'SP examination request submitted successfully.',
-    data: response,
-  };
-}
+    return {
+      success: true,
+      message: 'SP examination request submitted successfully.',
+      data: response,
+    };
+  }
 
+  @Get('details-dropdown')
+  async getDetailsSpPageDropdown(@Req() req: Request) {
+    await this.sessionAuthService.validateRRB(req);
+    const response = await this.spApplicationsService.getDetailsPageDropdown();
+    return {
+      success: true,
+      message: 'SP details dropdown fetched successfully.',
+      data: response,
+    };
+  }
 
-
+   @Get('sso/details-dropdown')
+  async getDetailsSsoPageDropdown(@Req() req: Request) {
+    await this.sessionAuthService.validateSSO(req);
+    const response = await this.spApplicationsService.getDetailsPageDropdown();
+    return {
+      success: true,
+      message: 'SP details dropdown fetched successfully.',
+      data: response,
+    };
+  }
 }
