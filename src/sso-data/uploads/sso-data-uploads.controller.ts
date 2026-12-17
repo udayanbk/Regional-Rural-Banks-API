@@ -86,4 +86,26 @@ export class SsoDataUploadsController {
             data: response,
         };
     }
+
+    @Post('bulk-batch')
+    @UseInterceptors(FileInterceptor('file'))
+    async bulkBatch(
+        @UploadedFile() file: Express.Multer.File,
+        @Req() req: Request,
+    ) {
+        const ssoUser = await this.sessionAuthService.validateSSO(req);
+
+        if (!file) {
+            throw new BadRequestException('Please select a file.');
+        }
+
+        const response = await this.uploadsService.bulkBatch(file, ssoUser);
+
+        return {
+            success: true,
+            message: 'Bulk Batch ID upload processed successfully.',
+            data: response,
+        };
+    }
+
 }

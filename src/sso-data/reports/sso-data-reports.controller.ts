@@ -50,14 +50,58 @@ export class SsoDataReportsController {
     }
 
     @Get('daily-dump')
-    async dailyDump(@Req() req: Request) {
+    async downloadDailyDump(
+        @Req() req: Request,
+        @Res() res: Response,
+    ) {
         await this.sessionAuthService.validateSSO(req);
-        return this.reportsService.dailyDump();
+
+        const buffer = await this.reportsService.downloadDailyDump();
+
+        const date = new Date().toISOString().slice(0, 10);
+
+        res.setHeader(
+            'Content-Type',
+            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        );
+
+        res.setHeader(
+            'Content-Disposition',
+            `attachment; filename="RRB_Daily_Dump_${date}.xlsx"`,
+        );
+
+        res.setHeader('Content-Length', buffer.length);
+
+        return res.status(200).send(buffer);
     }
 
     @Get('sp-milestones')
     async spMilestones(@Req() req: Request) {
         await this.sessionAuthService.validateSSO(req);
         return this.reportsService.spMilestones();
+    }
+
+    @Get('pending-batch-export')
+    async pendingBatchExport(
+        @Req() req: Request,
+        @Res() res: Response,
+    ) {
+        const ssoUser = await this.sessionAuthService.validateSSO(req);
+
+        const buffer = await this.reportsService.pendingBatchExport(ssoUser);
+
+        const fileName = 'RRB_SP_Pending_Batch_ID_Report.xlsx';
+
+        res.setHeader(
+            'Content-Type',
+            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        );
+
+        res.setHeader(
+            'Content-Disposition',
+            `attachment; filename="${fileName}"`,
+        );
+
+        return res.status(200).send(buffer);
     }
 }

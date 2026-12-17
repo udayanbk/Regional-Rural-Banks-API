@@ -670,8 +670,10 @@ export class SpApplicationsService {
                 },
                 select: {
                     id: true,
+                    pan: true,
                     applicationNumber: true,
                     applicationStatus: true,
+                    compositeOrGeneral: true,
                 },
             });
 
@@ -736,6 +738,9 @@ export class SpApplicationsService {
                 },
                 data: {
                     formSubmit: new Date(),
+                    pan: application.pan,
+                    insurerType: application.compositeOrGeneral,
+                    spFormId: application.id
                 },
             });
 

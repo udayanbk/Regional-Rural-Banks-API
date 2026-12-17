@@ -5,6 +5,7 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { ExcelService } from '../../common/services/excel/excel.service.js';
 import { config } from '../../config/constants.js';
+import { MILESTONE_STATUS } from '../../common/constants/sp-status.js';
 
 const EXAM_CENTER_HEADERS = [
     'Center Name',
@@ -98,30 +99,29 @@ export class SsoDataUploadsService {
                         const spForm = await tx.spForm.findUnique({
                             where: {
                                 applicationNumber,
+                                pan
                             },
                         });
 
                         if (!spForm) {
-                            throw new Error(`REFERENCE_ID_NOT_FOUND : ${applicationNumber}`);
+                            throw new Error(`REFERENCE_ID_PAN_NOT_FOUND : ${applicationNumber}, ${pan}`);
                         }
 
-                        if (!spForm.pan?.trim()) {
-                            throw new Error(`PAN_NOT_FOUND : ${applicationNumber}`);
-                        }
 
                         // Update application status.
                         const spExamEntryCheck = await tx.spExam.findFirst({
                             where: {
-                                spFormId: spForm?.id
+                                spFormId: spForm?.id,
+                                spUserId: String(spForm?.createdByUserId),
                             }
                         });
                         if (spExamEntryCheck) {
-                            await tx.spForm.update({
+                            await tx.spExam.update({
                                 where: {
-                                    id: spForm.id,
+                                    id: spExamEntryCheck.id
                                 },
                                 data: {
-                                    applicationStatus: 'pending_training_registration',
+                                    urn,
                                 },
                             });
                         }
@@ -139,11 +139,21 @@ export class SsoDataUploadsService {
                             })
                         }
 
+                        // update sp form status
+                        await tx.spForm.update({
+                            where: {
+                                id: spForm.id
+                            },
+                            data: {
+                                applicationStatus: MILESTONE_STATUS.UrnGenerated
+                            }
+                        })
+
                         // Search milestone using PAN + URN.
                         const existingMilestone = await tx.milestoneLog.findFirst({
                             where: {
                                 pan: spForm.pan,
-                                urn,
+                                spFormId: spForm.id
                             },
                         });
 
@@ -157,8 +167,11 @@ export class SsoDataUploadsService {
                                 },
                                 data: {
                                     urn,
+                                    branchId: spForm.branchId,
                                     urnGenerate: now,
-                                    insurerType: spForm.compositeOrGeneral
+                                    insurerType: spForm.compositeOrGeneral,
+                                    employeeId: String(spForm.createdByUserId),
+                                    formApprove: spForm.hoUpdateDate,
                                 },
                             });
                         } else {
@@ -166,11 +179,15 @@ export class SsoDataUploadsService {
                             await tx.milestoneLog.create({
                                 data: {
                                     spFormId: spForm.id,
+                                    branchId: spForm.branchId,
                                     spUserId: spForm.createdByUserId,
                                     pan: spForm.pan,
                                     urn,
                                     urnGenerate: now,
-                                    insurerType: spForm.compositeOrGeneral
+                                    insurerType: spForm.compositeOrGeneral,
+                                    formApprove: spForm.hoUpdateDate,
+                                    employeeId: String(spForm.createdByUserId),
+
                                 },
                             });
                         }
@@ -776,5 +793,183 @@ export class SsoDataUploadsService {
         } finally {
             await this.excelService.deleteUploadedFile(file);
         }
+    }
+
+    async bulkBatch(
+        file: Express.Multer.File,
+        ssoUser: {
+            employeeId: string | null;
+            id: number;
+        },
+    ) {
+        if (!file) {
+            throw new BadRequestException('Please upload a file.');
+        }
+
+        if (!ssoUser.employeeId?.trim()) {
+            throw new BadRequestException(
+                'Logged-in SSO employee ID is missing.',
+            );
+        }
+
+        const requiredHeaders = [
+            'Corporate',
+            'App No',
+            'URN Ref No',
+            'PAN',
+            'Batch ID',
+            'Exam Center Location',
+            'Exam Language',
+            '1st Pref Exam Date',
+            '2nd Pref Exam Date',
+            '3rd Pref Exam Date'
+        ];
+
+        const { rows } = await this.excelService.parseFile(
+            file,
+            requiredHeaders,
+        );
+
+        if (!rows.length) {
+            throw new BadRequestException('Excel file contains no records.');
+        }
+
+        let rowsUpdated = 0;
+        let rowsFound = 0;
+
+        const importError: Record<string, string> = {};
+
+        for (const sheetRow of rows) {
+            rowsFound++;
+
+            try {
+                const corporate = String(
+                    sheetRow['Corporate'] ?? '',
+                ).trim().toUpperCase();
+
+                const applicationNumber = String(
+                    sheetRow['App No'] ?? '',
+                ).trim();
+
+                const urn = String(
+                    sheetRow['URN Ref No'] ?? '',
+                ).trim();
+
+                const pan = String(
+                    sheetRow['PAN'] ?? '',
+                ).trim().toUpperCase();
+
+                const batchId = String(
+                    sheetRow['Batch ID'] ?? '',
+                ).trim();
+
+                // 1. Validate Excel data.
+                if (corporate !== 'RRB-SP') {
+                    throw new Error('Invalid Corporate. Expected RRB-SP.');
+                }
+
+                if (!applicationNumber) {
+                    throw new Error('Application Number is missing.');
+                }
+
+                if (!urn) {
+                    throw new Error('URN is missing.');
+                }
+
+                if (!pan) {
+                    throw new Error('PAN is missing.');
+                }
+
+                if (!batchId) {
+                    throw new Error('Batch ID is missing.');
+                }
+
+                // 2. Validate and update records transactionally.
+                await this.prisma.$transaction(async (tx) => {
+                    const now = new Date();
+
+                    // Step 1: Find milestone using PAN + URN.
+                    const milestone = await tx.milestoneLog.findFirst({
+                        where: { pan, urn },
+                    });
+
+                    // Step 2: Find SP Form using Application Number + PAN.
+                    const spForm = await tx.spForm.findFirst({
+                        where: {
+                            applicationNumber,
+                            pan,
+                        },
+                    });
+
+                    // Step 3: Find SP Exam using spFormId + URN.
+                    // Prefer the SP Form ID; fall back to milestone SP Form ID.
+                    const spFormId = spForm?.id ?? milestone?.spFormId;
+
+                    const exam = spFormId
+                        ? await tx.spExam.findFirst({
+                            where: {
+                                spFormId,
+                                urn,
+                            },
+                        })
+                        : null;
+
+                    // Step 4: Update SP Exam if found.
+                    if (exam) {
+                        await tx.spExam.update({
+                            where: { id: exam.id },
+                            data: {
+                                batchId,
+                                batchIdGenDate: now,
+                                batchSsoId: Number(ssoUser.employeeId),
+                            },
+                        });
+                    }
+
+                    // Step 5: Update milestone if found.
+                    if (milestone) {
+                        await tx.milestoneLog.update({
+                            where: { id: milestone.id },
+                            data: {
+                                batchidGenerate: now,
+                            },
+                        });
+                    }
+
+                    // Step 6: Update SP Form if found.
+                    if (spForm) {
+                        await tx.spForm.update({
+                            where: { id: spForm.id },
+                            data: {
+                                applicationStatus:
+                                    MILESTONE_STATUS.ConfirmedForExamination,
+                            },
+                        });
+                    }
+
+                    // Step 7: Fail only if none of the three records were found.
+                    if (!exam && !milestone && !spForm) {
+                        throw new Error(
+                            `No matching records found for Application Number ${applicationNumber}, PAN ${pan} and URN ${urn}.`,
+                        );
+                    }
+                });
+
+                rowsUpdated++;
+            } catch (error) {
+                importError[`#${rowsFound}`] =
+                    error instanceof Error
+                        ? error.message
+                        : 'Unknown error.';
+            }
+        }
+
+        return {
+            reqFileName: file.originalname,
+            rowsFound,
+            rowsUpdated,
+            rowsFailed: rowsFound - rowsUpdated,
+            importError,
+        };
     }
 }
