@@ -93,7 +93,7 @@ model IiiDump {
   liveSpCode     String?   @map("live_sp_code") @db.VarChar(15)
 
   createdAt DateTime? @map("created_at") @db.DateTime(0)
-  updatedAt DateTime? @map("updated_at") @db.DateTime(0)
+  updatedAt DateTime? @updatedAt @map("updated_at") @db.DateTime(0)
 
   @@unique([pan, irdaUrn], map: "unique_pan_urn")
   @@index([pan], map: "iii_dump_pan_index")

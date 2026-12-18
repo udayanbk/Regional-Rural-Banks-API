@@ -11,6 +11,11 @@ async function bootstrap() {
   if (result.error) {
     throw new Error(`Unable to load ${envFile}: ${result.error.message}`);
   }
+  process.env.TZ = 'Asia/Kolkata';
+  console.log(
+    'Application timezone:',
+    Intl.DateTimeFormat().resolvedOptions().timeZone,
+  );
 
   const { AppModule } = await import('./app.module.js');
 

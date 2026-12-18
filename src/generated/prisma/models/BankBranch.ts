@@ -823,7 +823,7 @@ export type BankBranchCreateInput = {
   circle?: string | null
   isActive?: boolean
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   bank: Prisma.BankCreateNestedOneWithoutBranchesInput
   spForms?: Prisma.SpFormCreateNestedManyWithoutBranchInput
   users?: Prisma.RrbUserCreateNestedManyWithoutBranchInput
@@ -876,7 +876,7 @@ export type BankBranchUncheckedCreateInput = {
   circle?: string | null
   isActive?: boolean
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   spForms?: Prisma.SpFormUncheckedCreateNestedManyWithoutBranchInput
   users?: Prisma.RrbUserUncheckedCreateNestedManyWithoutBranchInput
   registrations?: Prisma.RrbRegistrationUncheckedCreateNestedManyWithoutBranchInput
@@ -1031,7 +1031,7 @@ export type BankBranchCreateManyInput = {
   circle?: string | null
   isActive?: boolean
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
 }
 
 export type BankBranchUpdateManyMutationInput = {
@@ -1483,7 +1483,7 @@ export type BankBranchCreateWithoutBankInput = {
   circle?: string | null
   isActive?: boolean
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   spForms?: Prisma.SpFormCreateNestedManyWithoutBranchInput
   users?: Prisma.RrbUserCreateNestedManyWithoutBranchInput
   registrations?: Prisma.RrbRegistrationCreateNestedManyWithoutBranchInput
@@ -1534,7 +1534,7 @@ export type BankBranchUncheckedCreateWithoutBankInput = {
   circle?: string | null
   isActive?: boolean
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   spForms?: Prisma.SpFormUncheckedCreateNestedManyWithoutBranchInput
   users?: Prisma.RrbUserUncheckedCreateNestedManyWithoutBranchInput
   registrations?: Prisma.RrbRegistrationUncheckedCreateNestedManyWithoutBranchInput
@@ -1662,7 +1662,7 @@ export type BankBranchCreateWithoutRegistrationsInput = {
   circle?: string | null
   isActive?: boolean
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   bank: Prisma.BankCreateNestedOneWithoutBranchesInput
   spForms?: Prisma.SpFormCreateNestedManyWithoutBranchInput
   users?: Prisma.RrbUserCreateNestedManyWithoutBranchInput
@@ -1714,7 +1714,7 @@ export type BankBranchUncheckedCreateWithoutRegistrationsInput = {
   circle?: string | null
   isActive?: boolean
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   spForms?: Prisma.SpFormUncheckedCreateNestedManyWithoutBranchInput
   users?: Prisma.RrbUserUncheckedCreateNestedManyWithoutBranchInput
 }
@@ -1880,7 +1880,7 @@ export type BankBranchCreateWithoutUsersInput = {
   circle?: string | null
   isActive?: boolean
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   bank: Prisma.BankCreateNestedOneWithoutBranchesInput
   spForms?: Prisma.SpFormCreateNestedManyWithoutBranchInput
   registrations?: Prisma.RrbRegistrationCreateNestedManyWithoutBranchInput
@@ -1932,7 +1932,7 @@ export type BankBranchUncheckedCreateWithoutUsersInput = {
   circle?: string | null
   isActive?: boolean
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   spForms?: Prisma.SpFormUncheckedCreateNestedManyWithoutBranchInput
   registrations?: Prisma.RrbRegistrationUncheckedCreateNestedManyWithoutBranchInput
 }
@@ -2098,7 +2098,7 @@ export type BankBranchCreateWithoutSpFormsInput = {
   circle?: string | null
   isActive?: boolean
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   bank: Prisma.BankCreateNestedOneWithoutBranchesInput
   users?: Prisma.RrbUserCreateNestedManyWithoutBranchInput
   registrations?: Prisma.RrbRegistrationCreateNestedManyWithoutBranchInput
@@ -2150,7 +2150,7 @@ export type BankBranchUncheckedCreateWithoutSpFormsInput = {
   circle?: string | null
   isActive?: boolean
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   users?: Prisma.RrbUserUncheckedCreateNestedManyWithoutBranchInput
   registrations?: Prisma.RrbRegistrationUncheckedCreateNestedManyWithoutBranchInput
 }
@@ -2317,7 +2317,7 @@ export type BankBranchCreateManyBankInput = {
   circle?: string | null
   isActive?: boolean
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
 }
 
 export type BankBranchUpdateWithoutBankInput = {

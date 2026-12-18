@@ -79,6 +79,7 @@ export class SpApplicationsService {
     }
 
 
+
     async getMyApplication(userId: number) {
         const [employee, application] = await Promise.all([
             this.prisma.rrbUser.findUnique({
@@ -94,7 +95,7 @@ export class SpApplicationsService {
             this.prisma.spForm.findUnique({
                 where: { createdByUserId: userId },
                 select: {
-                    //step-1 fields-----------------
+                    // STEP 1 - APPLICATION DETAILS
                     id: true,
                     applicationNumber: true,
                     applicationStatus: true,
@@ -120,49 +121,52 @@ export class SpApplicationsService {
                         },
                     },
 
-                    // STEP 2 - PERSONAL INFORMATION
-                    title: true,
-                    firstName: true,
-                    middleName: true,
-                    lastName: true,
-                    dob: true,
-                    birthPlace: true,
+                    // PAN - STORED IN SP FORM
                     pan: true,
-                    gender: true,
-                    casteCategory: true,
-                    nationality: true,
 
-                    // STEP 2 - EDUCATION & PROFESSIONAL
-                    education: true,
-                    rollNo: true,
-                    board: true,
-                    monthOfPassing: true,
-                    yearOfPassing: true,
-                    profession: true,
-                    otherQualification: true,
+                    // STEP 2 - PERSONAL, EDUCATION & ADDRESS DETAILS
+                    spDetails: {
+                        select: {
+                            title: true,
+                            firstName: true,
+                            middleName: true,
+                            lastName: true,
+                            dob: true,
+                            birthPlace: true,
+                            gender: true,
+                            casteCategory: true,
+                            nationality: true,
 
-                    // STEP 2 - COMMUNICATION ADDRESS
-                    commHouseNo: true,
-                    commStreet: true,
-                    commCity: true,
-                    commState: true,
-                    commDistrict: true,
-                    commPincode: true,
-                    commContactNo: true,
-                    commMobile: true,
-                    commEmail: true,
+                            education: true,
+                            rollNo: true,
+                            board: true,
+                            monthOfPassing: true,
+                            yearOfPassing: true,
+                            profession: true,
+                            otherQualification: true,
 
-                    // STEP 2 - PERMANENT ADDRESS
-                    sameAsCommunication: true,
-                    permHouseNo: true,
-                    permStreet: true,
-                    permCity: true,
-                    permState: true,
-                    permDistrict: true,
-                    permPincode: true,
-                    permContactNo: true,
-                    permMobile: true,
-                    permEmail: true,
+                            commHouseNo: true,
+                            commStreet: true,
+                            commCity: true,
+                            commState: true,
+                            commDistrict: true,
+                            commPincode: true,
+                            commContactNo: true,
+                            commMobile: true,
+                            commEmail: true,
+
+                            sameAsCommunication: true,
+                            permHouseNo: true,
+                            permStreet: true,
+                            permCity: true,
+                            permState: true,
+                            permDistrict: true,
+                            permPincode: true,
+                            permContactNo: true,
+                            permMobile: true,
+                            permEmail: true,
+                        },
+                    },
 
                     // STEP 2 - EXAMINATION PREFERENCES
                     compositeOrGeneral: true,
@@ -229,6 +233,8 @@ export class SpApplicationsService {
             }
         }
 
+        const { spDetails, ...applicationData } = application ?? {};
+
         return {
             message: application ? 'Application found' : 'No application found',
 
@@ -243,13 +249,15 @@ export class SpApplicationsService {
 
             data: application
                 ? {
-                    ...application,
+                    ...applicationData,
+                    ...(spDetails ?? {}),
                     discrepancies,
                     otherRemarks,
                 }
                 : null,
         };
     }
+
 
 
     async create(
@@ -495,12 +503,12 @@ export class SpApplicationsService {
     }
 
 
+
     async updateDetails(
         applicationId: number,
         dto: UpdateSpApplicationDetailsDto,
         userId: number,
     ) {
-        // Confirm that this application belongs to the logged-in employee.
         const application = await this.prisma.spForm.findFirst({
             where: {
                 id: applicationId,
@@ -516,21 +524,20 @@ export class SpApplicationsService {
             throw new NotFoundException('Application not found.');
         }
 
-        if (!["DRAFT", "DISCREPANCY"].includes(application.applicationStatus)) {
+        if (!['DRAFT', 'DISCREPANCY'].includes(application.applicationStatus)) {
             throw new ConflictException(
                 'Only draft applications can be updated.',
             );
         }
 
-        // Map frontend snake_case fields to Prisma camelCase fields.
-        const updateData = {
+        // Fields stored in SpDetails
+        const detailsData = {
             title: dto.title,
             firstName: dto.first_name,
             middleName: dto.middle_name,
             lastName: dto.last_name,
             dob: dto.dob ? this.parseDate(dto.dob) : dto.dob,
             birthPlace: dto.birth_place,
-            pan: dto.pan,
             gender: dto.gender,
             casteCategory: dto.caste_category,
             nationality: dto.nationality,
@@ -563,93 +570,123 @@ export class SpApplicationsService {
             permContactNo: dto.perm_contact_no,
             permMobile: dto.perm_mobile,
             permEmail: dto.perm_email,
+        };
 
+        // Fields remaining in SpForm
+        const formData = {
+            pan: dto.pan,
             compositeOrGeneral: dto.composite_or_general,
             areaOfOperations: dto.area_of_operations,
             examCenterLocation: dto.exam_center_location,
             examLanguage: dto.exam_language,
         };
 
-        // updateMany protects against a concurrent application submission.
-        const result = await this.prisma.spForm.updateMany({
-            where: {
-                id: applicationId,
-                createdByUserId: userId,
-                applicationStatus: {
-                    in: ['DRAFT', 'DISCREPANCY'],
+        const updatedApplication = await this.prisma.$transaction(async (tx) => {
+            // Protect against concurrent application submission.
+            const result = await tx.spForm.updateMany({
+                where: {
+                    id: applicationId,
+                    createdByUserId: userId,
+                    applicationStatus: {
+                        in: ['DRAFT', 'DISCREPANCY'],
+                    },
                 },
-            },
-            data: updateData,
+                data: formData,
+            });
+
+            if (result.count === 0) {
+                throw new ConflictException(
+                    'Application could not be updated. It may no longer be in draft status.',
+                );
+            }
+
+            // Create or update the related SpDetails record.
+            await tx.spDetails.upsert({
+                where: {
+                    spFormId: applicationId,
+                },
+                create: {
+                    spFormId: applicationId,
+                    ...detailsData,
+                },
+                update: detailsData,
+            });
+
+            return tx.spForm.findFirst({
+                where: {
+                    id: applicationId,
+                    createdByUserId: userId,
+                },
+                select: {
+                    id: true,
+                    applicationNumber: true,
+                    applicationStatus: true,
+                    pan: true,
+
+                    compositeOrGeneral: true,
+                    areaOfOperations: true,
+                    examCenterLocation: true,
+                    examLanguage: true,
+
+                    spDetails: {
+                        select: {
+                            title: true,
+                            firstName: true,
+                            middleName: true,
+                            lastName: true,
+                            dob: true,
+                            birthPlace: true,
+                            gender: true,
+                            casteCategory: true,
+                            nationality: true,
+
+                            education: true,
+                            rollNo: true,
+                            board: true,
+                            monthOfPassing: true,
+                            yearOfPassing: true,
+                            profession: true,
+                            otherQualification: true,
+
+                            commHouseNo: true,
+                            commStreet: true,
+                            commCity: true,
+                            commState: true,
+                            commDistrict: true,
+                            commPincode: true,
+                            commContactNo: true,
+                            commMobile: true,
+                            commEmail: true,
+
+                            sameAsCommunication: true,
+                            permHouseNo: true,
+                            permStreet: true,
+                            permCity: true,
+                            permState: true,
+                            permDistrict: true,
+                            permPincode: true,
+                            permContactNo: true,
+                            permMobile: true,
+                            permEmail: true,
+                        },
+                    },
+                },
+            });
         });
 
-        if (result.count === 0) {
-            throw new ConflictException(
-                'Application could not be updated. It may no longer be in draft status.',
-            );
-        }
-
-        const updatedApplication = await this.prisma.spForm.findFirst({
-            where: {
-                id: applicationId,
-                createdByUserId: userId,
-            },
-            select: {
-                id: true,
-                applicationNumber: true,
-                applicationStatus: true,
-
-                title: true,
-                firstName: true,
-                middleName: true,
-                lastName: true,
-                dob: true,
-                birthPlace: true,
-                pan: true,
-                gender: true,
-                casteCategory: true,
-                nationality: true,
-
-                education: true,
-                rollNo: true,
-                board: true,
-                monthOfPassing: true,
-                yearOfPassing: true,
-                profession: true,
-                otherQualification: true,
-
-                commHouseNo: true,
-                commStreet: true,
-                commCity: true,
-                commState: true,
-                commDistrict: true,
-                commPincode: true,
-                commContactNo: true,
-                commMobile: true,
-                commEmail: true,
-
-                sameAsCommunication: true,
-                permHouseNo: true,
-                permStreet: true,
-                permCity: true,
-                permState: true,
-                permDistrict: true,
-                permPincode: true,
-                permContactNo: true,
-                permMobile: true,
-                permEmail: true,
-
-                compositeOrGeneral: true,
-                areaOfOperations: true,
-                examCenterLocation: true,
-                examLanguage: true,
-            },
-        });
+        const { spDetails, ...formResult } = updatedApplication ?? {};
 
         return {
             message: 'Application details saved successfully.',
-            data: updatedApplication,
+            data: updatedApplication
+                ? {
+                    ...formResult,
+                    ...(spDetails ?? {}),
+                }
+                : null,
         };
     }
+
 
     async submitApplication(applicationId: number, userId: number, employeeId: string | null) {
         const mandatoryDocumentTypes = [
@@ -795,6 +832,7 @@ export class SpApplicationsService {
             status?: string;
         },
         userRole: string,
+        bankId: number,
     ) {
         console.log("filters", filters);
         console.log("userRole", userRole);
@@ -803,11 +841,23 @@ export class SpApplicationsService {
                 : userRole === SSO_ROLES.SSE ? { notIn: ['DRAFT', 'DISCREPANCY'] as never }
                     : { equals: 'DISCREPANCY' as never };
 
+
         const where = {
             AND: [
                 {
                     applicationStatus: statusCondition,
                 },
+
+                ...(userRole === SSO_ROLES.SOE
+                    ? [
+                        {
+                            createdBy: {
+                                bankId,
+                            },
+                        },
+                    ]
+                    : []),
+
                 ...(filters.applicationNumber?.trim()
                     ? [
                         {
@@ -817,6 +867,7 @@ export class SpApplicationsService {
                         },
                     ]
                     : []),
+
                 ...(filters.employeeId?.trim()
                     ? [
                         {
@@ -826,6 +877,7 @@ export class SpApplicationsService {
                         },
                     ]
                     : []),
+
                 ...(filters.status?.trim()
                     ? [
                         {
@@ -835,6 +887,7 @@ export class SpApplicationsService {
                     : []),
             ],
         };
+
 
         const applications = await this.prisma.spForm.findMany({
             where,
@@ -1101,6 +1154,7 @@ export class SpApplicationsService {
         });
     }
 
+
     async getApplicationForSsoEdit(applicationId: number) {
         const application = await this.prisma.spForm.findUnique({
             where: { id: applicationId },
@@ -1117,6 +1171,7 @@ export class SpApplicationsService {
                         branchName: true,
                     },
                 },
+                spDetails: true,
             },
         });
 
@@ -1130,13 +1185,17 @@ export class SpApplicationsService {
             );
         }
 
-        const { createdBy, ...applicationData } = application;
+        const { createdBy, spDetails, ...applicationData } = application;
 
         return {
             message: 'Application loaded successfully',
-            data: applicationData,
+            data: {
+                ...applicationData,
+                ...(spDetails ?? {}),
+            },
         };
     }
+
 
     async updatePrimaryBySso(
         applicationId: number,
@@ -1330,6 +1389,7 @@ export class SpApplicationsService {
         });
     }
 
+
     async updateDetailsBySso(
         applicationId: number,
         dto: UpdateSpApplicationDetailsDto,
@@ -1339,45 +1399,130 @@ export class SpApplicationsService {
                 id: applicationId,
                 applicationStatus: 'DISCREPANCY',
             },
+            select: {
+                id: true,
+            },
         });
 
         if (!existing) {
-            throw new NotFoundException('Application not found.');
-        }
-
-        // Keep the same field mapping from your existing updateDetails().
-        // Include all personal, education, communication, permanent
-        // address and examination preference fields.
-        const updateData = {
-            // Paste your existing RRB updateDetails() field mapping here.
-        };
-
-        const result = await this.prisma.spForm.updateMany({
-            where: {
-                id: applicationId,
-                applicationStatus: 'DISCREPANCY',
-            },
-            data: {
-                ...updateData,
-                soeUpdateDate: new Date(),
-            },
-        });
-
-        if (result.count !== 1) {
-            throw new ConflictException(
-                'Application is no longer available for editing.',
+            throw new NotFoundException(
+                'Application not found or is no longer available for editing.',
             );
         }
 
-        const updatedApplication = await this.prisma.spForm.findUnique({
-            where: { id: applicationId },
+        // Personal, education and address information belongs to SpDetails.
+        const detailsData = {
+            title: dto.title,
+            firstName: dto.first_name,
+            middleName: dto.middle_name,
+            lastName: dto.last_name,
+            dob: dto.dob ? this.parseDate(dto.dob) : dto.dob,
+            birthPlace: dto.birth_place,
+            gender: dto.gender,
+            casteCategory: dto.caste_category,
+            nationality: dto.nationality,
+
+            education: dto.education,
+            rollNo: dto.roll_no,
+            board: dto.board,
+            monthOfPassing: dto.month_of_passing,
+            yearOfPassing: dto.year_of_passing,
+            profession: dto.profession,
+            otherQualification: dto.other_qualification,
+
+            commHouseNo: dto.comm_house_no,
+            commStreet: dto.comm_street,
+            commCity: dto.comm_city,
+            commState: dto.comm_state,
+            commDistrict: dto.comm_district,
+            commPincode: dto.comm_pincode,
+            commContactNo: dto.comm_contact_no,
+            commMobile: dto.comm_mobile,
+            commEmail: dto.comm_email,
+
+            sameAsCommunication: dto.same_as_communication,
+            permHouseNo: dto.perm_house_no,
+            permStreet: dto.perm_street,
+            permCity: dto.perm_city,
+            permState: dto.perm_state,
+            permDistrict: dto.perm_district,
+            permPincode: dto.perm_pincode,
+            permContactNo: dto.perm_contact_no,
+            permMobile: dto.perm_mobile,
+            permEmail: dto.perm_email,
+        };
+
+        // PAN and examination preferences remain in SpForm.
+        const formData = {
+            pan: dto.pan,
+            compositeOrGeneral: dto.composite_or_general,
+            areaOfOperations: dto.area_of_operations,
+            examCenterLocation: dto.exam_center_location,
+            examLanguage: dto.exam_language,
+        };
+
+        const updatedApplication = await this.prisma.$transaction(async (tx) => {
+            // Protect against concurrent submission.
+            const result = await tx.spForm.updateMany({
+                where: {
+                    id: applicationId,
+                    applicationStatus: 'DISCREPANCY',
+                },
+                data: {
+                    ...formData,
+                    soeUpdateDate: new Date(),
+                },
+            });
+
+            if (result.count !== 1) {
+                throw new ConflictException(
+                    'Application is no longer available for editing.',
+                );
+            }
+
+            await tx.spDetails.upsert({
+                where: {
+                    spFormId: applicationId,
+                },
+                create: {
+                    spFormId: applicationId,
+                    ...detailsData,
+                },
+                update: detailsData,
+            });
+
+            return tx.spForm.findUnique({
+                where: {
+                    id: applicationId,
+                },
+                include: {
+                    branch: {
+                        select: {
+                            id: true,
+                            branchCode: true,
+                            branchName: true,
+                        },
+                    },
+                    spDetails: true,
+                },
+            });
         });
+
+        if (!updatedApplication) {
+            throw new NotFoundException('Application not found.');
+        }
+
+        const { spDetails, ...applicationData } = updatedApplication;
 
         return {
             message: 'Application details saved successfully.',
-            data: updatedApplication,
+            data: {
+                ...applicationData,
+                ...(spDetails ?? {}),
+            },
         };
     }
+
 
     async submitApplicationBySso(applicationId: number) {
         const mandatoryDocumentTypes = [
@@ -1481,7 +1626,6 @@ export class SpApplicationsService {
 
     async generateSPUrn(body: GenerateUrnDto, ssoUserId: number) {
         const { applicationId, urnNumber } = body;
-
         const normalizedUrn = urnNumber?.trim()?.toUpperCase();
 
         if (!applicationId || !normalizedUrn) {
@@ -1490,82 +1634,70 @@ export class SpApplicationsService {
             );
         }
 
-        // 1. Verify application exists
-        const application = await this.prisma.spForm.findUnique({
-            where: { id: applicationId },
-        });
-
-        if (!application) {
-            throw new NotFoundException('Application not found.');
-        }
-
-        // 2. Check whether URN is already assigned to another application
-        const existingUrn = await this.prisma.spExam.findFirst({
-            where: {
-                urn: normalizedUrn,
-                // id: { not: applicationId },
-            },
-            select: { id: true },
-        });
-
-        if (existingUrn) {
-            throw new ConflictException(
-                'This URN number is already assigned to another application.',
-            );
-        }
-
-        await this.prisma.spForm.update({
-            where: {
-                id: applicationId,
-                createdByUserId: application.createdByUserId,
-            },
-            data: {
-                applicationStatus: "URN_GENERATED"
-            }
-        });
-
-        // 3. Create URN
-        await this.prisma.spExam.create({
-            data: {
-                spFormId: applicationId,
-                spUserId: application.createdByUserId.toString(),
-                urn: normalizedUrn,
-                reqUserId: ssoUserId
-            }
-        });
-
-        const milestone = await this.prisma.milestoneLog.findFirst({
-            where: {
-                spFormId: application.id,
-                spUserId: application.createdByUserId,
-            },
-            select: {
-                id: true,
-            },
-        });
-
-        if (milestone) {
-            await this.prisma.milestoneLog.update({
-                where: {
-                    id: milestone.id,
-                },
-                data: {
-                    urn: normalizedUrn,
-                    insurerType: application?.compositeOrGeneral?.toUpperCase(),
-                    urnGenerate: new Date()
+        return this.prisma.$transaction(async (tx) => {
+            const application = await tx.spForm.findUnique({
+                where: { id: applicationId },
+                select: {
+                    id: true,
+                    createdByUserId: true,
+                    compositeOrGeneral: true,
                 },
             });
-        }
 
-        // 4. Return success
-        return {
-            success: true,
-            message: 'URN generated successfully.',
-            applicationId,
-            urnNumber: normalizedUrn,
-        };
+            if (!application) {
+                throw new NotFoundException('Application not found.');
+            }
+
+            const existingUrn = await tx.spForm.findFirst({
+                where: {
+                    urn: normalizedUrn,
+                    id: { not: applicationId },
+                },
+                select: { id: true },
+            });
+
+            if (existingUrn) {
+                throw new ConflictException(
+                    'This URN number is already assigned to another application.',
+                );
+            }
+
+            await tx.spForm.update({
+                where: { id: applicationId },
+                data: {
+                    urn: normalizedUrn,
+                    reqUserId: ssoUserId,
+                    applicationStatus: 'URN_GENERATED',
+                },
+            });
+
+            const milestone = await tx.milestoneLog.findFirst({
+                where: {
+                    spFormId: application.id,
+                    spUserId: application.createdByUserId,
+                },
+                select: { id: true },
+            });
+
+            if (milestone) {
+                await tx.milestoneLog.update({
+                    where: { id: milestone.id },
+                    data: {
+                        urn: normalizedUrn,
+                        insurerType: application.compositeOrGeneral?.toUpperCase(),
+                        urnGenerate: new Date(),
+                    },
+                });
+            }
+
+            return {
+                success: true,
+                message: 'URN generated successfully.',
+                applicationId,
+                urnNumber: normalizedUrn,
+            };
+        });
     }
-
 
     async ssoUpdateSpTraining(body: TrainingUpdateDto) {
         const {
@@ -1576,22 +1708,24 @@ export class SpApplicationsService {
         } = body;
 
         return this.prisma.$transaction(async (tx) => {
-            // 1. Find application and its examination details.
             const spForm = await tx.spForm.findUnique({
-                where: {
-                    id: applicationId,
-                },
-                include: {
-                    spExams: {
-                        select: {
-                            urn: true,
-                        },
-                    },
+                where: { id: applicationId },
+                select: {
+                    id: true,
+                    pan: true,
+                    urn: true,
+                    trainingHrsSelected: true,
                 },
             });
 
             if (!spForm) {
                 throw new NotFoundException('SP application not found.');
+            }
+
+            if (!spForm.urn?.trim()) {
+                throw new BadRequestException(
+                    "Training update is allowed only after URN generation.",
+                );
             }
 
             if (
@@ -1606,11 +1740,8 @@ export class SpApplicationsService {
             const now = new Date();
             const trainingComplete = trainingStatus === 'COMPLETED';
 
-            // 2. Update SP application training details.
             await tx.spForm.update({
-                where: {
-                    id: applicationId,
-                },
+                where: { id: applicationId },
                 data: {
                     trainingPayment,
                     trainingHrsCompleted,
@@ -1619,10 +1750,7 @@ export class SpApplicationsService {
                 },
             });
 
-            // 3. Find corresponding milestone using PAN + URN.
-            const urn = spForm.spExams.find((exam) => exam.urn)?.urn;
-
-            if (!spForm.pan || !urn) {
+            if (!spForm.pan || !spForm.urn) {
                 throw new BadRequestException(
                     'PAN or URN is missing for this application.',
                 );
@@ -1631,7 +1759,7 @@ export class SpApplicationsService {
             const milestone = await tx.milestoneLog.findFirst({
                 where: {
                     pan: spForm.pan,
-                    urn,
+                    urn: spForm.urn,
                 },
             });
 
@@ -1639,25 +1767,21 @@ export class SpApplicationsService {
                 ...(trainingPayment && { trainingPayment: now }),
                 ...(trainingComplete && { trainingComplete: now }),
             };
-            console.log("milestone", milestone)
+
             if (milestone) {
-                // 4. Update existing milestone.
                 await tx.milestoneLog.update({
-                    where: {
-                        id: milestone.id,
-                    },
+                    where: { id: milestone.id },
                     data: {
                         ...milestoneData,
                         spFormId: spForm.id,
                     },
                 });
             } else {
-                // 5. Create milestone if not available.
                 await tx.milestoneLog.create({
                     data: {
                         spFormId: spForm.id,
                         pan: spForm.pan,
-                        urn,
+                        urn: spForm.urn,
                         ...milestoneData,
                     },
                 });
@@ -1732,21 +1856,32 @@ export class SpApplicationsService {
 
     async getSpExaminationDetails(userId: number) {
         const spForm = await this.prisma.spForm.findUnique({
-            where: {
-                createdByUserId: userId,
-            },
+            where: { createdByUserId: userId },
             select: {
                 id: true,
                 applicationNumber: true,
                 applicationStatus: true,
                 trainingComplete: true,
-
-                spExams: {
-                    orderBy: {
-                        createdAt: 'desc',
-                    },
-                    take: 1,
-                },
+                urn: true,
+                examStatus: true,
+                preferredLanguageId: true,
+                spLanguageId: true,
+                examDate1: true,
+                examDate2: true,
+                examDate3: true,
+                preferredLocationId: true,
+                paymentMode: true,
+                spRemarks: true,
+                reqReceivedDate: true,
+                examAppearedDate: true,
+                examEndDate: true,
+                examEnrollmentNo: true,
+                examinationBatchNo: true,
+                batchId: true,
+                examResultDate: true,
+                examResult: true,
+                examMarks: true,
+                scoreCardRegNo: true,
             },
         });
 
@@ -1754,24 +1889,12 @@ export class SpApplicationsService {
             throw new NotFoundException('SP application not found.');
         }
 
-        const exam = spForm.spExams[0] ?? null;
-
         const [examLanguages, examCenters] = await Promise.all([
             this.prisma.examLanguage.findMany({
-                where: {
-                    language: {
-                        not: null,
-                    },
-                },
-                select: {
-                    id: true,
-                    language: true,
-                },
-                orderBy: {
-                    language: 'asc',
-                },
+                where: { language: { not: null } },
+                select: { id: true, language: true },
+                orderBy: { language: 'asc' },
             }),
-
             this.prisma.examCenter.findMany({
                 select: {
                     id: true,
@@ -1783,46 +1906,55 @@ export class SpApplicationsService {
                     address2: true,
                     address3: true,
                 },
-                orderBy: {
-                    center: 'asc',
-                },
+                orderBy: { center: 'asc' },
             }),
         ]);
+
+        const hasExamDetails = Boolean(
+            spForm.urn ||
+            spForm.reqReceivedDate ||
+            spForm.spLanguageId ||
+            spForm.examDate1 ||
+            spForm.examDate2 ||
+            spForm.examDate3 ||
+            spForm.examStatus,
+        );
+        const preferredLocation = examCenters.find(
+            (center) => center.id === spForm.preferredLocationId,
+        )?.center ?? null;
 
         return {
             applicationId: spForm.id,
             applicationNumber: spForm.applicationNumber,
             applicationStatus: spForm.applicationStatus,
             trainingComplete: spForm.trainingComplete,
-
-            examination: exam
+            examination: hasExamDetails
                 ? {
-                    urn: exam.urn,
-                    examStatus: exam.examStatus,
-                    preferredLanguageId: exam.preferredLanguageId,
-                    spLanguageId: exam.spLanguageId,
-                    examDate1: exam.examDate1,
-                    examDate2: exam.examDate2,
-                    examDate3: exam.examDate3,
-                    preferredLocation: exam.preferredLocation,
-                    paymentMode: exam.paymentMode,
-                    spRemarks: exam.spRemarks,
-                    examAppearedDate: exam.examAppearedDate,
-                    examEndDate: exam.examEndDate,
-                    examEnrollmentNo: exam.examEnrollmentNo,
-                    examinationBatchNo: exam.examinationBatchNo,
-                    batchId: exam.batchId,
-                    examResultDate: exam.examResultDate,
-                    examResult: exam.examResult,
-                    examMarks: exam.examMarks,
-                    scoreCardRegNo: exam.scoreCardRegNo,
+                    urn: spForm.urn,
+                    examStatus: spForm.examStatus,
+                    preferredLanguageId: spForm.preferredLanguageId,
+                    spLanguageId: spForm.spLanguageId,
+                    examDate1: spForm.examDate1,
+                    examDate2: spForm.examDate2,
+                    examDate3: spForm.examDate3,
+                    preferredLocation,
+                    preferredLocationId: spForm.preferredLocationId,
+                    paymentMode: spForm.paymentMode,
+                    spRemarks: spForm.spRemarks,
+                    examAppearedDate: spForm.examAppearedDate,
+                    examEndDate: spForm.examEndDate,
+                    examEnrollmentNo: spForm.examEnrollmentNo,
+                    examinationBatchNo: spForm.examinationBatchNo,
+                    batchId: spForm.batchId,
+                    examResultDate: spForm.examResultDate,
+                    examResult: spForm.examResult,
+                    examMarks: spForm.examMarks,
+                    scoreCardRegNo: spForm.scoreCardRegNo,
                 }
                 : null,
-
             examLanguages,
             examCenters,
-
-            requestSubmitted: Boolean(exam?.reqReceivedDate),
+            requestSubmitted: Boolean(spForm.reqReceivedDate),
         };
     }
 
@@ -1849,8 +1981,6 @@ export class SpApplicationsService {
         } = body;
 
         return this.prisma.$transaction(async (tx) => {
-
-            // 1. Verify application and ownership.
             const spForm = await tx.spForm.findFirst({
                 where: {
                     id: applicationId,
@@ -1871,102 +2001,58 @@ export class SpApplicationsService {
                 );
             }
 
-            // 2. Verify selected exam language.
             const examLanguage = await tx.examLanguage.findUnique({
-                where: {
-                    id: spLanguageId,
-                },
+                where: { id: spLanguageId },
+                select: { id: true },
             });
 
             if (!examLanguage) {
                 throw new BadRequestException('Invalid examination language.');
             }
 
-            // Convert date strings into MySQL DATE-compatible values.
-            const toDate = (value: string) =>
-                new Date(`${value}T00:00:00.000Z`);
-
-            const now = new Date();
-
-            const requestData = {
-                spFormId: spForm.id,
-                spUserId: String(userId),
-                spLanguageId,
-                examDate1: toDate(examDate1),
-                examDate2: toDate(examDate2),
-                examDate3: toDate(examDate3),
-                preferredLocation,
-                paymentMode,
-                spRemarks: spRemarks?.trim() || null,
-                reqReceivedDate: new Date(
-                    `${now.toISOString().slice(0, 10)}T00:00:00.000Z`,
-                ),
-                reqUserType: 'SP',
-                reqUserId: userId,
-                updatedAt: now,
-            };
-
-            // 3. Check whether an SP exam record already exists.
-            const existingExam = await tx.spExam.findFirst({
-                where: {
-                    spFormId: spForm.id,
-                },
-                orderBy: {
-                    id: 'desc',
-                },
+            // The DTO/API continues to receive the selected center name.
+            // Store its corresponding ExamCenter primary key in SpForm.
+            const examCenter = await tx.examCenter.findFirst({
+                where: { center: preferredLocation },
+                select: { id: true },
             });
 
-            let examRequest;
-
-            if (existingExam) {
-                // Update existing record without disturbing URN,
-                // examination results or batch-related fields.
-                examRequest = await tx.spExam.update({
-                    where: {
-                        id: existingExam.id,
-                    },
-                    data: requestData,
-                });
-            } else {
-                // Create new examination request.
-                examRequest = await tx.spExam.create({
-                    data: {
-                        ...requestData,
-                        createdAt: now,
-                    },
-                });
+            if (!examCenter) {
+                throw new BadRequestException('Invalid preferred examination location.');
             }
 
-            // 4. Update SP Form application status.
-            await tx.spForm.update({
-                where: {
-                    id: spForm.id,
-                },
+            const toDate = (value: string) =>
+                new Date(`${value.slice(0, 10)}T00:00:00.000Z`);
+            const now = new Date();
+
+            const examRequest = await tx.spForm.update({
+                where: { id: spForm.id },
                 data: {
+                    spLanguageId,
+                    examDate1: toDate(examDate1),
+                    examDate2: toDate(examDate2),
+                    examDate3: toDate(examDate3),
+                    preferredLocationId: examCenter.id,
+                    paymentMode,
+                    spRemarks: spRemarks?.trim() || null,
+                    reqReceivedDate: new Date(
+                        `${now.toISOString().slice(0, 10)}T00:00:00.000Z`,
+                    ),
+                    reqUserType: 'SP',
+                    reqUserId: userId,
                     applicationStatus: 'Exam Request Submitted',
-                    updatedAt: now,
                 },
             });
 
-            // 5. Update milestone_logs for this specific application.
             const existingMilestone = await tx.milestoneLog.findFirst({
-                where: {
-                    spFormId: spForm.id,
-                },
-                orderBy: {
-                    id: 'desc',
-                },
+                where: { spFormId: spForm.id },
+                orderBy: { id: 'desc' },
             });
 
             if (existingMilestone) {
                 await tx.milestoneLog.update({
-                    where: {
-                        id: existingMilestone.id,
-                    },
-                    data: {
-                        examFormSubmit: now,
-                        updatedAt: now,
-                    },
+                    where: { id: existingMilestone.id },
+                    data: { examFormSubmit: now },
                 });
             } else {
                 await tx.milestoneLog.create({
@@ -1975,26 +2061,19 @@ export class SpApplicationsService {
                         spUserId: userId,
                         pan: spForm.pan,
                         examFormSubmit: now,
-                        createdAt: now,
-                        updatedAt: now,
                     },
                 });
             }
-
 
             return examRequest;
         });
     }
 
-
-
     async getSsoExaminationApplications() {
         const [applications, examLanguages, examCenters] = await Promise.all([
             this.prisma.spForm.findMany({
                 where: {
-                    trainingStatus: {
-                        in: ['IN_PROGRESS', 'COMPLETED'],
-                    },
+                    trainingStatus: { in: ['IN_PROGRESS', 'COMPLETED'] },
                 },
                 select: {
                     id: true,
@@ -2012,34 +2091,34 @@ export class SpApplicationsService {
                     trainingEndDate: true,
                     createdByUserId: true,
                     createdAt: true,
-
-                    spExams: {
-                        orderBy: {
-                            id: 'desc',
-                        },
-                        take: 1,
-                    },
+                    urn: true,
+                    examStatus: true,
+                    preferredLanguageId: true,
+                    spLanguageId: true,
+                    examDate1: true,
+                    examDate2: true,
+                    examDate3: true,
+                    preferredLocationId: true,
+                    paymentMode: true,
+                    spRemarks: true,
+                    reqReceivedDate: true,
+                    examAppearedDate: true,
+                    examEndDate: true,
+                    examEnrollmentNo: true,
+                    examinationBatchNo: true,
+                    batchId: true,
+                    examResultDate: true,
+                    examResult: true,
+                    examMarks: true,
+                    scoreCardRegNo: true,
                 },
-                orderBy: {
-                    createdAt: 'desc',
-                },
+                orderBy: { createdAt: 'desc' },
             }),
-
             this.prisma.examLanguage.findMany({
-                where: {
-                    language: {
-                        not: null,
-                    },
-                },
-                select: {
-                    id: true,
-                    language: true,
-                },
-                orderBy: {
-                    language: 'asc',
-                },
+                where: { language: { not: null } },
+                select: { id: true, language: true },
+                orderBy: { language: 'asc' },
             }),
-
             this.prisma.examCenter.findMany({
                 select: {
                     id: true,
@@ -2051,9 +2130,7 @@ export class SpApplicationsService {
                     address2: true,
                     address3: true,
                 },
-                orderBy: {
-                    center: 'asc',
-                },
+                orderBy: { center: 'asc' },
             }),
         ]);
 
@@ -2062,39 +2139,36 @@ export class SpApplicationsService {
         ];
 
         const rrbUsers = await this.prisma.rrbUser.findMany({
-            where: {
-                id: {
-                    in: userIds,
-                },
-            },
-            select: {
-                id: true,
-                employeeId: true,
-                employeeName: true,
-            },
+            where: { id: { in: userIds } },
+            select: { id: true, employeeId: true, employeeName: true },
         });
 
-        const userMap = new Map(
-            rrbUsers.map((user) => [user.id, user]),
-        );
+        const userMap = new Map(rrbUsers.map((user) => [user.id, user]));
 
         const formattedApplications = applications.map((application) => {
-            const exam = application.spExams[0] ?? null;
             const rrbUser = userMap.get(application.createdByUserId);
+            const preferredLocation = examCenters.find(
+                (center) => center.id === application.preferredLocationId,
+            )?.center ?? null;
+            const hasExamDetails = Boolean(
+                application.urn ||
+                application.reqReceivedDate ||
+                application.spLanguageId ||
+                application.examDate1 ||
+                application.examDate2 ||
+                application.examDate3 ||
+                application.examStatus,
+            );
 
             return {
                 applicationId: application.id,
                 applicationNumber: application.applicationNumber,
                 candidateName: application.candidateName,
-
-                // SP number and RRB employee details are separate fields.
                 rrbSpNumber: application.rrbSpNumber,
                 rrbEmployeeId: rrbUser?.employeeId ?? null,
                 rrbEmployeeName: rrbUser?.employeeName ?? null,
-
                 pan: application.pan,
                 applicationStatus: application.applicationStatus,
-
                 training: {
                     trainingStatus: application.trainingStatus,
                     trainingComplete: application.trainingComplete,
@@ -2104,37 +2178,36 @@ export class SpApplicationsService {
                     trainingStartDate: application.trainingStartDate,
                     trainingEndDate: application.trainingEndDate,
                 },
-
-                examination: exam
+                examination: hasExamDetails
                     ? {
-                        urn: exam.urn,
-                        examStatus: exam.examStatus,
-                        preferredLanguageId: exam.preferredLanguageId,
-                        spLanguageId: exam.spLanguageId,
-                        examDate1: exam.examDate1,
-                        examDate2: exam.examDate2,
-                        examDate3: exam.examDate3,
-                        preferredLocation: exam.preferredLocation,
-                        paymentMode: exam.paymentMode,
-                        spRemarks: exam.spRemarks,
-                        reqReceivedDate: exam.reqReceivedDate,
-                        examAppearedDate: exam.examAppearedDate,
-                        examEndDate: exam.examEndDate,
-                        examEnrollmentNo: exam.examEnrollmentNo,
-                        examinationBatchNo: exam.examinationBatchNo,
-                        batchId: exam.batchId,
-                        examResultDate: exam.examResultDate,
-                        examResult: exam.examResult,
-                        examMarks: exam.examMarks,
-                        scoreCardRegNo: exam.scoreCardRegNo,
+                        urn: application.urn,
+                        examStatus: application.examStatus,
+                        preferredLanguageId: application.preferredLanguageId,
+                        spLanguageId: application.spLanguageId,
+                        examDate1: application.examDate1,
+                        examDate2: application.examDate2,
+                        examDate3: application.examDate3,
+                        preferredLocation,
+                        preferredLocationId: application.preferredLocationId,
+                        paymentMode: application.paymentMode,
+                        spRemarks: application.spRemarks,
+                        reqReceivedDate: application.reqReceivedDate,
+                        examAppearedDate: application.examAppearedDate,
+                        examEndDate: application.examEndDate,
+                        examEnrollmentNo: application.examEnrollmentNo,
+                        examinationBatchNo: application.examinationBatchNo,
+                        batchId: application.batchId,
+                        examResultDate: application.examResultDate,
+                        examResult: application.examResult,
+                        examMarks: application.examMarks,
+                        scoreCardRegNo: application.scoreCardRegNo,
                     }
                     : null,
-
-                requestSubmitted: Boolean(exam?.reqReceivedDate),
+                requestSubmitted: Boolean(application.reqReceivedDate),
                 canSubmitExamRequest:
                     application.trainingStatus === 'COMPLETED' &&
-                    Boolean(exam?.urn) &&
-                    !exam?.reqReceivedDate,
+                    Boolean(application.urn) &&
+                    !application.reqReceivedDate,
             };
         });
 
@@ -2145,9 +2218,6 @@ export class SpApplicationsService {
             total: formattedApplications.length,
         };
     }
-
-
-
 
     async submitSsoSpExaminationRequest(
         ssoUser: { id: number | string },
@@ -2172,17 +2242,15 @@ export class SpApplicationsService {
         } = body;
 
         return this.prisma.$transaction(async (tx) => {
-            // 1. Verify SP application.
             const spForm = await tx.spForm.findFirst({
-                where: {
-                    id: applicationId,
-                    applicationNumber,
-                },
+                where: { id: applicationId, applicationNumber },
                 select: {
                     id: true,
                     applicationNumber: true,
                     createdByUserId: true,
                     pan: true,
+                    urn: true,
+                    reqReceivedDate: true,
                     trainingStatus: true,
                     applicationStatus: true,
                 },
@@ -2192,32 +2260,20 @@ export class SpApplicationsService {
                 throw new NotFoundException('SP application not found.');
             }
 
-            // 2. Training must be completed.
             if (spForm.trainingStatus !== 'COMPLETED') {
                 throw new ConflictException(
                     'Examination request can only be submitted after training is completed.',
                 );
             }
 
-            // 3. Find existing examination record and verify URN.
-            const existingExam = await tx.spExam.findFirst({
-                where: {
-                    spFormId: spForm.id,
-                },
-                orderBy: {
-                    id: 'desc',
-                },
-            });
-
-            if (!existingExam || !existingExam.urn) {
+            if (!spForm.urn) {
                 throw new BadRequestException(
                     'URN has not been generated for this SP application.',
                 );
             }
 
-            // 4. Prevent duplicate examination requests.
             if (
-                existingExam.reqReceivedDate ||
+                spForm.reqReceivedDate ||
                 spForm.applicationStatus === 'Exam Request Submitted'
             ) {
                 throw new ConflictException(
@@ -2225,35 +2281,35 @@ export class SpApplicationsService {
                 );
             }
 
-            // 5. Verify examination language.
             const examLanguage = await tx.examLanguage.findUnique({
-                where: {
-                    id: spLanguageId,
-                },
+                where: { id: spLanguageId },
+                select: { id: true },
             });
 
             if (!examLanguage) {
-                throw new BadRequestException(
-                    'Invalid examination language.',
-                );
+                throw new BadRequestException('Invalid examination language.');
             }
 
-            // 6. Validate examination dates.
-            const dateValues = [examDate1, examDate2, examDate3];
+            const examCenter = await tx.examCenter.findFirst({
+                where: { center: preferredLocation },
+                select: { id: true },
+            });
 
+            if (!examCenter) {
+                throw new BadRequestException('Invalid preferred examination location.');
+            }
+
+            const dateValues = [examDate1, examDate2, examDate3];
             const toDate = (value: string): Date => {
                 const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
 
                 if (!match) {
-                    throw new BadRequestException(
-                        'Invalid examination date format.',
-                    );
+                    throw new BadRequestException('Invalid examination date format.');
                 }
 
                 const year = Number(match[1]);
                 const month = Number(match[2]);
                 const day = Number(match[3]);
-
                 const date = new Date(Date.UTC(year, month - 1, day));
 
                 if (
@@ -2261,9 +2317,7 @@ export class SpApplicationsService {
                     date.getUTCMonth() !== month - 1 ||
                     date.getUTCDate() !== day
                 ) {
-                    throw new BadRequestException(
-                        'Invalid examination date.',
-                    );
+                    throw new BadRequestException('Invalid examination date.');
                 }
 
                 return date;
@@ -2276,7 +2330,6 @@ export class SpApplicationsService {
             }
 
             const now = new Date();
-
             const todayInIndia = new Intl.DateTimeFormat('en-CA', {
                 timeZone: 'Asia/Kolkata',
                 year: 'numeric',
@@ -2285,19 +2338,15 @@ export class SpApplicationsService {
             }).format(now);
 
             const today = toDate(todayInIndia);
-
             const minDate = new Date(today);
             minDate.setUTCDate(minDate.getUTCDate() + 30);
-
             const maxDate = new Date(today);
             maxDate.setUTCDate(maxDate.getUTCDate() + 60);
-
             const minDateString = minDate.toISOString().slice(0, 10);
             const maxDateString = maxDate.toISOString().slice(0, 10);
 
             for (const value of dateValues) {
                 toDate(value);
-
                 if (value < minDateString || value > maxDateString) {
                     throw new BadRequestException(
                         'All examination dates must be between 30 and 60 days from today.',
@@ -2306,67 +2355,32 @@ export class SpApplicationsService {
             }
 
             const examDates = dateValues.map(toDate);
-
-            // 7. Prepare examination request.
-            const requestData = {
-                spFormId: spForm.id,
-                spUserId: String(spForm.createdByUserId),
-                spLanguageId,
-                examDate1: examDates[0],
-                examDate2: examDates[1],
-                examDate3: examDates[2],
-                preferredLocation,
-                paymentMode,
-                spRemarks: spRemarks?.trim() || null,
-
-                reqReceivedDate: new Date(
-                    `${todayInIndia}T00:00:00.000Z`,
-                ),
-
-                reqUserType: 'SSO',
-                reqUserId: ssoUserId,
-                updatedAt: now,
-            };
-
-            // 8. Update existing examination record.
-            // URN, result and batch details remain unchanged.
-            const examRequest = await tx.spExam.update({
-                where: {
-                    id: existingExam.id,
-                },
-                data: requestData,
-            });
-
-            // 9. Update SP application status.
-            await tx.spForm.update({
-                where: {
-                    id: spForm.id,
-                },
+            const examRequest = await tx.spForm.update({
+                where: { id: spForm.id },
                 data: {
+                    spLanguageId,
+                    examDate1: examDates[0],
+                    examDate2: examDates[1],
+                    examDate3: examDates[2],
+                    preferredLocationId: examCenter.id,
+                    paymentMode,
+                    spRemarks: spRemarks?.trim() || null,
+                    reqReceivedDate: new Date(`${todayInIndia}T00:00:00.000Z`),
+                    reqUserType: 'SSO',
+                    reqUserId: ssoUserId,
                     applicationStatus: 'Exam Request Submitted',
-                    updatedAt: now,
                 },
             });
 
-            // 10. Update milestone log for this application.
             const existingMilestone = await tx.milestoneLog.findFirst({
-                where: {
-                    spFormId: spForm.id,
-                },
-                orderBy: {
-                    id: 'desc',
-                },
+                where: { spFormId: spForm.id },
+                orderBy: { id: 'desc' },
             });
 
             if (existingMilestone) {
                 await tx.milestoneLog.update({
-                    where: {
-                        id: existingMilestone.id,
-                    },
-                    data: {
-                        examFormSubmit: now,
-                        updatedAt: now,
-                    },
+                    where: { id: existingMilestone.id },
+                    data: { examFormSubmit: now },
                 });
             } else {
                 await tx.milestoneLog.create({
@@ -2375,8 +2389,6 @@ export class SpApplicationsService {
                         spUserId: spForm.createdByUserId,
                         pan: spForm.pan,
                         examFormSubmit: now,
-                        createdAt: now,
-                        updatedAt: now,
                     },
                 });
             }

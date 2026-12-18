@@ -27,7 +27,7 @@ export class AuthService {
     return (
       (this.configService.get<string>('APP_ENV') ??
         process.env.APP_ENV ??
-        'local') === 'local'
+        'local') === 'refactor'
     );
   }
 

@@ -101,6 +101,7 @@ export class SpApplicationsController {
     );
   }
 
+
   @Get()
   async getApplications(
     @Req() req: Request,
@@ -111,17 +112,27 @@ export class SpApplicationsController {
       status?: string;
     },
   ) {
-    console.log("api-starts-----------------------------------")
     const ssoUser = await this.sessionAuthService.validateSSO(req);
+
+    // An SOE must have an assigned bank.
+    if (ssoUser.role === SSO_ROLES.SOE && !ssoUser.bankId) {
+      throw new ForbiddenException(
+        'No bank is assigned to this Sales Operations Executive.',
+      );
+    }
+
     const result = await this.spApplicationsService.getApplications(
       query,
       ssoUser.role,
+      ssoUser.bankId,
     );
+
     return {
       ...result,
       userRole: ssoUser.role,
     };
   }
+
 
   @Get(":id/sp-pdf")
   async downloadApplicationPdf(
@@ -391,7 +402,7 @@ export class SpApplicationsController {
     };
   }
 
-   @Get('sso/details-dropdown')
+  @Get('sso/details-dropdown')
   async getDetailsSsoPageDropdown(@Req() req: Request) {
     await this.sessionAuthService.validateSSO(req);
     const response = await this.spApplicationsService.getDetailsPageDropdown();

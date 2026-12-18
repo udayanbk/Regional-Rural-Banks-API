@@ -98,6 +98,11 @@ export type SalesSupportUsersMap = Prisma.SalesSupportUsersMapModel
  */
 export type SbigBranch = Prisma.SbigBranchModel
 /**
+ * Model SpDetails
+ * 
+ */
+export type SpDetails = Prisma.SpDetailsModel
+/**
  * Model SpDiscrepancy
  * 
  */
@@ -107,11 +112,6 @@ export type SpDiscrepancy = Prisma.SpDiscrepancyModel
  * 
  */
 export type DiscrepancyDetails = Prisma.DiscrepancyDetailsModel
-/**
- * Model SpExam
- * 
- */
-export type SpExam = Prisma.SpExamModel
 /**
  * Model SpFormDocument
  * 

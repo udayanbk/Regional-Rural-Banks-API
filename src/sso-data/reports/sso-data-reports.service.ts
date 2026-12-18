@@ -29,13 +29,11 @@ export class SsoDataReportsService {
         role: string;
     }) {
         // 1. Fetch submitted examination requests waiting for Batch ID.
-        const examRows = await this.prisma.spExam.findMany({
+        // Examination details are now stored directly in SpForm.
+        const examRows = await this.prisma.spForm.findMany({
             where: {
                 reqReceivedDate: { not: null },
-                urn: { not: null },
-                NOT: {
-                    urn: '',
-                },
+                urn: { not: '' },
                 OR: [
                     { batchId: null },
                     { batchId: '' },
@@ -44,10 +42,14 @@ export class SsoDataReportsService {
             orderBy: { id: 'asc' },
             select: {
                 id: true,
-                spFormId: true,
+                applicationNumber: true,
+                candidateName: true,
+                mobileNo: true,
+                custEmail: true,
+                pan: true,
                 urn: true,
                 spLanguageId: true,
-                preferredLocation: true,
+                preferredLocationId: true,
                 examDate1: true,
                 examDate2: true,
                 examDate3: true,
@@ -56,15 +58,7 @@ export class SsoDataReportsService {
             },
         });
 
-        // 2. Prepare application IDs and language IDs.
-        const spFormIds = [
-            ...new Set(
-                examRows
-                    .map((exam) => exam.spFormId)
-                    .filter((id): id is number => id !== null),
-            ),
-        ];
-
+        // 2. Prepare language and examination-center IDs.
         const languageIds = [
             ...new Set(
                 examRows
@@ -73,45 +67,37 @@ export class SsoDataReportsService {
             ),
         ];
 
-        // 3. Fetch application details, languages and milestone dates.
-        const [spForms, languages, milestones] = await Promise.all([
-            spFormIds.length
-                ? this.prisma.spForm.findMany({
-                    where: {
-                        id: { in: spFormIds },
-                    },
-                    select: {
-                        id: true,
-                        applicationNumber: true,
-                        candidateName: true,
-                        mobileNo: true,
-                        custEmail: true,
-                        pan: true,
-                    },
-                })
-                : Promise.resolve([]),
+        const examCenterIds = [
+            ...new Set(
+                examRows
+                    .map((exam) => exam.preferredLocationId)
+                    .filter((id): id is number => id !== null),
+            ),
+        ];
 
+        // 3. Fetch languages, examination centers and milestone dates.
+        const [languages, examCenters, milestones] = await Promise.all([
             languageIds.length
                 ? this.prisma.examLanguage.findMany({
-                    where: {
-                        id: { in: languageIds },
-                    },
-                    select: {
-                        id: true,
-                        language: true,
-                    },
+                    where: { id: { in: languageIds } },
+                    select: { id: true, language: true },
                 })
                 : Promise.resolve([]),
 
-            spFormIds.length
+            examCenterIds.length
+                ? this.prisma.examCenter.findMany({
+                    where: { id: { in: examCenterIds } },
+                    select: { id: true, center: true },
+                })
+                : Promise.resolve([]),
+
+            examRows.length
                 ? this.prisma.milestoneLog.findMany({
                     where: {
-                        spFormId: { in: spFormIds },
+                        spFormId: { in: examRows.map((exam) => exam.id) },
                         examFormSubmit: { not: null },
                     },
-                    orderBy: {
-                        id: 'desc',
-                    },
+                    orderBy: { id: 'desc' },
                     select: {
                         spFormId: true,
                         examFormSubmit: true,
@@ -121,14 +107,17 @@ export class SsoDataReportsService {
         ]);
 
         // 4. Create lookup maps.
-        const spFormMap = new Map(
-            spForms.map((form) => [form.id, form]),
-        );
-
         const languageMap = new Map(
             languages.map((language) => [
                 language.id,
                 language.language ?? '',
+            ]),
+        );
+
+        const examCenterMap = new Map(
+            examCenters.map((center) => [
+                center.id,
+                center.center ?? '',
             ]),
         );
 
@@ -189,27 +178,23 @@ export class SsoDataReportsService {
         ];
 
         // 7. Prepare Excel rows.
-        const rows = examRows.flatMap((exam) => {
-            if (exam.spFormId === null) return [];
-
-            const spForm = spFormMap.get(exam.spFormId);
-
-            if (!spForm) return [];
-
+        const rows = examRows.map((exam) => {
             const paymentMode = exam.paymentMode?.trim().toLowerCase() ?? '';
 
-            return [[
+            return [
                 'RRB-SP',
-                spForm.applicationNumber ?? '',
+                exam.applicationNumber ?? '',
                 exam.urn ?? '',
-                spForm.candidateName ?? '',
-                spForm.mobileNo ?? '',
-                exam.preferredLocation ?? '',
+                exam.candidateName ?? '',
+                exam.mobileNo ?? '',
+                exam.preferredLocationId
+                    ? examCenterMap.get(exam.preferredLocationId) ?? ''
+                    : '',
                 exam.spLanguageId
                     ? languageMap.get(exam.spLanguageId) ?? ''
                     : '',
-                spForm.custEmail ?? '',
-                spForm.pan ?? '',
+                exam.custEmail ?? '',
+                exam.pan ?? '',
                 '', // SBIGI Branch
                 '', // Circle
                 formatDate(exam.examDate1),
@@ -219,8 +204,8 @@ export class SsoDataReportsService {
                 exam.batchId ?? '',
                 ssoUser.employeeId ?? '',
                 ssoUser.role ?? '',
-                formatDate(milestoneMap.get(exam.spFormId) ?? null),
-            ]];
+                formatDate(milestoneMap.get(exam.id) ?? null),
+            ];
         });
 
         // 8. Generate workbook.
@@ -292,9 +277,6 @@ async downloadDailyDump(): Promise<Buffer> {
       id: true,
       applicationNumber: true,
       pan: true,
-      firstName: true,
-      middleName: true,
-      lastName: true,
       mobileNo: true,
       custEmail: true,
       applicationStatus: true,
@@ -302,6 +284,14 @@ async downloadDailyDump(): Promise<Buffer> {
       rmUpdateDate: true,
       soeUpdateDate: true,
       hoUpdateDate: true,
+      urn: true,
+      spDetails: {
+        select: {
+          firstName: true,
+          middleName: true,
+          lastName: true,
+        },
+      },
 
       branch: {
         select: {
@@ -318,14 +308,6 @@ async downloadDailyDump(): Promise<Buffer> {
               bankName: true,
             },
           },
-        },
-      },
-
-      spExams: {
-        orderBy: { id: 'desc' },
-        take: 1,
-        select: {
-          urn: true,
         },
       },
 
@@ -450,7 +432,6 @@ async downloadDailyDump(): Promise<Buffer> {
   // 6. Build Excel rows.
   const rows = spForms.map((form) => {
     const branch = form.branch;
-    const exam = form.spExams[0] ?? null;
     const milestone = form.milestoneLogs[0] ?? null;
 
     const soe = branch?.sbigBranchId
@@ -462,9 +443,9 @@ async downloadDailyDump(): Promise<Buffer> {
       : null;
 
     const applicantName = [
-      form.firstName,
-      form.middleName,
-      form.lastName,
+      form.spDetails?.firstName,
+      form.spDetails?.middleName,
+      form.spDetails?.lastName,
     ]
       .filter((name) => name?.trim())
       .join(' ');
@@ -493,7 +474,7 @@ async downloadDailyDump(): Promise<Buffer> {
       'APPROVER NAME': '',
       'APPROVER EMP NO': '',
 
-      URN: exam?.urn ?? '',
+      URN: form.urn ?? '',
       URNCREATEDDATE: milestone?.urnGenerate ?? '',
       TRAININGREGISTRATIONDATE: milestone?.trainingPayment ?? '',
       TRAININGCOMPLETION: milestone?.trainingComplete ?? '',

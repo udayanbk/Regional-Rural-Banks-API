@@ -67,9 +67,9 @@ export const ModelName = {
   RrbAuthSession: 'RrbAuthSession',
   SalesSupportUsersMap: 'SalesSupportUsersMap',
   SbigBranch: 'SbigBranch',
+  SpDetails: 'SpDetails',
   SpDiscrepancy: 'SpDiscrepancy',
   DiscrepancyDetails: 'DiscrepancyDetails',
-  SpExam: 'SpExam',
   SpFormDocument: 'SpFormDocument',
   SpForm: 'SpForm',
   SsoAuthSession: 'SsoAuthSession',
@@ -466,7 +466,8 @@ export const RrbAuthSessionScalarFieldEnum = {
   lastUsedAt: 'lastUsedAt',
   ipAddress: 'ipAddress',
   userAgent: 'userAgent',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type RrbAuthSessionScalarFieldEnum = (typeof RrbAuthSessionScalarFieldEnum)[keyof typeof RrbAuthSessionScalarFieldEnum]
@@ -496,9 +497,55 @@ export const SbigBranchScalarFieldEnum = {
 export type SbigBranchScalarFieldEnum = (typeof SbigBranchScalarFieldEnum)[keyof typeof SbigBranchScalarFieldEnum]
 
 
+export const SpDetailsScalarFieldEnum = {
+  id: 'id',
+  spFormId: 'spFormId',
+  title: 'title',
+  firstName: 'firstName',
+  middleName: 'middleName',
+  lastName: 'lastName',
+  dob: 'dob',
+  birthPlace: 'birthPlace',
+  gender: 'gender',
+  casteCategory: 'casteCategory',
+  nationality: 'nationality',
+  education: 'education',
+  rollNo: 'rollNo',
+  board: 'board',
+  monthOfPassing: 'monthOfPassing',
+  yearOfPassing: 'yearOfPassing',
+  profession: 'profession',
+  otherQualification: 'otherQualification',
+  commHouseNo: 'commHouseNo',
+  commStreet: 'commStreet',
+  commCity: 'commCity',
+  commState: 'commState',
+  commDistrict: 'commDistrict',
+  commPincode: 'commPincode',
+  commContactNo: 'commContactNo',
+  commMobile: 'commMobile',
+  commEmail: 'commEmail',
+  sameAsCommunication: 'sameAsCommunication',
+  permHouseNo: 'permHouseNo',
+  permStreet: 'permStreet',
+  permCity: 'permCity',
+  permState: 'permState',
+  permDistrict: 'permDistrict',
+  permPincode: 'permPincode',
+  permContactNo: 'permContactNo',
+  permMobile: 'permMobile',
+  permEmail: 'permEmail',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SpDetailsScalarFieldEnum = (typeof SpDetailsScalarFieldEnum)[keyof typeof SpDetailsScalarFieldEnum]
+
+
 export const SpDiscrepancyScalarFieldEnum = {
   id: 'id',
-  discrepancy: 'discrepancy'
+  discrepancy: 'discrepancy',
+  updatedAt: 'updatedAt'
 } as const
 
 export type SpDiscrepancyScalarFieldEnum = (typeof SpDiscrepancyScalarFieldEnum)[keyof typeof SpDiscrepancyScalarFieldEnum]
@@ -535,51 +582,6 @@ export const DiscrepancyDetailsScalarFieldEnum = {
 export type DiscrepancyDetailsScalarFieldEnum = (typeof DiscrepancyDetailsScalarFieldEnum)[keyof typeof DiscrepancyDetailsScalarFieldEnum]
 
 
-export const SpExamScalarFieldEnum = {
-  id: 'id',
-  spFormId: 'spFormId',
-  spUserId: 'spUserId',
-  urn: 'urn',
-  spLanguageId: 'spLanguageId',
-  preferredLanguageId: 'preferredLanguageId',
-  examDate1: 'examDate1',
-  examDate2: 'examDate2',
-  examDate3: 'examDate3',
-  examEndDate: 'examEndDate',
-  examAppearedDate: 'examAppearedDate',
-  preSelectLocation: 'preSelectLocation',
-  preferredLocation: 'preferredLocation',
-  spRemarks: 'spRemarks',
-  paymentMode: 'paymentMode',
-  examStatus: 'examStatus',
-  sbigBranchId: 'sbigBranchId',
-  examEnrollmentNo: 'examEnrollmentNo',
-  examinationBatchNo: 'examinationBatchNo',
-  batchId: 'batchId',
-  batchIdGenDate: 'batchIdGenDate',
-  examResultDate: 'examResultDate',
-  examResult: 'examResult',
-  scoreCardRegNo: 'scoreCardRegNo',
-  examMarks: 'examMarks',
-  reqReceivedDate: 'reqReceivedDate',
-  reqUserType: 'reqUserType',
-  reqUserId: 'reqUserId',
-  rejDate: 'rejDate',
-  rejSso: 'rejSso',
-  rejReason: 'rejReason',
-  apprDate: 'apprDate',
-  apprSso: 'apprSso',
-  apprStatus: 'apprStatus',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  dateSharedWithSpoc: 'dateSharedWithSpoc',
-  dateReceivedFromSpoc: 'dateReceivedFromSpoc',
-  batchSsoId: 'batchSsoId'
-} as const
-
-export type SpExamScalarFieldEnum = (typeof SpExamScalarFieldEnum)[keyof typeof SpExamScalarFieldEnum]
-
-
 export const SpFormDocumentScalarFieldEnum = {
   id: 'id',
   spFormId: 'spFormId',
@@ -609,43 +611,7 @@ export const SpFormScalarFieldEnum = {
   step1Date: 'step1Date',
   corpAgentName: 'corpAgentName',
   contactPersonEmail: 'contactPersonEmail',
-  title: 'title',
-  firstName: 'firstName',
-  middleName: 'middleName',
-  lastName: 'lastName',
-  dob: 'dob',
-  birthPlace: 'birthPlace',
   pan: 'pan',
-  gender: 'gender',
-  casteCategory: 'casteCategory',
-  nationality: 'nationality',
-  education: 'education',
-  rollNo: 'rollNo',
-  board: 'board',
-  monthOfPassing: 'monthOfPassing',
-  yearOfPassing: 'yearOfPassing',
-  profession: 'profession',
-  otherQualification: 'otherQualification',
-  commHouseNo: 'commHouseNo',
-  commStreet: 'commStreet',
-  commCity: 'commCity',
-  commState: 'commState',
-  commDistrict: 'commDistrict',
-  commPincode: 'commPincode',
-  commContactNo: 'commContactNo',
-  commMobile: 'commMobile',
-  commEmail: 'commEmail',
-  sameAsCommunication: 'sameAsCommunication',
-  discrepancyCount: 'discrepancyCount',
-  permHouseNo: 'permHouseNo',
-  permStreet: 'permStreet',
-  permCity: 'permCity',
-  permState: 'permState',
-  permDistrict: 'permDistrict',
-  permPincode: 'permPincode',
-  permContactNo: 'permContactNo',
-  permMobile: 'permMobile',
-  permEmail: 'permEmail',
   compositeOrGeneral: 'compositeOrGeneral',
   areaOfOperations: 'areaOfOperations',
   examCenterLocation: 'examCenterLocation',
@@ -657,7 +623,45 @@ export const SpFormScalarFieldEnum = {
   trainingHrsSelected: 'trainingHrsSelected',
   trainingHrsCompleted: 'trainingHrsCompleted',
   trainingStatus: 'trainingStatus',
+  urn: 'urn',
+  spLanguageId: 'spLanguageId',
+  preferredLanguageId: 'preferredLanguageId',
+  examDate1: 'examDate1',
+  examDate2: 'examDate2',
+  examDate3: 'examDate3',
+  examEndDate: 'examEndDate',
+  examAppearedDate: 'examAppearedDate',
+  preSelectLocationId: 'preSelectLocationId',
+  preferredLocationId: 'preferredLocationId',
+  spRemarks: 'spRemarks',
+  paymentMode: 'paymentMode',
+  examStatus: 'examStatus',
+  sbigBranchId: 'sbigBranchId',
+  examEnrollmentNo: 'examEnrollmentNo',
+  examinationBatchNo: 'examinationBatchNo',
+  batchId: 'batchId',
+  batchIdGenDate: 'batchIdGenDate',
+  examResultDate: 'examResultDate',
+  examResult: 'examResult',
+  scoreCardRegNo: 'scoreCardRegNo',
+  examMarks: 'examMarks',
+  reqReceivedDate: 'reqReceivedDate',
+  reqUserType: 'reqUserType',
+  reqUserId: 'reqUserId',
+  examRejDate: 'examRejDate',
+  examRejSso: 'examRejSso',
+  examRejReason: 'examRejReason',
+  examApprDate: 'examApprDate',
+  examApprSso: 'examApprSso',
+  examApprStatus: 'examApprStatus',
+  spEditSso: 'spEditSso',
+  spApprSso: 'spApprSso',
+  spApprDate: 'spApprDate',
+  dateSharedWithSpoc: 'dateSharedWithSpoc',
+  dateReceivedFromSpoc: 'dateReceivedFromSpoc',
+  batchSsoId: 'batchSsoId',
   applicationStatus: 'applicationStatus',
+  discrepancyCount: 'discrepancyCount',
   spUpdateDate: 'spUpdateDate',
   soeUpdateDate: 'soeUpdateDate',
   rmUpdateDate: 'rmUpdateDate',
@@ -678,7 +682,8 @@ export const SsoAuthSessionScalarFieldEnum = {
   lastUsedAt: 'lastUsedAt',
   ipAddress: 'ipAddress',
   userAgent: 'userAgent',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type SsoAuthSessionScalarFieldEnum = (typeof SsoAuthSessionScalarFieldEnum)[keyof typeof SsoAuthSessionScalarFieldEnum]
@@ -1019,75 +1024,12 @@ export const SbigBranchOrderByRelevanceFieldEnum = {
 export type SbigBranchOrderByRelevanceFieldEnum = (typeof SbigBranchOrderByRelevanceFieldEnum)[keyof typeof SbigBranchOrderByRelevanceFieldEnum]
 
 
-export const SpDiscrepancyOrderByRelevanceFieldEnum = {
-  discrepancy: 'discrepancy'
-} as const
-
-export type SpDiscrepancyOrderByRelevanceFieldEnum = (typeof SpDiscrepancyOrderByRelevanceFieldEnum)[keyof typeof SpDiscrepancyOrderByRelevanceFieldEnum]
-
-
-export const DiscrepancyDetailsOrderByRelevanceFieldEnum = {
-  upFlag: 'upFlag',
-  spReferenceId: 'spReferenceId',
-  spPfNo: 'spPfNo',
-  discrepancyId: 'discrepancyId',
-  discrepancy: 'discrepancy',
-  updateBy: 'updateBy',
-  status: 'status',
-  finalStatus: 'finalStatus'
-} as const
-
-export type DiscrepancyDetailsOrderByRelevanceFieldEnum = (typeof DiscrepancyDetailsOrderByRelevanceFieldEnum)[keyof typeof DiscrepancyDetailsOrderByRelevanceFieldEnum]
-
-
-export const SpExamOrderByRelevanceFieldEnum = {
-  spUserId: 'spUserId',
-  urn: 'urn',
-  preSelectLocation: 'preSelectLocation',
-  preferredLocation: 'preferredLocation',
-  spRemarks: 'spRemarks',
-  paymentMode: 'paymentMode',
-  examStatus: 'examStatus',
-  examEnrollmentNo: 'examEnrollmentNo',
-  examinationBatchNo: 'examinationBatchNo',
-  batchId: 'batchId',
-  examResult: 'examResult',
-  scoreCardRegNo: 'scoreCardRegNo',
-  reqUserType: 'reqUserType',
-  rejReason: 'rejReason',
-  apprStatus: 'apprStatus'
-} as const
-
-export type SpExamOrderByRelevanceFieldEnum = (typeof SpExamOrderByRelevanceFieldEnum)[keyof typeof SpExamOrderByRelevanceFieldEnum]
-
-
-export const SpFormDocumentOrderByRelevanceFieldEnum = {
-  documentType: 'documentType',
-  mimeType: 'mimeType',
-  fileName: 'fileName',
-  actualFileName: 'actualFileName'
-} as const
-
-export type SpFormDocumentOrderByRelevanceFieldEnum = (typeof SpFormDocumentOrderByRelevanceFieldEnum)[keyof typeof SpFormDocumentOrderByRelevanceFieldEnum]
-
-
-export const SpFormOrderByRelevanceFieldEnum = {
-  applicationNumber: 'applicationNumber',
-  candidateName: 'candidateName',
-  rrbSpNumber: 'rrbSpNumber',
-  custEmail: 'custEmail',
-  secondEmail: 'secondEmail',
-  cifNo: 'cifNo',
-  mobileNo: 'mobileNo',
-  place: 'place',
-  corpAgentName: 'corpAgentName',
-  contactPersonEmail: 'contactPersonEmail',
+export const SpDetailsOrderByRelevanceFieldEnum = {
   title: 'title',
   firstName: 'firstName',
   middleName: 'middleName',
   lastName: 'lastName',
   birthPlace: 'birthPlace',
-  pan: 'pan',
   gender: 'gender',
   casteCategory: 'casteCategory',
   nationality: 'nationality',
@@ -1115,12 +1057,72 @@ export const SpFormOrderByRelevanceFieldEnum = {
   permPincode: 'permPincode',
   permContactNo: 'permContactNo',
   permMobile: 'permMobile',
-  permEmail: 'permEmail',
+  permEmail: 'permEmail'
+} as const
+
+export type SpDetailsOrderByRelevanceFieldEnum = (typeof SpDetailsOrderByRelevanceFieldEnum)[keyof typeof SpDetailsOrderByRelevanceFieldEnum]
+
+
+export const SpDiscrepancyOrderByRelevanceFieldEnum = {
+  discrepancy: 'discrepancy'
+} as const
+
+export type SpDiscrepancyOrderByRelevanceFieldEnum = (typeof SpDiscrepancyOrderByRelevanceFieldEnum)[keyof typeof SpDiscrepancyOrderByRelevanceFieldEnum]
+
+
+export const DiscrepancyDetailsOrderByRelevanceFieldEnum = {
+  upFlag: 'upFlag',
+  spReferenceId: 'spReferenceId',
+  spPfNo: 'spPfNo',
+  discrepancyId: 'discrepancyId',
+  discrepancy: 'discrepancy',
+  updateBy: 'updateBy',
+  status: 'status',
+  finalStatus: 'finalStatus'
+} as const
+
+export type DiscrepancyDetailsOrderByRelevanceFieldEnum = (typeof DiscrepancyDetailsOrderByRelevanceFieldEnum)[keyof typeof DiscrepancyDetailsOrderByRelevanceFieldEnum]
+
+
+export const SpFormDocumentOrderByRelevanceFieldEnum = {
+  documentType: 'documentType',
+  mimeType: 'mimeType',
+  fileName: 'fileName',
+  actualFileName: 'actualFileName'
+} as const
+
+export type SpFormDocumentOrderByRelevanceFieldEnum = (typeof SpFormDocumentOrderByRelevanceFieldEnum)[keyof typeof SpFormDocumentOrderByRelevanceFieldEnum]
+
+
+export const SpFormOrderByRelevanceFieldEnum = {
+  applicationNumber: 'applicationNumber',
+  candidateName: 'candidateName',
+  rrbSpNumber: 'rrbSpNumber',
+  custEmail: 'custEmail',
+  secondEmail: 'secondEmail',
+  cifNo: 'cifNo',
+  mobileNo: 'mobileNo',
+  place: 'place',
+  corpAgentName: 'corpAgentName',
+  contactPersonEmail: 'contactPersonEmail',
+  pan: 'pan',
   compositeOrGeneral: 'compositeOrGeneral',
   areaOfOperations: 'areaOfOperations',
   examCenterLocation: 'examCenterLocation',
   examLanguage: 'examLanguage',
   trainingStatus: 'trainingStatus',
+  urn: 'urn',
+  spRemarks: 'spRemarks',
+  paymentMode: 'paymentMode',
+  examStatus: 'examStatus',
+  examEnrollmentNo: 'examEnrollmentNo',
+  examinationBatchNo: 'examinationBatchNo',
+  batchId: 'batchId',
+  examResult: 'examResult',
+  scoreCardRegNo: 'scoreCardRegNo',
+  reqUserType: 'reqUserType',
+  examRejReason: 'examRejReason',
+  examApprStatus: 'examApprStatus',
   applicationStatus: 'applicationStatus'
 } as const
 

@@ -46,6 +46,7 @@ export type RrbAuthSessionMinAggregateOutputType = {
   ipAddress: string | null
   userAgent: string | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type RrbAuthSessionMaxAggregateOutputType = {
@@ -58,6 +59,7 @@ export type RrbAuthSessionMaxAggregateOutputType = {
   ipAddress: string | null
   userAgent: string | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type RrbAuthSessionCountAggregateOutputType = {
@@ -70,6 +72,7 @@ export type RrbAuthSessionCountAggregateOutputType = {
   ipAddress: number
   userAgent: number
   createdAt: number
+  updatedAt: number
   _all: number
 }
 
@@ -94,6 +97,7 @@ export type RrbAuthSessionMinAggregateInputType = {
   ipAddress?: true
   userAgent?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type RrbAuthSessionMaxAggregateInputType = {
@@ -106,6 +110,7 @@ export type RrbAuthSessionMaxAggregateInputType = {
   ipAddress?: true
   userAgent?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type RrbAuthSessionCountAggregateInputType = {
@@ -118,6 +123,7 @@ export type RrbAuthSessionCountAggregateInputType = {
   ipAddress?: true
   userAgent?: true
   createdAt?: true
+  updatedAt?: true
   _all?: true
 }
 
@@ -217,6 +223,7 @@ export type RrbAuthSessionGroupByOutputType = {
   ipAddress: string | null
   userAgent: string | null
   createdAt: Date
+  updatedAt: Date
   _count: RrbAuthSessionCountAggregateOutputType | null
   _avg: RrbAuthSessionAvgAggregateOutputType | null
   _sum: RrbAuthSessionSumAggregateOutputType | null
@@ -252,6 +259,7 @@ export type RrbAuthSessionWhereInput = {
   ipAddress?: Prisma.StringNullableFilter<"RrbAuthSession"> | string | null
   userAgent?: Prisma.StringNullableFilter<"RrbAuthSession"> | string | null
   createdAt?: Prisma.DateTimeFilter<"RrbAuthSession"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"RrbAuthSession"> | Date | string
   user?: Prisma.XOR<Prisma.RrbUserScalarRelationFilter, Prisma.RrbUserWhereInput>
 }
 
@@ -265,6 +273,7 @@ export type RrbAuthSessionOrderByWithRelationInput = {
   ipAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   userAgent?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   user?: Prisma.RrbUserOrderByWithRelationInput
   _relevance?: Prisma.RrbAuthSessionOrderByRelevanceInput
 }
@@ -282,6 +291,7 @@ export type RrbAuthSessionWhereUniqueInput = Prisma.AtLeast<{
   ipAddress?: Prisma.StringNullableFilter<"RrbAuthSession"> | string | null
   userAgent?: Prisma.StringNullableFilter<"RrbAuthSession"> | string | null
   createdAt?: Prisma.DateTimeFilter<"RrbAuthSession"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"RrbAuthSession"> | Date | string
   user?: Prisma.XOR<Prisma.RrbUserScalarRelationFilter, Prisma.RrbUserWhereInput>
 }, "id" | "tokenHash">
 
@@ -295,6 +305,7 @@ export type RrbAuthSessionOrderByWithAggregationInput = {
   ipAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   userAgent?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.RrbAuthSessionCountOrderByAggregateInput
   _avg?: Prisma.RrbAuthSessionAvgOrderByAggregateInput
   _max?: Prisma.RrbAuthSessionMaxOrderByAggregateInput
@@ -315,6 +326,7 @@ export type RrbAuthSessionScalarWhereWithAggregatesInput = {
   ipAddress?: Prisma.StringNullableWithAggregatesFilter<"RrbAuthSession"> | string | null
   userAgent?: Prisma.StringNullableWithAggregatesFilter<"RrbAuthSession"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"RrbAuthSession"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"RrbAuthSession"> | Date | string
 }
 
 export type RrbAuthSessionCreateInput = {
@@ -325,6 +337,7 @@ export type RrbAuthSessionCreateInput = {
   ipAddress?: string | null
   userAgent?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   user: Prisma.RrbUserCreateNestedOneWithoutSessionsInput
 }
 
@@ -338,6 +351,7 @@ export type RrbAuthSessionUncheckedCreateInput = {
   ipAddress?: string | null
   userAgent?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type RrbAuthSessionUpdateInput = {
@@ -348,6 +362,7 @@ export type RrbAuthSessionUpdateInput = {
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.RrbUserUpdateOneRequiredWithoutSessionsNestedInput
 }
 
@@ -361,6 +376,7 @@ export type RrbAuthSessionUncheckedUpdateInput = {
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type RrbAuthSessionCreateManyInput = {
@@ -373,6 +389,7 @@ export type RrbAuthSessionCreateManyInput = {
   ipAddress?: string | null
   userAgent?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type RrbAuthSessionUpdateManyMutationInput = {
@@ -383,6 +400,7 @@ export type RrbAuthSessionUpdateManyMutationInput = {
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type RrbAuthSessionUncheckedUpdateManyInput = {
@@ -395,6 +413,7 @@ export type RrbAuthSessionUncheckedUpdateManyInput = {
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type RrbAuthSessionListRelationFilter = {
@@ -423,6 +442,7 @@ export type RrbAuthSessionCountOrderByAggregateInput = {
   ipAddress?: Prisma.SortOrder
   userAgent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type RrbAuthSessionAvgOrderByAggregateInput = {
@@ -440,6 +460,7 @@ export type RrbAuthSessionMaxOrderByAggregateInput = {
   ipAddress?: Prisma.SortOrder
   userAgent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type RrbAuthSessionMinOrderByAggregateInput = {
@@ -452,6 +473,7 @@ export type RrbAuthSessionMinOrderByAggregateInput = {
   ipAddress?: Prisma.SortOrder
   userAgent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type RrbAuthSessionSumOrderByAggregateInput = {
@@ -509,6 +531,7 @@ export type RrbAuthSessionCreateWithoutUserInput = {
   ipAddress?: string | null
   userAgent?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type RrbAuthSessionUncheckedCreateWithoutUserInput = {
@@ -520,6 +543,7 @@ export type RrbAuthSessionUncheckedCreateWithoutUserInput = {
   ipAddress?: string | null
   userAgent?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type RrbAuthSessionCreateOrConnectWithoutUserInput = {
@@ -561,6 +585,7 @@ export type RrbAuthSessionScalarWhereInput = {
   ipAddress?: Prisma.StringNullableFilter<"RrbAuthSession"> | string | null
   userAgent?: Prisma.StringNullableFilter<"RrbAuthSession"> | string | null
   createdAt?: Prisma.DateTimeFilter<"RrbAuthSession"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"RrbAuthSession"> | Date | string
 }
 
 export type RrbAuthSessionCreateManyUserInput = {
@@ -572,6 +597,7 @@ export type RrbAuthSessionCreateManyUserInput = {
   ipAddress?: string | null
   userAgent?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type RrbAuthSessionUpdateWithoutUserInput = {
@@ -582,6 +608,7 @@ export type RrbAuthSessionUpdateWithoutUserInput = {
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type RrbAuthSessionUncheckedUpdateWithoutUserInput = {
@@ -593,6 +620,7 @@ export type RrbAuthSessionUncheckedUpdateWithoutUserInput = {
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type RrbAuthSessionUncheckedUpdateManyWithoutUserInput = {
@@ -604,6 +632,7 @@ export type RrbAuthSessionUncheckedUpdateManyWithoutUserInput = {
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -618,6 +647,7 @@ export type RrbAuthSessionSelect<ExtArgs extends runtime.Types.Extensions.Intern
   ipAddress?: boolean
   userAgent?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   user?: boolean | Prisma.RrbUserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["rrbAuthSession"]>
 
@@ -633,9 +663,10 @@ export type RrbAuthSessionSelectScalar = {
   ipAddress?: boolean
   userAgent?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
 }
 
-export type RrbAuthSessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "rrbUserId" | "tokenHash" | "expiresAt" | "revokedAt" | "lastUsedAt" | "ipAddress" | "userAgent" | "createdAt", ExtArgs["result"]["rrbAuthSession"]>
+export type RrbAuthSessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "rrbUserId" | "tokenHash" | "expiresAt" | "revokedAt" | "lastUsedAt" | "ipAddress" | "userAgent" | "createdAt" | "updatedAt", ExtArgs["result"]["rrbAuthSession"]>
 export type RrbAuthSessionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.RrbUserDefaultArgs<ExtArgs>
 }
@@ -655,6 +686,7 @@ export type $RrbAuthSessionPayload<ExtArgs extends runtime.Types.Extensions.Inte
     ipAddress: string | null
     userAgent: string | null
     createdAt: Date
+    updatedAt: Date
   }, ExtArgs["result"]["rrbAuthSession"]>
   composites: {}
 }
@@ -1034,6 +1066,7 @@ export interface RrbAuthSessionFieldRefs {
   readonly ipAddress: Prisma.FieldRef<"RrbAuthSession", 'String'>
   readonly userAgent: Prisma.FieldRef<"RrbAuthSession", 'String'>
   readonly createdAt: Prisma.FieldRef<"RrbAuthSession", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"RrbAuthSession", 'DateTime'>
 }
     
 

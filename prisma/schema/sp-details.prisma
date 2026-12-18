@@ -1,0 +1,54 @@
+model SpDetails {
+  id       Int @id @default(autoincrement()) @db.UnsignedInt
+  spFormId Int @unique @map("sp_form_id") @db.UnsignedInt
+
+  // PERSONAL INFORMATION
+  title         String?   @db.VarChar(10)
+  firstName     String?   @map("first_name") @db.VarChar(50)
+  middleName    String?   @map("middle_name") @db.VarChar(50)
+  lastName      String?   @map("last_name") @db.VarChar(50)
+  dob           DateTime? @db.Date
+  birthPlace    String?   @map("birth_place") @db.VarChar(100)
+  gender        String?   @db.VarChar(20)
+  casteCategory String?   @map("caste_category") @db.VarChar(20)
+  nationality   String?   @db.VarChar(100)
+
+  // EDUCATIONAL & PROFESSIONAL DETAILS
+  education          String? @db.VarChar(30)
+  rollNo             String? @map("roll_no") @db.VarChar(50)
+  board              String? @db.VarChar(100)
+  monthOfPassing     String? @map("month_of_passing") @db.VarChar(15)
+  yearOfPassing      String? @map("year_of_passing") @db.VarChar(5)
+  profession         String? @db.VarChar(100)
+  otherQualification String? @map("other_qualification") @db.VarChar(100)
+
+  // COMMUNICATION ADDRESS
+  commHouseNo   String? @map("comm_house_no") @db.VarChar(50)
+  commStreet    String? @map("comm_street") @db.VarChar(50)
+  commCity      String? @map("comm_city") @db.VarChar(50)
+  commState     String? @map("comm_state") @db.VarChar(50)
+  commDistrict  String? @map("comm_district") @db.VarChar(50)
+  commPincode   String? @map("comm_pincode") @db.VarChar(10)
+  commContactNo String? @map("comm_contact_no") @db.VarChar(20)
+  commMobile    String? @map("comm_mobile") @db.VarChar(20)
+  commEmail     String? @map("comm_email") @db.VarChar(100)
+
+  // PERMANENT ADDRESS
+  sameAsCommunication Boolean? @map("same_as_communication")
+  permHouseNo         String?  @map("perm_house_no") @db.VarChar(50)
+  permStreet          String?  @map("perm_street") @db.VarChar(50)
+  permCity            String?  @map("perm_city") @db.VarChar(50)
+  permState           String?  @map("perm_state") @db.VarChar(50)
+  permDistrict        String?  @map("perm_district") @db.VarChar(50)
+  permPincode         String?  @map("perm_pincode") @db.VarChar(10)
+  permContactNo       String?  @map("perm_contact_no") @db.VarChar(20)
+  permMobile          String?  @map("perm_mobile") @db.VarChar(20)
+  permEmail           String?  @map("perm_email") @db.VarChar(100)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.DateTime(0)
+
+  spForm SpForm @relation(fields: [spFormId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@map("sp_details")
+}

@@ -18,19 +18,24 @@ const prisma = new PrismaClient({ adapter });
 
 const roles = [
   {
-    roleCode: SSO_ROLES.LE,
-    roleName: 'Licensing Executive',
-    description: 'SSO user responsible for licensing operations.',
-  },
-  {
-    roleCode: SSO_ROLES.SOE,
-    roleName: 'Sales Support Officer',
-    description: 'SSO user responsible for sales support operations.',
+    roleCode: 'SPECIFIED_PERSON',
+    roleName: 'Specified Person',
+    description: 'RRB User under Training and Licensing.',
   },
   {
     roleCode: SSO_ROLES.RM,
     roleName: 'Regional Manager',
     description: 'SSO user responsible for regional management.',
+  },
+  {
+    roleCode: SSO_ROLES.SOE,
+    roleName: 'Sales Operations Executive',
+    description: 'SSO user responsible for Sales Operations Executive.',
+  },
+  {
+    roleCode: SSO_ROLES.LE,
+    roleName: 'Licensing Executive',
+    description: 'SSO user responsible for licensing operations.',
   },
   {
     roleCode: SSO_ROLES.SSE,

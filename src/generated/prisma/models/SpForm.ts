@@ -30,18 +30,42 @@ export type SpFormAvgAggregateOutputType = {
   id: number | null
   createdByUserId: number | null
   branchId: number | null
-  discrepancyCount: number | null
   trainingHrsSelected: number | null
   trainingHrsCompleted: number | null
+  spLanguageId: number | null
+  preferredLanguageId: number | null
+  preSelectLocationId: number | null
+  preferredLocationId: number | null
+  sbigBranchId: number | null
+  examMarks: number | null
+  reqUserId: number | null
+  examRejSso: number | null
+  examApprSso: number | null
+  spEditSso: number | null
+  spApprSso: number | null
+  batchSsoId: number | null
+  discrepancyCount: number | null
 }
 
 export type SpFormSumAggregateOutputType = {
   id: number | null
   createdByUserId: number | null
   branchId: number | null
-  discrepancyCount: number | null
   trainingHrsSelected: number | null
   trainingHrsCompleted: number | null
+  spLanguageId: number | null
+  preferredLanguageId: number | null
+  preSelectLocationId: number | null
+  preferredLocationId: number | null
+  sbigBranchId: number | null
+  examMarks: number | null
+  reqUserId: number | null
+  examRejSso: number | null
+  examApprSso: number | null
+  spEditSso: number | null
+  spApprSso: number | null
+  batchSsoId: number | null
+  discrepancyCount: number | null
 }
 
 export type SpFormMinAggregateOutputType = {
@@ -59,43 +83,7 @@ export type SpFormMinAggregateOutputType = {
   step1Date: Date | null
   corpAgentName: string | null
   contactPersonEmail: string | null
-  title: string | null
-  firstName: string | null
-  middleName: string | null
-  lastName: string | null
-  dob: Date | null
-  birthPlace: string | null
   pan: string | null
-  gender: string | null
-  casteCategory: string | null
-  nationality: string | null
-  education: string | null
-  rollNo: string | null
-  board: string | null
-  monthOfPassing: string | null
-  yearOfPassing: string | null
-  profession: string | null
-  otherQualification: string | null
-  commHouseNo: string | null
-  commStreet: string | null
-  commCity: string | null
-  commState: string | null
-  commDistrict: string | null
-  commPincode: string | null
-  commContactNo: string | null
-  commMobile: string | null
-  commEmail: string | null
-  sameAsCommunication: boolean | null
-  discrepancyCount: number | null
-  permHouseNo: string | null
-  permStreet: string | null
-  permCity: string | null
-  permState: string | null
-  permDistrict: string | null
-  permPincode: string | null
-  permContactNo: string | null
-  permMobile: string | null
-  permEmail: string | null
   compositeOrGeneral: string | null
   areaOfOperations: string | null
   examCenterLocation: string | null
@@ -107,7 +95,45 @@ export type SpFormMinAggregateOutputType = {
   trainingHrsSelected: number | null
   trainingHrsCompleted: number | null
   trainingStatus: string | null
+  urn: string | null
+  spLanguageId: number | null
+  preferredLanguageId: number | null
+  examDate1: Date | null
+  examDate2: Date | null
+  examDate3: Date | null
+  examEndDate: Date | null
+  examAppearedDate: Date | null
+  preSelectLocationId: number | null
+  preferredLocationId: number | null
+  spRemarks: string | null
+  paymentMode: string | null
+  examStatus: string | null
+  sbigBranchId: number | null
+  examEnrollmentNo: string | null
+  examinationBatchNo: string | null
+  batchId: string | null
+  batchIdGenDate: Date | null
+  examResultDate: Date | null
+  examResult: string | null
+  scoreCardRegNo: string | null
+  examMarks: number | null
+  reqReceivedDate: Date | null
+  reqUserType: string | null
+  reqUserId: number | null
+  examRejDate: Date | null
+  examRejSso: number | null
+  examRejReason: string | null
+  examApprDate: Date | null
+  examApprSso: number | null
+  examApprStatus: string | null
+  spEditSso: number | null
+  spApprSso: number | null
+  spApprDate: Date | null
+  dateSharedWithSpoc: Date | null
+  dateReceivedFromSpoc: Date | null
+  batchSsoId: number | null
   applicationStatus: string | null
+  discrepancyCount: number | null
   spUpdateDate: Date | null
   soeUpdateDate: Date | null
   rmUpdateDate: Date | null
@@ -131,43 +157,7 @@ export type SpFormMaxAggregateOutputType = {
   step1Date: Date | null
   corpAgentName: string | null
   contactPersonEmail: string | null
-  title: string | null
-  firstName: string | null
-  middleName: string | null
-  lastName: string | null
-  dob: Date | null
-  birthPlace: string | null
   pan: string | null
-  gender: string | null
-  casteCategory: string | null
-  nationality: string | null
-  education: string | null
-  rollNo: string | null
-  board: string | null
-  monthOfPassing: string | null
-  yearOfPassing: string | null
-  profession: string | null
-  otherQualification: string | null
-  commHouseNo: string | null
-  commStreet: string | null
-  commCity: string | null
-  commState: string | null
-  commDistrict: string | null
-  commPincode: string | null
-  commContactNo: string | null
-  commMobile: string | null
-  commEmail: string | null
-  sameAsCommunication: boolean | null
-  discrepancyCount: number | null
-  permHouseNo: string | null
-  permStreet: string | null
-  permCity: string | null
-  permState: string | null
-  permDistrict: string | null
-  permPincode: string | null
-  permContactNo: string | null
-  permMobile: string | null
-  permEmail: string | null
   compositeOrGeneral: string | null
   areaOfOperations: string | null
   examCenterLocation: string | null
@@ -179,7 +169,45 @@ export type SpFormMaxAggregateOutputType = {
   trainingHrsSelected: number | null
   trainingHrsCompleted: number | null
   trainingStatus: string | null
+  urn: string | null
+  spLanguageId: number | null
+  preferredLanguageId: number | null
+  examDate1: Date | null
+  examDate2: Date | null
+  examDate3: Date | null
+  examEndDate: Date | null
+  examAppearedDate: Date | null
+  preSelectLocationId: number | null
+  preferredLocationId: number | null
+  spRemarks: string | null
+  paymentMode: string | null
+  examStatus: string | null
+  sbigBranchId: number | null
+  examEnrollmentNo: string | null
+  examinationBatchNo: string | null
+  batchId: string | null
+  batchIdGenDate: Date | null
+  examResultDate: Date | null
+  examResult: string | null
+  scoreCardRegNo: string | null
+  examMarks: number | null
+  reqReceivedDate: Date | null
+  reqUserType: string | null
+  reqUserId: number | null
+  examRejDate: Date | null
+  examRejSso: number | null
+  examRejReason: string | null
+  examApprDate: Date | null
+  examApprSso: number | null
+  examApprStatus: string | null
+  spEditSso: number | null
+  spApprSso: number | null
+  spApprDate: Date | null
+  dateSharedWithSpoc: Date | null
+  dateReceivedFromSpoc: Date | null
+  batchSsoId: number | null
   applicationStatus: string | null
+  discrepancyCount: number | null
   spUpdateDate: Date | null
   soeUpdateDate: Date | null
   rmUpdateDate: Date | null
@@ -203,43 +231,7 @@ export type SpFormCountAggregateOutputType = {
   step1Date: number
   corpAgentName: number
   contactPersonEmail: number
-  title: number
-  firstName: number
-  middleName: number
-  lastName: number
-  dob: number
-  birthPlace: number
   pan: number
-  gender: number
-  casteCategory: number
-  nationality: number
-  education: number
-  rollNo: number
-  board: number
-  monthOfPassing: number
-  yearOfPassing: number
-  profession: number
-  otherQualification: number
-  commHouseNo: number
-  commStreet: number
-  commCity: number
-  commState: number
-  commDistrict: number
-  commPincode: number
-  commContactNo: number
-  commMobile: number
-  commEmail: number
-  sameAsCommunication: number
-  discrepancyCount: number
-  permHouseNo: number
-  permStreet: number
-  permCity: number
-  permState: number
-  permDistrict: number
-  permPincode: number
-  permContactNo: number
-  permMobile: number
-  permEmail: number
   compositeOrGeneral: number
   areaOfOperations: number
   examCenterLocation: number
@@ -251,7 +243,45 @@ export type SpFormCountAggregateOutputType = {
   trainingHrsSelected: number
   trainingHrsCompleted: number
   trainingStatus: number
+  urn: number
+  spLanguageId: number
+  preferredLanguageId: number
+  examDate1: number
+  examDate2: number
+  examDate3: number
+  examEndDate: number
+  examAppearedDate: number
+  preSelectLocationId: number
+  preferredLocationId: number
+  spRemarks: number
+  paymentMode: number
+  examStatus: number
+  sbigBranchId: number
+  examEnrollmentNo: number
+  examinationBatchNo: number
+  batchId: number
+  batchIdGenDate: number
+  examResultDate: number
+  examResult: number
+  scoreCardRegNo: number
+  examMarks: number
+  reqReceivedDate: number
+  reqUserType: number
+  reqUserId: number
+  examRejDate: number
+  examRejSso: number
+  examRejReason: number
+  examApprDate: number
+  examApprSso: number
+  examApprStatus: number
+  spEditSso: number
+  spApprSso: number
+  spApprDate: number
+  dateSharedWithSpoc: number
+  dateReceivedFromSpoc: number
+  batchSsoId: number
   applicationStatus: number
+  discrepancyCount: number
   spUpdateDate: number
   soeUpdateDate: number
   rmUpdateDate: number
@@ -266,18 +296,42 @@ export type SpFormAvgAggregateInputType = {
   id?: true
   createdByUserId?: true
   branchId?: true
-  discrepancyCount?: true
   trainingHrsSelected?: true
   trainingHrsCompleted?: true
+  spLanguageId?: true
+  preferredLanguageId?: true
+  preSelectLocationId?: true
+  preferredLocationId?: true
+  sbigBranchId?: true
+  examMarks?: true
+  reqUserId?: true
+  examRejSso?: true
+  examApprSso?: true
+  spEditSso?: true
+  spApprSso?: true
+  batchSsoId?: true
+  discrepancyCount?: true
 }
 
 export type SpFormSumAggregateInputType = {
   id?: true
   createdByUserId?: true
   branchId?: true
-  discrepancyCount?: true
   trainingHrsSelected?: true
   trainingHrsCompleted?: true
+  spLanguageId?: true
+  preferredLanguageId?: true
+  preSelectLocationId?: true
+  preferredLocationId?: true
+  sbigBranchId?: true
+  examMarks?: true
+  reqUserId?: true
+  examRejSso?: true
+  examApprSso?: true
+  spEditSso?: true
+  spApprSso?: true
+  batchSsoId?: true
+  discrepancyCount?: true
 }
 
 export type SpFormMinAggregateInputType = {
@@ -295,43 +349,7 @@ export type SpFormMinAggregateInputType = {
   step1Date?: true
   corpAgentName?: true
   contactPersonEmail?: true
-  title?: true
-  firstName?: true
-  middleName?: true
-  lastName?: true
-  dob?: true
-  birthPlace?: true
   pan?: true
-  gender?: true
-  casteCategory?: true
-  nationality?: true
-  education?: true
-  rollNo?: true
-  board?: true
-  monthOfPassing?: true
-  yearOfPassing?: true
-  profession?: true
-  otherQualification?: true
-  commHouseNo?: true
-  commStreet?: true
-  commCity?: true
-  commState?: true
-  commDistrict?: true
-  commPincode?: true
-  commContactNo?: true
-  commMobile?: true
-  commEmail?: true
-  sameAsCommunication?: true
-  discrepancyCount?: true
-  permHouseNo?: true
-  permStreet?: true
-  permCity?: true
-  permState?: true
-  permDistrict?: true
-  permPincode?: true
-  permContactNo?: true
-  permMobile?: true
-  permEmail?: true
   compositeOrGeneral?: true
   areaOfOperations?: true
   examCenterLocation?: true
@@ -343,7 +361,45 @@ export type SpFormMinAggregateInputType = {
   trainingHrsSelected?: true
   trainingHrsCompleted?: true
   trainingStatus?: true
+  urn?: true
+  spLanguageId?: true
+  preferredLanguageId?: true
+  examDate1?: true
+  examDate2?: true
+  examDate3?: true
+  examEndDate?: true
+  examAppearedDate?: true
+  preSelectLocationId?: true
+  preferredLocationId?: true
+  spRemarks?: true
+  paymentMode?: true
+  examStatus?: true
+  sbigBranchId?: true
+  examEnrollmentNo?: true
+  examinationBatchNo?: true
+  batchId?: true
+  batchIdGenDate?: true
+  examResultDate?: true
+  examResult?: true
+  scoreCardRegNo?: true
+  examMarks?: true
+  reqReceivedDate?: true
+  reqUserType?: true
+  reqUserId?: true
+  examRejDate?: true
+  examRejSso?: true
+  examRejReason?: true
+  examApprDate?: true
+  examApprSso?: true
+  examApprStatus?: true
+  spEditSso?: true
+  spApprSso?: true
+  spApprDate?: true
+  dateSharedWithSpoc?: true
+  dateReceivedFromSpoc?: true
+  batchSsoId?: true
   applicationStatus?: true
+  discrepancyCount?: true
   spUpdateDate?: true
   soeUpdateDate?: true
   rmUpdateDate?: true
@@ -367,43 +423,7 @@ export type SpFormMaxAggregateInputType = {
   step1Date?: true
   corpAgentName?: true
   contactPersonEmail?: true
-  title?: true
-  firstName?: true
-  middleName?: true
-  lastName?: true
-  dob?: true
-  birthPlace?: true
   pan?: true
-  gender?: true
-  casteCategory?: true
-  nationality?: true
-  education?: true
-  rollNo?: true
-  board?: true
-  monthOfPassing?: true
-  yearOfPassing?: true
-  profession?: true
-  otherQualification?: true
-  commHouseNo?: true
-  commStreet?: true
-  commCity?: true
-  commState?: true
-  commDistrict?: true
-  commPincode?: true
-  commContactNo?: true
-  commMobile?: true
-  commEmail?: true
-  sameAsCommunication?: true
-  discrepancyCount?: true
-  permHouseNo?: true
-  permStreet?: true
-  permCity?: true
-  permState?: true
-  permDistrict?: true
-  permPincode?: true
-  permContactNo?: true
-  permMobile?: true
-  permEmail?: true
   compositeOrGeneral?: true
   areaOfOperations?: true
   examCenterLocation?: true
@@ -415,7 +435,45 @@ export type SpFormMaxAggregateInputType = {
   trainingHrsSelected?: true
   trainingHrsCompleted?: true
   trainingStatus?: true
+  urn?: true
+  spLanguageId?: true
+  preferredLanguageId?: true
+  examDate1?: true
+  examDate2?: true
+  examDate3?: true
+  examEndDate?: true
+  examAppearedDate?: true
+  preSelectLocationId?: true
+  preferredLocationId?: true
+  spRemarks?: true
+  paymentMode?: true
+  examStatus?: true
+  sbigBranchId?: true
+  examEnrollmentNo?: true
+  examinationBatchNo?: true
+  batchId?: true
+  batchIdGenDate?: true
+  examResultDate?: true
+  examResult?: true
+  scoreCardRegNo?: true
+  examMarks?: true
+  reqReceivedDate?: true
+  reqUserType?: true
+  reqUserId?: true
+  examRejDate?: true
+  examRejSso?: true
+  examRejReason?: true
+  examApprDate?: true
+  examApprSso?: true
+  examApprStatus?: true
+  spEditSso?: true
+  spApprSso?: true
+  spApprDate?: true
+  dateSharedWithSpoc?: true
+  dateReceivedFromSpoc?: true
+  batchSsoId?: true
   applicationStatus?: true
+  discrepancyCount?: true
   spUpdateDate?: true
   soeUpdateDate?: true
   rmUpdateDate?: true
@@ -439,43 +497,7 @@ export type SpFormCountAggregateInputType = {
   step1Date?: true
   corpAgentName?: true
   contactPersonEmail?: true
-  title?: true
-  firstName?: true
-  middleName?: true
-  lastName?: true
-  dob?: true
-  birthPlace?: true
   pan?: true
-  gender?: true
-  casteCategory?: true
-  nationality?: true
-  education?: true
-  rollNo?: true
-  board?: true
-  monthOfPassing?: true
-  yearOfPassing?: true
-  profession?: true
-  otherQualification?: true
-  commHouseNo?: true
-  commStreet?: true
-  commCity?: true
-  commState?: true
-  commDistrict?: true
-  commPincode?: true
-  commContactNo?: true
-  commMobile?: true
-  commEmail?: true
-  sameAsCommunication?: true
-  discrepancyCount?: true
-  permHouseNo?: true
-  permStreet?: true
-  permCity?: true
-  permState?: true
-  permDistrict?: true
-  permPincode?: true
-  permContactNo?: true
-  permMobile?: true
-  permEmail?: true
   compositeOrGeneral?: true
   areaOfOperations?: true
   examCenterLocation?: true
@@ -487,7 +509,45 @@ export type SpFormCountAggregateInputType = {
   trainingHrsSelected?: true
   trainingHrsCompleted?: true
   trainingStatus?: true
+  urn?: true
+  spLanguageId?: true
+  preferredLanguageId?: true
+  examDate1?: true
+  examDate2?: true
+  examDate3?: true
+  examEndDate?: true
+  examAppearedDate?: true
+  preSelectLocationId?: true
+  preferredLocationId?: true
+  spRemarks?: true
+  paymentMode?: true
+  examStatus?: true
+  sbigBranchId?: true
+  examEnrollmentNo?: true
+  examinationBatchNo?: true
+  batchId?: true
+  batchIdGenDate?: true
+  examResultDate?: true
+  examResult?: true
+  scoreCardRegNo?: true
+  examMarks?: true
+  reqReceivedDate?: true
+  reqUserType?: true
+  reqUserId?: true
+  examRejDate?: true
+  examRejSso?: true
+  examRejReason?: true
+  examApprDate?: true
+  examApprSso?: true
+  examApprStatus?: true
+  spEditSso?: true
+  spApprSso?: true
+  spApprDate?: true
+  dateSharedWithSpoc?: true
+  dateReceivedFromSpoc?: true
+  batchSsoId?: true
   applicationStatus?: true
+  discrepancyCount?: true
   spUpdateDate?: true
   soeUpdateDate?: true
   rmUpdateDate?: true
@@ -598,43 +658,7 @@ export type SpFormGroupByOutputType = {
   step1Date: Date | null
   corpAgentName: string | null
   contactPersonEmail: string | null
-  title: string | null
-  firstName: string | null
-  middleName: string | null
-  lastName: string | null
-  dob: Date | null
-  birthPlace: string | null
   pan: string | null
-  gender: string | null
-  casteCategory: string | null
-  nationality: string | null
-  education: string | null
-  rollNo: string | null
-  board: string | null
-  monthOfPassing: string | null
-  yearOfPassing: string | null
-  profession: string | null
-  otherQualification: string | null
-  commHouseNo: string | null
-  commStreet: string | null
-  commCity: string | null
-  commState: string | null
-  commDistrict: string | null
-  commPincode: string | null
-  commContactNo: string | null
-  commMobile: string | null
-  commEmail: string | null
-  sameAsCommunication: boolean | null
-  discrepancyCount: number
-  permHouseNo: string | null
-  permStreet: string | null
-  permCity: string | null
-  permState: string | null
-  permDistrict: string | null
-  permPincode: string | null
-  permContactNo: string | null
-  permMobile: string | null
-  permEmail: string | null
   compositeOrGeneral: string | null
   areaOfOperations: string | null
   examCenterLocation: string | null
@@ -646,7 +670,45 @@ export type SpFormGroupByOutputType = {
   trainingHrsSelected: number | null
   trainingHrsCompleted: number | null
   trainingStatus: string | null
+  urn: string | null
+  spLanguageId: number | null
+  preferredLanguageId: number | null
+  examDate1: Date | null
+  examDate2: Date | null
+  examDate3: Date | null
+  examEndDate: Date | null
+  examAppearedDate: Date | null
+  preSelectLocationId: number | null
+  preferredLocationId: number | null
+  spRemarks: string | null
+  paymentMode: string | null
+  examStatus: string | null
+  sbigBranchId: number | null
+  examEnrollmentNo: string | null
+  examinationBatchNo: string | null
+  batchId: string | null
+  batchIdGenDate: Date | null
+  examResultDate: Date | null
+  examResult: string | null
+  scoreCardRegNo: string | null
+  examMarks: number | null
+  reqReceivedDate: Date | null
+  reqUserType: string | null
+  reqUserId: number | null
+  examRejDate: Date | null
+  examRejSso: number | null
+  examRejReason: string | null
+  examApprDate: Date | null
+  examApprSso: number | null
+  examApprStatus: string | null
+  spEditSso: number | null
+  spApprSso: number | null
+  spApprDate: Date | null
+  dateSharedWithSpoc: Date | null
+  dateReceivedFromSpoc: Date | null
+  batchSsoId: number | null
   applicationStatus: string
+  discrepancyCount: number
   spUpdateDate: Date | null
   soeUpdateDate: Date | null
   rmUpdateDate: Date | null
@@ -693,43 +755,7 @@ export type SpFormWhereInput = {
   step1Date?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
   corpAgentName?: Prisma.StringNullableFilter<"SpForm"> | string | null
   contactPersonEmail?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  title?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  firstName?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  middleName?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  lastName?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  dob?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
-  birthPlace?: Prisma.StringNullableFilter<"SpForm"> | string | null
   pan?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  gender?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  casteCategory?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  nationality?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  education?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  rollNo?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  board?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  monthOfPassing?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  yearOfPassing?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  profession?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  otherQualification?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  commHouseNo?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  commStreet?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  commCity?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  commState?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  commDistrict?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  commPincode?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  commContactNo?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  commMobile?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  commEmail?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  sameAsCommunication?: Prisma.BoolNullableFilter<"SpForm"> | boolean | null
-  discrepancyCount?: Prisma.IntFilter<"SpForm"> | number
-  permHouseNo?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  permStreet?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  permCity?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  permState?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  permDistrict?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  permPincode?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  permContactNo?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  permMobile?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  permEmail?: Prisma.StringNullableFilter<"SpForm"> | string | null
   compositeOrGeneral?: Prisma.StringNullableFilter<"SpForm"> | string | null
   areaOfOperations?: Prisma.StringNullableFilter<"SpForm"> | string | null
   examCenterLocation?: Prisma.StringNullableFilter<"SpForm"> | string | null
@@ -741,7 +767,45 @@ export type SpFormWhereInput = {
   trainingHrsSelected?: Prisma.IntNullableFilter<"SpForm"> | number | null
   trainingHrsCompleted?: Prisma.IntNullableFilter<"SpForm"> | number | null
   trainingStatus?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  urn?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  spLanguageId?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  preferredLanguageId?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  examDate1?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  examDate2?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  examDate3?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  examEndDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  examAppearedDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  preSelectLocationId?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  preferredLocationId?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  spRemarks?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  paymentMode?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  examStatus?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  sbigBranchId?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  examEnrollmentNo?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  examinationBatchNo?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  batchId?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  batchIdGenDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  examResultDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  examResult?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  scoreCardRegNo?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  examMarks?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  reqReceivedDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  reqUserType?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  reqUserId?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  examRejDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  examRejSso?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  examRejReason?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  examApprDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  examApprSso?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  examApprStatus?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  spEditSso?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  spApprSso?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  spApprDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  dateSharedWithSpoc?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  dateReceivedFromSpoc?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  batchSsoId?: Prisma.IntNullableFilter<"SpForm"> | number | null
   applicationStatus?: Prisma.StringFilter<"SpForm"> | string
+  discrepancyCount?: Prisma.IntFilter<"SpForm"> | number
   spUpdateDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
   soeUpdateDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
   rmUpdateDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
@@ -751,8 +815,8 @@ export type SpFormWhereInput = {
   branch?: Prisma.XOR<Prisma.BankBranchNullableScalarRelationFilter, Prisma.BankBranchWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.RrbUserScalarRelationFilter, Prisma.RrbUserWhereInput>
   discrepancyDetails?: Prisma.DiscrepancyDetailsListRelationFilter
-  spExams?: Prisma.SpExamListRelationFilter
   milestoneLogs?: Prisma.MilestoneLogListRelationFilter
+  spDetails?: Prisma.XOR<Prisma.SpDetailsNullableScalarRelationFilter, Prisma.SpDetailsWhereInput> | null
 }
 
 export type SpFormOrderByWithRelationInput = {
@@ -770,43 +834,7 @@ export type SpFormOrderByWithRelationInput = {
   step1Date?: Prisma.SortOrderInput | Prisma.SortOrder
   corpAgentName?: Prisma.SortOrderInput | Prisma.SortOrder
   contactPersonEmail?: Prisma.SortOrderInput | Prisma.SortOrder
-  title?: Prisma.SortOrderInput | Prisma.SortOrder
-  firstName?: Prisma.SortOrderInput | Prisma.SortOrder
-  middleName?: Prisma.SortOrderInput | Prisma.SortOrder
-  lastName?: Prisma.SortOrderInput | Prisma.SortOrder
-  dob?: Prisma.SortOrderInput | Prisma.SortOrder
-  birthPlace?: Prisma.SortOrderInput | Prisma.SortOrder
   pan?: Prisma.SortOrderInput | Prisma.SortOrder
-  gender?: Prisma.SortOrderInput | Prisma.SortOrder
-  casteCategory?: Prisma.SortOrderInput | Prisma.SortOrder
-  nationality?: Prisma.SortOrderInput | Prisma.SortOrder
-  education?: Prisma.SortOrderInput | Prisma.SortOrder
-  rollNo?: Prisma.SortOrderInput | Prisma.SortOrder
-  board?: Prisma.SortOrderInput | Prisma.SortOrder
-  monthOfPassing?: Prisma.SortOrderInput | Prisma.SortOrder
-  yearOfPassing?: Prisma.SortOrderInput | Prisma.SortOrder
-  profession?: Prisma.SortOrderInput | Prisma.SortOrder
-  otherQualification?: Prisma.SortOrderInput | Prisma.SortOrder
-  commHouseNo?: Prisma.SortOrderInput | Prisma.SortOrder
-  commStreet?: Prisma.SortOrderInput | Prisma.SortOrder
-  commCity?: Prisma.SortOrderInput | Prisma.SortOrder
-  commState?: Prisma.SortOrderInput | Prisma.SortOrder
-  commDistrict?: Prisma.SortOrderInput | Prisma.SortOrder
-  commPincode?: Prisma.SortOrderInput | Prisma.SortOrder
-  commContactNo?: Prisma.SortOrderInput | Prisma.SortOrder
-  commMobile?: Prisma.SortOrderInput | Prisma.SortOrder
-  commEmail?: Prisma.SortOrderInput | Prisma.SortOrder
-  sameAsCommunication?: Prisma.SortOrderInput | Prisma.SortOrder
-  discrepancyCount?: Prisma.SortOrder
-  permHouseNo?: Prisma.SortOrderInput | Prisma.SortOrder
-  permStreet?: Prisma.SortOrderInput | Prisma.SortOrder
-  permCity?: Prisma.SortOrderInput | Prisma.SortOrder
-  permState?: Prisma.SortOrderInput | Prisma.SortOrder
-  permDistrict?: Prisma.SortOrderInput | Prisma.SortOrder
-  permPincode?: Prisma.SortOrderInput | Prisma.SortOrder
-  permContactNo?: Prisma.SortOrderInput | Prisma.SortOrder
-  permMobile?: Prisma.SortOrderInput | Prisma.SortOrder
-  permEmail?: Prisma.SortOrderInput | Prisma.SortOrder
   compositeOrGeneral?: Prisma.SortOrderInput | Prisma.SortOrder
   areaOfOperations?: Prisma.SortOrderInput | Prisma.SortOrder
   examCenterLocation?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -818,7 +846,45 @@ export type SpFormOrderByWithRelationInput = {
   trainingHrsSelected?: Prisma.SortOrderInput | Prisma.SortOrder
   trainingHrsCompleted?: Prisma.SortOrderInput | Prisma.SortOrder
   trainingStatus?: Prisma.SortOrderInput | Prisma.SortOrder
+  urn?: Prisma.SortOrderInput | Prisma.SortOrder
+  spLanguageId?: Prisma.SortOrderInput | Prisma.SortOrder
+  preferredLanguageId?: Prisma.SortOrderInput | Prisma.SortOrder
+  examDate1?: Prisma.SortOrderInput | Prisma.SortOrder
+  examDate2?: Prisma.SortOrderInput | Prisma.SortOrder
+  examDate3?: Prisma.SortOrderInput | Prisma.SortOrder
+  examEndDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  examAppearedDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  preSelectLocationId?: Prisma.SortOrderInput | Prisma.SortOrder
+  preferredLocationId?: Prisma.SortOrderInput | Prisma.SortOrder
+  spRemarks?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentMode?: Prisma.SortOrderInput | Prisma.SortOrder
+  examStatus?: Prisma.SortOrderInput | Prisma.SortOrder
+  sbigBranchId?: Prisma.SortOrderInput | Prisma.SortOrder
+  examEnrollmentNo?: Prisma.SortOrderInput | Prisma.SortOrder
+  examinationBatchNo?: Prisma.SortOrderInput | Prisma.SortOrder
+  batchId?: Prisma.SortOrderInput | Prisma.SortOrder
+  batchIdGenDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  examResultDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  examResult?: Prisma.SortOrderInput | Prisma.SortOrder
+  scoreCardRegNo?: Prisma.SortOrderInput | Prisma.SortOrder
+  examMarks?: Prisma.SortOrderInput | Prisma.SortOrder
+  reqReceivedDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  reqUserType?: Prisma.SortOrderInput | Prisma.SortOrder
+  reqUserId?: Prisma.SortOrderInput | Prisma.SortOrder
+  examRejDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  examRejSso?: Prisma.SortOrderInput | Prisma.SortOrder
+  examRejReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  examApprDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  examApprSso?: Prisma.SortOrderInput | Prisma.SortOrder
+  examApprStatus?: Prisma.SortOrderInput | Prisma.SortOrder
+  spEditSso?: Prisma.SortOrderInput | Prisma.SortOrder
+  spApprSso?: Prisma.SortOrderInput | Prisma.SortOrder
+  spApprDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  dateSharedWithSpoc?: Prisma.SortOrderInput | Prisma.SortOrder
+  dateReceivedFromSpoc?: Prisma.SortOrderInput | Prisma.SortOrder
+  batchSsoId?: Prisma.SortOrderInput | Prisma.SortOrder
   applicationStatus?: Prisma.SortOrder
+  discrepancyCount?: Prisma.SortOrder
   spUpdateDate?: Prisma.SortOrderInput | Prisma.SortOrder
   soeUpdateDate?: Prisma.SortOrderInput | Prisma.SortOrder
   rmUpdateDate?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -828,8 +894,8 @@ export type SpFormOrderByWithRelationInput = {
   branch?: Prisma.BankBranchOrderByWithRelationInput
   createdBy?: Prisma.RrbUserOrderByWithRelationInput
   discrepancyDetails?: Prisma.DiscrepancyDetailsOrderByRelationAggregateInput
-  spExams?: Prisma.SpExamOrderByRelationAggregateInput
   milestoneLogs?: Prisma.MilestoneLogOrderByRelationAggregateInput
+  spDetails?: Prisma.SpDetailsOrderByWithRelationInput
   _relevance?: Prisma.SpFormOrderByRelevanceInput
 }
 
@@ -851,43 +917,7 @@ export type SpFormWhereUniqueInput = Prisma.AtLeast<{
   step1Date?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
   corpAgentName?: Prisma.StringNullableFilter<"SpForm"> | string | null
   contactPersonEmail?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  title?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  firstName?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  middleName?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  lastName?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  dob?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
-  birthPlace?: Prisma.StringNullableFilter<"SpForm"> | string | null
   pan?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  gender?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  casteCategory?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  nationality?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  education?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  rollNo?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  board?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  monthOfPassing?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  yearOfPassing?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  profession?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  otherQualification?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  commHouseNo?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  commStreet?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  commCity?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  commState?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  commDistrict?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  commPincode?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  commContactNo?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  commMobile?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  commEmail?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  sameAsCommunication?: Prisma.BoolNullableFilter<"SpForm"> | boolean | null
-  discrepancyCount?: Prisma.IntFilter<"SpForm"> | number
-  permHouseNo?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  permStreet?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  permCity?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  permState?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  permDistrict?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  permPincode?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  permContactNo?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  permMobile?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  permEmail?: Prisma.StringNullableFilter<"SpForm"> | string | null
   compositeOrGeneral?: Prisma.StringNullableFilter<"SpForm"> | string | null
   areaOfOperations?: Prisma.StringNullableFilter<"SpForm"> | string | null
   examCenterLocation?: Prisma.StringNullableFilter<"SpForm"> | string | null
@@ -899,7 +929,45 @@ export type SpFormWhereUniqueInput = Prisma.AtLeast<{
   trainingHrsSelected?: Prisma.IntNullableFilter<"SpForm"> | number | null
   trainingHrsCompleted?: Prisma.IntNullableFilter<"SpForm"> | number | null
   trainingStatus?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  urn?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  spLanguageId?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  preferredLanguageId?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  examDate1?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  examDate2?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  examDate3?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  examEndDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  examAppearedDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  preSelectLocationId?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  preferredLocationId?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  spRemarks?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  paymentMode?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  examStatus?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  sbigBranchId?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  examEnrollmentNo?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  examinationBatchNo?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  batchId?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  batchIdGenDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  examResultDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  examResult?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  scoreCardRegNo?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  examMarks?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  reqReceivedDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  reqUserType?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  reqUserId?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  examRejDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  examRejSso?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  examRejReason?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  examApprDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  examApprSso?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  examApprStatus?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  spEditSso?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  spApprSso?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  spApprDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  dateSharedWithSpoc?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  dateReceivedFromSpoc?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  batchSsoId?: Prisma.IntNullableFilter<"SpForm"> | number | null
   applicationStatus?: Prisma.StringFilter<"SpForm"> | string
+  discrepancyCount?: Prisma.IntFilter<"SpForm"> | number
   spUpdateDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
   soeUpdateDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
   rmUpdateDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
@@ -909,8 +977,8 @@ export type SpFormWhereUniqueInput = Prisma.AtLeast<{
   branch?: Prisma.XOR<Prisma.BankBranchNullableScalarRelationFilter, Prisma.BankBranchWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.RrbUserScalarRelationFilter, Prisma.RrbUserWhereInput>
   discrepancyDetails?: Prisma.DiscrepancyDetailsListRelationFilter
-  spExams?: Prisma.SpExamListRelationFilter
   milestoneLogs?: Prisma.MilestoneLogListRelationFilter
+  spDetails?: Prisma.XOR<Prisma.SpDetailsNullableScalarRelationFilter, Prisma.SpDetailsWhereInput> | null
 }, "id" | "applicationNumber" | "createdByUserId">
 
 export type SpFormOrderByWithAggregationInput = {
@@ -928,43 +996,7 @@ export type SpFormOrderByWithAggregationInput = {
   step1Date?: Prisma.SortOrderInput | Prisma.SortOrder
   corpAgentName?: Prisma.SortOrderInput | Prisma.SortOrder
   contactPersonEmail?: Prisma.SortOrderInput | Prisma.SortOrder
-  title?: Prisma.SortOrderInput | Prisma.SortOrder
-  firstName?: Prisma.SortOrderInput | Prisma.SortOrder
-  middleName?: Prisma.SortOrderInput | Prisma.SortOrder
-  lastName?: Prisma.SortOrderInput | Prisma.SortOrder
-  dob?: Prisma.SortOrderInput | Prisma.SortOrder
-  birthPlace?: Prisma.SortOrderInput | Prisma.SortOrder
   pan?: Prisma.SortOrderInput | Prisma.SortOrder
-  gender?: Prisma.SortOrderInput | Prisma.SortOrder
-  casteCategory?: Prisma.SortOrderInput | Prisma.SortOrder
-  nationality?: Prisma.SortOrderInput | Prisma.SortOrder
-  education?: Prisma.SortOrderInput | Prisma.SortOrder
-  rollNo?: Prisma.SortOrderInput | Prisma.SortOrder
-  board?: Prisma.SortOrderInput | Prisma.SortOrder
-  monthOfPassing?: Prisma.SortOrderInput | Prisma.SortOrder
-  yearOfPassing?: Prisma.SortOrderInput | Prisma.SortOrder
-  profession?: Prisma.SortOrderInput | Prisma.SortOrder
-  otherQualification?: Prisma.SortOrderInput | Prisma.SortOrder
-  commHouseNo?: Prisma.SortOrderInput | Prisma.SortOrder
-  commStreet?: Prisma.SortOrderInput | Prisma.SortOrder
-  commCity?: Prisma.SortOrderInput | Prisma.SortOrder
-  commState?: Prisma.SortOrderInput | Prisma.SortOrder
-  commDistrict?: Prisma.SortOrderInput | Prisma.SortOrder
-  commPincode?: Prisma.SortOrderInput | Prisma.SortOrder
-  commContactNo?: Prisma.SortOrderInput | Prisma.SortOrder
-  commMobile?: Prisma.SortOrderInput | Prisma.SortOrder
-  commEmail?: Prisma.SortOrderInput | Prisma.SortOrder
-  sameAsCommunication?: Prisma.SortOrderInput | Prisma.SortOrder
-  discrepancyCount?: Prisma.SortOrder
-  permHouseNo?: Prisma.SortOrderInput | Prisma.SortOrder
-  permStreet?: Prisma.SortOrderInput | Prisma.SortOrder
-  permCity?: Prisma.SortOrderInput | Prisma.SortOrder
-  permState?: Prisma.SortOrderInput | Prisma.SortOrder
-  permDistrict?: Prisma.SortOrderInput | Prisma.SortOrder
-  permPincode?: Prisma.SortOrderInput | Prisma.SortOrder
-  permContactNo?: Prisma.SortOrderInput | Prisma.SortOrder
-  permMobile?: Prisma.SortOrderInput | Prisma.SortOrder
-  permEmail?: Prisma.SortOrderInput | Prisma.SortOrder
   compositeOrGeneral?: Prisma.SortOrderInput | Prisma.SortOrder
   areaOfOperations?: Prisma.SortOrderInput | Prisma.SortOrder
   examCenterLocation?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -976,7 +1008,45 @@ export type SpFormOrderByWithAggregationInput = {
   trainingHrsSelected?: Prisma.SortOrderInput | Prisma.SortOrder
   trainingHrsCompleted?: Prisma.SortOrderInput | Prisma.SortOrder
   trainingStatus?: Prisma.SortOrderInput | Prisma.SortOrder
+  urn?: Prisma.SortOrderInput | Prisma.SortOrder
+  spLanguageId?: Prisma.SortOrderInput | Prisma.SortOrder
+  preferredLanguageId?: Prisma.SortOrderInput | Prisma.SortOrder
+  examDate1?: Prisma.SortOrderInput | Prisma.SortOrder
+  examDate2?: Prisma.SortOrderInput | Prisma.SortOrder
+  examDate3?: Prisma.SortOrderInput | Prisma.SortOrder
+  examEndDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  examAppearedDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  preSelectLocationId?: Prisma.SortOrderInput | Prisma.SortOrder
+  preferredLocationId?: Prisma.SortOrderInput | Prisma.SortOrder
+  spRemarks?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentMode?: Prisma.SortOrderInput | Prisma.SortOrder
+  examStatus?: Prisma.SortOrderInput | Prisma.SortOrder
+  sbigBranchId?: Prisma.SortOrderInput | Prisma.SortOrder
+  examEnrollmentNo?: Prisma.SortOrderInput | Prisma.SortOrder
+  examinationBatchNo?: Prisma.SortOrderInput | Prisma.SortOrder
+  batchId?: Prisma.SortOrderInput | Prisma.SortOrder
+  batchIdGenDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  examResultDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  examResult?: Prisma.SortOrderInput | Prisma.SortOrder
+  scoreCardRegNo?: Prisma.SortOrderInput | Prisma.SortOrder
+  examMarks?: Prisma.SortOrderInput | Prisma.SortOrder
+  reqReceivedDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  reqUserType?: Prisma.SortOrderInput | Prisma.SortOrder
+  reqUserId?: Prisma.SortOrderInput | Prisma.SortOrder
+  examRejDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  examRejSso?: Prisma.SortOrderInput | Prisma.SortOrder
+  examRejReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  examApprDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  examApprSso?: Prisma.SortOrderInput | Prisma.SortOrder
+  examApprStatus?: Prisma.SortOrderInput | Prisma.SortOrder
+  spEditSso?: Prisma.SortOrderInput | Prisma.SortOrder
+  spApprSso?: Prisma.SortOrderInput | Prisma.SortOrder
+  spApprDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  dateSharedWithSpoc?: Prisma.SortOrderInput | Prisma.SortOrder
+  dateReceivedFromSpoc?: Prisma.SortOrderInput | Prisma.SortOrder
+  batchSsoId?: Prisma.SortOrderInput | Prisma.SortOrder
   applicationStatus?: Prisma.SortOrder
+  discrepancyCount?: Prisma.SortOrder
   spUpdateDate?: Prisma.SortOrderInput | Prisma.SortOrder
   soeUpdateDate?: Prisma.SortOrderInput | Prisma.SortOrder
   rmUpdateDate?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -1008,43 +1078,7 @@ export type SpFormScalarWhereWithAggregatesInput = {
   step1Date?: Prisma.DateTimeNullableWithAggregatesFilter<"SpForm"> | Date | string | null
   corpAgentName?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
   contactPersonEmail?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  title?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  firstName?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  middleName?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  lastName?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  dob?: Prisma.DateTimeNullableWithAggregatesFilter<"SpForm"> | Date | string | null
-  birthPlace?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
   pan?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  gender?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  casteCategory?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  nationality?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  education?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  rollNo?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  board?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  monthOfPassing?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  yearOfPassing?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  profession?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  otherQualification?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  commHouseNo?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  commStreet?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  commCity?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  commState?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  commDistrict?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  commPincode?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  commContactNo?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  commMobile?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  commEmail?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  sameAsCommunication?: Prisma.BoolNullableWithAggregatesFilter<"SpForm"> | boolean | null
-  discrepancyCount?: Prisma.IntWithAggregatesFilter<"SpForm"> | number
-  permHouseNo?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  permStreet?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  permCity?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  permState?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  permDistrict?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  permPincode?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  permContactNo?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  permMobile?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
-  permEmail?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
   compositeOrGeneral?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
   areaOfOperations?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
   examCenterLocation?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
@@ -1056,7 +1090,45 @@ export type SpFormScalarWhereWithAggregatesInput = {
   trainingHrsSelected?: Prisma.IntNullableWithAggregatesFilter<"SpForm"> | number | null
   trainingHrsCompleted?: Prisma.IntNullableWithAggregatesFilter<"SpForm"> | number | null
   trainingStatus?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
+  urn?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
+  spLanguageId?: Prisma.IntNullableWithAggregatesFilter<"SpForm"> | number | null
+  preferredLanguageId?: Prisma.IntNullableWithAggregatesFilter<"SpForm"> | number | null
+  examDate1?: Prisma.DateTimeNullableWithAggregatesFilter<"SpForm"> | Date | string | null
+  examDate2?: Prisma.DateTimeNullableWithAggregatesFilter<"SpForm"> | Date | string | null
+  examDate3?: Prisma.DateTimeNullableWithAggregatesFilter<"SpForm"> | Date | string | null
+  examEndDate?: Prisma.DateTimeNullableWithAggregatesFilter<"SpForm"> | Date | string | null
+  examAppearedDate?: Prisma.DateTimeNullableWithAggregatesFilter<"SpForm"> | Date | string | null
+  preSelectLocationId?: Prisma.IntNullableWithAggregatesFilter<"SpForm"> | number | null
+  preferredLocationId?: Prisma.IntNullableWithAggregatesFilter<"SpForm"> | number | null
+  spRemarks?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
+  paymentMode?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
+  examStatus?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
+  sbigBranchId?: Prisma.IntNullableWithAggregatesFilter<"SpForm"> | number | null
+  examEnrollmentNo?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
+  examinationBatchNo?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
+  batchId?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
+  batchIdGenDate?: Prisma.DateTimeNullableWithAggregatesFilter<"SpForm"> | Date | string | null
+  examResultDate?: Prisma.DateTimeNullableWithAggregatesFilter<"SpForm"> | Date | string | null
+  examResult?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
+  scoreCardRegNo?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
+  examMarks?: Prisma.IntNullableWithAggregatesFilter<"SpForm"> | number | null
+  reqReceivedDate?: Prisma.DateTimeNullableWithAggregatesFilter<"SpForm"> | Date | string | null
+  reqUserType?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
+  reqUserId?: Prisma.IntNullableWithAggregatesFilter<"SpForm"> | number | null
+  examRejDate?: Prisma.DateTimeNullableWithAggregatesFilter<"SpForm"> | Date | string | null
+  examRejSso?: Prisma.IntNullableWithAggregatesFilter<"SpForm"> | number | null
+  examRejReason?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
+  examApprDate?: Prisma.DateTimeNullableWithAggregatesFilter<"SpForm"> | Date | string | null
+  examApprSso?: Prisma.IntNullableWithAggregatesFilter<"SpForm"> | number | null
+  examApprStatus?: Prisma.StringNullableWithAggregatesFilter<"SpForm"> | string | null
+  spEditSso?: Prisma.IntNullableWithAggregatesFilter<"SpForm"> | number | null
+  spApprSso?: Prisma.IntNullableWithAggregatesFilter<"SpForm"> | number | null
+  spApprDate?: Prisma.DateTimeNullableWithAggregatesFilter<"SpForm"> | Date | string | null
+  dateSharedWithSpoc?: Prisma.DateTimeNullableWithAggregatesFilter<"SpForm"> | Date | string | null
+  dateReceivedFromSpoc?: Prisma.DateTimeNullableWithAggregatesFilter<"SpForm"> | Date | string | null
+  batchSsoId?: Prisma.IntNullableWithAggregatesFilter<"SpForm"> | number | null
   applicationStatus?: Prisma.StringWithAggregatesFilter<"SpForm"> | string
+  discrepancyCount?: Prisma.IntWithAggregatesFilter<"SpForm"> | number
   spUpdateDate?: Prisma.DateTimeNullableWithAggregatesFilter<"SpForm"> | Date | string | null
   soeUpdateDate?: Prisma.DateTimeNullableWithAggregatesFilter<"SpForm"> | Date | string | null
   rmUpdateDate?: Prisma.DateTimeNullableWithAggregatesFilter<"SpForm"> | Date | string | null
@@ -1077,43 +1149,7 @@ export type SpFormCreateInput = {
   step1Date?: Date | string | null
   corpAgentName?: string | null
   contactPersonEmail?: string | null
-  title?: string | null
-  firstName?: string | null
-  middleName?: string | null
-  lastName?: string | null
-  dob?: Date | string | null
-  birthPlace?: string | null
   pan?: string | null
-  gender?: string | null
-  casteCategory?: string | null
-  nationality?: string | null
-  education?: string | null
-  rollNo?: string | null
-  board?: string | null
-  monthOfPassing?: string | null
-  yearOfPassing?: string | null
-  profession?: string | null
-  otherQualification?: string | null
-  commHouseNo?: string | null
-  commStreet?: string | null
-  commCity?: string | null
-  commState?: string | null
-  commDistrict?: string | null
-  commPincode?: string | null
-  commContactNo?: string | null
-  commMobile?: string | null
-  commEmail?: string | null
-  sameAsCommunication?: boolean | null
-  discrepancyCount?: number
-  permHouseNo?: string | null
-  permStreet?: string | null
-  permCity?: string | null
-  permState?: string | null
-  permDistrict?: string | null
-  permPincode?: string | null
-  permContactNo?: string | null
-  permMobile?: string | null
-  permEmail?: string | null
   compositeOrGeneral?: string | null
   areaOfOperations?: string | null
   examCenterLocation?: string | null
@@ -1125,7 +1161,45 @@ export type SpFormCreateInput = {
   trainingHrsSelected?: number | null
   trainingHrsCompleted?: number | null
   trainingStatus?: string | null
+  urn?: string | null
+  spLanguageId?: number | null
+  preferredLanguageId?: number | null
+  examDate1?: Date | string | null
+  examDate2?: Date | string | null
+  examDate3?: Date | string | null
+  examEndDate?: Date | string | null
+  examAppearedDate?: Date | string | null
+  preSelectLocationId?: number | null
+  preferredLocationId?: number | null
+  spRemarks?: string | null
+  paymentMode?: string | null
+  examStatus?: string | null
+  sbigBranchId?: number | null
+  examEnrollmentNo?: string | null
+  examinationBatchNo?: string | null
+  batchId?: string | null
+  batchIdGenDate?: Date | string | null
+  examResultDate?: Date | string | null
+  examResult?: string | null
+  scoreCardRegNo?: string | null
+  examMarks?: number | null
+  reqReceivedDate?: Date | string | null
+  reqUserType?: string | null
+  reqUserId?: number | null
+  examRejDate?: Date | string | null
+  examRejSso?: number | null
+  examRejReason?: string | null
+  examApprDate?: Date | string | null
+  examApprSso?: number | null
+  examApprStatus?: string | null
+  spEditSso?: number | null
+  spApprSso?: number | null
+  spApprDate?: Date | string | null
+  dateSharedWithSpoc?: Date | string | null
+  dateReceivedFromSpoc?: Date | string | null
+  batchSsoId?: number | null
   applicationStatus?: string
+  discrepancyCount?: number
   spUpdateDate?: Date | string | null
   soeUpdateDate?: Date | string | null
   rmUpdateDate?: Date | string | null
@@ -1135,8 +1209,8 @@ export type SpFormCreateInput = {
   branch?: Prisma.BankBranchCreateNestedOneWithoutSpFormsInput
   createdBy: Prisma.RrbUserCreateNestedOneWithoutSpFormsInput
   discrepancyDetails?: Prisma.DiscrepancyDetailsCreateNestedManyWithoutSpFormInput
-  spExams?: Prisma.SpExamCreateNestedManyWithoutSpFormInput
   milestoneLogs?: Prisma.MilestoneLogCreateNestedManyWithoutSpFormInput
+  spDetails?: Prisma.SpDetailsCreateNestedOneWithoutSpFormInput
 }
 
 export type SpFormUncheckedCreateInput = {
@@ -1154,43 +1228,7 @@ export type SpFormUncheckedCreateInput = {
   step1Date?: Date | string | null
   corpAgentName?: string | null
   contactPersonEmail?: string | null
-  title?: string | null
-  firstName?: string | null
-  middleName?: string | null
-  lastName?: string | null
-  dob?: Date | string | null
-  birthPlace?: string | null
   pan?: string | null
-  gender?: string | null
-  casteCategory?: string | null
-  nationality?: string | null
-  education?: string | null
-  rollNo?: string | null
-  board?: string | null
-  monthOfPassing?: string | null
-  yearOfPassing?: string | null
-  profession?: string | null
-  otherQualification?: string | null
-  commHouseNo?: string | null
-  commStreet?: string | null
-  commCity?: string | null
-  commState?: string | null
-  commDistrict?: string | null
-  commPincode?: string | null
-  commContactNo?: string | null
-  commMobile?: string | null
-  commEmail?: string | null
-  sameAsCommunication?: boolean | null
-  discrepancyCount?: number
-  permHouseNo?: string | null
-  permStreet?: string | null
-  permCity?: string | null
-  permState?: string | null
-  permDistrict?: string | null
-  permPincode?: string | null
-  permContactNo?: string | null
-  permMobile?: string | null
-  permEmail?: string | null
   compositeOrGeneral?: string | null
   areaOfOperations?: string | null
   examCenterLocation?: string | null
@@ -1202,7 +1240,45 @@ export type SpFormUncheckedCreateInput = {
   trainingHrsSelected?: number | null
   trainingHrsCompleted?: number | null
   trainingStatus?: string | null
+  urn?: string | null
+  spLanguageId?: number | null
+  preferredLanguageId?: number | null
+  examDate1?: Date | string | null
+  examDate2?: Date | string | null
+  examDate3?: Date | string | null
+  examEndDate?: Date | string | null
+  examAppearedDate?: Date | string | null
+  preSelectLocationId?: number | null
+  preferredLocationId?: number | null
+  spRemarks?: string | null
+  paymentMode?: string | null
+  examStatus?: string | null
+  sbigBranchId?: number | null
+  examEnrollmentNo?: string | null
+  examinationBatchNo?: string | null
+  batchId?: string | null
+  batchIdGenDate?: Date | string | null
+  examResultDate?: Date | string | null
+  examResult?: string | null
+  scoreCardRegNo?: string | null
+  examMarks?: number | null
+  reqReceivedDate?: Date | string | null
+  reqUserType?: string | null
+  reqUserId?: number | null
+  examRejDate?: Date | string | null
+  examRejSso?: number | null
+  examRejReason?: string | null
+  examApprDate?: Date | string | null
+  examApprSso?: number | null
+  examApprStatus?: string | null
+  spEditSso?: number | null
+  spApprSso?: number | null
+  spApprDate?: Date | string | null
+  dateSharedWithSpoc?: Date | string | null
+  dateReceivedFromSpoc?: Date | string | null
+  batchSsoId?: number | null
   applicationStatus?: string
+  discrepancyCount?: number
   spUpdateDate?: Date | string | null
   soeUpdateDate?: Date | string | null
   rmUpdateDate?: Date | string | null
@@ -1210,8 +1286,8 @@ export type SpFormUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   discrepancyDetails?: Prisma.DiscrepancyDetailsUncheckedCreateNestedManyWithoutSpFormInput
-  spExams?: Prisma.SpExamUncheckedCreateNestedManyWithoutSpFormInput
   milestoneLogs?: Prisma.MilestoneLogUncheckedCreateNestedManyWithoutSpFormInput
+  spDetails?: Prisma.SpDetailsUncheckedCreateNestedOneWithoutSpFormInput
 }
 
 export type SpFormUpdateInput = {
@@ -1226,43 +1302,7 @@ export type SpFormUpdateInput = {
   step1Date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   corpAgentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactPersonEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dob?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  birthPlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  casteCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  education?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rollNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  board?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  monthOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  yearOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profession?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  otherQualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sameAsCommunication?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
-  permHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   compositeOrGeneral?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1274,7 +1314,45 @@ export type SpFormUpdateInput = {
   trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  urn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examDate1?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate2?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate3?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examAppearedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preSelectLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examEnrollmentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationBatchNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchIdGenDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResultDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResult?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scoreCardRegNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examMarks?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reqReceivedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reqUserType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reqUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examRejSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examApprStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spEditSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateSharedWithSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateReceivedFromSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  batchSsoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
   spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rmUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1284,8 +1362,8 @@ export type SpFormUpdateInput = {
   branch?: Prisma.BankBranchUpdateOneWithoutSpFormsNestedInput
   createdBy?: Prisma.RrbUserUpdateOneRequiredWithoutSpFormsNestedInput
   discrepancyDetails?: Prisma.DiscrepancyDetailsUpdateManyWithoutSpFormNestedInput
-  spExams?: Prisma.SpExamUpdateManyWithoutSpFormNestedInput
   milestoneLogs?: Prisma.MilestoneLogUpdateManyWithoutSpFormNestedInput
+  spDetails?: Prisma.SpDetailsUpdateOneWithoutSpFormNestedInput
 }
 
 export type SpFormUncheckedUpdateInput = {
@@ -1303,43 +1381,7 @@ export type SpFormUncheckedUpdateInput = {
   step1Date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   corpAgentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactPersonEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dob?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  birthPlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  casteCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  education?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rollNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  board?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  monthOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  yearOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profession?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  otherQualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sameAsCommunication?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
-  permHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   compositeOrGeneral?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1351,7 +1393,45 @@ export type SpFormUncheckedUpdateInput = {
   trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  urn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examDate1?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate2?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate3?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examAppearedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preSelectLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examEnrollmentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationBatchNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchIdGenDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResultDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResult?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scoreCardRegNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examMarks?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reqReceivedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reqUserType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reqUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examRejSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examApprStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spEditSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateSharedWithSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateReceivedFromSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  batchSsoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
   spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rmUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1359,8 +1439,8 @@ export type SpFormUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   discrepancyDetails?: Prisma.DiscrepancyDetailsUncheckedUpdateManyWithoutSpFormNestedInput
-  spExams?: Prisma.SpExamUncheckedUpdateManyWithoutSpFormNestedInput
   milestoneLogs?: Prisma.MilestoneLogUncheckedUpdateManyWithoutSpFormNestedInput
+  spDetails?: Prisma.SpDetailsUncheckedUpdateOneWithoutSpFormNestedInput
 }
 
 export type SpFormCreateManyInput = {
@@ -1378,43 +1458,7 @@ export type SpFormCreateManyInput = {
   step1Date?: Date | string | null
   corpAgentName?: string | null
   contactPersonEmail?: string | null
-  title?: string | null
-  firstName?: string | null
-  middleName?: string | null
-  lastName?: string | null
-  dob?: Date | string | null
-  birthPlace?: string | null
   pan?: string | null
-  gender?: string | null
-  casteCategory?: string | null
-  nationality?: string | null
-  education?: string | null
-  rollNo?: string | null
-  board?: string | null
-  monthOfPassing?: string | null
-  yearOfPassing?: string | null
-  profession?: string | null
-  otherQualification?: string | null
-  commHouseNo?: string | null
-  commStreet?: string | null
-  commCity?: string | null
-  commState?: string | null
-  commDistrict?: string | null
-  commPincode?: string | null
-  commContactNo?: string | null
-  commMobile?: string | null
-  commEmail?: string | null
-  sameAsCommunication?: boolean | null
-  discrepancyCount?: number
-  permHouseNo?: string | null
-  permStreet?: string | null
-  permCity?: string | null
-  permState?: string | null
-  permDistrict?: string | null
-  permPincode?: string | null
-  permContactNo?: string | null
-  permMobile?: string | null
-  permEmail?: string | null
   compositeOrGeneral?: string | null
   areaOfOperations?: string | null
   examCenterLocation?: string | null
@@ -1426,7 +1470,45 @@ export type SpFormCreateManyInput = {
   trainingHrsSelected?: number | null
   trainingHrsCompleted?: number | null
   trainingStatus?: string | null
+  urn?: string | null
+  spLanguageId?: number | null
+  preferredLanguageId?: number | null
+  examDate1?: Date | string | null
+  examDate2?: Date | string | null
+  examDate3?: Date | string | null
+  examEndDate?: Date | string | null
+  examAppearedDate?: Date | string | null
+  preSelectLocationId?: number | null
+  preferredLocationId?: number | null
+  spRemarks?: string | null
+  paymentMode?: string | null
+  examStatus?: string | null
+  sbigBranchId?: number | null
+  examEnrollmentNo?: string | null
+  examinationBatchNo?: string | null
+  batchId?: string | null
+  batchIdGenDate?: Date | string | null
+  examResultDate?: Date | string | null
+  examResult?: string | null
+  scoreCardRegNo?: string | null
+  examMarks?: number | null
+  reqReceivedDate?: Date | string | null
+  reqUserType?: string | null
+  reqUserId?: number | null
+  examRejDate?: Date | string | null
+  examRejSso?: number | null
+  examRejReason?: string | null
+  examApprDate?: Date | string | null
+  examApprSso?: number | null
+  examApprStatus?: string | null
+  spEditSso?: number | null
+  spApprSso?: number | null
+  spApprDate?: Date | string | null
+  dateSharedWithSpoc?: Date | string | null
+  dateReceivedFromSpoc?: Date | string | null
+  batchSsoId?: number | null
   applicationStatus?: string
+  discrepancyCount?: number
   spUpdateDate?: Date | string | null
   soeUpdateDate?: Date | string | null
   rmUpdateDate?: Date | string | null
@@ -1447,43 +1529,7 @@ export type SpFormUpdateManyMutationInput = {
   step1Date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   corpAgentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactPersonEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dob?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  birthPlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  casteCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  education?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rollNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  board?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  monthOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  yearOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profession?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  otherQualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sameAsCommunication?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
-  permHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   compositeOrGeneral?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1495,7 +1541,45 @@ export type SpFormUpdateManyMutationInput = {
   trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  urn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examDate1?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate2?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate3?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examAppearedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preSelectLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examEnrollmentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationBatchNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchIdGenDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResultDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResult?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scoreCardRegNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examMarks?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reqReceivedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reqUserType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reqUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examRejSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examApprStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spEditSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateSharedWithSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateReceivedFromSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  batchSsoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
   spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rmUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1519,43 +1603,7 @@ export type SpFormUncheckedUpdateManyInput = {
   step1Date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   corpAgentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactPersonEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dob?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  birthPlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  casteCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  education?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rollNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  board?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  monthOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  yearOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profession?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  otherQualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sameAsCommunication?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
-  permHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   compositeOrGeneral?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1567,7 +1615,45 @@ export type SpFormUncheckedUpdateManyInput = {
   trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  urn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examDate1?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate2?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate3?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examAppearedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preSelectLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examEnrollmentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationBatchNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchIdGenDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResultDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResult?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scoreCardRegNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examMarks?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reqReceivedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reqUserType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reqUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examRejSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examApprStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spEditSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateSharedWithSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateReceivedFromSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  batchSsoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
   spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rmUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1591,6 +1677,11 @@ export type SpFormNullableScalarRelationFilter = {
   isNot?: Prisma.SpFormWhereInput | null
 }
 
+export type SpFormScalarRelationFilter = {
+  is?: Prisma.SpFormWhereInput
+  isNot?: Prisma.SpFormWhereInput
+}
+
 export type SpFormOrderByRelevanceInput = {
   fields: Prisma.SpFormOrderByRelevanceFieldEnum | Prisma.SpFormOrderByRelevanceFieldEnum[]
   sort: Prisma.SortOrder
@@ -1612,43 +1703,7 @@ export type SpFormCountOrderByAggregateInput = {
   step1Date?: Prisma.SortOrder
   corpAgentName?: Prisma.SortOrder
   contactPersonEmail?: Prisma.SortOrder
-  title?: Prisma.SortOrder
-  firstName?: Prisma.SortOrder
-  middleName?: Prisma.SortOrder
-  lastName?: Prisma.SortOrder
-  dob?: Prisma.SortOrder
-  birthPlace?: Prisma.SortOrder
   pan?: Prisma.SortOrder
-  gender?: Prisma.SortOrder
-  casteCategory?: Prisma.SortOrder
-  nationality?: Prisma.SortOrder
-  education?: Prisma.SortOrder
-  rollNo?: Prisma.SortOrder
-  board?: Prisma.SortOrder
-  monthOfPassing?: Prisma.SortOrder
-  yearOfPassing?: Prisma.SortOrder
-  profession?: Prisma.SortOrder
-  otherQualification?: Prisma.SortOrder
-  commHouseNo?: Prisma.SortOrder
-  commStreet?: Prisma.SortOrder
-  commCity?: Prisma.SortOrder
-  commState?: Prisma.SortOrder
-  commDistrict?: Prisma.SortOrder
-  commPincode?: Prisma.SortOrder
-  commContactNo?: Prisma.SortOrder
-  commMobile?: Prisma.SortOrder
-  commEmail?: Prisma.SortOrder
-  sameAsCommunication?: Prisma.SortOrder
-  discrepancyCount?: Prisma.SortOrder
-  permHouseNo?: Prisma.SortOrder
-  permStreet?: Prisma.SortOrder
-  permCity?: Prisma.SortOrder
-  permState?: Prisma.SortOrder
-  permDistrict?: Prisma.SortOrder
-  permPincode?: Prisma.SortOrder
-  permContactNo?: Prisma.SortOrder
-  permMobile?: Prisma.SortOrder
-  permEmail?: Prisma.SortOrder
   compositeOrGeneral?: Prisma.SortOrder
   areaOfOperations?: Prisma.SortOrder
   examCenterLocation?: Prisma.SortOrder
@@ -1660,7 +1715,45 @@ export type SpFormCountOrderByAggregateInput = {
   trainingHrsSelected?: Prisma.SortOrder
   trainingHrsCompleted?: Prisma.SortOrder
   trainingStatus?: Prisma.SortOrder
+  urn?: Prisma.SortOrder
+  spLanguageId?: Prisma.SortOrder
+  preferredLanguageId?: Prisma.SortOrder
+  examDate1?: Prisma.SortOrder
+  examDate2?: Prisma.SortOrder
+  examDate3?: Prisma.SortOrder
+  examEndDate?: Prisma.SortOrder
+  examAppearedDate?: Prisma.SortOrder
+  preSelectLocationId?: Prisma.SortOrder
+  preferredLocationId?: Prisma.SortOrder
+  spRemarks?: Prisma.SortOrder
+  paymentMode?: Prisma.SortOrder
+  examStatus?: Prisma.SortOrder
+  sbigBranchId?: Prisma.SortOrder
+  examEnrollmentNo?: Prisma.SortOrder
+  examinationBatchNo?: Prisma.SortOrder
+  batchId?: Prisma.SortOrder
+  batchIdGenDate?: Prisma.SortOrder
+  examResultDate?: Prisma.SortOrder
+  examResult?: Prisma.SortOrder
+  scoreCardRegNo?: Prisma.SortOrder
+  examMarks?: Prisma.SortOrder
+  reqReceivedDate?: Prisma.SortOrder
+  reqUserType?: Prisma.SortOrder
+  reqUserId?: Prisma.SortOrder
+  examRejDate?: Prisma.SortOrder
+  examRejSso?: Prisma.SortOrder
+  examRejReason?: Prisma.SortOrder
+  examApprDate?: Prisma.SortOrder
+  examApprSso?: Prisma.SortOrder
+  examApprStatus?: Prisma.SortOrder
+  spEditSso?: Prisma.SortOrder
+  spApprSso?: Prisma.SortOrder
+  spApprDate?: Prisma.SortOrder
+  dateSharedWithSpoc?: Prisma.SortOrder
+  dateReceivedFromSpoc?: Prisma.SortOrder
+  batchSsoId?: Prisma.SortOrder
   applicationStatus?: Prisma.SortOrder
+  discrepancyCount?: Prisma.SortOrder
   spUpdateDate?: Prisma.SortOrder
   soeUpdateDate?: Prisma.SortOrder
   rmUpdateDate?: Prisma.SortOrder
@@ -1673,9 +1766,21 @@ export type SpFormAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   createdByUserId?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
-  discrepancyCount?: Prisma.SortOrder
   trainingHrsSelected?: Prisma.SortOrder
   trainingHrsCompleted?: Prisma.SortOrder
+  spLanguageId?: Prisma.SortOrder
+  preferredLanguageId?: Prisma.SortOrder
+  preSelectLocationId?: Prisma.SortOrder
+  preferredLocationId?: Prisma.SortOrder
+  sbigBranchId?: Prisma.SortOrder
+  examMarks?: Prisma.SortOrder
+  reqUserId?: Prisma.SortOrder
+  examRejSso?: Prisma.SortOrder
+  examApprSso?: Prisma.SortOrder
+  spEditSso?: Prisma.SortOrder
+  spApprSso?: Prisma.SortOrder
+  batchSsoId?: Prisma.SortOrder
+  discrepancyCount?: Prisma.SortOrder
 }
 
 export type SpFormMaxOrderByAggregateInput = {
@@ -1693,43 +1798,7 @@ export type SpFormMaxOrderByAggregateInput = {
   step1Date?: Prisma.SortOrder
   corpAgentName?: Prisma.SortOrder
   contactPersonEmail?: Prisma.SortOrder
-  title?: Prisma.SortOrder
-  firstName?: Prisma.SortOrder
-  middleName?: Prisma.SortOrder
-  lastName?: Prisma.SortOrder
-  dob?: Prisma.SortOrder
-  birthPlace?: Prisma.SortOrder
   pan?: Prisma.SortOrder
-  gender?: Prisma.SortOrder
-  casteCategory?: Prisma.SortOrder
-  nationality?: Prisma.SortOrder
-  education?: Prisma.SortOrder
-  rollNo?: Prisma.SortOrder
-  board?: Prisma.SortOrder
-  monthOfPassing?: Prisma.SortOrder
-  yearOfPassing?: Prisma.SortOrder
-  profession?: Prisma.SortOrder
-  otherQualification?: Prisma.SortOrder
-  commHouseNo?: Prisma.SortOrder
-  commStreet?: Prisma.SortOrder
-  commCity?: Prisma.SortOrder
-  commState?: Prisma.SortOrder
-  commDistrict?: Prisma.SortOrder
-  commPincode?: Prisma.SortOrder
-  commContactNo?: Prisma.SortOrder
-  commMobile?: Prisma.SortOrder
-  commEmail?: Prisma.SortOrder
-  sameAsCommunication?: Prisma.SortOrder
-  discrepancyCount?: Prisma.SortOrder
-  permHouseNo?: Prisma.SortOrder
-  permStreet?: Prisma.SortOrder
-  permCity?: Prisma.SortOrder
-  permState?: Prisma.SortOrder
-  permDistrict?: Prisma.SortOrder
-  permPincode?: Prisma.SortOrder
-  permContactNo?: Prisma.SortOrder
-  permMobile?: Prisma.SortOrder
-  permEmail?: Prisma.SortOrder
   compositeOrGeneral?: Prisma.SortOrder
   areaOfOperations?: Prisma.SortOrder
   examCenterLocation?: Prisma.SortOrder
@@ -1741,7 +1810,45 @@ export type SpFormMaxOrderByAggregateInput = {
   trainingHrsSelected?: Prisma.SortOrder
   trainingHrsCompleted?: Prisma.SortOrder
   trainingStatus?: Prisma.SortOrder
+  urn?: Prisma.SortOrder
+  spLanguageId?: Prisma.SortOrder
+  preferredLanguageId?: Prisma.SortOrder
+  examDate1?: Prisma.SortOrder
+  examDate2?: Prisma.SortOrder
+  examDate3?: Prisma.SortOrder
+  examEndDate?: Prisma.SortOrder
+  examAppearedDate?: Prisma.SortOrder
+  preSelectLocationId?: Prisma.SortOrder
+  preferredLocationId?: Prisma.SortOrder
+  spRemarks?: Prisma.SortOrder
+  paymentMode?: Prisma.SortOrder
+  examStatus?: Prisma.SortOrder
+  sbigBranchId?: Prisma.SortOrder
+  examEnrollmentNo?: Prisma.SortOrder
+  examinationBatchNo?: Prisma.SortOrder
+  batchId?: Prisma.SortOrder
+  batchIdGenDate?: Prisma.SortOrder
+  examResultDate?: Prisma.SortOrder
+  examResult?: Prisma.SortOrder
+  scoreCardRegNo?: Prisma.SortOrder
+  examMarks?: Prisma.SortOrder
+  reqReceivedDate?: Prisma.SortOrder
+  reqUserType?: Prisma.SortOrder
+  reqUserId?: Prisma.SortOrder
+  examRejDate?: Prisma.SortOrder
+  examRejSso?: Prisma.SortOrder
+  examRejReason?: Prisma.SortOrder
+  examApprDate?: Prisma.SortOrder
+  examApprSso?: Prisma.SortOrder
+  examApprStatus?: Prisma.SortOrder
+  spEditSso?: Prisma.SortOrder
+  spApprSso?: Prisma.SortOrder
+  spApprDate?: Prisma.SortOrder
+  dateSharedWithSpoc?: Prisma.SortOrder
+  dateReceivedFromSpoc?: Prisma.SortOrder
+  batchSsoId?: Prisma.SortOrder
   applicationStatus?: Prisma.SortOrder
+  discrepancyCount?: Prisma.SortOrder
   spUpdateDate?: Prisma.SortOrder
   soeUpdateDate?: Prisma.SortOrder
   rmUpdateDate?: Prisma.SortOrder
@@ -1765,43 +1872,7 @@ export type SpFormMinOrderByAggregateInput = {
   step1Date?: Prisma.SortOrder
   corpAgentName?: Prisma.SortOrder
   contactPersonEmail?: Prisma.SortOrder
-  title?: Prisma.SortOrder
-  firstName?: Prisma.SortOrder
-  middleName?: Prisma.SortOrder
-  lastName?: Prisma.SortOrder
-  dob?: Prisma.SortOrder
-  birthPlace?: Prisma.SortOrder
   pan?: Prisma.SortOrder
-  gender?: Prisma.SortOrder
-  casteCategory?: Prisma.SortOrder
-  nationality?: Prisma.SortOrder
-  education?: Prisma.SortOrder
-  rollNo?: Prisma.SortOrder
-  board?: Prisma.SortOrder
-  monthOfPassing?: Prisma.SortOrder
-  yearOfPassing?: Prisma.SortOrder
-  profession?: Prisma.SortOrder
-  otherQualification?: Prisma.SortOrder
-  commHouseNo?: Prisma.SortOrder
-  commStreet?: Prisma.SortOrder
-  commCity?: Prisma.SortOrder
-  commState?: Prisma.SortOrder
-  commDistrict?: Prisma.SortOrder
-  commPincode?: Prisma.SortOrder
-  commContactNo?: Prisma.SortOrder
-  commMobile?: Prisma.SortOrder
-  commEmail?: Prisma.SortOrder
-  sameAsCommunication?: Prisma.SortOrder
-  discrepancyCount?: Prisma.SortOrder
-  permHouseNo?: Prisma.SortOrder
-  permStreet?: Prisma.SortOrder
-  permCity?: Prisma.SortOrder
-  permState?: Prisma.SortOrder
-  permDistrict?: Prisma.SortOrder
-  permPincode?: Prisma.SortOrder
-  permContactNo?: Prisma.SortOrder
-  permMobile?: Prisma.SortOrder
-  permEmail?: Prisma.SortOrder
   compositeOrGeneral?: Prisma.SortOrder
   areaOfOperations?: Prisma.SortOrder
   examCenterLocation?: Prisma.SortOrder
@@ -1813,7 +1884,45 @@ export type SpFormMinOrderByAggregateInput = {
   trainingHrsSelected?: Prisma.SortOrder
   trainingHrsCompleted?: Prisma.SortOrder
   trainingStatus?: Prisma.SortOrder
+  urn?: Prisma.SortOrder
+  spLanguageId?: Prisma.SortOrder
+  preferredLanguageId?: Prisma.SortOrder
+  examDate1?: Prisma.SortOrder
+  examDate2?: Prisma.SortOrder
+  examDate3?: Prisma.SortOrder
+  examEndDate?: Prisma.SortOrder
+  examAppearedDate?: Prisma.SortOrder
+  preSelectLocationId?: Prisma.SortOrder
+  preferredLocationId?: Prisma.SortOrder
+  spRemarks?: Prisma.SortOrder
+  paymentMode?: Prisma.SortOrder
+  examStatus?: Prisma.SortOrder
+  sbigBranchId?: Prisma.SortOrder
+  examEnrollmentNo?: Prisma.SortOrder
+  examinationBatchNo?: Prisma.SortOrder
+  batchId?: Prisma.SortOrder
+  batchIdGenDate?: Prisma.SortOrder
+  examResultDate?: Prisma.SortOrder
+  examResult?: Prisma.SortOrder
+  scoreCardRegNo?: Prisma.SortOrder
+  examMarks?: Prisma.SortOrder
+  reqReceivedDate?: Prisma.SortOrder
+  reqUserType?: Prisma.SortOrder
+  reqUserId?: Prisma.SortOrder
+  examRejDate?: Prisma.SortOrder
+  examRejSso?: Prisma.SortOrder
+  examRejReason?: Prisma.SortOrder
+  examApprDate?: Prisma.SortOrder
+  examApprSso?: Prisma.SortOrder
+  examApprStatus?: Prisma.SortOrder
+  spEditSso?: Prisma.SortOrder
+  spApprSso?: Prisma.SortOrder
+  spApprDate?: Prisma.SortOrder
+  dateSharedWithSpoc?: Prisma.SortOrder
+  dateReceivedFromSpoc?: Prisma.SortOrder
+  batchSsoId?: Prisma.SortOrder
   applicationStatus?: Prisma.SortOrder
+  discrepancyCount?: Prisma.SortOrder
   spUpdateDate?: Prisma.SortOrder
   soeUpdateDate?: Prisma.SortOrder
   rmUpdateDate?: Prisma.SortOrder
@@ -1826,9 +1935,21 @@ export type SpFormSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   createdByUserId?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
-  discrepancyCount?: Prisma.SortOrder
   trainingHrsSelected?: Prisma.SortOrder
   trainingHrsCompleted?: Prisma.SortOrder
+  spLanguageId?: Prisma.SortOrder
+  preferredLanguageId?: Prisma.SortOrder
+  preSelectLocationId?: Prisma.SortOrder
+  preferredLocationId?: Prisma.SortOrder
+  sbigBranchId?: Prisma.SortOrder
+  examMarks?: Prisma.SortOrder
+  reqUserId?: Prisma.SortOrder
+  examRejSso?: Prisma.SortOrder
+  examApprSso?: Prisma.SortOrder
+  spEditSso?: Prisma.SortOrder
+  spApprSso?: Prisma.SortOrder
+  batchSsoId?: Prisma.SortOrder
+  discrepancyCount?: Prisma.SortOrder
 }
 
 export type SpFormCreateNestedManyWithoutBranchInput = {
@@ -1931,6 +2052,20 @@ export type SpFormUncheckedUpdateManyWithoutCreatedByNestedInput = {
   deleteMany?: Prisma.SpFormScalarWhereInput | Prisma.SpFormScalarWhereInput[]
 }
 
+export type SpFormCreateNestedOneWithoutSpDetailsInput = {
+  create?: Prisma.XOR<Prisma.SpFormCreateWithoutSpDetailsInput, Prisma.SpFormUncheckedCreateWithoutSpDetailsInput>
+  connectOrCreate?: Prisma.SpFormCreateOrConnectWithoutSpDetailsInput
+  connect?: Prisma.SpFormWhereUniqueInput
+}
+
+export type SpFormUpdateOneRequiredWithoutSpDetailsNestedInput = {
+  create?: Prisma.XOR<Prisma.SpFormCreateWithoutSpDetailsInput, Prisma.SpFormUncheckedCreateWithoutSpDetailsInput>
+  connectOrCreate?: Prisma.SpFormCreateOrConnectWithoutSpDetailsInput
+  upsert?: Prisma.SpFormUpsertWithoutSpDetailsInput
+  connect?: Prisma.SpFormWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SpFormUpdateToOneWithWhereWithoutSpDetailsInput, Prisma.SpFormUpdateWithoutSpDetailsInput>, Prisma.SpFormUncheckedUpdateWithoutSpDetailsInput>
+}
+
 export type SpFormCreateNestedOneWithoutDiscrepancyDetailsInput = {
   create?: Prisma.XOR<Prisma.SpFormCreateWithoutDiscrepancyDetailsInput, Prisma.SpFormUncheckedCreateWithoutDiscrepancyDetailsInput>
   connectOrCreate?: Prisma.SpFormCreateOrConnectWithoutDiscrepancyDetailsInput
@@ -1947,26 +2082,6 @@ export type SpFormUpdateOneWithoutDiscrepancyDetailsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SpFormUpdateToOneWithWhereWithoutDiscrepancyDetailsInput, Prisma.SpFormUpdateWithoutDiscrepancyDetailsInput>, Prisma.SpFormUncheckedUpdateWithoutDiscrepancyDetailsInput>
 }
 
-export type SpFormCreateNestedOneWithoutSpExamsInput = {
-  create?: Prisma.XOR<Prisma.SpFormCreateWithoutSpExamsInput, Prisma.SpFormUncheckedCreateWithoutSpExamsInput>
-  connectOrCreate?: Prisma.SpFormCreateOrConnectWithoutSpExamsInput
-  connect?: Prisma.SpFormWhereUniqueInput
-}
-
-export type SpFormUpdateOneWithoutSpExamsNestedInput = {
-  create?: Prisma.XOR<Prisma.SpFormCreateWithoutSpExamsInput, Prisma.SpFormUncheckedCreateWithoutSpExamsInput>
-  connectOrCreate?: Prisma.SpFormCreateOrConnectWithoutSpExamsInput
-  upsert?: Prisma.SpFormUpsertWithoutSpExamsInput
-  disconnect?: Prisma.SpFormWhereInput | boolean
-  delete?: Prisma.SpFormWhereInput | boolean
-  connect?: Prisma.SpFormWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.SpFormUpdateToOneWithWhereWithoutSpExamsInput, Prisma.SpFormUpdateWithoutSpExamsInput>, Prisma.SpFormUncheckedUpdateWithoutSpExamsInput>
-}
-
-export type NullableBoolFieldUpdateOperationsInput = {
-  set?: boolean | null
-}
-
 export type SpFormCreateWithoutBranchInput = {
   applicationNumber?: string | null
   candidateName?: string | null
@@ -1979,43 +2094,7 @@ export type SpFormCreateWithoutBranchInput = {
   step1Date?: Date | string | null
   corpAgentName?: string | null
   contactPersonEmail?: string | null
-  title?: string | null
-  firstName?: string | null
-  middleName?: string | null
-  lastName?: string | null
-  dob?: Date | string | null
-  birthPlace?: string | null
   pan?: string | null
-  gender?: string | null
-  casteCategory?: string | null
-  nationality?: string | null
-  education?: string | null
-  rollNo?: string | null
-  board?: string | null
-  monthOfPassing?: string | null
-  yearOfPassing?: string | null
-  profession?: string | null
-  otherQualification?: string | null
-  commHouseNo?: string | null
-  commStreet?: string | null
-  commCity?: string | null
-  commState?: string | null
-  commDistrict?: string | null
-  commPincode?: string | null
-  commContactNo?: string | null
-  commMobile?: string | null
-  commEmail?: string | null
-  sameAsCommunication?: boolean | null
-  discrepancyCount?: number
-  permHouseNo?: string | null
-  permStreet?: string | null
-  permCity?: string | null
-  permState?: string | null
-  permDistrict?: string | null
-  permPincode?: string | null
-  permContactNo?: string | null
-  permMobile?: string | null
-  permEmail?: string | null
   compositeOrGeneral?: string | null
   areaOfOperations?: string | null
   examCenterLocation?: string | null
@@ -2027,7 +2106,45 @@ export type SpFormCreateWithoutBranchInput = {
   trainingHrsSelected?: number | null
   trainingHrsCompleted?: number | null
   trainingStatus?: string | null
+  urn?: string | null
+  spLanguageId?: number | null
+  preferredLanguageId?: number | null
+  examDate1?: Date | string | null
+  examDate2?: Date | string | null
+  examDate3?: Date | string | null
+  examEndDate?: Date | string | null
+  examAppearedDate?: Date | string | null
+  preSelectLocationId?: number | null
+  preferredLocationId?: number | null
+  spRemarks?: string | null
+  paymentMode?: string | null
+  examStatus?: string | null
+  sbigBranchId?: number | null
+  examEnrollmentNo?: string | null
+  examinationBatchNo?: string | null
+  batchId?: string | null
+  batchIdGenDate?: Date | string | null
+  examResultDate?: Date | string | null
+  examResult?: string | null
+  scoreCardRegNo?: string | null
+  examMarks?: number | null
+  reqReceivedDate?: Date | string | null
+  reqUserType?: string | null
+  reqUserId?: number | null
+  examRejDate?: Date | string | null
+  examRejSso?: number | null
+  examRejReason?: string | null
+  examApprDate?: Date | string | null
+  examApprSso?: number | null
+  examApprStatus?: string | null
+  spEditSso?: number | null
+  spApprSso?: number | null
+  spApprDate?: Date | string | null
+  dateSharedWithSpoc?: Date | string | null
+  dateReceivedFromSpoc?: Date | string | null
+  batchSsoId?: number | null
   applicationStatus?: string
+  discrepancyCount?: number
   spUpdateDate?: Date | string | null
   soeUpdateDate?: Date | string | null
   rmUpdateDate?: Date | string | null
@@ -2036,8 +2153,8 @@ export type SpFormCreateWithoutBranchInput = {
   updatedAt?: Date | string
   createdBy: Prisma.RrbUserCreateNestedOneWithoutSpFormsInput
   discrepancyDetails?: Prisma.DiscrepancyDetailsCreateNestedManyWithoutSpFormInput
-  spExams?: Prisma.SpExamCreateNestedManyWithoutSpFormInput
   milestoneLogs?: Prisma.MilestoneLogCreateNestedManyWithoutSpFormInput
+  spDetails?: Prisma.SpDetailsCreateNestedOneWithoutSpFormInput
 }
 
 export type SpFormUncheckedCreateWithoutBranchInput = {
@@ -2054,43 +2171,7 @@ export type SpFormUncheckedCreateWithoutBranchInput = {
   step1Date?: Date | string | null
   corpAgentName?: string | null
   contactPersonEmail?: string | null
-  title?: string | null
-  firstName?: string | null
-  middleName?: string | null
-  lastName?: string | null
-  dob?: Date | string | null
-  birthPlace?: string | null
   pan?: string | null
-  gender?: string | null
-  casteCategory?: string | null
-  nationality?: string | null
-  education?: string | null
-  rollNo?: string | null
-  board?: string | null
-  monthOfPassing?: string | null
-  yearOfPassing?: string | null
-  profession?: string | null
-  otherQualification?: string | null
-  commHouseNo?: string | null
-  commStreet?: string | null
-  commCity?: string | null
-  commState?: string | null
-  commDistrict?: string | null
-  commPincode?: string | null
-  commContactNo?: string | null
-  commMobile?: string | null
-  commEmail?: string | null
-  sameAsCommunication?: boolean | null
-  discrepancyCount?: number
-  permHouseNo?: string | null
-  permStreet?: string | null
-  permCity?: string | null
-  permState?: string | null
-  permDistrict?: string | null
-  permPincode?: string | null
-  permContactNo?: string | null
-  permMobile?: string | null
-  permEmail?: string | null
   compositeOrGeneral?: string | null
   areaOfOperations?: string | null
   examCenterLocation?: string | null
@@ -2102,7 +2183,45 @@ export type SpFormUncheckedCreateWithoutBranchInput = {
   trainingHrsSelected?: number | null
   trainingHrsCompleted?: number | null
   trainingStatus?: string | null
+  urn?: string | null
+  spLanguageId?: number | null
+  preferredLanguageId?: number | null
+  examDate1?: Date | string | null
+  examDate2?: Date | string | null
+  examDate3?: Date | string | null
+  examEndDate?: Date | string | null
+  examAppearedDate?: Date | string | null
+  preSelectLocationId?: number | null
+  preferredLocationId?: number | null
+  spRemarks?: string | null
+  paymentMode?: string | null
+  examStatus?: string | null
+  sbigBranchId?: number | null
+  examEnrollmentNo?: string | null
+  examinationBatchNo?: string | null
+  batchId?: string | null
+  batchIdGenDate?: Date | string | null
+  examResultDate?: Date | string | null
+  examResult?: string | null
+  scoreCardRegNo?: string | null
+  examMarks?: number | null
+  reqReceivedDate?: Date | string | null
+  reqUserType?: string | null
+  reqUserId?: number | null
+  examRejDate?: Date | string | null
+  examRejSso?: number | null
+  examRejReason?: string | null
+  examApprDate?: Date | string | null
+  examApprSso?: number | null
+  examApprStatus?: string | null
+  spEditSso?: number | null
+  spApprSso?: number | null
+  spApprDate?: Date | string | null
+  dateSharedWithSpoc?: Date | string | null
+  dateReceivedFromSpoc?: Date | string | null
+  batchSsoId?: number | null
   applicationStatus?: string
+  discrepancyCount?: number
   spUpdateDate?: Date | string | null
   soeUpdateDate?: Date | string | null
   rmUpdateDate?: Date | string | null
@@ -2110,8 +2229,8 @@ export type SpFormUncheckedCreateWithoutBranchInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   discrepancyDetails?: Prisma.DiscrepancyDetailsUncheckedCreateNestedManyWithoutSpFormInput
-  spExams?: Prisma.SpExamUncheckedCreateNestedManyWithoutSpFormInput
   milestoneLogs?: Prisma.MilestoneLogUncheckedCreateNestedManyWithoutSpFormInput
+  spDetails?: Prisma.SpDetailsUncheckedCreateNestedOneWithoutSpFormInput
 }
 
 export type SpFormCreateOrConnectWithoutBranchInput = {
@@ -2158,43 +2277,7 @@ export type SpFormScalarWhereInput = {
   step1Date?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
   corpAgentName?: Prisma.StringNullableFilter<"SpForm"> | string | null
   contactPersonEmail?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  title?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  firstName?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  middleName?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  lastName?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  dob?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
-  birthPlace?: Prisma.StringNullableFilter<"SpForm"> | string | null
   pan?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  gender?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  casteCategory?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  nationality?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  education?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  rollNo?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  board?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  monthOfPassing?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  yearOfPassing?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  profession?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  otherQualification?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  commHouseNo?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  commStreet?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  commCity?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  commState?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  commDistrict?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  commPincode?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  commContactNo?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  commMobile?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  commEmail?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  sameAsCommunication?: Prisma.BoolNullableFilter<"SpForm"> | boolean | null
-  discrepancyCount?: Prisma.IntFilter<"SpForm"> | number
-  permHouseNo?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  permStreet?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  permCity?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  permState?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  permDistrict?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  permPincode?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  permContactNo?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  permMobile?: Prisma.StringNullableFilter<"SpForm"> | string | null
-  permEmail?: Prisma.StringNullableFilter<"SpForm"> | string | null
   compositeOrGeneral?: Prisma.StringNullableFilter<"SpForm"> | string | null
   areaOfOperations?: Prisma.StringNullableFilter<"SpForm"> | string | null
   examCenterLocation?: Prisma.StringNullableFilter<"SpForm"> | string | null
@@ -2206,7 +2289,45 @@ export type SpFormScalarWhereInput = {
   trainingHrsSelected?: Prisma.IntNullableFilter<"SpForm"> | number | null
   trainingHrsCompleted?: Prisma.IntNullableFilter<"SpForm"> | number | null
   trainingStatus?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  urn?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  spLanguageId?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  preferredLanguageId?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  examDate1?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  examDate2?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  examDate3?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  examEndDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  examAppearedDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  preSelectLocationId?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  preferredLocationId?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  spRemarks?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  paymentMode?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  examStatus?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  sbigBranchId?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  examEnrollmentNo?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  examinationBatchNo?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  batchId?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  batchIdGenDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  examResultDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  examResult?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  scoreCardRegNo?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  examMarks?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  reqReceivedDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  reqUserType?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  reqUserId?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  examRejDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  examRejSso?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  examRejReason?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  examApprDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  examApprSso?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  examApprStatus?: Prisma.StringNullableFilter<"SpForm"> | string | null
+  spEditSso?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  spApprSso?: Prisma.IntNullableFilter<"SpForm"> | number | null
+  spApprDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  dateSharedWithSpoc?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  dateReceivedFromSpoc?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
+  batchSsoId?: Prisma.IntNullableFilter<"SpForm"> | number | null
   applicationStatus?: Prisma.StringFilter<"SpForm"> | string
+  discrepancyCount?: Prisma.IntFilter<"SpForm"> | number
   spUpdateDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
   soeUpdateDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
   rmUpdateDate?: Prisma.DateTimeNullableFilter<"SpForm"> | Date | string | null
@@ -2227,43 +2348,7 @@ export type SpFormCreateWithoutMilestoneLogsInput = {
   step1Date?: Date | string | null
   corpAgentName?: string | null
   contactPersonEmail?: string | null
-  title?: string | null
-  firstName?: string | null
-  middleName?: string | null
-  lastName?: string | null
-  dob?: Date | string | null
-  birthPlace?: string | null
   pan?: string | null
-  gender?: string | null
-  casteCategory?: string | null
-  nationality?: string | null
-  education?: string | null
-  rollNo?: string | null
-  board?: string | null
-  monthOfPassing?: string | null
-  yearOfPassing?: string | null
-  profession?: string | null
-  otherQualification?: string | null
-  commHouseNo?: string | null
-  commStreet?: string | null
-  commCity?: string | null
-  commState?: string | null
-  commDistrict?: string | null
-  commPincode?: string | null
-  commContactNo?: string | null
-  commMobile?: string | null
-  commEmail?: string | null
-  sameAsCommunication?: boolean | null
-  discrepancyCount?: number
-  permHouseNo?: string | null
-  permStreet?: string | null
-  permCity?: string | null
-  permState?: string | null
-  permDistrict?: string | null
-  permPincode?: string | null
-  permContactNo?: string | null
-  permMobile?: string | null
-  permEmail?: string | null
   compositeOrGeneral?: string | null
   areaOfOperations?: string | null
   examCenterLocation?: string | null
@@ -2275,7 +2360,45 @@ export type SpFormCreateWithoutMilestoneLogsInput = {
   trainingHrsSelected?: number | null
   trainingHrsCompleted?: number | null
   trainingStatus?: string | null
+  urn?: string | null
+  spLanguageId?: number | null
+  preferredLanguageId?: number | null
+  examDate1?: Date | string | null
+  examDate2?: Date | string | null
+  examDate3?: Date | string | null
+  examEndDate?: Date | string | null
+  examAppearedDate?: Date | string | null
+  preSelectLocationId?: number | null
+  preferredLocationId?: number | null
+  spRemarks?: string | null
+  paymentMode?: string | null
+  examStatus?: string | null
+  sbigBranchId?: number | null
+  examEnrollmentNo?: string | null
+  examinationBatchNo?: string | null
+  batchId?: string | null
+  batchIdGenDate?: Date | string | null
+  examResultDate?: Date | string | null
+  examResult?: string | null
+  scoreCardRegNo?: string | null
+  examMarks?: number | null
+  reqReceivedDate?: Date | string | null
+  reqUserType?: string | null
+  reqUserId?: number | null
+  examRejDate?: Date | string | null
+  examRejSso?: number | null
+  examRejReason?: string | null
+  examApprDate?: Date | string | null
+  examApprSso?: number | null
+  examApprStatus?: string | null
+  spEditSso?: number | null
+  spApprSso?: number | null
+  spApprDate?: Date | string | null
+  dateSharedWithSpoc?: Date | string | null
+  dateReceivedFromSpoc?: Date | string | null
+  batchSsoId?: number | null
   applicationStatus?: string
+  discrepancyCount?: number
   spUpdateDate?: Date | string | null
   soeUpdateDate?: Date | string | null
   rmUpdateDate?: Date | string | null
@@ -2285,7 +2408,7 @@ export type SpFormCreateWithoutMilestoneLogsInput = {
   branch?: Prisma.BankBranchCreateNestedOneWithoutSpFormsInput
   createdBy: Prisma.RrbUserCreateNestedOneWithoutSpFormsInput
   discrepancyDetails?: Prisma.DiscrepancyDetailsCreateNestedManyWithoutSpFormInput
-  spExams?: Prisma.SpExamCreateNestedManyWithoutSpFormInput
+  spDetails?: Prisma.SpDetailsCreateNestedOneWithoutSpFormInput
 }
 
 export type SpFormUncheckedCreateWithoutMilestoneLogsInput = {
@@ -2303,43 +2426,7 @@ export type SpFormUncheckedCreateWithoutMilestoneLogsInput = {
   step1Date?: Date | string | null
   corpAgentName?: string | null
   contactPersonEmail?: string | null
-  title?: string | null
-  firstName?: string | null
-  middleName?: string | null
-  lastName?: string | null
-  dob?: Date | string | null
-  birthPlace?: string | null
   pan?: string | null
-  gender?: string | null
-  casteCategory?: string | null
-  nationality?: string | null
-  education?: string | null
-  rollNo?: string | null
-  board?: string | null
-  monthOfPassing?: string | null
-  yearOfPassing?: string | null
-  profession?: string | null
-  otherQualification?: string | null
-  commHouseNo?: string | null
-  commStreet?: string | null
-  commCity?: string | null
-  commState?: string | null
-  commDistrict?: string | null
-  commPincode?: string | null
-  commContactNo?: string | null
-  commMobile?: string | null
-  commEmail?: string | null
-  sameAsCommunication?: boolean | null
-  discrepancyCount?: number
-  permHouseNo?: string | null
-  permStreet?: string | null
-  permCity?: string | null
-  permState?: string | null
-  permDistrict?: string | null
-  permPincode?: string | null
-  permContactNo?: string | null
-  permMobile?: string | null
-  permEmail?: string | null
   compositeOrGeneral?: string | null
   areaOfOperations?: string | null
   examCenterLocation?: string | null
@@ -2351,7 +2438,45 @@ export type SpFormUncheckedCreateWithoutMilestoneLogsInput = {
   trainingHrsSelected?: number | null
   trainingHrsCompleted?: number | null
   trainingStatus?: string | null
+  urn?: string | null
+  spLanguageId?: number | null
+  preferredLanguageId?: number | null
+  examDate1?: Date | string | null
+  examDate2?: Date | string | null
+  examDate3?: Date | string | null
+  examEndDate?: Date | string | null
+  examAppearedDate?: Date | string | null
+  preSelectLocationId?: number | null
+  preferredLocationId?: number | null
+  spRemarks?: string | null
+  paymentMode?: string | null
+  examStatus?: string | null
+  sbigBranchId?: number | null
+  examEnrollmentNo?: string | null
+  examinationBatchNo?: string | null
+  batchId?: string | null
+  batchIdGenDate?: Date | string | null
+  examResultDate?: Date | string | null
+  examResult?: string | null
+  scoreCardRegNo?: string | null
+  examMarks?: number | null
+  reqReceivedDate?: Date | string | null
+  reqUserType?: string | null
+  reqUserId?: number | null
+  examRejDate?: Date | string | null
+  examRejSso?: number | null
+  examRejReason?: string | null
+  examApprDate?: Date | string | null
+  examApprSso?: number | null
+  examApprStatus?: string | null
+  spEditSso?: number | null
+  spApprSso?: number | null
+  spApprDate?: Date | string | null
+  dateSharedWithSpoc?: Date | string | null
+  dateReceivedFromSpoc?: Date | string | null
+  batchSsoId?: number | null
   applicationStatus?: string
+  discrepancyCount?: number
   spUpdateDate?: Date | string | null
   soeUpdateDate?: Date | string | null
   rmUpdateDate?: Date | string | null
@@ -2359,7 +2484,7 @@ export type SpFormUncheckedCreateWithoutMilestoneLogsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   discrepancyDetails?: Prisma.DiscrepancyDetailsUncheckedCreateNestedManyWithoutSpFormInput
-  spExams?: Prisma.SpExamUncheckedCreateNestedManyWithoutSpFormInput
+  spDetails?: Prisma.SpDetailsUncheckedCreateNestedOneWithoutSpFormInput
 }
 
 export type SpFormCreateOrConnectWithoutMilestoneLogsInput = {
@@ -2390,43 +2515,7 @@ export type SpFormUpdateWithoutMilestoneLogsInput = {
   step1Date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   corpAgentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactPersonEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dob?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  birthPlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  casteCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  education?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rollNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  board?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  monthOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  yearOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profession?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  otherQualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sameAsCommunication?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
-  permHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   compositeOrGeneral?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2438,7 +2527,45 @@ export type SpFormUpdateWithoutMilestoneLogsInput = {
   trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  urn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examDate1?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate2?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate3?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examAppearedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preSelectLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examEnrollmentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationBatchNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchIdGenDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResultDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResult?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scoreCardRegNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examMarks?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reqReceivedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reqUserType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reqUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examRejSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examApprStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spEditSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateSharedWithSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateReceivedFromSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  batchSsoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
   spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rmUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2448,7 +2575,7 @@ export type SpFormUpdateWithoutMilestoneLogsInput = {
   branch?: Prisma.BankBranchUpdateOneWithoutSpFormsNestedInput
   createdBy?: Prisma.RrbUserUpdateOneRequiredWithoutSpFormsNestedInput
   discrepancyDetails?: Prisma.DiscrepancyDetailsUpdateManyWithoutSpFormNestedInput
-  spExams?: Prisma.SpExamUpdateManyWithoutSpFormNestedInput
+  spDetails?: Prisma.SpDetailsUpdateOneWithoutSpFormNestedInput
 }
 
 export type SpFormUncheckedUpdateWithoutMilestoneLogsInput = {
@@ -2466,43 +2593,7 @@ export type SpFormUncheckedUpdateWithoutMilestoneLogsInput = {
   step1Date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   corpAgentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactPersonEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dob?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  birthPlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  casteCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  education?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rollNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  board?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  monthOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  yearOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profession?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  otherQualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sameAsCommunication?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
-  permHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   compositeOrGeneral?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2514,7 +2605,45 @@ export type SpFormUncheckedUpdateWithoutMilestoneLogsInput = {
   trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  urn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examDate1?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate2?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate3?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examAppearedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preSelectLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examEnrollmentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationBatchNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchIdGenDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResultDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResult?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scoreCardRegNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examMarks?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reqReceivedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reqUserType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reqUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examRejSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examApprStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spEditSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateSharedWithSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateReceivedFromSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  batchSsoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
   spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rmUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2522,7 +2651,7 @@ export type SpFormUncheckedUpdateWithoutMilestoneLogsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   discrepancyDetails?: Prisma.DiscrepancyDetailsUncheckedUpdateManyWithoutSpFormNestedInput
-  spExams?: Prisma.SpExamUncheckedUpdateManyWithoutSpFormNestedInput
+  spDetails?: Prisma.SpDetailsUncheckedUpdateOneWithoutSpFormNestedInput
 }
 
 export type SpFormCreateWithoutCreatedByInput = {
@@ -2537,43 +2666,7 @@ export type SpFormCreateWithoutCreatedByInput = {
   step1Date?: Date | string | null
   corpAgentName?: string | null
   contactPersonEmail?: string | null
-  title?: string | null
-  firstName?: string | null
-  middleName?: string | null
-  lastName?: string | null
-  dob?: Date | string | null
-  birthPlace?: string | null
   pan?: string | null
-  gender?: string | null
-  casteCategory?: string | null
-  nationality?: string | null
-  education?: string | null
-  rollNo?: string | null
-  board?: string | null
-  monthOfPassing?: string | null
-  yearOfPassing?: string | null
-  profession?: string | null
-  otherQualification?: string | null
-  commHouseNo?: string | null
-  commStreet?: string | null
-  commCity?: string | null
-  commState?: string | null
-  commDistrict?: string | null
-  commPincode?: string | null
-  commContactNo?: string | null
-  commMobile?: string | null
-  commEmail?: string | null
-  sameAsCommunication?: boolean | null
-  discrepancyCount?: number
-  permHouseNo?: string | null
-  permStreet?: string | null
-  permCity?: string | null
-  permState?: string | null
-  permDistrict?: string | null
-  permPincode?: string | null
-  permContactNo?: string | null
-  permMobile?: string | null
-  permEmail?: string | null
   compositeOrGeneral?: string | null
   areaOfOperations?: string | null
   examCenterLocation?: string | null
@@ -2585,7 +2678,45 @@ export type SpFormCreateWithoutCreatedByInput = {
   trainingHrsSelected?: number | null
   trainingHrsCompleted?: number | null
   trainingStatus?: string | null
+  urn?: string | null
+  spLanguageId?: number | null
+  preferredLanguageId?: number | null
+  examDate1?: Date | string | null
+  examDate2?: Date | string | null
+  examDate3?: Date | string | null
+  examEndDate?: Date | string | null
+  examAppearedDate?: Date | string | null
+  preSelectLocationId?: number | null
+  preferredLocationId?: number | null
+  spRemarks?: string | null
+  paymentMode?: string | null
+  examStatus?: string | null
+  sbigBranchId?: number | null
+  examEnrollmentNo?: string | null
+  examinationBatchNo?: string | null
+  batchId?: string | null
+  batchIdGenDate?: Date | string | null
+  examResultDate?: Date | string | null
+  examResult?: string | null
+  scoreCardRegNo?: string | null
+  examMarks?: number | null
+  reqReceivedDate?: Date | string | null
+  reqUserType?: string | null
+  reqUserId?: number | null
+  examRejDate?: Date | string | null
+  examRejSso?: number | null
+  examRejReason?: string | null
+  examApprDate?: Date | string | null
+  examApprSso?: number | null
+  examApprStatus?: string | null
+  spEditSso?: number | null
+  spApprSso?: number | null
+  spApprDate?: Date | string | null
+  dateSharedWithSpoc?: Date | string | null
+  dateReceivedFromSpoc?: Date | string | null
+  batchSsoId?: number | null
   applicationStatus?: string
+  discrepancyCount?: number
   spUpdateDate?: Date | string | null
   soeUpdateDate?: Date | string | null
   rmUpdateDate?: Date | string | null
@@ -2594,8 +2725,8 @@ export type SpFormCreateWithoutCreatedByInput = {
   updatedAt?: Date | string
   branch?: Prisma.BankBranchCreateNestedOneWithoutSpFormsInput
   discrepancyDetails?: Prisma.DiscrepancyDetailsCreateNestedManyWithoutSpFormInput
-  spExams?: Prisma.SpExamCreateNestedManyWithoutSpFormInput
   milestoneLogs?: Prisma.MilestoneLogCreateNestedManyWithoutSpFormInput
+  spDetails?: Prisma.SpDetailsCreateNestedOneWithoutSpFormInput
 }
 
 export type SpFormUncheckedCreateWithoutCreatedByInput = {
@@ -2612,43 +2743,7 @@ export type SpFormUncheckedCreateWithoutCreatedByInput = {
   step1Date?: Date | string | null
   corpAgentName?: string | null
   contactPersonEmail?: string | null
-  title?: string | null
-  firstName?: string | null
-  middleName?: string | null
-  lastName?: string | null
-  dob?: Date | string | null
-  birthPlace?: string | null
   pan?: string | null
-  gender?: string | null
-  casteCategory?: string | null
-  nationality?: string | null
-  education?: string | null
-  rollNo?: string | null
-  board?: string | null
-  monthOfPassing?: string | null
-  yearOfPassing?: string | null
-  profession?: string | null
-  otherQualification?: string | null
-  commHouseNo?: string | null
-  commStreet?: string | null
-  commCity?: string | null
-  commState?: string | null
-  commDistrict?: string | null
-  commPincode?: string | null
-  commContactNo?: string | null
-  commMobile?: string | null
-  commEmail?: string | null
-  sameAsCommunication?: boolean | null
-  discrepancyCount?: number
-  permHouseNo?: string | null
-  permStreet?: string | null
-  permCity?: string | null
-  permState?: string | null
-  permDistrict?: string | null
-  permPincode?: string | null
-  permContactNo?: string | null
-  permMobile?: string | null
-  permEmail?: string | null
   compositeOrGeneral?: string | null
   areaOfOperations?: string | null
   examCenterLocation?: string | null
@@ -2660,7 +2755,45 @@ export type SpFormUncheckedCreateWithoutCreatedByInput = {
   trainingHrsSelected?: number | null
   trainingHrsCompleted?: number | null
   trainingStatus?: string | null
+  urn?: string | null
+  spLanguageId?: number | null
+  preferredLanguageId?: number | null
+  examDate1?: Date | string | null
+  examDate2?: Date | string | null
+  examDate3?: Date | string | null
+  examEndDate?: Date | string | null
+  examAppearedDate?: Date | string | null
+  preSelectLocationId?: number | null
+  preferredLocationId?: number | null
+  spRemarks?: string | null
+  paymentMode?: string | null
+  examStatus?: string | null
+  sbigBranchId?: number | null
+  examEnrollmentNo?: string | null
+  examinationBatchNo?: string | null
+  batchId?: string | null
+  batchIdGenDate?: Date | string | null
+  examResultDate?: Date | string | null
+  examResult?: string | null
+  scoreCardRegNo?: string | null
+  examMarks?: number | null
+  reqReceivedDate?: Date | string | null
+  reqUserType?: string | null
+  reqUserId?: number | null
+  examRejDate?: Date | string | null
+  examRejSso?: number | null
+  examRejReason?: string | null
+  examApprDate?: Date | string | null
+  examApprSso?: number | null
+  examApprStatus?: string | null
+  spEditSso?: number | null
+  spApprSso?: number | null
+  spApprDate?: Date | string | null
+  dateSharedWithSpoc?: Date | string | null
+  dateReceivedFromSpoc?: Date | string | null
+  batchSsoId?: number | null
   applicationStatus?: string
+  discrepancyCount?: number
   spUpdateDate?: Date | string | null
   soeUpdateDate?: Date | string | null
   rmUpdateDate?: Date | string | null
@@ -2668,8 +2801,8 @@ export type SpFormUncheckedCreateWithoutCreatedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   discrepancyDetails?: Prisma.DiscrepancyDetailsUncheckedCreateNestedManyWithoutSpFormInput
-  spExams?: Prisma.SpExamUncheckedCreateNestedManyWithoutSpFormInput
   milestoneLogs?: Prisma.MilestoneLogUncheckedCreateNestedManyWithoutSpFormInput
+  spDetails?: Prisma.SpDetailsUncheckedCreateNestedOneWithoutSpFormInput
 }
 
 export type SpFormCreateOrConnectWithoutCreatedByInput = {
@@ -2698,6 +2831,324 @@ export type SpFormUpdateManyWithWhereWithoutCreatedByInput = {
   data: Prisma.XOR<Prisma.SpFormUpdateManyMutationInput, Prisma.SpFormUncheckedUpdateManyWithoutCreatedByInput>
 }
 
+export type SpFormCreateWithoutSpDetailsInput = {
+  applicationNumber?: string | null
+  candidateName?: string | null
+  rrbSpNumber?: string | null
+  custEmail?: string | null
+  secondEmail?: string | null
+  cifNo?: string | null
+  mobileNo?: string | null
+  place?: string | null
+  step1Date?: Date | string | null
+  corpAgentName?: string | null
+  contactPersonEmail?: string | null
+  pan?: string | null
+  compositeOrGeneral?: string | null
+  areaOfOperations?: string | null
+  examCenterLocation?: string | null
+  examLanguage?: string | null
+  trainingPayment?: boolean | null
+  trainingComplete?: boolean | null
+  trainingStartDate?: Date | string | null
+  trainingEndDate?: Date | string | null
+  trainingHrsSelected?: number | null
+  trainingHrsCompleted?: number | null
+  trainingStatus?: string | null
+  urn?: string | null
+  spLanguageId?: number | null
+  preferredLanguageId?: number | null
+  examDate1?: Date | string | null
+  examDate2?: Date | string | null
+  examDate3?: Date | string | null
+  examEndDate?: Date | string | null
+  examAppearedDate?: Date | string | null
+  preSelectLocationId?: number | null
+  preferredLocationId?: number | null
+  spRemarks?: string | null
+  paymentMode?: string | null
+  examStatus?: string | null
+  sbigBranchId?: number | null
+  examEnrollmentNo?: string | null
+  examinationBatchNo?: string | null
+  batchId?: string | null
+  batchIdGenDate?: Date | string | null
+  examResultDate?: Date | string | null
+  examResult?: string | null
+  scoreCardRegNo?: string | null
+  examMarks?: number | null
+  reqReceivedDate?: Date | string | null
+  reqUserType?: string | null
+  reqUserId?: number | null
+  examRejDate?: Date | string | null
+  examRejSso?: number | null
+  examRejReason?: string | null
+  examApprDate?: Date | string | null
+  examApprSso?: number | null
+  examApprStatus?: string | null
+  spEditSso?: number | null
+  spApprSso?: number | null
+  spApprDate?: Date | string | null
+  dateSharedWithSpoc?: Date | string | null
+  dateReceivedFromSpoc?: Date | string | null
+  batchSsoId?: number | null
+  applicationStatus?: string
+  discrepancyCount?: number
+  spUpdateDate?: Date | string | null
+  soeUpdateDate?: Date | string | null
+  rmUpdateDate?: Date | string | null
+  hoUpdateDate?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branch?: Prisma.BankBranchCreateNestedOneWithoutSpFormsInput
+  createdBy: Prisma.RrbUserCreateNestedOneWithoutSpFormsInput
+  discrepancyDetails?: Prisma.DiscrepancyDetailsCreateNestedManyWithoutSpFormInput
+  milestoneLogs?: Prisma.MilestoneLogCreateNestedManyWithoutSpFormInput
+}
+
+export type SpFormUncheckedCreateWithoutSpDetailsInput = {
+  id?: number
+  applicationNumber?: string | null
+  createdByUserId: number
+  candidateName?: string | null
+  rrbSpNumber?: string | null
+  custEmail?: string | null
+  secondEmail?: string | null
+  branchId?: number | null
+  cifNo?: string | null
+  mobileNo?: string | null
+  place?: string | null
+  step1Date?: Date | string | null
+  corpAgentName?: string | null
+  contactPersonEmail?: string | null
+  pan?: string | null
+  compositeOrGeneral?: string | null
+  areaOfOperations?: string | null
+  examCenterLocation?: string | null
+  examLanguage?: string | null
+  trainingPayment?: boolean | null
+  trainingComplete?: boolean | null
+  trainingStartDate?: Date | string | null
+  trainingEndDate?: Date | string | null
+  trainingHrsSelected?: number | null
+  trainingHrsCompleted?: number | null
+  trainingStatus?: string | null
+  urn?: string | null
+  spLanguageId?: number | null
+  preferredLanguageId?: number | null
+  examDate1?: Date | string | null
+  examDate2?: Date | string | null
+  examDate3?: Date | string | null
+  examEndDate?: Date | string | null
+  examAppearedDate?: Date | string | null
+  preSelectLocationId?: number | null
+  preferredLocationId?: number | null
+  spRemarks?: string | null
+  paymentMode?: string | null
+  examStatus?: string | null
+  sbigBranchId?: number | null
+  examEnrollmentNo?: string | null
+  examinationBatchNo?: string | null
+  batchId?: string | null
+  batchIdGenDate?: Date | string | null
+  examResultDate?: Date | string | null
+  examResult?: string | null
+  scoreCardRegNo?: string | null
+  examMarks?: number | null
+  reqReceivedDate?: Date | string | null
+  reqUserType?: string | null
+  reqUserId?: number | null
+  examRejDate?: Date | string | null
+  examRejSso?: number | null
+  examRejReason?: string | null
+  examApprDate?: Date | string | null
+  examApprSso?: number | null
+  examApprStatus?: string | null
+  spEditSso?: number | null
+  spApprSso?: number | null
+  spApprDate?: Date | string | null
+  dateSharedWithSpoc?: Date | string | null
+  dateReceivedFromSpoc?: Date | string | null
+  batchSsoId?: number | null
+  applicationStatus?: string
+  discrepancyCount?: number
+  spUpdateDate?: Date | string | null
+  soeUpdateDate?: Date | string | null
+  rmUpdateDate?: Date | string | null
+  hoUpdateDate?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  discrepancyDetails?: Prisma.DiscrepancyDetailsUncheckedCreateNestedManyWithoutSpFormInput
+  milestoneLogs?: Prisma.MilestoneLogUncheckedCreateNestedManyWithoutSpFormInput
+}
+
+export type SpFormCreateOrConnectWithoutSpDetailsInput = {
+  where: Prisma.SpFormWhereUniqueInput
+  create: Prisma.XOR<Prisma.SpFormCreateWithoutSpDetailsInput, Prisma.SpFormUncheckedCreateWithoutSpDetailsInput>
+}
+
+export type SpFormUpsertWithoutSpDetailsInput = {
+  update: Prisma.XOR<Prisma.SpFormUpdateWithoutSpDetailsInput, Prisma.SpFormUncheckedUpdateWithoutSpDetailsInput>
+  create: Prisma.XOR<Prisma.SpFormCreateWithoutSpDetailsInput, Prisma.SpFormUncheckedCreateWithoutSpDetailsInput>
+  where?: Prisma.SpFormWhereInput
+}
+
+export type SpFormUpdateToOneWithWhereWithoutSpDetailsInput = {
+  where?: Prisma.SpFormWhereInput
+  data: Prisma.XOR<Prisma.SpFormUpdateWithoutSpDetailsInput, Prisma.SpFormUncheckedUpdateWithoutSpDetailsInput>
+}
+
+export type SpFormUpdateWithoutSpDetailsInput = {
+  applicationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  candidateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rrbSpNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  custEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cifNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobileNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  place?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  step1Date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  corpAgentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPersonEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compositeOrGeneral?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingPayment?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingComplete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  urn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examDate1?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate2?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate3?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examAppearedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preSelectLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examEnrollmentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationBatchNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchIdGenDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResultDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResult?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scoreCardRegNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examMarks?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reqReceivedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reqUserType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reqUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examRejSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examApprStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spEditSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateSharedWithSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateReceivedFromSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  batchSsoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
+  spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rmUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hoUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BankBranchUpdateOneWithoutSpFormsNestedInput
+  createdBy?: Prisma.RrbUserUpdateOneRequiredWithoutSpFormsNestedInput
+  discrepancyDetails?: Prisma.DiscrepancyDetailsUpdateManyWithoutSpFormNestedInput
+  milestoneLogs?: Prisma.MilestoneLogUpdateManyWithoutSpFormNestedInput
+}
+
+export type SpFormUncheckedUpdateWithoutSpDetailsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  applicationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByUserId?: Prisma.IntFieldUpdateOperationsInput | number
+  candidateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rrbSpNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  custEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  secondEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cifNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobileNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  place?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  step1Date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  corpAgentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPersonEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  compositeOrGeneral?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingPayment?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingComplete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  trainingStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  urn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examDate1?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate2?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate3?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examAppearedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preSelectLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examEnrollmentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationBatchNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchIdGenDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResultDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResult?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scoreCardRegNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examMarks?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reqReceivedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reqUserType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reqUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examRejSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examApprStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spEditSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateSharedWithSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateReceivedFromSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  batchSsoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
+  spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rmUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hoUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  discrepancyDetails?: Prisma.DiscrepancyDetailsUncheckedUpdateManyWithoutSpFormNestedInput
+  milestoneLogs?: Prisma.MilestoneLogUncheckedUpdateManyWithoutSpFormNestedInput
+}
+
 export type SpFormCreateWithoutDiscrepancyDetailsInput = {
   applicationNumber?: string | null
   candidateName?: string | null
@@ -2710,43 +3161,7 @@ export type SpFormCreateWithoutDiscrepancyDetailsInput = {
   step1Date?: Date | string | null
   corpAgentName?: string | null
   contactPersonEmail?: string | null
-  title?: string | null
-  firstName?: string | null
-  middleName?: string | null
-  lastName?: string | null
-  dob?: Date | string | null
-  birthPlace?: string | null
   pan?: string | null
-  gender?: string | null
-  casteCategory?: string | null
-  nationality?: string | null
-  education?: string | null
-  rollNo?: string | null
-  board?: string | null
-  monthOfPassing?: string | null
-  yearOfPassing?: string | null
-  profession?: string | null
-  otherQualification?: string | null
-  commHouseNo?: string | null
-  commStreet?: string | null
-  commCity?: string | null
-  commState?: string | null
-  commDistrict?: string | null
-  commPincode?: string | null
-  commContactNo?: string | null
-  commMobile?: string | null
-  commEmail?: string | null
-  sameAsCommunication?: boolean | null
-  discrepancyCount?: number
-  permHouseNo?: string | null
-  permStreet?: string | null
-  permCity?: string | null
-  permState?: string | null
-  permDistrict?: string | null
-  permPincode?: string | null
-  permContactNo?: string | null
-  permMobile?: string | null
-  permEmail?: string | null
   compositeOrGeneral?: string | null
   areaOfOperations?: string | null
   examCenterLocation?: string | null
@@ -2758,7 +3173,45 @@ export type SpFormCreateWithoutDiscrepancyDetailsInput = {
   trainingHrsSelected?: number | null
   trainingHrsCompleted?: number | null
   trainingStatus?: string | null
+  urn?: string | null
+  spLanguageId?: number | null
+  preferredLanguageId?: number | null
+  examDate1?: Date | string | null
+  examDate2?: Date | string | null
+  examDate3?: Date | string | null
+  examEndDate?: Date | string | null
+  examAppearedDate?: Date | string | null
+  preSelectLocationId?: number | null
+  preferredLocationId?: number | null
+  spRemarks?: string | null
+  paymentMode?: string | null
+  examStatus?: string | null
+  sbigBranchId?: number | null
+  examEnrollmentNo?: string | null
+  examinationBatchNo?: string | null
+  batchId?: string | null
+  batchIdGenDate?: Date | string | null
+  examResultDate?: Date | string | null
+  examResult?: string | null
+  scoreCardRegNo?: string | null
+  examMarks?: number | null
+  reqReceivedDate?: Date | string | null
+  reqUserType?: string | null
+  reqUserId?: number | null
+  examRejDate?: Date | string | null
+  examRejSso?: number | null
+  examRejReason?: string | null
+  examApprDate?: Date | string | null
+  examApprSso?: number | null
+  examApprStatus?: string | null
+  spEditSso?: number | null
+  spApprSso?: number | null
+  spApprDate?: Date | string | null
+  dateSharedWithSpoc?: Date | string | null
+  dateReceivedFromSpoc?: Date | string | null
+  batchSsoId?: number | null
   applicationStatus?: string
+  discrepancyCount?: number
   spUpdateDate?: Date | string | null
   soeUpdateDate?: Date | string | null
   rmUpdateDate?: Date | string | null
@@ -2767,8 +3220,8 @@ export type SpFormCreateWithoutDiscrepancyDetailsInput = {
   updatedAt?: Date | string
   branch?: Prisma.BankBranchCreateNestedOneWithoutSpFormsInput
   createdBy: Prisma.RrbUserCreateNestedOneWithoutSpFormsInput
-  spExams?: Prisma.SpExamCreateNestedManyWithoutSpFormInput
   milestoneLogs?: Prisma.MilestoneLogCreateNestedManyWithoutSpFormInput
+  spDetails?: Prisma.SpDetailsCreateNestedOneWithoutSpFormInput
 }
 
 export type SpFormUncheckedCreateWithoutDiscrepancyDetailsInput = {
@@ -2786,43 +3239,7 @@ export type SpFormUncheckedCreateWithoutDiscrepancyDetailsInput = {
   step1Date?: Date | string | null
   corpAgentName?: string | null
   contactPersonEmail?: string | null
-  title?: string | null
-  firstName?: string | null
-  middleName?: string | null
-  lastName?: string | null
-  dob?: Date | string | null
-  birthPlace?: string | null
   pan?: string | null
-  gender?: string | null
-  casteCategory?: string | null
-  nationality?: string | null
-  education?: string | null
-  rollNo?: string | null
-  board?: string | null
-  monthOfPassing?: string | null
-  yearOfPassing?: string | null
-  profession?: string | null
-  otherQualification?: string | null
-  commHouseNo?: string | null
-  commStreet?: string | null
-  commCity?: string | null
-  commState?: string | null
-  commDistrict?: string | null
-  commPincode?: string | null
-  commContactNo?: string | null
-  commMobile?: string | null
-  commEmail?: string | null
-  sameAsCommunication?: boolean | null
-  discrepancyCount?: number
-  permHouseNo?: string | null
-  permStreet?: string | null
-  permCity?: string | null
-  permState?: string | null
-  permDistrict?: string | null
-  permPincode?: string | null
-  permContactNo?: string | null
-  permMobile?: string | null
-  permEmail?: string | null
   compositeOrGeneral?: string | null
   areaOfOperations?: string | null
   examCenterLocation?: string | null
@@ -2834,15 +3251,53 @@ export type SpFormUncheckedCreateWithoutDiscrepancyDetailsInput = {
   trainingHrsSelected?: number | null
   trainingHrsCompleted?: number | null
   trainingStatus?: string | null
+  urn?: string | null
+  spLanguageId?: number | null
+  preferredLanguageId?: number | null
+  examDate1?: Date | string | null
+  examDate2?: Date | string | null
+  examDate3?: Date | string | null
+  examEndDate?: Date | string | null
+  examAppearedDate?: Date | string | null
+  preSelectLocationId?: number | null
+  preferredLocationId?: number | null
+  spRemarks?: string | null
+  paymentMode?: string | null
+  examStatus?: string | null
+  sbigBranchId?: number | null
+  examEnrollmentNo?: string | null
+  examinationBatchNo?: string | null
+  batchId?: string | null
+  batchIdGenDate?: Date | string | null
+  examResultDate?: Date | string | null
+  examResult?: string | null
+  scoreCardRegNo?: string | null
+  examMarks?: number | null
+  reqReceivedDate?: Date | string | null
+  reqUserType?: string | null
+  reqUserId?: number | null
+  examRejDate?: Date | string | null
+  examRejSso?: number | null
+  examRejReason?: string | null
+  examApprDate?: Date | string | null
+  examApprSso?: number | null
+  examApprStatus?: string | null
+  spEditSso?: number | null
+  spApprSso?: number | null
+  spApprDate?: Date | string | null
+  dateSharedWithSpoc?: Date | string | null
+  dateReceivedFromSpoc?: Date | string | null
+  batchSsoId?: number | null
   applicationStatus?: string
+  discrepancyCount?: number
   spUpdateDate?: Date | string | null
   soeUpdateDate?: Date | string | null
   rmUpdateDate?: Date | string | null
   hoUpdateDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  spExams?: Prisma.SpExamUncheckedCreateNestedManyWithoutSpFormInput
   milestoneLogs?: Prisma.MilestoneLogUncheckedCreateNestedManyWithoutSpFormInput
+  spDetails?: Prisma.SpDetailsUncheckedCreateNestedOneWithoutSpFormInput
 }
 
 export type SpFormCreateOrConnectWithoutDiscrepancyDetailsInput = {
@@ -2873,43 +3328,7 @@ export type SpFormUpdateWithoutDiscrepancyDetailsInput = {
   step1Date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   corpAgentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactPersonEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dob?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  birthPlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  casteCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  education?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rollNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  board?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  monthOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  yearOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profession?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  otherQualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sameAsCommunication?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
-  permHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   compositeOrGeneral?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2921,7 +3340,45 @@ export type SpFormUpdateWithoutDiscrepancyDetailsInput = {
   trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  urn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examDate1?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate2?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate3?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examAppearedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preSelectLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examEnrollmentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationBatchNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchIdGenDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResultDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResult?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scoreCardRegNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examMarks?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reqReceivedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reqUserType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reqUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examRejSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examApprStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spEditSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateSharedWithSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateReceivedFromSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  batchSsoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
   spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rmUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2930,8 +3387,8 @@ export type SpFormUpdateWithoutDiscrepancyDetailsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branch?: Prisma.BankBranchUpdateOneWithoutSpFormsNestedInput
   createdBy?: Prisma.RrbUserUpdateOneRequiredWithoutSpFormsNestedInput
-  spExams?: Prisma.SpExamUpdateManyWithoutSpFormNestedInput
   milestoneLogs?: Prisma.MilestoneLogUpdateManyWithoutSpFormNestedInput
+  spDetails?: Prisma.SpDetailsUpdateOneWithoutSpFormNestedInput
 }
 
 export type SpFormUncheckedUpdateWithoutDiscrepancyDetailsInput = {
@@ -2949,43 +3406,7 @@ export type SpFormUncheckedUpdateWithoutDiscrepancyDetailsInput = {
   step1Date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   corpAgentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactPersonEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dob?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  birthPlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  casteCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  education?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rollNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  board?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  monthOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  yearOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profession?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  otherQualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sameAsCommunication?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
-  permHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   compositeOrGeneral?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2997,325 +3418,53 @@ export type SpFormUncheckedUpdateWithoutDiscrepancyDetailsInput = {
   trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  urn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examDate1?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate2?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate3?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examAppearedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preSelectLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examEnrollmentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationBatchNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchIdGenDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResultDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResult?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scoreCardRegNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examMarks?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reqReceivedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reqUserType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reqUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examRejSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examApprStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spEditSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateSharedWithSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateReceivedFromSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  batchSsoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
   spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rmUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   hoUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  spExams?: Prisma.SpExamUncheckedUpdateManyWithoutSpFormNestedInput
   milestoneLogs?: Prisma.MilestoneLogUncheckedUpdateManyWithoutSpFormNestedInput
-}
-
-export type SpFormCreateWithoutSpExamsInput = {
-  applicationNumber?: string | null
-  candidateName?: string | null
-  rrbSpNumber?: string | null
-  custEmail?: string | null
-  secondEmail?: string | null
-  cifNo?: string | null
-  mobileNo?: string | null
-  place?: string | null
-  step1Date?: Date | string | null
-  corpAgentName?: string | null
-  contactPersonEmail?: string | null
-  title?: string | null
-  firstName?: string | null
-  middleName?: string | null
-  lastName?: string | null
-  dob?: Date | string | null
-  birthPlace?: string | null
-  pan?: string | null
-  gender?: string | null
-  casteCategory?: string | null
-  nationality?: string | null
-  education?: string | null
-  rollNo?: string | null
-  board?: string | null
-  monthOfPassing?: string | null
-  yearOfPassing?: string | null
-  profession?: string | null
-  otherQualification?: string | null
-  commHouseNo?: string | null
-  commStreet?: string | null
-  commCity?: string | null
-  commState?: string | null
-  commDistrict?: string | null
-  commPincode?: string | null
-  commContactNo?: string | null
-  commMobile?: string | null
-  commEmail?: string | null
-  sameAsCommunication?: boolean | null
-  discrepancyCount?: number
-  permHouseNo?: string | null
-  permStreet?: string | null
-  permCity?: string | null
-  permState?: string | null
-  permDistrict?: string | null
-  permPincode?: string | null
-  permContactNo?: string | null
-  permMobile?: string | null
-  permEmail?: string | null
-  compositeOrGeneral?: string | null
-  areaOfOperations?: string | null
-  examCenterLocation?: string | null
-  examLanguage?: string | null
-  trainingPayment?: boolean | null
-  trainingComplete?: boolean | null
-  trainingStartDate?: Date | string | null
-  trainingEndDate?: Date | string | null
-  trainingHrsSelected?: number | null
-  trainingHrsCompleted?: number | null
-  trainingStatus?: string | null
-  applicationStatus?: string
-  spUpdateDate?: Date | string | null
-  soeUpdateDate?: Date | string | null
-  rmUpdateDate?: Date | string | null
-  hoUpdateDate?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  branch?: Prisma.BankBranchCreateNestedOneWithoutSpFormsInput
-  createdBy: Prisma.RrbUserCreateNestedOneWithoutSpFormsInput
-  discrepancyDetails?: Prisma.DiscrepancyDetailsCreateNestedManyWithoutSpFormInput
-  milestoneLogs?: Prisma.MilestoneLogCreateNestedManyWithoutSpFormInput
-}
-
-export type SpFormUncheckedCreateWithoutSpExamsInput = {
-  id?: number
-  applicationNumber?: string | null
-  createdByUserId: number
-  candidateName?: string | null
-  rrbSpNumber?: string | null
-  custEmail?: string | null
-  secondEmail?: string | null
-  branchId?: number | null
-  cifNo?: string | null
-  mobileNo?: string | null
-  place?: string | null
-  step1Date?: Date | string | null
-  corpAgentName?: string | null
-  contactPersonEmail?: string | null
-  title?: string | null
-  firstName?: string | null
-  middleName?: string | null
-  lastName?: string | null
-  dob?: Date | string | null
-  birthPlace?: string | null
-  pan?: string | null
-  gender?: string | null
-  casteCategory?: string | null
-  nationality?: string | null
-  education?: string | null
-  rollNo?: string | null
-  board?: string | null
-  monthOfPassing?: string | null
-  yearOfPassing?: string | null
-  profession?: string | null
-  otherQualification?: string | null
-  commHouseNo?: string | null
-  commStreet?: string | null
-  commCity?: string | null
-  commState?: string | null
-  commDistrict?: string | null
-  commPincode?: string | null
-  commContactNo?: string | null
-  commMobile?: string | null
-  commEmail?: string | null
-  sameAsCommunication?: boolean | null
-  discrepancyCount?: number
-  permHouseNo?: string | null
-  permStreet?: string | null
-  permCity?: string | null
-  permState?: string | null
-  permDistrict?: string | null
-  permPincode?: string | null
-  permContactNo?: string | null
-  permMobile?: string | null
-  permEmail?: string | null
-  compositeOrGeneral?: string | null
-  areaOfOperations?: string | null
-  examCenterLocation?: string | null
-  examLanguage?: string | null
-  trainingPayment?: boolean | null
-  trainingComplete?: boolean | null
-  trainingStartDate?: Date | string | null
-  trainingEndDate?: Date | string | null
-  trainingHrsSelected?: number | null
-  trainingHrsCompleted?: number | null
-  trainingStatus?: string | null
-  applicationStatus?: string
-  spUpdateDate?: Date | string | null
-  soeUpdateDate?: Date | string | null
-  rmUpdateDate?: Date | string | null
-  hoUpdateDate?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  discrepancyDetails?: Prisma.DiscrepancyDetailsUncheckedCreateNestedManyWithoutSpFormInput
-  milestoneLogs?: Prisma.MilestoneLogUncheckedCreateNestedManyWithoutSpFormInput
-}
-
-export type SpFormCreateOrConnectWithoutSpExamsInput = {
-  where: Prisma.SpFormWhereUniqueInput
-  create: Prisma.XOR<Prisma.SpFormCreateWithoutSpExamsInput, Prisma.SpFormUncheckedCreateWithoutSpExamsInput>
-}
-
-export type SpFormUpsertWithoutSpExamsInput = {
-  update: Prisma.XOR<Prisma.SpFormUpdateWithoutSpExamsInput, Prisma.SpFormUncheckedUpdateWithoutSpExamsInput>
-  create: Prisma.XOR<Prisma.SpFormCreateWithoutSpExamsInput, Prisma.SpFormUncheckedCreateWithoutSpExamsInput>
-  where?: Prisma.SpFormWhereInput
-}
-
-export type SpFormUpdateToOneWithWhereWithoutSpExamsInput = {
-  where?: Prisma.SpFormWhereInput
-  data: Prisma.XOR<Prisma.SpFormUpdateWithoutSpExamsInput, Prisma.SpFormUncheckedUpdateWithoutSpExamsInput>
-}
-
-export type SpFormUpdateWithoutSpExamsInput = {
-  applicationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  candidateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rrbSpNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  custEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  secondEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  cifNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mobileNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  place?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  step1Date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  corpAgentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contactPersonEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dob?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  birthPlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  casteCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  education?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rollNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  board?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  monthOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  yearOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profession?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  otherQualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sameAsCommunication?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
-  permHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  compositeOrGeneral?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  trainingPayment?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  trainingComplete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  trainingStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  trainingEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
-  spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  rmUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  hoUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  branch?: Prisma.BankBranchUpdateOneWithoutSpFormsNestedInput
-  createdBy?: Prisma.RrbUserUpdateOneRequiredWithoutSpFormsNestedInput
-  discrepancyDetails?: Prisma.DiscrepancyDetailsUpdateManyWithoutSpFormNestedInput
-  milestoneLogs?: Prisma.MilestoneLogUpdateManyWithoutSpFormNestedInput
-}
-
-export type SpFormUncheckedUpdateWithoutSpExamsInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  applicationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdByUserId?: Prisma.IntFieldUpdateOperationsInput | number
-  candidateName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rrbSpNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  custEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  secondEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  branchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  cifNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mobileNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  place?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  step1Date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  corpAgentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contactPersonEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dob?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  birthPlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  casteCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  education?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rollNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  board?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  monthOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  yearOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profession?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  otherQualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sameAsCommunication?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
-  permHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  compositeOrGeneral?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  trainingPayment?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  trainingComplete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  trainingStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  trainingEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
-  spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  rmUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  hoUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  discrepancyDetails?: Prisma.DiscrepancyDetailsUncheckedUpdateManyWithoutSpFormNestedInput
-  milestoneLogs?: Prisma.MilestoneLogUncheckedUpdateManyWithoutSpFormNestedInput
+  spDetails?: Prisma.SpDetailsUncheckedUpdateOneWithoutSpFormNestedInput
 }
 
 export type SpFormCreateManyBranchInput = {
@@ -3332,43 +3481,7 @@ export type SpFormCreateManyBranchInput = {
   step1Date?: Date | string | null
   corpAgentName?: string | null
   contactPersonEmail?: string | null
-  title?: string | null
-  firstName?: string | null
-  middleName?: string | null
-  lastName?: string | null
-  dob?: Date | string | null
-  birthPlace?: string | null
   pan?: string | null
-  gender?: string | null
-  casteCategory?: string | null
-  nationality?: string | null
-  education?: string | null
-  rollNo?: string | null
-  board?: string | null
-  monthOfPassing?: string | null
-  yearOfPassing?: string | null
-  profession?: string | null
-  otherQualification?: string | null
-  commHouseNo?: string | null
-  commStreet?: string | null
-  commCity?: string | null
-  commState?: string | null
-  commDistrict?: string | null
-  commPincode?: string | null
-  commContactNo?: string | null
-  commMobile?: string | null
-  commEmail?: string | null
-  sameAsCommunication?: boolean | null
-  discrepancyCount?: number
-  permHouseNo?: string | null
-  permStreet?: string | null
-  permCity?: string | null
-  permState?: string | null
-  permDistrict?: string | null
-  permPincode?: string | null
-  permContactNo?: string | null
-  permMobile?: string | null
-  permEmail?: string | null
   compositeOrGeneral?: string | null
   areaOfOperations?: string | null
   examCenterLocation?: string | null
@@ -3380,7 +3493,45 @@ export type SpFormCreateManyBranchInput = {
   trainingHrsSelected?: number | null
   trainingHrsCompleted?: number | null
   trainingStatus?: string | null
+  urn?: string | null
+  spLanguageId?: number | null
+  preferredLanguageId?: number | null
+  examDate1?: Date | string | null
+  examDate2?: Date | string | null
+  examDate3?: Date | string | null
+  examEndDate?: Date | string | null
+  examAppearedDate?: Date | string | null
+  preSelectLocationId?: number | null
+  preferredLocationId?: number | null
+  spRemarks?: string | null
+  paymentMode?: string | null
+  examStatus?: string | null
+  sbigBranchId?: number | null
+  examEnrollmentNo?: string | null
+  examinationBatchNo?: string | null
+  batchId?: string | null
+  batchIdGenDate?: Date | string | null
+  examResultDate?: Date | string | null
+  examResult?: string | null
+  scoreCardRegNo?: string | null
+  examMarks?: number | null
+  reqReceivedDate?: Date | string | null
+  reqUserType?: string | null
+  reqUserId?: number | null
+  examRejDate?: Date | string | null
+  examRejSso?: number | null
+  examRejReason?: string | null
+  examApprDate?: Date | string | null
+  examApprSso?: number | null
+  examApprStatus?: string | null
+  spEditSso?: number | null
+  spApprSso?: number | null
+  spApprDate?: Date | string | null
+  dateSharedWithSpoc?: Date | string | null
+  dateReceivedFromSpoc?: Date | string | null
+  batchSsoId?: number | null
   applicationStatus?: string
+  discrepancyCount?: number
   spUpdateDate?: Date | string | null
   soeUpdateDate?: Date | string | null
   rmUpdateDate?: Date | string | null
@@ -3401,43 +3552,7 @@ export type SpFormUpdateWithoutBranchInput = {
   step1Date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   corpAgentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactPersonEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dob?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  birthPlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  casteCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  education?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rollNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  board?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  monthOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  yearOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profession?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  otherQualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sameAsCommunication?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
-  permHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   compositeOrGeneral?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3449,7 +3564,45 @@ export type SpFormUpdateWithoutBranchInput = {
   trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  urn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examDate1?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate2?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate3?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examAppearedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preSelectLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examEnrollmentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationBatchNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchIdGenDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResultDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResult?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scoreCardRegNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examMarks?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reqReceivedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reqUserType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reqUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examRejSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examApprStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spEditSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateSharedWithSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateReceivedFromSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  batchSsoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
   spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rmUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3458,8 +3611,8 @@ export type SpFormUpdateWithoutBranchInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.RrbUserUpdateOneRequiredWithoutSpFormsNestedInput
   discrepancyDetails?: Prisma.DiscrepancyDetailsUpdateManyWithoutSpFormNestedInput
-  spExams?: Prisma.SpExamUpdateManyWithoutSpFormNestedInput
   milestoneLogs?: Prisma.MilestoneLogUpdateManyWithoutSpFormNestedInput
+  spDetails?: Prisma.SpDetailsUpdateOneWithoutSpFormNestedInput
 }
 
 export type SpFormUncheckedUpdateWithoutBranchInput = {
@@ -3476,43 +3629,7 @@ export type SpFormUncheckedUpdateWithoutBranchInput = {
   step1Date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   corpAgentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactPersonEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dob?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  birthPlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  casteCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  education?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rollNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  board?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  monthOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  yearOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profession?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  otherQualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sameAsCommunication?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
-  permHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   compositeOrGeneral?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3524,7 +3641,45 @@ export type SpFormUncheckedUpdateWithoutBranchInput = {
   trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  urn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examDate1?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate2?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate3?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examAppearedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preSelectLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examEnrollmentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationBatchNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchIdGenDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResultDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResult?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scoreCardRegNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examMarks?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reqReceivedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reqUserType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reqUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examRejSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examApprStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spEditSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateSharedWithSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateReceivedFromSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  batchSsoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
   spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rmUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3532,8 +3687,8 @@ export type SpFormUncheckedUpdateWithoutBranchInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   discrepancyDetails?: Prisma.DiscrepancyDetailsUncheckedUpdateManyWithoutSpFormNestedInput
-  spExams?: Prisma.SpExamUncheckedUpdateManyWithoutSpFormNestedInput
   milestoneLogs?: Prisma.MilestoneLogUncheckedUpdateManyWithoutSpFormNestedInput
+  spDetails?: Prisma.SpDetailsUncheckedUpdateOneWithoutSpFormNestedInput
 }
 
 export type SpFormUncheckedUpdateManyWithoutBranchInput = {
@@ -3550,43 +3705,7 @@ export type SpFormUncheckedUpdateManyWithoutBranchInput = {
   step1Date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   corpAgentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactPersonEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dob?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  birthPlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  casteCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  education?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rollNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  board?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  monthOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  yearOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profession?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  otherQualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sameAsCommunication?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
-  permHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   compositeOrGeneral?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3598,7 +3717,45 @@ export type SpFormUncheckedUpdateManyWithoutBranchInput = {
   trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  urn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examDate1?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate2?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate3?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examAppearedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preSelectLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examEnrollmentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationBatchNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchIdGenDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResultDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResult?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scoreCardRegNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examMarks?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reqReceivedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reqUserType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reqUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examRejSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examApprStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spEditSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateSharedWithSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateReceivedFromSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  batchSsoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
   spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rmUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3621,43 +3778,7 @@ export type SpFormCreateManyCreatedByInput = {
   step1Date?: Date | string | null
   corpAgentName?: string | null
   contactPersonEmail?: string | null
-  title?: string | null
-  firstName?: string | null
-  middleName?: string | null
-  lastName?: string | null
-  dob?: Date | string | null
-  birthPlace?: string | null
   pan?: string | null
-  gender?: string | null
-  casteCategory?: string | null
-  nationality?: string | null
-  education?: string | null
-  rollNo?: string | null
-  board?: string | null
-  monthOfPassing?: string | null
-  yearOfPassing?: string | null
-  profession?: string | null
-  otherQualification?: string | null
-  commHouseNo?: string | null
-  commStreet?: string | null
-  commCity?: string | null
-  commState?: string | null
-  commDistrict?: string | null
-  commPincode?: string | null
-  commContactNo?: string | null
-  commMobile?: string | null
-  commEmail?: string | null
-  sameAsCommunication?: boolean | null
-  discrepancyCount?: number
-  permHouseNo?: string | null
-  permStreet?: string | null
-  permCity?: string | null
-  permState?: string | null
-  permDistrict?: string | null
-  permPincode?: string | null
-  permContactNo?: string | null
-  permMobile?: string | null
-  permEmail?: string | null
   compositeOrGeneral?: string | null
   areaOfOperations?: string | null
   examCenterLocation?: string | null
@@ -3669,7 +3790,45 @@ export type SpFormCreateManyCreatedByInput = {
   trainingHrsSelected?: number | null
   trainingHrsCompleted?: number | null
   trainingStatus?: string | null
+  urn?: string | null
+  spLanguageId?: number | null
+  preferredLanguageId?: number | null
+  examDate1?: Date | string | null
+  examDate2?: Date | string | null
+  examDate3?: Date | string | null
+  examEndDate?: Date | string | null
+  examAppearedDate?: Date | string | null
+  preSelectLocationId?: number | null
+  preferredLocationId?: number | null
+  spRemarks?: string | null
+  paymentMode?: string | null
+  examStatus?: string | null
+  sbigBranchId?: number | null
+  examEnrollmentNo?: string | null
+  examinationBatchNo?: string | null
+  batchId?: string | null
+  batchIdGenDate?: Date | string | null
+  examResultDate?: Date | string | null
+  examResult?: string | null
+  scoreCardRegNo?: string | null
+  examMarks?: number | null
+  reqReceivedDate?: Date | string | null
+  reqUserType?: string | null
+  reqUserId?: number | null
+  examRejDate?: Date | string | null
+  examRejSso?: number | null
+  examRejReason?: string | null
+  examApprDate?: Date | string | null
+  examApprSso?: number | null
+  examApprStatus?: string | null
+  spEditSso?: number | null
+  spApprSso?: number | null
+  spApprDate?: Date | string | null
+  dateSharedWithSpoc?: Date | string | null
+  dateReceivedFromSpoc?: Date | string | null
+  batchSsoId?: number | null
   applicationStatus?: string
+  discrepancyCount?: number
   spUpdateDate?: Date | string | null
   soeUpdateDate?: Date | string | null
   rmUpdateDate?: Date | string | null
@@ -3690,43 +3849,7 @@ export type SpFormUpdateWithoutCreatedByInput = {
   step1Date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   corpAgentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactPersonEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dob?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  birthPlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  casteCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  education?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rollNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  board?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  monthOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  yearOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profession?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  otherQualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sameAsCommunication?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
-  permHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   compositeOrGeneral?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3738,7 +3861,45 @@ export type SpFormUpdateWithoutCreatedByInput = {
   trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  urn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examDate1?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate2?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate3?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examAppearedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preSelectLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examEnrollmentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationBatchNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchIdGenDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResultDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResult?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scoreCardRegNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examMarks?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reqReceivedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reqUserType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reqUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examRejSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examApprStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spEditSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateSharedWithSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateReceivedFromSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  batchSsoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
   spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rmUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3747,8 +3908,8 @@ export type SpFormUpdateWithoutCreatedByInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branch?: Prisma.BankBranchUpdateOneWithoutSpFormsNestedInput
   discrepancyDetails?: Prisma.DiscrepancyDetailsUpdateManyWithoutSpFormNestedInput
-  spExams?: Prisma.SpExamUpdateManyWithoutSpFormNestedInput
   milestoneLogs?: Prisma.MilestoneLogUpdateManyWithoutSpFormNestedInput
+  spDetails?: Prisma.SpDetailsUpdateOneWithoutSpFormNestedInput
 }
 
 export type SpFormUncheckedUpdateWithoutCreatedByInput = {
@@ -3765,43 +3926,7 @@ export type SpFormUncheckedUpdateWithoutCreatedByInput = {
   step1Date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   corpAgentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactPersonEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dob?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  birthPlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  casteCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  education?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rollNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  board?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  monthOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  yearOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profession?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  otherQualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sameAsCommunication?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
-  permHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   compositeOrGeneral?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3813,7 +3938,45 @@ export type SpFormUncheckedUpdateWithoutCreatedByInput = {
   trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  urn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examDate1?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate2?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate3?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examAppearedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preSelectLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examEnrollmentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationBatchNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchIdGenDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResultDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResult?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scoreCardRegNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examMarks?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reqReceivedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reqUserType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reqUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examRejSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examApprStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spEditSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateSharedWithSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateReceivedFromSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  batchSsoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
   spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rmUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3821,8 +3984,8 @@ export type SpFormUncheckedUpdateWithoutCreatedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   discrepancyDetails?: Prisma.DiscrepancyDetailsUncheckedUpdateManyWithoutSpFormNestedInput
-  spExams?: Prisma.SpExamUncheckedUpdateManyWithoutSpFormNestedInput
   milestoneLogs?: Prisma.MilestoneLogUncheckedUpdateManyWithoutSpFormNestedInput
+  spDetails?: Prisma.SpDetailsUncheckedUpdateOneWithoutSpFormNestedInput
 }
 
 export type SpFormUncheckedUpdateManyWithoutCreatedByInput = {
@@ -3839,43 +4002,7 @@ export type SpFormUncheckedUpdateManyWithoutCreatedByInput = {
   step1Date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   corpAgentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactPersonEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dob?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  birthPlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  casteCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  education?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rollNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  board?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  monthOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  yearOfPassing?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profession?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  otherQualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sameAsCommunication?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
-  permHouseNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permStreet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permCity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permPincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permContactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permMobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   compositeOrGeneral?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   areaOfOperations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examCenterLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3887,7 +4014,45 @@ export type SpFormUncheckedUpdateManyWithoutCreatedByInput = {
   trainingHrsSelected?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trainingHrsCompleted?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trainingStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  urn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLanguageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examDate1?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate2?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examDate3?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examAppearedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preSelectLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  preferredLocationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sbigBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examEnrollmentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationBatchNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchIdGenDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResultDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examResult?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scoreCardRegNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examMarks?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reqReceivedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reqUserType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reqUserId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examRejSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examRejReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  examApprStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spEditSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprSso?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spApprDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateSharedWithSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dateReceivedFromSpoc?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  batchSsoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   applicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  discrepancyCount?: Prisma.IntFieldUpdateOperationsInput | number
   spUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   soeUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rmUpdateDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3903,13 +4068,11 @@ export type SpFormUncheckedUpdateManyWithoutCreatedByInput = {
 
 export type SpFormCountOutputType = {
   discrepancyDetails: number
-  spExams: number
   milestoneLogs: number
 }
 
 export type SpFormCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   discrepancyDetails?: boolean | SpFormCountOutputTypeCountDiscrepancyDetailsArgs
-  spExams?: boolean | SpFormCountOutputTypeCountSpExamsArgs
   milestoneLogs?: boolean | SpFormCountOutputTypeCountMilestoneLogsArgs
 }
 
@@ -3928,13 +4091,6 @@ export type SpFormCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exten
  */
 export type SpFormCountOutputTypeCountDiscrepancyDetailsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.DiscrepancyDetailsWhereInput
-}
-
-/**
- * SpFormCountOutputType without action
- */
-export type SpFormCountOutputTypeCountSpExamsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.SpExamWhereInput
 }
 
 /**
@@ -3960,43 +4116,7 @@ export type SpFormSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   step1Date?: boolean
   corpAgentName?: boolean
   contactPersonEmail?: boolean
-  title?: boolean
-  firstName?: boolean
-  middleName?: boolean
-  lastName?: boolean
-  dob?: boolean
-  birthPlace?: boolean
   pan?: boolean
-  gender?: boolean
-  casteCategory?: boolean
-  nationality?: boolean
-  education?: boolean
-  rollNo?: boolean
-  board?: boolean
-  monthOfPassing?: boolean
-  yearOfPassing?: boolean
-  profession?: boolean
-  otherQualification?: boolean
-  commHouseNo?: boolean
-  commStreet?: boolean
-  commCity?: boolean
-  commState?: boolean
-  commDistrict?: boolean
-  commPincode?: boolean
-  commContactNo?: boolean
-  commMobile?: boolean
-  commEmail?: boolean
-  sameAsCommunication?: boolean
-  discrepancyCount?: boolean
-  permHouseNo?: boolean
-  permStreet?: boolean
-  permCity?: boolean
-  permState?: boolean
-  permDistrict?: boolean
-  permPincode?: boolean
-  permContactNo?: boolean
-  permMobile?: boolean
-  permEmail?: boolean
   compositeOrGeneral?: boolean
   areaOfOperations?: boolean
   examCenterLocation?: boolean
@@ -4008,7 +4128,45 @@ export type SpFormSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   trainingHrsSelected?: boolean
   trainingHrsCompleted?: boolean
   trainingStatus?: boolean
+  urn?: boolean
+  spLanguageId?: boolean
+  preferredLanguageId?: boolean
+  examDate1?: boolean
+  examDate2?: boolean
+  examDate3?: boolean
+  examEndDate?: boolean
+  examAppearedDate?: boolean
+  preSelectLocationId?: boolean
+  preferredLocationId?: boolean
+  spRemarks?: boolean
+  paymentMode?: boolean
+  examStatus?: boolean
+  sbigBranchId?: boolean
+  examEnrollmentNo?: boolean
+  examinationBatchNo?: boolean
+  batchId?: boolean
+  batchIdGenDate?: boolean
+  examResultDate?: boolean
+  examResult?: boolean
+  scoreCardRegNo?: boolean
+  examMarks?: boolean
+  reqReceivedDate?: boolean
+  reqUserType?: boolean
+  reqUserId?: boolean
+  examRejDate?: boolean
+  examRejSso?: boolean
+  examRejReason?: boolean
+  examApprDate?: boolean
+  examApprSso?: boolean
+  examApprStatus?: boolean
+  spEditSso?: boolean
+  spApprSso?: boolean
+  spApprDate?: boolean
+  dateSharedWithSpoc?: boolean
+  dateReceivedFromSpoc?: boolean
+  batchSsoId?: boolean
   applicationStatus?: boolean
+  discrepancyCount?: boolean
   spUpdateDate?: boolean
   soeUpdateDate?: boolean
   rmUpdateDate?: boolean
@@ -4018,8 +4176,8 @@ export type SpFormSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   branch?: boolean | Prisma.SpForm$branchArgs<ExtArgs>
   createdBy?: boolean | Prisma.RrbUserDefaultArgs<ExtArgs>
   discrepancyDetails?: boolean | Prisma.SpForm$discrepancyDetailsArgs<ExtArgs>
-  spExams?: boolean | Prisma.SpForm$spExamsArgs<ExtArgs>
   milestoneLogs?: boolean | Prisma.SpForm$milestoneLogsArgs<ExtArgs>
+  spDetails?: boolean | Prisma.SpForm$spDetailsArgs<ExtArgs>
   _count?: boolean | Prisma.SpFormCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["spForm"]>
 
@@ -4040,43 +4198,7 @@ export type SpFormSelectScalar = {
   step1Date?: boolean
   corpAgentName?: boolean
   contactPersonEmail?: boolean
-  title?: boolean
-  firstName?: boolean
-  middleName?: boolean
-  lastName?: boolean
-  dob?: boolean
-  birthPlace?: boolean
   pan?: boolean
-  gender?: boolean
-  casteCategory?: boolean
-  nationality?: boolean
-  education?: boolean
-  rollNo?: boolean
-  board?: boolean
-  monthOfPassing?: boolean
-  yearOfPassing?: boolean
-  profession?: boolean
-  otherQualification?: boolean
-  commHouseNo?: boolean
-  commStreet?: boolean
-  commCity?: boolean
-  commState?: boolean
-  commDistrict?: boolean
-  commPincode?: boolean
-  commContactNo?: boolean
-  commMobile?: boolean
-  commEmail?: boolean
-  sameAsCommunication?: boolean
-  discrepancyCount?: boolean
-  permHouseNo?: boolean
-  permStreet?: boolean
-  permCity?: boolean
-  permState?: boolean
-  permDistrict?: boolean
-  permPincode?: boolean
-  permContactNo?: boolean
-  permMobile?: boolean
-  permEmail?: boolean
   compositeOrGeneral?: boolean
   areaOfOperations?: boolean
   examCenterLocation?: boolean
@@ -4088,7 +4210,45 @@ export type SpFormSelectScalar = {
   trainingHrsSelected?: boolean
   trainingHrsCompleted?: boolean
   trainingStatus?: boolean
+  urn?: boolean
+  spLanguageId?: boolean
+  preferredLanguageId?: boolean
+  examDate1?: boolean
+  examDate2?: boolean
+  examDate3?: boolean
+  examEndDate?: boolean
+  examAppearedDate?: boolean
+  preSelectLocationId?: boolean
+  preferredLocationId?: boolean
+  spRemarks?: boolean
+  paymentMode?: boolean
+  examStatus?: boolean
+  sbigBranchId?: boolean
+  examEnrollmentNo?: boolean
+  examinationBatchNo?: boolean
+  batchId?: boolean
+  batchIdGenDate?: boolean
+  examResultDate?: boolean
+  examResult?: boolean
+  scoreCardRegNo?: boolean
+  examMarks?: boolean
+  reqReceivedDate?: boolean
+  reqUserType?: boolean
+  reqUserId?: boolean
+  examRejDate?: boolean
+  examRejSso?: boolean
+  examRejReason?: boolean
+  examApprDate?: boolean
+  examApprSso?: boolean
+  examApprStatus?: boolean
+  spEditSso?: boolean
+  spApprSso?: boolean
+  spApprDate?: boolean
+  dateSharedWithSpoc?: boolean
+  dateReceivedFromSpoc?: boolean
+  batchSsoId?: boolean
   applicationStatus?: boolean
+  discrepancyCount?: boolean
   spUpdateDate?: boolean
   soeUpdateDate?: boolean
   rmUpdateDate?: boolean
@@ -4097,13 +4257,13 @@ export type SpFormSelectScalar = {
   updatedAt?: boolean
 }
 
-export type SpFormOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "applicationNumber" | "createdByUserId" | "candidateName" | "rrbSpNumber" | "custEmail" | "secondEmail" | "branchId" | "cifNo" | "mobileNo" | "place" | "step1Date" | "corpAgentName" | "contactPersonEmail" | "title" | "firstName" | "middleName" | "lastName" | "dob" | "birthPlace" | "pan" | "gender" | "casteCategory" | "nationality" | "education" | "rollNo" | "board" | "monthOfPassing" | "yearOfPassing" | "profession" | "otherQualification" | "commHouseNo" | "commStreet" | "commCity" | "commState" | "commDistrict" | "commPincode" | "commContactNo" | "commMobile" | "commEmail" | "sameAsCommunication" | "discrepancyCount" | "permHouseNo" | "permStreet" | "permCity" | "permState" | "permDistrict" | "permPincode" | "permContactNo" | "permMobile" | "permEmail" | "compositeOrGeneral" | "areaOfOperations" | "examCenterLocation" | "examLanguage" | "trainingPayment" | "trainingComplete" | "trainingStartDate" | "trainingEndDate" | "trainingHrsSelected" | "trainingHrsCompleted" | "trainingStatus" | "applicationStatus" | "spUpdateDate" | "soeUpdateDate" | "rmUpdateDate" | "hoUpdateDate" | "createdAt" | "updatedAt", ExtArgs["result"]["spForm"]>
+export type SpFormOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "applicationNumber" | "createdByUserId" | "candidateName" | "rrbSpNumber" | "custEmail" | "secondEmail" | "branchId" | "cifNo" | "mobileNo" | "place" | "step1Date" | "corpAgentName" | "contactPersonEmail" | "pan" | "compositeOrGeneral" | "areaOfOperations" | "examCenterLocation" | "examLanguage" | "trainingPayment" | "trainingComplete" | "trainingStartDate" | "trainingEndDate" | "trainingHrsSelected" | "trainingHrsCompleted" | "trainingStatus" | "urn" | "spLanguageId" | "preferredLanguageId" | "examDate1" | "examDate2" | "examDate3" | "examEndDate" | "examAppearedDate" | "preSelectLocationId" | "preferredLocationId" | "spRemarks" | "paymentMode" | "examStatus" | "sbigBranchId" | "examEnrollmentNo" | "examinationBatchNo" | "batchId" | "batchIdGenDate" | "examResultDate" | "examResult" | "scoreCardRegNo" | "examMarks" | "reqReceivedDate" | "reqUserType" | "reqUserId" | "examRejDate" | "examRejSso" | "examRejReason" | "examApprDate" | "examApprSso" | "examApprStatus" | "spEditSso" | "spApprSso" | "spApprDate" | "dateSharedWithSpoc" | "dateReceivedFromSpoc" | "batchSsoId" | "applicationStatus" | "discrepancyCount" | "spUpdateDate" | "soeUpdateDate" | "rmUpdateDate" | "hoUpdateDate" | "createdAt" | "updatedAt", ExtArgs["result"]["spForm"]>
 export type SpFormInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   branch?: boolean | Prisma.SpForm$branchArgs<ExtArgs>
   createdBy?: boolean | Prisma.RrbUserDefaultArgs<ExtArgs>
   discrepancyDetails?: boolean | Prisma.SpForm$discrepancyDetailsArgs<ExtArgs>
-  spExams?: boolean | Prisma.SpForm$spExamsArgs<ExtArgs>
   milestoneLogs?: boolean | Prisma.SpForm$milestoneLogsArgs<ExtArgs>
+  spDetails?: boolean | Prisma.SpForm$spDetailsArgs<ExtArgs>
   _count?: boolean | Prisma.SpFormCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -4113,8 +4273,8 @@ export type $SpFormPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     branch: Prisma.$BankBranchPayload<ExtArgs> | null
     createdBy: Prisma.$RrbUserPayload<ExtArgs>
     discrepancyDetails: Prisma.$DiscrepancyDetailsPayload<ExtArgs>[]
-    spExams: Prisma.$SpExamPayload<ExtArgs>[]
     milestoneLogs: Prisma.$MilestoneLogPayload<ExtArgs>[]
+    spDetails: Prisma.$SpDetailsPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -4131,43 +4291,7 @@ export type $SpFormPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     step1Date: Date | null
     corpAgentName: string | null
     contactPersonEmail: string | null
-    title: string | null
-    firstName: string | null
-    middleName: string | null
-    lastName: string | null
-    dob: Date | null
-    birthPlace: string | null
     pan: string | null
-    gender: string | null
-    casteCategory: string | null
-    nationality: string | null
-    education: string | null
-    rollNo: string | null
-    board: string | null
-    monthOfPassing: string | null
-    yearOfPassing: string | null
-    profession: string | null
-    otherQualification: string | null
-    commHouseNo: string | null
-    commStreet: string | null
-    commCity: string | null
-    commState: string | null
-    commDistrict: string | null
-    commPincode: string | null
-    commContactNo: string | null
-    commMobile: string | null
-    commEmail: string | null
-    sameAsCommunication: boolean | null
-    discrepancyCount: number
-    permHouseNo: string | null
-    permStreet: string | null
-    permCity: string | null
-    permState: string | null
-    permDistrict: string | null
-    permPincode: string | null
-    permContactNo: string | null
-    permMobile: string | null
-    permEmail: string | null
     compositeOrGeneral: string | null
     areaOfOperations: string | null
     examCenterLocation: string | null
@@ -4179,7 +4303,45 @@ export type $SpFormPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     trainingHrsSelected: number | null
     trainingHrsCompleted: number | null
     trainingStatus: string | null
+    urn: string | null
+    spLanguageId: number | null
+    preferredLanguageId: number | null
+    examDate1: Date | null
+    examDate2: Date | null
+    examDate3: Date | null
+    examEndDate: Date | null
+    examAppearedDate: Date | null
+    preSelectLocationId: number | null
+    preferredLocationId: number | null
+    spRemarks: string | null
+    paymentMode: string | null
+    examStatus: string | null
+    sbigBranchId: number | null
+    examEnrollmentNo: string | null
+    examinationBatchNo: string | null
+    batchId: string | null
+    batchIdGenDate: Date | null
+    examResultDate: Date | null
+    examResult: string | null
+    scoreCardRegNo: string | null
+    examMarks: number | null
+    reqReceivedDate: Date | null
+    reqUserType: string | null
+    reqUserId: number | null
+    examRejDate: Date | null
+    examRejSso: number | null
+    examRejReason: string | null
+    examApprDate: Date | null
+    examApprSso: number | null
+    examApprStatus: string | null
+    spEditSso: number | null
+    spApprSso: number | null
+    spApprDate: Date | null
+    dateSharedWithSpoc: Date | null
+    dateReceivedFromSpoc: Date | null
+    batchSsoId: number | null
     applicationStatus: string
+    discrepancyCount: number
     spUpdateDate: Date | null
     soeUpdateDate: Date | null
     rmUpdateDate: Date | null
@@ -4529,8 +4691,8 @@ export interface Prisma__SpFormClient<T, Null = never, ExtArgs extends runtime.T
   branch<T extends Prisma.SpForm$branchArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SpForm$branchArgs<ExtArgs>>): Prisma.Prisma__BankBranchClient<runtime.Types.Result.GetResult<Prisma.$BankBranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.RrbUserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RrbUserDefaultArgs<ExtArgs>>): Prisma.Prisma__RrbUserClient<runtime.Types.Result.GetResult<Prisma.$RrbUserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   discrepancyDetails<T extends Prisma.SpForm$discrepancyDetailsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SpForm$discrepancyDetailsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DiscrepancyDetailsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  spExams<T extends Prisma.SpForm$spExamsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SpForm$spExamsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SpExamPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   milestoneLogs<T extends Prisma.SpForm$milestoneLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SpForm$milestoneLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MilestoneLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  spDetails<T extends Prisma.SpForm$spDetailsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SpForm$spDetailsArgs<ExtArgs>>): Prisma.Prisma__SpDetailsClient<runtime.Types.Result.GetResult<Prisma.$SpDetailsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4574,43 +4736,7 @@ export interface SpFormFieldRefs {
   readonly step1Date: Prisma.FieldRef<"SpForm", 'DateTime'>
   readonly corpAgentName: Prisma.FieldRef<"SpForm", 'String'>
   readonly contactPersonEmail: Prisma.FieldRef<"SpForm", 'String'>
-  readonly title: Prisma.FieldRef<"SpForm", 'String'>
-  readonly firstName: Prisma.FieldRef<"SpForm", 'String'>
-  readonly middleName: Prisma.FieldRef<"SpForm", 'String'>
-  readonly lastName: Prisma.FieldRef<"SpForm", 'String'>
-  readonly dob: Prisma.FieldRef<"SpForm", 'DateTime'>
-  readonly birthPlace: Prisma.FieldRef<"SpForm", 'String'>
   readonly pan: Prisma.FieldRef<"SpForm", 'String'>
-  readonly gender: Prisma.FieldRef<"SpForm", 'String'>
-  readonly casteCategory: Prisma.FieldRef<"SpForm", 'String'>
-  readonly nationality: Prisma.FieldRef<"SpForm", 'String'>
-  readonly education: Prisma.FieldRef<"SpForm", 'String'>
-  readonly rollNo: Prisma.FieldRef<"SpForm", 'String'>
-  readonly board: Prisma.FieldRef<"SpForm", 'String'>
-  readonly monthOfPassing: Prisma.FieldRef<"SpForm", 'String'>
-  readonly yearOfPassing: Prisma.FieldRef<"SpForm", 'String'>
-  readonly profession: Prisma.FieldRef<"SpForm", 'String'>
-  readonly otherQualification: Prisma.FieldRef<"SpForm", 'String'>
-  readonly commHouseNo: Prisma.FieldRef<"SpForm", 'String'>
-  readonly commStreet: Prisma.FieldRef<"SpForm", 'String'>
-  readonly commCity: Prisma.FieldRef<"SpForm", 'String'>
-  readonly commState: Prisma.FieldRef<"SpForm", 'String'>
-  readonly commDistrict: Prisma.FieldRef<"SpForm", 'String'>
-  readonly commPincode: Prisma.FieldRef<"SpForm", 'String'>
-  readonly commContactNo: Prisma.FieldRef<"SpForm", 'String'>
-  readonly commMobile: Prisma.FieldRef<"SpForm", 'String'>
-  readonly commEmail: Prisma.FieldRef<"SpForm", 'String'>
-  readonly sameAsCommunication: Prisma.FieldRef<"SpForm", 'Boolean'>
-  readonly discrepancyCount: Prisma.FieldRef<"SpForm", 'Int'>
-  readonly permHouseNo: Prisma.FieldRef<"SpForm", 'String'>
-  readonly permStreet: Prisma.FieldRef<"SpForm", 'String'>
-  readonly permCity: Prisma.FieldRef<"SpForm", 'String'>
-  readonly permState: Prisma.FieldRef<"SpForm", 'String'>
-  readonly permDistrict: Prisma.FieldRef<"SpForm", 'String'>
-  readonly permPincode: Prisma.FieldRef<"SpForm", 'String'>
-  readonly permContactNo: Prisma.FieldRef<"SpForm", 'String'>
-  readonly permMobile: Prisma.FieldRef<"SpForm", 'String'>
-  readonly permEmail: Prisma.FieldRef<"SpForm", 'String'>
   readonly compositeOrGeneral: Prisma.FieldRef<"SpForm", 'String'>
   readonly areaOfOperations: Prisma.FieldRef<"SpForm", 'String'>
   readonly examCenterLocation: Prisma.FieldRef<"SpForm", 'String'>
@@ -4622,7 +4748,45 @@ export interface SpFormFieldRefs {
   readonly trainingHrsSelected: Prisma.FieldRef<"SpForm", 'Int'>
   readonly trainingHrsCompleted: Prisma.FieldRef<"SpForm", 'Int'>
   readonly trainingStatus: Prisma.FieldRef<"SpForm", 'String'>
+  readonly urn: Prisma.FieldRef<"SpForm", 'String'>
+  readonly spLanguageId: Prisma.FieldRef<"SpForm", 'Int'>
+  readonly preferredLanguageId: Prisma.FieldRef<"SpForm", 'Int'>
+  readonly examDate1: Prisma.FieldRef<"SpForm", 'DateTime'>
+  readonly examDate2: Prisma.FieldRef<"SpForm", 'DateTime'>
+  readonly examDate3: Prisma.FieldRef<"SpForm", 'DateTime'>
+  readonly examEndDate: Prisma.FieldRef<"SpForm", 'DateTime'>
+  readonly examAppearedDate: Prisma.FieldRef<"SpForm", 'DateTime'>
+  readonly preSelectLocationId: Prisma.FieldRef<"SpForm", 'Int'>
+  readonly preferredLocationId: Prisma.FieldRef<"SpForm", 'Int'>
+  readonly spRemarks: Prisma.FieldRef<"SpForm", 'String'>
+  readonly paymentMode: Prisma.FieldRef<"SpForm", 'String'>
+  readonly examStatus: Prisma.FieldRef<"SpForm", 'String'>
+  readonly sbigBranchId: Prisma.FieldRef<"SpForm", 'Int'>
+  readonly examEnrollmentNo: Prisma.FieldRef<"SpForm", 'String'>
+  readonly examinationBatchNo: Prisma.FieldRef<"SpForm", 'String'>
+  readonly batchId: Prisma.FieldRef<"SpForm", 'String'>
+  readonly batchIdGenDate: Prisma.FieldRef<"SpForm", 'DateTime'>
+  readonly examResultDate: Prisma.FieldRef<"SpForm", 'DateTime'>
+  readonly examResult: Prisma.FieldRef<"SpForm", 'String'>
+  readonly scoreCardRegNo: Prisma.FieldRef<"SpForm", 'String'>
+  readonly examMarks: Prisma.FieldRef<"SpForm", 'Int'>
+  readonly reqReceivedDate: Prisma.FieldRef<"SpForm", 'DateTime'>
+  readonly reqUserType: Prisma.FieldRef<"SpForm", 'String'>
+  readonly reqUserId: Prisma.FieldRef<"SpForm", 'Int'>
+  readonly examRejDate: Prisma.FieldRef<"SpForm", 'DateTime'>
+  readonly examRejSso: Prisma.FieldRef<"SpForm", 'Int'>
+  readonly examRejReason: Prisma.FieldRef<"SpForm", 'String'>
+  readonly examApprDate: Prisma.FieldRef<"SpForm", 'DateTime'>
+  readonly examApprSso: Prisma.FieldRef<"SpForm", 'Int'>
+  readonly examApprStatus: Prisma.FieldRef<"SpForm", 'String'>
+  readonly spEditSso: Prisma.FieldRef<"SpForm", 'Int'>
+  readonly spApprSso: Prisma.FieldRef<"SpForm", 'Int'>
+  readonly spApprDate: Prisma.FieldRef<"SpForm", 'DateTime'>
+  readonly dateSharedWithSpoc: Prisma.FieldRef<"SpForm", 'DateTime'>
+  readonly dateReceivedFromSpoc: Prisma.FieldRef<"SpForm", 'DateTime'>
+  readonly batchSsoId: Prisma.FieldRef<"SpForm", 'Int'>
   readonly applicationStatus: Prisma.FieldRef<"SpForm", 'String'>
+  readonly discrepancyCount: Prisma.FieldRef<"SpForm", 'Int'>
   readonly spUpdateDate: Prisma.FieldRef<"SpForm", 'DateTime'>
   readonly soeUpdateDate: Prisma.FieldRef<"SpForm", 'DateTime'>
   readonly rmUpdateDate: Prisma.FieldRef<"SpForm", 'DateTime'>
@@ -5020,30 +5184,6 @@ export type SpForm$discrepancyDetailsArgs<ExtArgs extends runtime.Types.Extensio
 }
 
 /**
- * SpForm.spExams
- */
-export type SpForm$spExamsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the SpExam
-   */
-  select?: Prisma.SpExamSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the SpExam
-   */
-  omit?: Prisma.SpExamOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SpExamInclude<ExtArgs> | null
-  where?: Prisma.SpExamWhereInput
-  orderBy?: Prisma.SpExamOrderByWithRelationInput | Prisma.SpExamOrderByWithRelationInput[]
-  cursor?: Prisma.SpExamWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.SpExamScalarFieldEnum | Prisma.SpExamScalarFieldEnum[]
-}
-
-/**
  * SpForm.milestoneLogs
  */
 export type SpForm$milestoneLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -5065,6 +5205,25 @@ export type SpForm$milestoneLogsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.MilestoneLogScalarFieldEnum | Prisma.MilestoneLogScalarFieldEnum[]
+}
+
+/**
+ * SpForm.spDetails
+ */
+export type SpForm$spDetailsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SpDetails
+   */
+  select?: Prisma.SpDetailsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SpDetails
+   */
+  omit?: Prisma.SpDetailsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SpDetailsInclude<ExtArgs> | null
+  where?: Prisma.SpDetailsWhereInput
 }
 
 /**

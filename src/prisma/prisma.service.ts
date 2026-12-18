@@ -6,12 +6,20 @@ import { ConfigService } from '@nestjs/config';
 @Injectable()
 export class PrismaService
   extends PrismaClient
-  implements OnModuleInit, OnModuleDestroy
-{
+  implements OnModuleInit, OnModuleDestroy {
   constructor(configService: ConfigService) {
-    const adapter = new PrismaMariaDb(
+    const databaseUrl = new URL(
       configService.getOrThrow<string>('DATABASE_URL'),
     );
+
+    const adapter = new PrismaMariaDb({
+      host: databaseUrl.hostname,
+      port: Number(databaseUrl.port || 3306),
+      user: decodeURIComponent(databaseUrl.username),
+      password: decodeURIComponent(databaseUrl.password),
+      database: databaseUrl.pathname.replace(/^\//, ''),
+      timezone: '+05:30',
+    });
 
     super({ adapter });
   }

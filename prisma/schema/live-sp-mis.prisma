@@ -10,7 +10,7 @@ model LiveSpMis {
   employerName   String?   @map("employer_name") @db.VarChar(100)
   mdmPartyId     String?   @map("mdm_party_id") @db.VarChar(30)
   createdAt      DateTime? @map("created_at") @db.DateTime(0)
-  updatedAt      DateTime? @map("updated_at") @db.DateTime(0)
+  updatedAt      DateTime? @updatedAt @map("updated_at") @db.DateTime(0)
 
   @@map("live_sp_mis")
 }

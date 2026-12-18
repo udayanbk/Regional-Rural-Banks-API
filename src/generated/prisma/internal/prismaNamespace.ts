@@ -413,9 +413,9 @@ export const ModelName = {
   RrbAuthSession: 'RrbAuthSession',
   SalesSupportUsersMap: 'SalesSupportUsersMap',
   SbigBranch: 'SbigBranch',
+  SpDetails: 'SpDetails',
   SpDiscrepancy: 'SpDiscrepancy',
   DiscrepancyDetails: 'DiscrepancyDetails',
-  SpExam: 'SpExam',
   SpFormDocument: 'SpFormDocument',
   SpForm: 'SpForm',
   SsoAuthSession: 'SsoAuthSession',
@@ -437,7 +437,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "bankBranch" | "bankEmailDomain" | "bank" | "corDump" | "examCenter" | "examLanguage" | "freshTraining" | "iiiDump" | "liveSpMis" | "milestoneLog" | "rrbRegistration" | "renewalTraining" | "rrbUser" | "rrbAuthSession" | "salesSupportUsersMap" | "sbigBranch" | "spDiscrepancy" | "discrepancyDetails" | "spExam" | "spFormDocument" | "spForm" | "ssoAuthSession" | "ssoRegistration" | "ssoRole" | "ssoUser"
+    modelProps: "bankBranch" | "bankEmailDomain" | "bank" | "corDump" | "examCenter" | "examLanguage" | "freshTraining" | "iiiDump" | "liveSpMis" | "milestoneLog" | "rrbRegistration" | "renewalTraining" | "rrbUser" | "rrbAuthSession" | "salesSupportUsersMap" | "sbigBranch" | "spDetails" | "spDiscrepancy" | "discrepancyDetails" | "spFormDocument" | "spForm" | "ssoAuthSession" | "ssoRegistration" | "ssoRole" | "ssoUser"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1497,6 +1497,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SpDetails: {
+      payload: Prisma.$SpDetailsPayload<ExtArgs>
+      fields: Prisma.SpDetailsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SpDetailsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpDetailsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SpDetailsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpDetailsPayload>
+        }
+        findFirst: {
+          args: Prisma.SpDetailsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpDetailsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SpDetailsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpDetailsPayload>
+        }
+        findMany: {
+          args: Prisma.SpDetailsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpDetailsPayload>[]
+        }
+        create: {
+          args: Prisma.SpDetailsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpDetailsPayload>
+        }
+        createMany: {
+          args: Prisma.SpDetailsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.SpDetailsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpDetailsPayload>
+        }
+        update: {
+          args: Prisma.SpDetailsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpDetailsPayload>
+        }
+        deleteMany: {
+          args: Prisma.SpDetailsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SpDetailsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.SpDetailsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpDetailsPayload>
+        }
+        aggregate: {
+          args: Prisma.SpDetailsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSpDetails>
+        }
+        groupBy: {
+          args: Prisma.SpDetailsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SpDetailsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SpDetailsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SpDetailsCountAggregateOutputType> | number
+        }
+      }
+    }
     SpDiscrepancy: {
       payload: Prisma.$SpDiscrepancyPayload<ExtArgs>
       fields: Prisma.SpDiscrepancyFieldRefs
@@ -1626,72 +1692,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.DiscrepancyDetailsCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.DiscrepancyDetailsCountAggregateOutputType> | number
-        }
-      }
-    }
-    SpExam: {
-      payload: Prisma.$SpExamPayload<ExtArgs>
-      fields: Prisma.SpExamFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.SpExamFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpExamPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.SpExamFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpExamPayload>
-        }
-        findFirst: {
-          args: Prisma.SpExamFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpExamPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.SpExamFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpExamPayload>
-        }
-        findMany: {
-          args: Prisma.SpExamFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpExamPayload>[]
-        }
-        create: {
-          args: Prisma.SpExamCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpExamPayload>
-        }
-        createMany: {
-          args: Prisma.SpExamCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        delete: {
-          args: Prisma.SpExamDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpExamPayload>
-        }
-        update: {
-          args: Prisma.SpExamUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpExamPayload>
-        }
-        deleteMany: {
-          args: Prisma.SpExamDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.SpExamUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        upsert: {
-          args: Prisma.SpExamUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpExamPayload>
-        }
-        aggregate: {
-          args: Prisma.SpExamAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateSpExam>
-        }
-        groupBy: {
-          args: Prisma.SpExamGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.SpExamGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.SpExamCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.SpExamCountAggregateOutputType> | number
         }
       }
     }
@@ -2502,7 +2502,8 @@ export const RrbAuthSessionScalarFieldEnum = {
   lastUsedAt: 'lastUsedAt',
   ipAddress: 'ipAddress',
   userAgent: 'userAgent',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type RrbAuthSessionScalarFieldEnum = (typeof RrbAuthSessionScalarFieldEnum)[keyof typeof RrbAuthSessionScalarFieldEnum]
@@ -2532,9 +2533,55 @@ export const SbigBranchScalarFieldEnum = {
 export type SbigBranchScalarFieldEnum = (typeof SbigBranchScalarFieldEnum)[keyof typeof SbigBranchScalarFieldEnum]
 
 
+export const SpDetailsScalarFieldEnum = {
+  id: 'id',
+  spFormId: 'spFormId',
+  title: 'title',
+  firstName: 'firstName',
+  middleName: 'middleName',
+  lastName: 'lastName',
+  dob: 'dob',
+  birthPlace: 'birthPlace',
+  gender: 'gender',
+  casteCategory: 'casteCategory',
+  nationality: 'nationality',
+  education: 'education',
+  rollNo: 'rollNo',
+  board: 'board',
+  monthOfPassing: 'monthOfPassing',
+  yearOfPassing: 'yearOfPassing',
+  profession: 'profession',
+  otherQualification: 'otherQualification',
+  commHouseNo: 'commHouseNo',
+  commStreet: 'commStreet',
+  commCity: 'commCity',
+  commState: 'commState',
+  commDistrict: 'commDistrict',
+  commPincode: 'commPincode',
+  commContactNo: 'commContactNo',
+  commMobile: 'commMobile',
+  commEmail: 'commEmail',
+  sameAsCommunication: 'sameAsCommunication',
+  permHouseNo: 'permHouseNo',
+  permStreet: 'permStreet',
+  permCity: 'permCity',
+  permState: 'permState',
+  permDistrict: 'permDistrict',
+  permPincode: 'permPincode',
+  permContactNo: 'permContactNo',
+  permMobile: 'permMobile',
+  permEmail: 'permEmail',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SpDetailsScalarFieldEnum = (typeof SpDetailsScalarFieldEnum)[keyof typeof SpDetailsScalarFieldEnum]
+
+
 export const SpDiscrepancyScalarFieldEnum = {
   id: 'id',
-  discrepancy: 'discrepancy'
+  discrepancy: 'discrepancy',
+  updatedAt: 'updatedAt'
 } as const
 
 export type SpDiscrepancyScalarFieldEnum = (typeof SpDiscrepancyScalarFieldEnum)[keyof typeof SpDiscrepancyScalarFieldEnum]
@@ -2571,51 +2618,6 @@ export const DiscrepancyDetailsScalarFieldEnum = {
 export type DiscrepancyDetailsScalarFieldEnum = (typeof DiscrepancyDetailsScalarFieldEnum)[keyof typeof DiscrepancyDetailsScalarFieldEnum]
 
 
-export const SpExamScalarFieldEnum = {
-  id: 'id',
-  spFormId: 'spFormId',
-  spUserId: 'spUserId',
-  urn: 'urn',
-  spLanguageId: 'spLanguageId',
-  preferredLanguageId: 'preferredLanguageId',
-  examDate1: 'examDate1',
-  examDate2: 'examDate2',
-  examDate3: 'examDate3',
-  examEndDate: 'examEndDate',
-  examAppearedDate: 'examAppearedDate',
-  preSelectLocation: 'preSelectLocation',
-  preferredLocation: 'preferredLocation',
-  spRemarks: 'spRemarks',
-  paymentMode: 'paymentMode',
-  examStatus: 'examStatus',
-  sbigBranchId: 'sbigBranchId',
-  examEnrollmentNo: 'examEnrollmentNo',
-  examinationBatchNo: 'examinationBatchNo',
-  batchId: 'batchId',
-  batchIdGenDate: 'batchIdGenDate',
-  examResultDate: 'examResultDate',
-  examResult: 'examResult',
-  scoreCardRegNo: 'scoreCardRegNo',
-  examMarks: 'examMarks',
-  reqReceivedDate: 'reqReceivedDate',
-  reqUserType: 'reqUserType',
-  reqUserId: 'reqUserId',
-  rejDate: 'rejDate',
-  rejSso: 'rejSso',
-  rejReason: 'rejReason',
-  apprDate: 'apprDate',
-  apprSso: 'apprSso',
-  apprStatus: 'apprStatus',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  dateSharedWithSpoc: 'dateSharedWithSpoc',
-  dateReceivedFromSpoc: 'dateReceivedFromSpoc',
-  batchSsoId: 'batchSsoId'
-} as const
-
-export type SpExamScalarFieldEnum = (typeof SpExamScalarFieldEnum)[keyof typeof SpExamScalarFieldEnum]
-
-
 export const SpFormDocumentScalarFieldEnum = {
   id: 'id',
   spFormId: 'spFormId',
@@ -2645,43 +2647,7 @@ export const SpFormScalarFieldEnum = {
   step1Date: 'step1Date',
   corpAgentName: 'corpAgentName',
   contactPersonEmail: 'contactPersonEmail',
-  title: 'title',
-  firstName: 'firstName',
-  middleName: 'middleName',
-  lastName: 'lastName',
-  dob: 'dob',
-  birthPlace: 'birthPlace',
   pan: 'pan',
-  gender: 'gender',
-  casteCategory: 'casteCategory',
-  nationality: 'nationality',
-  education: 'education',
-  rollNo: 'rollNo',
-  board: 'board',
-  monthOfPassing: 'monthOfPassing',
-  yearOfPassing: 'yearOfPassing',
-  profession: 'profession',
-  otherQualification: 'otherQualification',
-  commHouseNo: 'commHouseNo',
-  commStreet: 'commStreet',
-  commCity: 'commCity',
-  commState: 'commState',
-  commDistrict: 'commDistrict',
-  commPincode: 'commPincode',
-  commContactNo: 'commContactNo',
-  commMobile: 'commMobile',
-  commEmail: 'commEmail',
-  sameAsCommunication: 'sameAsCommunication',
-  discrepancyCount: 'discrepancyCount',
-  permHouseNo: 'permHouseNo',
-  permStreet: 'permStreet',
-  permCity: 'permCity',
-  permState: 'permState',
-  permDistrict: 'permDistrict',
-  permPincode: 'permPincode',
-  permContactNo: 'permContactNo',
-  permMobile: 'permMobile',
-  permEmail: 'permEmail',
   compositeOrGeneral: 'compositeOrGeneral',
   areaOfOperations: 'areaOfOperations',
   examCenterLocation: 'examCenterLocation',
@@ -2693,7 +2659,45 @@ export const SpFormScalarFieldEnum = {
   trainingHrsSelected: 'trainingHrsSelected',
   trainingHrsCompleted: 'trainingHrsCompleted',
   trainingStatus: 'trainingStatus',
+  urn: 'urn',
+  spLanguageId: 'spLanguageId',
+  preferredLanguageId: 'preferredLanguageId',
+  examDate1: 'examDate1',
+  examDate2: 'examDate2',
+  examDate3: 'examDate3',
+  examEndDate: 'examEndDate',
+  examAppearedDate: 'examAppearedDate',
+  preSelectLocationId: 'preSelectLocationId',
+  preferredLocationId: 'preferredLocationId',
+  spRemarks: 'spRemarks',
+  paymentMode: 'paymentMode',
+  examStatus: 'examStatus',
+  sbigBranchId: 'sbigBranchId',
+  examEnrollmentNo: 'examEnrollmentNo',
+  examinationBatchNo: 'examinationBatchNo',
+  batchId: 'batchId',
+  batchIdGenDate: 'batchIdGenDate',
+  examResultDate: 'examResultDate',
+  examResult: 'examResult',
+  scoreCardRegNo: 'scoreCardRegNo',
+  examMarks: 'examMarks',
+  reqReceivedDate: 'reqReceivedDate',
+  reqUserType: 'reqUserType',
+  reqUserId: 'reqUserId',
+  examRejDate: 'examRejDate',
+  examRejSso: 'examRejSso',
+  examRejReason: 'examRejReason',
+  examApprDate: 'examApprDate',
+  examApprSso: 'examApprSso',
+  examApprStatus: 'examApprStatus',
+  spEditSso: 'spEditSso',
+  spApprSso: 'spApprSso',
+  spApprDate: 'spApprDate',
+  dateSharedWithSpoc: 'dateSharedWithSpoc',
+  dateReceivedFromSpoc: 'dateReceivedFromSpoc',
+  batchSsoId: 'batchSsoId',
   applicationStatus: 'applicationStatus',
+  discrepancyCount: 'discrepancyCount',
   spUpdateDate: 'spUpdateDate',
   soeUpdateDate: 'soeUpdateDate',
   rmUpdateDate: 'rmUpdateDate',
@@ -2714,7 +2718,8 @@ export const SsoAuthSessionScalarFieldEnum = {
   lastUsedAt: 'lastUsedAt',
   ipAddress: 'ipAddress',
   userAgent: 'userAgent',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type SsoAuthSessionScalarFieldEnum = (typeof SsoAuthSessionScalarFieldEnum)[keyof typeof SsoAuthSessionScalarFieldEnum]
@@ -3055,75 +3060,12 @@ export const SbigBranchOrderByRelevanceFieldEnum = {
 export type SbigBranchOrderByRelevanceFieldEnum = (typeof SbigBranchOrderByRelevanceFieldEnum)[keyof typeof SbigBranchOrderByRelevanceFieldEnum]
 
 
-export const SpDiscrepancyOrderByRelevanceFieldEnum = {
-  discrepancy: 'discrepancy'
-} as const
-
-export type SpDiscrepancyOrderByRelevanceFieldEnum = (typeof SpDiscrepancyOrderByRelevanceFieldEnum)[keyof typeof SpDiscrepancyOrderByRelevanceFieldEnum]
-
-
-export const DiscrepancyDetailsOrderByRelevanceFieldEnum = {
-  upFlag: 'upFlag',
-  spReferenceId: 'spReferenceId',
-  spPfNo: 'spPfNo',
-  discrepancyId: 'discrepancyId',
-  discrepancy: 'discrepancy',
-  updateBy: 'updateBy',
-  status: 'status',
-  finalStatus: 'finalStatus'
-} as const
-
-export type DiscrepancyDetailsOrderByRelevanceFieldEnum = (typeof DiscrepancyDetailsOrderByRelevanceFieldEnum)[keyof typeof DiscrepancyDetailsOrderByRelevanceFieldEnum]
-
-
-export const SpExamOrderByRelevanceFieldEnum = {
-  spUserId: 'spUserId',
-  urn: 'urn',
-  preSelectLocation: 'preSelectLocation',
-  preferredLocation: 'preferredLocation',
-  spRemarks: 'spRemarks',
-  paymentMode: 'paymentMode',
-  examStatus: 'examStatus',
-  examEnrollmentNo: 'examEnrollmentNo',
-  examinationBatchNo: 'examinationBatchNo',
-  batchId: 'batchId',
-  examResult: 'examResult',
-  scoreCardRegNo: 'scoreCardRegNo',
-  reqUserType: 'reqUserType',
-  rejReason: 'rejReason',
-  apprStatus: 'apprStatus'
-} as const
-
-export type SpExamOrderByRelevanceFieldEnum = (typeof SpExamOrderByRelevanceFieldEnum)[keyof typeof SpExamOrderByRelevanceFieldEnum]
-
-
-export const SpFormDocumentOrderByRelevanceFieldEnum = {
-  documentType: 'documentType',
-  mimeType: 'mimeType',
-  fileName: 'fileName',
-  actualFileName: 'actualFileName'
-} as const
-
-export type SpFormDocumentOrderByRelevanceFieldEnum = (typeof SpFormDocumentOrderByRelevanceFieldEnum)[keyof typeof SpFormDocumentOrderByRelevanceFieldEnum]
-
-
-export const SpFormOrderByRelevanceFieldEnum = {
-  applicationNumber: 'applicationNumber',
-  candidateName: 'candidateName',
-  rrbSpNumber: 'rrbSpNumber',
-  custEmail: 'custEmail',
-  secondEmail: 'secondEmail',
-  cifNo: 'cifNo',
-  mobileNo: 'mobileNo',
-  place: 'place',
-  corpAgentName: 'corpAgentName',
-  contactPersonEmail: 'contactPersonEmail',
+export const SpDetailsOrderByRelevanceFieldEnum = {
   title: 'title',
   firstName: 'firstName',
   middleName: 'middleName',
   lastName: 'lastName',
   birthPlace: 'birthPlace',
-  pan: 'pan',
   gender: 'gender',
   casteCategory: 'casteCategory',
   nationality: 'nationality',
@@ -3151,12 +3093,72 @@ export const SpFormOrderByRelevanceFieldEnum = {
   permPincode: 'permPincode',
   permContactNo: 'permContactNo',
   permMobile: 'permMobile',
-  permEmail: 'permEmail',
+  permEmail: 'permEmail'
+} as const
+
+export type SpDetailsOrderByRelevanceFieldEnum = (typeof SpDetailsOrderByRelevanceFieldEnum)[keyof typeof SpDetailsOrderByRelevanceFieldEnum]
+
+
+export const SpDiscrepancyOrderByRelevanceFieldEnum = {
+  discrepancy: 'discrepancy'
+} as const
+
+export type SpDiscrepancyOrderByRelevanceFieldEnum = (typeof SpDiscrepancyOrderByRelevanceFieldEnum)[keyof typeof SpDiscrepancyOrderByRelevanceFieldEnum]
+
+
+export const DiscrepancyDetailsOrderByRelevanceFieldEnum = {
+  upFlag: 'upFlag',
+  spReferenceId: 'spReferenceId',
+  spPfNo: 'spPfNo',
+  discrepancyId: 'discrepancyId',
+  discrepancy: 'discrepancy',
+  updateBy: 'updateBy',
+  status: 'status',
+  finalStatus: 'finalStatus'
+} as const
+
+export type DiscrepancyDetailsOrderByRelevanceFieldEnum = (typeof DiscrepancyDetailsOrderByRelevanceFieldEnum)[keyof typeof DiscrepancyDetailsOrderByRelevanceFieldEnum]
+
+
+export const SpFormDocumentOrderByRelevanceFieldEnum = {
+  documentType: 'documentType',
+  mimeType: 'mimeType',
+  fileName: 'fileName',
+  actualFileName: 'actualFileName'
+} as const
+
+export type SpFormDocumentOrderByRelevanceFieldEnum = (typeof SpFormDocumentOrderByRelevanceFieldEnum)[keyof typeof SpFormDocumentOrderByRelevanceFieldEnum]
+
+
+export const SpFormOrderByRelevanceFieldEnum = {
+  applicationNumber: 'applicationNumber',
+  candidateName: 'candidateName',
+  rrbSpNumber: 'rrbSpNumber',
+  custEmail: 'custEmail',
+  secondEmail: 'secondEmail',
+  cifNo: 'cifNo',
+  mobileNo: 'mobileNo',
+  place: 'place',
+  corpAgentName: 'corpAgentName',
+  contactPersonEmail: 'contactPersonEmail',
+  pan: 'pan',
   compositeOrGeneral: 'compositeOrGeneral',
   areaOfOperations: 'areaOfOperations',
   examCenterLocation: 'examCenterLocation',
   examLanguage: 'examLanguage',
   trainingStatus: 'trainingStatus',
+  urn: 'urn',
+  spRemarks: 'spRemarks',
+  paymentMode: 'paymentMode',
+  examStatus: 'examStatus',
+  examEnrollmentNo: 'examEnrollmentNo',
+  examinationBatchNo: 'examinationBatchNo',
+  batchId: 'batchId',
+  examResult: 'examResult',
+  scoreCardRegNo: 'scoreCardRegNo',
+  reqUserType: 'reqUserType',
+  examRejReason: 'examRejReason',
+  examApprStatus: 'examApprStatus',
   applicationStatus: 'applicationStatus'
 } as const
 
@@ -3428,9 +3430,9 @@ export type GlobalOmitConfig = {
   rrbAuthSession?: Prisma.RrbAuthSessionOmit
   salesSupportUsersMap?: Prisma.SalesSupportUsersMapOmit
   sbigBranch?: Prisma.SbigBranchOmit
+  spDetails?: Prisma.SpDetailsOmit
   spDiscrepancy?: Prisma.SpDiscrepancyOmit
   discrepancyDetails?: Prisma.DiscrepancyDetailsOmit
-  spExam?: Prisma.SpExamOmit
   spFormDocument?: Prisma.SpFormDocumentOmit
   spForm?: Prisma.SpFormOmit
   ssoAuthSession?: Prisma.SsoAuthSessionOmit

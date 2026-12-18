@@ -1,102 +1,32 @@
-// ==========================================
-// SP APPLICATION FORM
-// Stores Step 1 and Step 2 information
-// ==========================================
 
 model SpForm {
   id                Int     @id @default(autoincrement()) @db.UnsignedInt
   applicationNumber String? @unique @map("application_number") @db.VarChar(50)
   createdByUserId   Int     @unique @map("created_by_user_id") @db.UnsignedInt
 
-  // ==========================================
   // STEP 1 - PRIMARY INFORMATION
-  // ==========================================
+  candidateName      String?   @map("candidate_name") @db.VarChar(150)
+  rrbSpNumber        String?   @map("rrb_sp_number") @db.VarChar(100)
+  custEmail          String?   @map("cust_email") @db.VarChar(100)
+  secondEmail        String?   @map("second_email") @db.VarChar(100)
+  branchId           Int?      @map("branch_id") @db.UnsignedInt
+  cifNo              String?   @map("cif_no") @db.VarChar(100)
+  mobileNo           String?   @map("mobile_no") @db.VarChar(20)
+  place              String?   @db.VarChar(100)
+  step1Date          DateTime? @map("step_1_date") @db.Date
+  corpAgentName      String?   @map("corp_agent_name") @db.VarChar(100)
+  contactPersonEmail String?   @map("contact_person_emailid") @db.VarChar(100)
 
-  candidateName String? @map("candidate_name") @db.VarChar(150)
-  rrbSpNumber   String? @map("rrb_sp_number") @db.VarChar(100)
-  custEmail     String? @map("cust_email") @db.VarChar(100)
-  secondEmail   String? @map("second_email") @db.VarChar(100)
+  // APPLICATION IDENTIFICATION
+  pan String? @db.VarChar(10)
 
-  branchId Int? @map("branch_id") @db.UnsignedInt
-
-  cifNo     String?   @map("cif_no") @db.VarChar(100)
-  mobileNo  String?   @map("mobile_no") @db.VarChar(20)
-  place     String?   @db.VarChar(100)
-  step1Date DateTime? @map("step_1_date") @db.Date
-
-  corpAgentName      String? @map("corp_agent_name") @db.VarChar(100)
-  contactPersonEmail String? @map("contact_person_emailid") @db.VarChar(100)
-
-  // ==========================================
-  // STEP 2 - PERSONAL INFORMATION
-  // ==========================================
-
-  title         String?   @db.VarChar(10)
-  firstName     String?   @map("first_name") @db.VarChar(50)
-  middleName    String?   @map("middle_name") @db.VarChar(50)
-  lastName      String?   @map("last_name") @db.VarChar(50)
-  dob           DateTime? @db.Date
-  birthPlace    String?   @map("birth_place") @db.VarChar(100)
-  pan           String?   @db.VarChar(10)
-  gender        String?   @db.VarChar(20)
-  casteCategory String?   @map("caste_category") @db.VarChar(20)
-  nationality   String?   @db.VarChar(100)
-
-  // ==========================================
-  // STEP 2 - EDUCATIONAL & PROFESSIONAL DETAILS
-  // ==========================================
-
-  education          String? @db.VarChar(30)
-  rollNo             String? @map("roll_no") @db.VarChar(50)
-  board              String? @db.VarChar(100)
-  monthOfPassing     String? @map("month_of_passing") @db.VarChar(15)
-  yearOfPassing      String? @map("year_of_passing") @db.VarChar(5)
-  profession         String? @db.VarChar(100)
-  otherQualification String? @map("other_qualification") @db.VarChar(100)
-
-  // ==========================================
-  // STEP 2 - OFFICIAL ADDRESS FOR COMMUNICATION
-  // ==========================================
-
-  commHouseNo   String? @map("comm_house_no") @db.VarChar(50)
-  commStreet    String? @map("comm_street") @db.VarChar(50)
-  commCity      String? @map("comm_city") @db.VarChar(50)
-  commState     String? @map("comm_state") @db.VarChar(50)
-  commDistrict  String? @map("comm_district") @db.VarChar(50)
-  commPincode   String? @map("comm_pincode") @db.VarChar(10)
-  commContactNo String? @map("comm_contact_no") @db.VarChar(20)
-  commMobile    String? @map("comm_mobile") @db.VarChar(20)
-  commEmail     String? @map("comm_email") @db.VarChar(100)
-
-  // ==========================================
-  // STEP 2 - PERMANENT ADDRESS
-  // ==========================================
-
-  sameAsCommunication Boolean? @map("same_as_communication")
-  discrepancyCount    Int      @default(0) @map("discrepancy_count") @db.UnsignedInt
-  permHouseNo         String?  @map("perm_house_no") @db.VarChar(50)
-  permStreet          String?  @map("perm_street") @db.VarChar(50)
-  permCity            String?  @map("perm_city") @db.VarChar(50)
-  permState           String?  @map("perm_state") @db.VarChar(50)
-  permDistrict        String?  @map("perm_district") @db.VarChar(50)
-  permPincode         String?  @map("perm_pincode") @db.VarChar(10)
-  permContactNo       String?  @map("perm_contact_no") @db.VarChar(20)
-  permMobile          String?  @map("perm_mobile") @db.VarChar(20)
-  permEmail           String?  @map("perm_email") @db.VarChar(100)
-
-  // ==========================================
-  // STEP 2 - EXAMINATION PREFERENCES
-  // ==========================================
-
+  // EXAMINATION PREFERENCES
   compositeOrGeneral String? @map("composite_or_general") @db.VarChar(15)
   areaOfOperations   String? @map("area_of_operations") @db.VarChar(20)
   examCenterLocation String? @map("exam_center_location") @db.VarChar(100)
   examLanguage       String? @map("exam_language") @db.VarChar(30)
 
-  // ==========================================
   // TRAINING DETAILS
-  // ==========================================
-
   trainingPayment      Boolean?  @map("training_payment")
   trainingComplete     Boolean?  @map("training_complete")
   trainingStartDate    DateTime? @map("training_start_date") @db.Date
@@ -105,11 +35,65 @@ model SpForm {
   trainingHrsCompleted Int?      @map("training_hrs_completed") @db.UnsignedTinyInt
   trainingStatus       String?   @map("training_status") @db.VarChar(30)
 
-  // ==========================================
-  // APPLICATION STATUS & AUDIT
-  // ==========================================
+  // EXAMINATION DETAILS (CONSOLIDATED FROM SP_EXAM)
+  urn String? @db.VarChar(30)
 
+  spLanguageId        Int? @map("sp_language_id") @db.UnsignedInt
+  preferredLanguageId Int? @map("preferred_language_id") @db.UnsignedInt
+
+  examDate1        DateTime? @map("exam_date_1") @db.Date
+  examDate2        DateTime? @map("exam_date_2") @db.Date
+  examDate3        DateTime? @map("exam_date_3") @db.Date
+  examEndDate      DateTime? @map("exam_end_date") @db.Date
+  examAppearedDate DateTime? @map("exam_appeared_date") @db.Date
+
+  preSelectLocationId Int? @map("pre_select_location_id") @db.UnsignedInt
+  preferredLocationId Int? @map("preferred_location_id") @db.UnsignedInt
+
+  spRemarks   String? @map("sp_remarks") @db.VarChar(220)
+  paymentMode String? @map("payment_mode") @db.VarChar(10)
+  examStatus  String? @map("exam_status") @db.VarChar(60)
+
+  sbigBranchId Int? @map("sbig_branch_id") @db.UnsignedInt
+
+  examEnrollmentNo   String?   @map("exam_enrollment_no") @db.VarChar(30)
+  examinationBatchNo String?   @map("examination_batch_no") @db.VarChar(30)
+  batchId            String?   @map("batch_id") @db.VarChar(30)
+  batchIdGenDate     DateTime? @map("batch_id_gen_date") @db.Date
+
+  examResultDate DateTime? @map("exam_result_date") @db.Date
+  examResult     String?   @map("exam_result") @db.VarChar(30)
+  scoreCardRegNo String?   @map("score_card_reg_no") @db.VarChar(30)
+  examMarks      Int?      @map("exam_marks")
+
+  // EXAM REQUEST TRACKING
+  reqReceivedDate DateTime? @map("req_received_date") @db.Date
+  reqUserType     String?   @map("req_user_type") @db.VarChar(10)
+  reqUserId       Int?      @map("req_user_id")
+
+  // EXAM REQUEST REJECTION
+  examRejDate   DateTime? @map("exam_rej_date") @db.Date
+  examRejSso    Int?      @map("exam_rej_sso")
+  examRejReason String?   @map("exam_rej_reason") @db.VarChar(30)
+
+  // EXAM REQUEST APPROVAL
+  examApprDate   DateTime? @map("exam_appr_date") @db.Date
+  examApprSso    Int?      @map("exam_appr_sso")
+  examApprStatus String?   @map("exam_appr_status") @db.VarChar(10)
+
+  // SP APPLICATION APPROVAL & EDIT AUDIT
+  spEditSso  Int?      @map("sp_edit_sso")
+  spApprSso  Int?      @map("sp_appr_sso")
+  spApprDate DateTime? @map("sp_appr_date") @db.Date
+
+  // SPOC TRACKING
+  dateSharedWithSpoc   DateTime? @map("date_shared_with_spoc") @db.Date
+  dateReceivedFromSpoc DateTime? @map("date_received_from_spoc") @db.Date
+  batchSsoId           Int?      @map("batch_sso_id")
+
+  // APPLICATION STATUS & AUDIT
   applicationStatus String    @default("DRAFT") @map("application_status") @db.VarChar(30)
+  discrepancyCount  Int       @default(0) @map("discrepancy_count") @db.UnsignedInt
   spUpdateDate      DateTime? @map("sp_update_date") @db.DateTime(0)
   soeUpdateDate     DateTime? @map("soe_update_date") @db.DateTime(0)
   rmUpdateDate      DateTime? @map("rm_update_date") @db.DateTime(0)
@@ -118,15 +102,12 @@ model SpForm {
   createdAt DateTime @default(now()) @map("created_at") @db.DateTime(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.DateTime(0)
 
-  // ==========================================
   // RELATIONS
-  // ==========================================
-
   branch             BankBranch?          @relation(fields: [branchId], references: [id], onDelete: Restrict)
   createdBy          RrbUser              @relation(fields: [createdByUserId], references: [id], onDelete: Restrict)
   discrepancyDetails DiscrepancyDetails[]
-  spExams            SpExam[]
   milestoneLogs      MilestoneLog[]
+  spDetails          SpDetails?
 
   @@index([branchId])
   @@index([applicationStatus])

@@ -37,16 +37,19 @@ export type SpDiscrepancySumAggregateOutputType = {
 export type SpDiscrepancyMinAggregateOutputType = {
   id: number | null
   discrepancy: string | null
+  updatedAt: Date | null
 }
 
 export type SpDiscrepancyMaxAggregateOutputType = {
   id: number | null
   discrepancy: string | null
+  updatedAt: Date | null
 }
 
 export type SpDiscrepancyCountAggregateOutputType = {
   id: number
   discrepancy: number
+  updatedAt: number
   _all: number
 }
 
@@ -62,16 +65,19 @@ export type SpDiscrepancySumAggregateInputType = {
 export type SpDiscrepancyMinAggregateInputType = {
   id?: true
   discrepancy?: true
+  updatedAt?: true
 }
 
 export type SpDiscrepancyMaxAggregateInputType = {
   id?: true
   discrepancy?: true
+  updatedAt?: true
 }
 
 export type SpDiscrepancyCountAggregateInputType = {
   id?: true
   discrepancy?: true
+  updatedAt?: true
   _all?: true
 }
 
@@ -164,6 +170,7 @@ export type SpDiscrepancyGroupByArgs<ExtArgs extends runtime.Types.Extensions.In
 export type SpDiscrepancyGroupByOutputType = {
   id: number
   discrepancy: string | null
+  updatedAt: Date
   _count: SpDiscrepancyCountAggregateOutputType | null
   _avg: SpDiscrepancyAvgAggregateOutputType | null
   _sum: SpDiscrepancySumAggregateOutputType | null
@@ -192,11 +199,13 @@ export type SpDiscrepancyWhereInput = {
   NOT?: Prisma.SpDiscrepancyWhereInput | Prisma.SpDiscrepancyWhereInput[]
   id?: Prisma.IntFilter<"SpDiscrepancy"> | number
   discrepancy?: Prisma.StringNullableFilter<"SpDiscrepancy"> | string | null
+  updatedAt?: Prisma.DateTimeFilter<"SpDiscrepancy"> | Date | string
 }
 
 export type SpDiscrepancyOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   discrepancy?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _relevance?: Prisma.SpDiscrepancyOrderByRelevanceInput
 }
 
@@ -206,11 +215,13 @@ export type SpDiscrepancyWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.SpDiscrepancyWhereInput[]
   NOT?: Prisma.SpDiscrepancyWhereInput | Prisma.SpDiscrepancyWhereInput[]
   discrepancy?: Prisma.StringNullableFilter<"SpDiscrepancy"> | string | null
+  updatedAt?: Prisma.DateTimeFilter<"SpDiscrepancy"> | Date | string
 }, "id">
 
 export type SpDiscrepancyOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   discrepancy?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.SpDiscrepancyCountOrderByAggregateInput
   _avg?: Prisma.SpDiscrepancyAvgOrderByAggregateInput
   _max?: Prisma.SpDiscrepancyMaxOrderByAggregateInput
@@ -224,38 +235,46 @@ export type SpDiscrepancyScalarWhereWithAggregatesInput = {
   NOT?: Prisma.SpDiscrepancyScalarWhereWithAggregatesInput | Prisma.SpDiscrepancyScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"SpDiscrepancy"> | number
   discrepancy?: Prisma.StringNullableWithAggregatesFilter<"SpDiscrepancy"> | string | null
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"SpDiscrepancy"> | Date | string
 }
 
 export type SpDiscrepancyCreateInput = {
   discrepancy?: string | null
+  updatedAt?: Date | string
 }
 
 export type SpDiscrepancyUncheckedCreateInput = {
   id?: number
   discrepancy?: string | null
+  updatedAt?: Date | string
 }
 
 export type SpDiscrepancyUpdateInput = {
   discrepancy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SpDiscrepancyUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   discrepancy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SpDiscrepancyCreateManyInput = {
   id?: number
   discrepancy?: string | null
+  updatedAt?: Date | string
 }
 
 export type SpDiscrepancyUpdateManyMutationInput = {
   discrepancy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SpDiscrepancyUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   discrepancy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SpDiscrepancyOrderByRelevanceInput = {
@@ -267,6 +286,7 @@ export type SpDiscrepancyOrderByRelevanceInput = {
 export type SpDiscrepancyCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   discrepancy?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type SpDiscrepancyAvgOrderByAggregateInput = {
@@ -276,11 +296,13 @@ export type SpDiscrepancyAvgOrderByAggregateInput = {
 export type SpDiscrepancyMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   discrepancy?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type SpDiscrepancyMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   discrepancy?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type SpDiscrepancySumOrderByAggregateInput = {
@@ -292,6 +314,7 @@ export type SpDiscrepancySumOrderByAggregateInput = {
 export type SpDiscrepancySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   discrepancy?: boolean
+  updatedAt?: boolean
 }, ExtArgs["result"]["spDiscrepancy"]>
 
 
@@ -299,9 +322,10 @@ export type SpDiscrepancySelect<ExtArgs extends runtime.Types.Extensions.Interna
 export type SpDiscrepancySelectScalar = {
   id?: boolean
   discrepancy?: boolean
+  updatedAt?: boolean
 }
 
-export type SpDiscrepancyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "discrepancy", ExtArgs["result"]["spDiscrepancy"]>
+export type SpDiscrepancyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "discrepancy" | "updatedAt", ExtArgs["result"]["spDiscrepancy"]>
 
 export type $SpDiscrepancyPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "SpDiscrepancy"
@@ -309,6 +333,7 @@ export type $SpDiscrepancyPayload<ExtArgs extends runtime.Types.Extensions.Inter
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     discrepancy: string | null
+    updatedAt: Date
   }, ExtArgs["result"]["spDiscrepancy"]>
   composites: {}
 }
@@ -680,6 +705,7 @@ export interface Prisma__SpDiscrepancyClient<T, Null = never, ExtArgs extends ru
 export interface SpDiscrepancyFieldRefs {
   readonly id: Prisma.FieldRef<"SpDiscrepancy", 'Int'>
   readonly discrepancy: Prisma.FieldRef<"SpDiscrepancy", 'String'>
+  readonly updatedAt: Prisma.FieldRef<"SpDiscrepancy", 'DateTime'>
 }
     
 

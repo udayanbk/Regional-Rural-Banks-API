@@ -46,6 +46,7 @@ export type SsoAuthSessionMinAggregateOutputType = {
   ipAddress: string | null
   userAgent: string | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type SsoAuthSessionMaxAggregateOutputType = {
@@ -58,6 +59,7 @@ export type SsoAuthSessionMaxAggregateOutputType = {
   ipAddress: string | null
   userAgent: string | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type SsoAuthSessionCountAggregateOutputType = {
@@ -70,6 +72,7 @@ export type SsoAuthSessionCountAggregateOutputType = {
   ipAddress: number
   userAgent: number
   createdAt: number
+  updatedAt: number
   _all: number
 }
 
@@ -94,6 +97,7 @@ export type SsoAuthSessionMinAggregateInputType = {
   ipAddress?: true
   userAgent?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type SsoAuthSessionMaxAggregateInputType = {
@@ -106,6 +110,7 @@ export type SsoAuthSessionMaxAggregateInputType = {
   ipAddress?: true
   userAgent?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type SsoAuthSessionCountAggregateInputType = {
@@ -118,6 +123,7 @@ export type SsoAuthSessionCountAggregateInputType = {
   ipAddress?: true
   userAgent?: true
   createdAt?: true
+  updatedAt?: true
   _all?: true
 }
 
@@ -217,6 +223,7 @@ export type SsoAuthSessionGroupByOutputType = {
   ipAddress: string | null
   userAgent: string | null
   createdAt: Date
+  updatedAt: Date
   _count: SsoAuthSessionCountAggregateOutputType | null
   _avg: SsoAuthSessionAvgAggregateOutputType | null
   _sum: SsoAuthSessionSumAggregateOutputType | null
@@ -252,6 +259,7 @@ export type SsoAuthSessionWhereInput = {
   ipAddress?: Prisma.StringNullableFilter<"SsoAuthSession"> | string | null
   userAgent?: Prisma.StringNullableFilter<"SsoAuthSession"> | string | null
   createdAt?: Prisma.DateTimeFilter<"SsoAuthSession"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"SsoAuthSession"> | Date | string
   ssoUser?: Prisma.XOR<Prisma.SsoUserScalarRelationFilter, Prisma.SsoUserWhereInput>
 }
 
@@ -265,6 +273,7 @@ export type SsoAuthSessionOrderByWithRelationInput = {
   ipAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   userAgent?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   ssoUser?: Prisma.SsoUserOrderByWithRelationInput
   _relevance?: Prisma.SsoAuthSessionOrderByRelevanceInput
 }
@@ -282,6 +291,7 @@ export type SsoAuthSessionWhereUniqueInput = Prisma.AtLeast<{
   ipAddress?: Prisma.StringNullableFilter<"SsoAuthSession"> | string | null
   userAgent?: Prisma.StringNullableFilter<"SsoAuthSession"> | string | null
   createdAt?: Prisma.DateTimeFilter<"SsoAuthSession"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"SsoAuthSession"> | Date | string
   ssoUser?: Prisma.XOR<Prisma.SsoUserScalarRelationFilter, Prisma.SsoUserWhereInput>
 }, "id" | "tokenHash">
 
@@ -295,6 +305,7 @@ export type SsoAuthSessionOrderByWithAggregationInput = {
   ipAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   userAgent?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.SsoAuthSessionCountOrderByAggregateInput
   _avg?: Prisma.SsoAuthSessionAvgOrderByAggregateInput
   _max?: Prisma.SsoAuthSessionMaxOrderByAggregateInput
@@ -315,6 +326,7 @@ export type SsoAuthSessionScalarWhereWithAggregatesInput = {
   ipAddress?: Prisma.StringNullableWithAggregatesFilter<"SsoAuthSession"> | string | null
   userAgent?: Prisma.StringNullableWithAggregatesFilter<"SsoAuthSession"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"SsoAuthSession"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"SsoAuthSession"> | Date | string
 }
 
 export type SsoAuthSessionCreateInput = {
@@ -325,6 +337,7 @@ export type SsoAuthSessionCreateInput = {
   ipAddress?: string | null
   userAgent?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   ssoUser: Prisma.SsoUserCreateNestedOneWithoutSessionsInput
 }
 
@@ -338,6 +351,7 @@ export type SsoAuthSessionUncheckedCreateInput = {
   ipAddress?: string | null
   userAgent?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type SsoAuthSessionUpdateInput = {
@@ -348,6 +362,7 @@ export type SsoAuthSessionUpdateInput = {
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ssoUser?: Prisma.SsoUserUpdateOneRequiredWithoutSessionsNestedInput
 }
 
@@ -361,6 +376,7 @@ export type SsoAuthSessionUncheckedUpdateInput = {
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SsoAuthSessionCreateManyInput = {
@@ -373,6 +389,7 @@ export type SsoAuthSessionCreateManyInput = {
   ipAddress?: string | null
   userAgent?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type SsoAuthSessionUpdateManyMutationInput = {
@@ -383,6 +400,7 @@ export type SsoAuthSessionUpdateManyMutationInput = {
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SsoAuthSessionUncheckedUpdateManyInput = {
@@ -395,6 +413,7 @@ export type SsoAuthSessionUncheckedUpdateManyInput = {
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SsoAuthSessionOrderByRelevanceInput = {
@@ -413,6 +432,7 @@ export type SsoAuthSessionCountOrderByAggregateInput = {
   ipAddress?: Prisma.SortOrder
   userAgent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type SsoAuthSessionAvgOrderByAggregateInput = {
@@ -430,6 +450,7 @@ export type SsoAuthSessionMaxOrderByAggregateInput = {
   ipAddress?: Prisma.SortOrder
   userAgent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type SsoAuthSessionMinOrderByAggregateInput = {
@@ -442,6 +463,7 @@ export type SsoAuthSessionMinOrderByAggregateInput = {
   ipAddress?: Prisma.SortOrder
   userAgent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type SsoAuthSessionSumOrderByAggregateInput = {
@@ -509,6 +531,7 @@ export type SsoAuthSessionCreateWithoutSsoUserInput = {
   ipAddress?: string | null
   userAgent?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type SsoAuthSessionUncheckedCreateWithoutSsoUserInput = {
@@ -520,6 +543,7 @@ export type SsoAuthSessionUncheckedCreateWithoutSsoUserInput = {
   ipAddress?: string | null
   userAgent?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type SsoAuthSessionCreateOrConnectWithoutSsoUserInput = {
@@ -561,6 +585,7 @@ export type SsoAuthSessionScalarWhereInput = {
   ipAddress?: Prisma.StringNullableFilter<"SsoAuthSession"> | string | null
   userAgent?: Prisma.StringNullableFilter<"SsoAuthSession"> | string | null
   createdAt?: Prisma.DateTimeFilter<"SsoAuthSession"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"SsoAuthSession"> | Date | string
 }
 
 export type SsoAuthSessionCreateManySsoUserInput = {
@@ -572,6 +597,7 @@ export type SsoAuthSessionCreateManySsoUserInput = {
   ipAddress?: string | null
   userAgent?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type SsoAuthSessionUpdateWithoutSsoUserInput = {
@@ -582,6 +608,7 @@ export type SsoAuthSessionUpdateWithoutSsoUserInput = {
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SsoAuthSessionUncheckedUpdateWithoutSsoUserInput = {
@@ -593,6 +620,7 @@ export type SsoAuthSessionUncheckedUpdateWithoutSsoUserInput = {
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SsoAuthSessionUncheckedUpdateManyWithoutSsoUserInput = {
@@ -604,6 +632,7 @@ export type SsoAuthSessionUncheckedUpdateManyWithoutSsoUserInput = {
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -618,6 +647,7 @@ export type SsoAuthSessionSelect<ExtArgs extends runtime.Types.Extensions.Intern
   ipAddress?: boolean
   userAgent?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   ssoUser?: boolean | Prisma.SsoUserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ssoAuthSession"]>
 
@@ -633,9 +663,10 @@ export type SsoAuthSessionSelectScalar = {
   ipAddress?: boolean
   userAgent?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
 }
 
-export type SsoAuthSessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ssoUserId" | "tokenHash" | "expiresAt" | "revokedAt" | "lastUsedAt" | "ipAddress" | "userAgent" | "createdAt", ExtArgs["result"]["ssoAuthSession"]>
+export type SsoAuthSessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ssoUserId" | "tokenHash" | "expiresAt" | "revokedAt" | "lastUsedAt" | "ipAddress" | "userAgent" | "createdAt" | "updatedAt", ExtArgs["result"]["ssoAuthSession"]>
 export type SsoAuthSessionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   ssoUser?: boolean | Prisma.SsoUserDefaultArgs<ExtArgs>
 }
@@ -655,6 +686,7 @@ export type $SsoAuthSessionPayload<ExtArgs extends runtime.Types.Extensions.Inte
     ipAddress: string | null
     userAgent: string | null
     createdAt: Date
+    updatedAt: Date
   }, ExtArgs["result"]["ssoAuthSession"]>
   composites: {}
 }
@@ -1034,6 +1066,7 @@ export interface SsoAuthSessionFieldRefs {
   readonly ipAddress: Prisma.FieldRef<"SsoAuthSession", 'String'>
   readonly userAgent: Prisma.FieldRef<"SsoAuthSession", 'String'>
   readonly createdAt: Prisma.FieldRef<"SsoAuthSession", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"SsoAuthSession", 'DateTime'>
 }
     
 

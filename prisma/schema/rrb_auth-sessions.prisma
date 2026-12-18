@@ -17,6 +17,7 @@ model RrbAuthSession {
   userAgent String? @map("user_agent") @db.VarChar(512)
 
   createdAt DateTime @default(now()) @map("created_at") @db.DateTime(0)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.DateTime(0)
 
   user RrbUser @relation(fields: [rrbUserId], references: [id], onDelete: Cascade)
 

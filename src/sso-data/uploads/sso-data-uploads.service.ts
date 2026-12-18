@@ -96,10 +96,10 @@ export class SsoDataUploadsService {
 
                     await this.prisma.$transaction(async (tx) => {
                         // Find application using Application Number.
-                        const spForm = await tx.spForm.findUnique({
+                        const spForm = await tx.spForm.findFirst({
                             where: {
                                 applicationNumber,
-                                pan
+                                pan,
                             },
                         });
 
@@ -108,46 +108,15 @@ export class SsoDataUploadsService {
                         }
 
 
-                        // Update application status.
-                        const spExamEntryCheck = await tx.spExam.findFirst({
-                            where: {
-                                spFormId: spForm?.id,
-                                spUserId: String(spForm?.createdByUserId),
-                            }
-                        });
-                        if (spExamEntryCheck) {
-                            await tx.spExam.update({
-                                where: {
-                                    id: spExamEntryCheck.id
-                                },
-                                data: {
-                                    urn,
-                                },
-                            });
-                        }
-                        else {
-                            await tx.spExam.create({
-                                data: {
-                                    spFormId: spForm.id,
-                                    spUserId: spForm.createdByUserId != null
-                                        ? String(spForm.createdByUserId)
-                                        : null,
-                                    urn,
-                                    dateSharedWithSpoc: spForm.hoUpdateDate
-
-                                }
-                            })
-                        }
-
-                        // update sp form status
+                        // Store URN and SPOC sharing date directly on SpForm.
                         await tx.spForm.update({
-                            where: {
-                                id: spForm.id
-                            },
+                            where: { id: spForm.id },
                             data: {
-                                applicationStatus: MILESTONE_STATUS.UrnGenerated
-                            }
-                        })
+                                urn,
+                                dateSharedWithSpoc: spForm.hoUpdateDate,
+                                applicationStatus: MILESTONE_STATUS.UrnGenerated,
+                            },
+                        });
 
                         // Search milestone using PAN + URN.
                         const existingMilestone = await tx.milestoneLog.findFirst({
@@ -170,7 +139,6 @@ export class SsoDataUploadsService {
                                     branchId: spForm.branchId,
                                     urnGenerate: now,
                                     insurerType: spForm.compositeOrGeneral,
-                                    employeeId: String(spForm.createdByUserId),
                                     formApprove: spForm.hoUpdateDate,
                                 },
                             });
@@ -186,7 +154,6 @@ export class SsoDataUploadsService {
                                     urnGenerate: now,
                                     insurerType: spForm.compositeOrGeneral,
                                     formApprove: spForm.hoUpdateDate,
-                                    employeeId: String(spForm.createdByUserId),
 
                                 },
                             });
@@ -476,6 +443,8 @@ export class SsoDataUploadsService {
                             trainingStatus: true,
                             trainingComplete: true,
                             applicationStatus: true,
+                            urn: true,
+                            reqReceivedDate: true,
                         },
                     });
 
@@ -485,18 +454,8 @@ export class SsoDataUploadsService {
                         );
                     }
 
-                    // 2. Find the exam record belonging to this application and URN.
-                    const existingExam = await tx.spExam.findFirst({
-                        where: {
-                            spFormId: spForm.id,
-                            urn,
-                        },
-                        orderBy: {
-                            id: 'desc',
-                        },
-                    });
-
-                    if (!existingExam) {
+                    // 2. Verify the URN stored on this application.
+                    if (!spForm.urn || spForm.urn.trim().toUpperCase() !== urn.toUpperCase()) {
                         throw new Error(
                             'URN does not match the supplied application and PAN.',
                         );
@@ -504,7 +463,7 @@ export class SsoDataUploadsService {
 
                     // 3. Check whether an examination request was already submitted.
                     if (
-                        existingExam.reqReceivedDate ||
+                        spForm.reqReceivedDate ||
                         spForm.applicationStatus === 'Exam Request Submitted'
                     ) {
                         throw new Error('Examination request already submitted.');
@@ -548,36 +507,21 @@ export class SsoDataUploadsService {
                         throw new Error(`Invalid examination language: ${languageName}.`);
                     }
 
-                    // 7. Update examination request.
-                    // Keep URN, result and batch-related fields unchanged.
-                    await tx.spExam.update({
-                        where: {
-                            id: existingExam.id,
-                        },
+                    // 7. Save examination request fields directly on SpForm.
+                    // Preserve the existing URN and any result/batch fields.
+                    await tx.spForm.update({
+                        where: { id: spForm.id },
                         data: {
-                            spFormId: spForm.id,
-                            spUserId: String(spForm.createdByUserId),
                             spLanguageId: examLanguage.id,
                             examDate1: toDbDate(examDates[0]),
                             examDate2: toDbDate(examDates[1]),
                             examDate3: toDbDate(examDates[2]),
-                            preferredLocation: examCenter.center,
+                            preferredLocationId: examCenter.id,
                             paymentMode: paymentValue,
                             reqReceivedDate: toDbDate(todayIST),
                             reqUserType: 'SSO',
                             reqUserId: ssoUserId,
-                            updatedAt: now,
-                        },
-                    });
-
-                    // 8. Update application status.
-                    await tx.spForm.update({
-                        where: {
-                            id: spForm.id,
-                        },
-                        data: {
                             applicationStatus: 'Exam Request Submitted',
-                            updatedAt: now,
                         },
                     });
 
@@ -893,40 +837,37 @@ export class SsoDataUploadsService {
                         where: { pan, urn },
                     });
 
-                    // Step 2: Find SP Form using Application Number + PAN.
+                    // Step 2: Find the application using Application Number + PAN + URN.
                     const spForm = await tx.spForm.findFirst({
                         where: {
                             applicationNumber,
                             pan,
+                            urn,
+                        },
+                        select: {
+                            id: true,
+                            urn: true,
                         },
                     });
 
-                    // Step 3: Find SP Exam using spFormId + URN.
-                    // Prefer the SP Form ID; fall back to milestone SP Form ID.
-                    const spFormId = spForm?.id ?? milestone?.spFormId;
-
-                    const exam = spFormId
-                        ? await tx.spExam.findFirst({
-                            where: {
-                                spFormId,
-                                urn,
-                            },
-                        })
-                        : null;
-
-                    // Step 4: Update SP Exam if found.
-                    if (exam) {
-                        await tx.spExam.update({
-                            where: { id: exam.id },
-                            data: {
-                                batchId,
-                                batchIdGenDate: now,
-                                batchSsoId: Number(ssoUser.employeeId),
-                            },
-                        });
+                    if (!spForm) {
+                        throw new Error(
+                            `No matching application found for Application Number ${applicationNumber}, PAN ${pan} and URN ${urn}.`,
+                        );
                     }
 
-                    // Step 5: Update milestone if found.
+                    // Step 3: Store batch details directly on SpForm.
+                    await tx.spForm.update({
+                        where: { id: spForm.id },
+                        data: {
+                            batchId,
+                            batchIdGenDate: now,
+                            batchSsoId: Number(ssoUser.employeeId),
+                            applicationStatus: MILESTONE_STATUS.ConfirmedForExamination,
+                        },
+                    });
+
+                    // Step 4: Update milestone if found.
                     if (milestone) {
                         await tx.milestoneLog.update({
                             where: { id: milestone.id },
@@ -936,23 +877,8 @@ export class SsoDataUploadsService {
                         });
                     }
 
-                    // Step 6: Update SP Form if found.
-                    if (spForm) {
-                        await tx.spForm.update({
-                            where: { id: spForm.id },
-                            data: {
-                                applicationStatus:
-                                    MILESTONE_STATUS.ConfirmedForExamination,
-                            },
-                        });
-                    }
-
-                    // Step 7: Fail only if none of the three records were found.
-                    if (!exam && !milestone && !spForm) {
-                        throw new Error(
-                            `No matching records found for Application Number ${applicationNumber}, PAN ${pan} and URN ${urn}.`,
-                        );
-                    }
+                    // The application update above is required because batch
+                    // details are now stored on SpForm rather than SpExam.
                 });
 
                 rowsUpdated++;

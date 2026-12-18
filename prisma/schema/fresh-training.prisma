@@ -12,7 +12,7 @@ model FreshTraining {
   expiryDt      DateTime? @map("expiry_dt") @db.Date
   trainId       String?   @map("train_id") @db.VarChar(255)
   createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamp(0)
-  updatedAt     DateTime  @default(now()) @map("updated_at") @db.Timestamp(0)
+  updatedAt     DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamp(0)
 
   @@map("fresh_training_report")
 }
