@@ -31,7 +31,7 @@ model MilestoneLog {
   corNoGenerate       DateTime? @map("cor_no_generate") @db.DateTime(0)
   partyIdGenerate     DateTime? @map("party_id_generate") @db.DateTime(0)
   createdAt           DateTime? @map("created_at") @db.DateTime(0)
-  updatedAt           DateTime? @updatedAt @map("updated_at") @db.DateTime(0)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.DateTime(0)
 
   spForm SpForm? @relation(fields: [spFormId], references: [id], onDelete: SetNull, onUpdate: Cascade)
 

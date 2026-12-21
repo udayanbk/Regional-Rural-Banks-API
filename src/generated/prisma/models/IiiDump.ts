@@ -749,7 +749,7 @@ export type IiiDumpGroupByOutputType = {
   liveSpPf: string | null
   liveSpCode: string | null
   createdAt: Date | null
-  updatedAt: Date | null
+  updatedAt: Date
   _count: IiiDumpCountAggregateOutputType | null
   _avg: IiiDumpAvgAggregateOutputType | null
   _sum: IiiDumpSumAggregateOutputType | null
@@ -859,7 +859,7 @@ export type IiiDumpWhereInput = {
   liveSpPf?: Prisma.StringNullableFilter<"IiiDump"> | string | null
   liveSpCode?: Prisma.StringNullableFilter<"IiiDump"> | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"IiiDump"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableFilter<"IiiDump"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"IiiDump"> | Date | string
 }
 
 export type IiiDumpOrderByWithRelationInput = {
@@ -946,7 +946,7 @@ export type IiiDumpOrderByWithRelationInput = {
   liveSpPf?: Prisma.SortOrderInput | Prisma.SortOrder
   liveSpCode?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _relevance?: Prisma.IiiDumpOrderByRelevanceInput
 }
 
@@ -1038,7 +1038,7 @@ export type IiiDumpWhereUniqueInput = Prisma.AtLeast<{
   liveSpPf?: Prisma.StringNullableFilter<"IiiDump"> | string | null
   liveSpCode?: Prisma.StringNullableFilter<"IiiDump"> | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"IiiDump"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableFilter<"IiiDump"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"IiiDump"> | Date | string
 }, "id" | "pan_irdaUrn">
 
 export type IiiDumpOrderByWithAggregationInput = {
@@ -1125,7 +1125,7 @@ export type IiiDumpOrderByWithAggregationInput = {
   liveSpPf?: Prisma.SortOrderInput | Prisma.SortOrder
   liveSpCode?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.IiiDumpCountOrderByAggregateInput
   _avg?: Prisma.IiiDumpAvgOrderByAggregateInput
   _max?: Prisma.IiiDumpMaxOrderByAggregateInput
@@ -1220,7 +1220,7 @@ export type IiiDumpScalarWhereWithAggregatesInput = {
   liveSpPf?: Prisma.StringNullableWithAggregatesFilter<"IiiDump"> | string | null
   liveSpCode?: Prisma.StringNullableWithAggregatesFilter<"IiiDump"> | string | null
   createdAt?: Prisma.DateTimeNullableWithAggregatesFilter<"IiiDump"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"IiiDump"> | Date | string | null
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"IiiDump"> | Date | string
 }
 
 export type IiiDumpCreateInput = {
@@ -1306,7 +1306,7 @@ export type IiiDumpCreateInput = {
   liveSpPf?: string | null
   liveSpCode?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type IiiDumpUncheckedCreateInput = {
@@ -1393,7 +1393,7 @@ export type IiiDumpUncheckedCreateInput = {
   liveSpPf?: string | null
   liveSpCode?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type IiiDumpUpdateInput = {
@@ -1479,7 +1479,7 @@ export type IiiDumpUpdateInput = {
   liveSpPf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   liveSpCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type IiiDumpUncheckedUpdateInput = {
@@ -1566,7 +1566,7 @@ export type IiiDumpUncheckedUpdateInput = {
   liveSpPf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   liveSpCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type IiiDumpCreateManyInput = {
@@ -1653,7 +1653,7 @@ export type IiiDumpCreateManyInput = {
   liveSpPf?: string | null
   liveSpCode?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type IiiDumpUpdateManyMutationInput = {
@@ -1739,7 +1739,7 @@ export type IiiDumpUpdateManyMutationInput = {
   liveSpPf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   liveSpCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type IiiDumpUncheckedUpdateManyInput = {
@@ -1826,7 +1826,7 @@ export type IiiDumpUncheckedUpdateManyInput = {
   liveSpPf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   liveSpCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type IiiDumpOrderByRelevanceInput = {
@@ -2382,7 +2382,7 @@ export type $IiiDumpPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     liveSpPf: string | null
     liveSpCode: string | null
     createdAt: Date | null
-    updatedAt: Date | null
+    updatedAt: Date
   }, ExtArgs["result"]["iiiDump"]>
   composites: {}
 }

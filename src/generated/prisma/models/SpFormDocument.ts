@@ -209,7 +209,7 @@ export type SpFormDocumentGroupByOutputType = {
   fileName: string | null
   actualFileName: string | null
   createdAt: Date | null
-  updatedAt: Date | null
+  updatedAt: Date
   _count: SpFormDocumentCountAggregateOutputType | null
   _avg: SpFormDocumentAvgAggregateOutputType | null
   _sum: SpFormDocumentSumAggregateOutputType | null
@@ -243,7 +243,7 @@ export type SpFormDocumentWhereInput = {
   fileName?: Prisma.StringNullableFilter<"SpFormDocument"> | string | null
   actualFileName?: Prisma.StringNullableFilter<"SpFormDocument"> | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"SpFormDocument"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableFilter<"SpFormDocument"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"SpFormDocument"> | Date | string
 }
 
 export type SpFormDocumentOrderByWithRelationInput = {
@@ -254,7 +254,7 @@ export type SpFormDocumentOrderByWithRelationInput = {
   fileName?: Prisma.SortOrderInput | Prisma.SortOrder
   actualFileName?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _relevance?: Prisma.SpFormDocumentOrderByRelevanceInput
 }
 
@@ -269,7 +269,7 @@ export type SpFormDocumentWhereUniqueInput = Prisma.AtLeast<{
   fileName?: Prisma.StringNullableFilter<"SpFormDocument"> | string | null
   actualFileName?: Prisma.StringNullableFilter<"SpFormDocument"> | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"SpFormDocument"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableFilter<"SpFormDocument"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"SpFormDocument"> | Date | string
 }, "id">
 
 export type SpFormDocumentOrderByWithAggregationInput = {
@@ -280,7 +280,7 @@ export type SpFormDocumentOrderByWithAggregationInput = {
   fileName?: Prisma.SortOrderInput | Prisma.SortOrder
   actualFileName?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.SpFormDocumentCountOrderByAggregateInput
   _avg?: Prisma.SpFormDocumentAvgOrderByAggregateInput
   _max?: Prisma.SpFormDocumentMaxOrderByAggregateInput
@@ -299,7 +299,7 @@ export type SpFormDocumentScalarWhereWithAggregatesInput = {
   fileName?: Prisma.StringNullableWithAggregatesFilter<"SpFormDocument"> | string | null
   actualFileName?: Prisma.StringNullableWithAggregatesFilter<"SpFormDocument"> | string | null
   createdAt?: Prisma.DateTimeNullableWithAggregatesFilter<"SpFormDocument"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"SpFormDocument"> | Date | string | null
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"SpFormDocument"> | Date | string
 }
 
 export type SpFormDocumentCreateInput = {
@@ -309,7 +309,7 @@ export type SpFormDocumentCreateInput = {
   fileName?: string | null
   actualFileName?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type SpFormDocumentUncheckedCreateInput = {
@@ -320,7 +320,7 @@ export type SpFormDocumentUncheckedCreateInput = {
   fileName?: string | null
   actualFileName?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type SpFormDocumentUpdateInput = {
@@ -330,7 +330,7 @@ export type SpFormDocumentUpdateInput = {
   fileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   actualFileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SpFormDocumentUncheckedUpdateInput = {
@@ -341,7 +341,7 @@ export type SpFormDocumentUncheckedUpdateInput = {
   fileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   actualFileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SpFormDocumentCreateManyInput = {
@@ -352,7 +352,7 @@ export type SpFormDocumentCreateManyInput = {
   fileName?: string | null
   actualFileName?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type SpFormDocumentUpdateManyMutationInput = {
@@ -362,7 +362,7 @@ export type SpFormDocumentUpdateManyMutationInput = {
   fileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   actualFileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SpFormDocumentUncheckedUpdateManyInput = {
@@ -373,7 +373,7 @@ export type SpFormDocumentUncheckedUpdateManyInput = {
   fileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   actualFileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SpFormDocumentOrderByRelevanceInput = {
@@ -464,7 +464,7 @@ export type $SpFormDocumentPayload<ExtArgs extends runtime.Types.Extensions.Inte
     fileName: string | null
     actualFileName: string | null
     createdAt: Date | null
-    updatedAt: Date | null
+    updatedAt: Date
   }, ExtArgs["result"]["spFormDocument"]>
   composites: {}
 }

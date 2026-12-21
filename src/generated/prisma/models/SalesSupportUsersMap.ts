@@ -210,7 +210,7 @@ export type SalesSupportUsersMapGroupByOutputType = {
   sbigBranchId: number
   mappingType: string | null
   createdAt: Date | null
-  updatedAt: Date | null
+  updatedAt: Date
   _count: SalesSupportUsersMapCountAggregateOutputType | null
   _avg: SalesSupportUsersMapAvgAggregateOutputType | null
   _sum: SalesSupportUsersMapSumAggregateOutputType | null
@@ -243,7 +243,7 @@ export type SalesSupportUsersMapWhereInput = {
   sbigBranchId?: Prisma.IntFilter<"SalesSupportUsersMap"> | number
   mappingType?: Prisma.StringNullableFilter<"SalesSupportUsersMap"> | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"SalesSupportUsersMap"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableFilter<"SalesSupportUsersMap"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"SalesSupportUsersMap"> | Date | string
   ssoUser?: Prisma.XOR<Prisma.SsoUserScalarRelationFilter, Prisma.SsoUserWhereInput>
   sbigBranch?: Prisma.XOR<Prisma.SbigBranchScalarRelationFilter, Prisma.SbigBranchWhereInput>
 }
@@ -255,7 +255,7 @@ export type SalesSupportUsersMapOrderByWithRelationInput = {
   sbigBranchId?: Prisma.SortOrder
   mappingType?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   ssoUser?: Prisma.SsoUserOrderByWithRelationInput
   sbigBranch?: Prisma.SbigBranchOrderByWithRelationInput
   _relevance?: Prisma.SalesSupportUsersMapOrderByRelevanceInput
@@ -271,7 +271,7 @@ export type SalesSupportUsersMapWhereUniqueInput = Prisma.AtLeast<{
   sbiBranchId?: Prisma.IntNullableFilter<"SalesSupportUsersMap"> | number | null
   mappingType?: Prisma.StringNullableFilter<"SalesSupportUsersMap"> | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"SalesSupportUsersMap"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableFilter<"SalesSupportUsersMap"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"SalesSupportUsersMap"> | Date | string
   ssoUser?: Prisma.XOR<Prisma.SsoUserScalarRelationFilter, Prisma.SsoUserWhereInput>
   sbigBranch?: Prisma.XOR<Prisma.SbigBranchScalarRelationFilter, Prisma.SbigBranchWhereInput>
 }, "id" | "sbigBranchId">
@@ -283,7 +283,7 @@ export type SalesSupportUsersMapOrderByWithAggregationInput = {
   sbigBranchId?: Prisma.SortOrder
   mappingType?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.SalesSupportUsersMapCountOrderByAggregateInput
   _avg?: Prisma.SalesSupportUsersMapAvgOrderByAggregateInput
   _max?: Prisma.SalesSupportUsersMapMaxOrderByAggregateInput
@@ -301,14 +301,14 @@ export type SalesSupportUsersMapScalarWhereWithAggregatesInput = {
   sbigBranchId?: Prisma.IntWithAggregatesFilter<"SalesSupportUsersMap"> | number
   mappingType?: Prisma.StringNullableWithAggregatesFilter<"SalesSupportUsersMap"> | string | null
   createdAt?: Prisma.DateTimeNullableWithAggregatesFilter<"SalesSupportUsersMap"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"SalesSupportUsersMap"> | Date | string | null
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"SalesSupportUsersMap"> | Date | string
 }
 
 export type SalesSupportUsersMapCreateInput = {
   sbiBranchId?: number | null
   mappingType?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   ssoUser: Prisma.SsoUserCreateNestedOneWithoutSalesSupportMappingsInput
   sbigBranch: Prisma.SbigBranchCreateNestedOneWithoutSalesSupportMappingsInput
 }
@@ -320,14 +320,14 @@ export type SalesSupportUsersMapUncheckedCreateInput = {
   sbigBranchId: number
   mappingType?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type SalesSupportUsersMapUpdateInput = {
   sbiBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   mappingType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ssoUser?: Prisma.SsoUserUpdateOneRequiredWithoutSalesSupportMappingsNestedInput
   sbigBranch?: Prisma.SbigBranchUpdateOneRequiredWithoutSalesSupportMappingsNestedInput
 }
@@ -339,7 +339,7 @@ export type SalesSupportUsersMapUncheckedUpdateInput = {
   sbigBranchId?: Prisma.IntFieldUpdateOperationsInput | number
   mappingType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SalesSupportUsersMapCreateManyInput = {
@@ -349,14 +349,14 @@ export type SalesSupportUsersMapCreateManyInput = {
   sbigBranchId: number
   mappingType?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type SalesSupportUsersMapUpdateManyMutationInput = {
   sbiBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   mappingType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SalesSupportUsersMapUncheckedUpdateManyInput = {
@@ -366,7 +366,7 @@ export type SalesSupportUsersMapUncheckedUpdateManyInput = {
   sbigBranchId?: Prisma.IntFieldUpdateOperationsInput | number
   mappingType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SalesSupportUsersMapOrderByRelevanceInput = {
@@ -517,7 +517,7 @@ export type SalesSupportUsersMapCreateWithoutSbigBranchInput = {
   sbiBranchId?: number | null
   mappingType?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   ssoUser: Prisma.SsoUserCreateNestedOneWithoutSalesSupportMappingsInput
 }
 
@@ -527,7 +527,7 @@ export type SalesSupportUsersMapUncheckedCreateWithoutSbigBranchInput = {
   sbiBranchId?: number | null
   mappingType?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type SalesSupportUsersMapCreateOrConnectWithoutSbigBranchInput = {
@@ -566,14 +566,14 @@ export type SalesSupportUsersMapScalarWhereInput = {
   sbigBranchId?: Prisma.IntFilter<"SalesSupportUsersMap"> | number
   mappingType?: Prisma.StringNullableFilter<"SalesSupportUsersMap"> | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"SalesSupportUsersMap"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableFilter<"SalesSupportUsersMap"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"SalesSupportUsersMap"> | Date | string
 }
 
 export type SalesSupportUsersMapCreateWithoutSsoUserInput = {
   sbiBranchId?: number | null
   mappingType?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   sbigBranch: Prisma.SbigBranchCreateNestedOneWithoutSalesSupportMappingsInput
 }
 
@@ -583,7 +583,7 @@ export type SalesSupportUsersMapUncheckedCreateWithoutSsoUserInput = {
   sbigBranchId: number
   mappingType?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type SalesSupportUsersMapCreateOrConnectWithoutSsoUserInput = {
@@ -618,14 +618,14 @@ export type SalesSupportUsersMapCreateManySbigBranchInput = {
   sbiBranchId?: number | null
   mappingType?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type SalesSupportUsersMapUpdateWithoutSbigBranchInput = {
   sbiBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   mappingType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ssoUser?: Prisma.SsoUserUpdateOneRequiredWithoutSalesSupportMappingsNestedInput
 }
 
@@ -635,7 +635,7 @@ export type SalesSupportUsersMapUncheckedUpdateWithoutSbigBranchInput = {
   sbiBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   mappingType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SalesSupportUsersMapUncheckedUpdateManyWithoutSbigBranchInput = {
@@ -644,7 +644,7 @@ export type SalesSupportUsersMapUncheckedUpdateManyWithoutSbigBranchInput = {
   sbiBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   mappingType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SalesSupportUsersMapCreateManySsoUserInput = {
@@ -653,14 +653,14 @@ export type SalesSupportUsersMapCreateManySsoUserInput = {
   sbigBranchId: number
   mappingType?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type SalesSupportUsersMapUpdateWithoutSsoUserInput = {
   sbiBranchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   mappingType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sbigBranch?: Prisma.SbigBranchUpdateOneRequiredWithoutSalesSupportMappingsNestedInput
 }
 
@@ -670,7 +670,7 @@ export type SalesSupportUsersMapUncheckedUpdateWithoutSsoUserInput = {
   sbigBranchId?: Prisma.IntFieldUpdateOperationsInput | number
   mappingType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SalesSupportUsersMapUncheckedUpdateManyWithoutSsoUserInput = {
@@ -679,7 +679,7 @@ export type SalesSupportUsersMapUncheckedUpdateManyWithoutSsoUserInput = {
   sbigBranchId?: Prisma.IntFieldUpdateOperationsInput | number
   mappingType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -727,7 +727,7 @@ export type $SalesSupportUsersMapPayload<ExtArgs extends runtime.Types.Extension
     sbigBranchId: number
     mappingType: string | null
     createdAt: Date | null
-    updatedAt: Date | null
+    updatedAt: Date
   }, ExtArgs["result"]["salesSupportUsersMap"]>
   composites: {}
 }

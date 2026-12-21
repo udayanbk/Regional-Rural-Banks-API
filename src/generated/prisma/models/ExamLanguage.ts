@@ -177,7 +177,7 @@ export type ExamLanguageGroupByOutputType = {
   id: number
   language: string | null
   createdAt: Date | null
-  updatedAt: Date | null
+  updatedAt: Date
   _count: ExamLanguageCountAggregateOutputType | null
   _avg: ExamLanguageAvgAggregateOutputType | null
   _sum: ExamLanguageSumAggregateOutputType | null
@@ -207,14 +207,14 @@ export type ExamLanguageWhereInput = {
   id?: Prisma.IntFilter<"ExamLanguage"> | number
   language?: Prisma.StringNullableFilter<"ExamLanguage"> | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"ExamLanguage"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableFilter<"ExamLanguage"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"ExamLanguage"> | Date | string
 }
 
 export type ExamLanguageOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   language?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _relevance?: Prisma.ExamLanguageOrderByRelevanceInput
 }
 
@@ -225,14 +225,14 @@ export type ExamLanguageWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ExamLanguageWhereInput[]
   NOT?: Prisma.ExamLanguageWhereInput | Prisma.ExamLanguageWhereInput[]
   createdAt?: Prisma.DateTimeNullableFilter<"ExamLanguage"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableFilter<"ExamLanguage"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"ExamLanguage"> | Date | string
 }, "id" | "language">
 
 export type ExamLanguageOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   language?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.ExamLanguageCountOrderByAggregateInput
   _avg?: Prisma.ExamLanguageAvgOrderByAggregateInput
   _max?: Prisma.ExamLanguageMaxOrderByAggregateInput
@@ -247,53 +247,53 @@ export type ExamLanguageScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"ExamLanguage"> | number
   language?: Prisma.StringNullableWithAggregatesFilter<"ExamLanguage"> | string | null
   createdAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ExamLanguage"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ExamLanguage"> | Date | string | null
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ExamLanguage"> | Date | string
 }
 
 export type ExamLanguageCreateInput = {
   language?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type ExamLanguageUncheckedCreateInput = {
   id?: number
   language?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type ExamLanguageUpdateInput = {
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ExamLanguageUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ExamLanguageCreateManyInput = {
   id?: number
   language?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type ExamLanguageUpdateManyMutationInput = {
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ExamLanguageUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ExamLanguageOrderByRelevanceInput = {
@@ -358,7 +358,7 @@ export type $ExamLanguagePayload<ExtArgs extends runtime.Types.Extensions.Intern
     id: number
     language: string | null
     createdAt: Date | null
-    updatedAt: Date | null
+    updatedAt: Date
   }, ExtArgs["result"]["examLanguage"]>
   composites: {}
 }

@@ -19,7 +19,7 @@ model RrbRegistration {
   approvedRejectUserId Int?               @map("approved_reject_user_id") @db.UnsignedInt
 
   createdAt DateTime @default(now()) @map("created_at") @db.DateTime(0)
-  updatedAt DateTime @updatedAt @map("updated_at") @db.DateTime(0)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.DateTime(0)
 
   bank   Bank        @relation(fields: [bankId], references: [id], onDelete: Restrict)
   branch BankBranch? @relation(fields: [branchId], references: [id], onDelete: Restrict)

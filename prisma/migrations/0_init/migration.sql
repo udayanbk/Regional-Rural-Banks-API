@@ -45,7 +45,7 @@ CREATE TABLE `bank_branches` (
     `circle` VARCHAR(255) NULL,
     `is_active` BOOLEAN NOT NULL DEFAULT true,
     `created_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0),
-    `updated_at` DATETIME(0) NOT NULL,
+    `updated_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0) ON UPDATE CURRENT_TIMESTAMP(0),
 
     INDEX `bank_branches_bank_id_is_active_idx`(`bank_id`, `is_active`),
     INDEX `bank_branches_branch_code_index`(`branch_code`),
@@ -61,7 +61,7 @@ CREATE TABLE `bank_email_domains` (
     `domain` VARCHAR(255) NOT NULL,
     `is_active` BOOLEAN NOT NULL DEFAULT true,
     `created_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0),
-    `updated_at` DATETIME(0) NOT NULL,
+    `updated_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0) ON UPDATE CURRENT_TIMESTAMP(0),
 
     UNIQUE INDEX `bank_email_domains_domain_key`(`domain`),
     INDEX `bank_email_domains_bank_id_is_active_idx`(`bank_id`, `is_active`),
@@ -77,7 +77,7 @@ CREATE TABLE `banks` (
     `address` TEXT NULL,
     `is_active` BOOLEAN NOT NULL DEFAULT true,
     `created_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0),
-    `updated_at` DATETIME(0) NOT NULL,
+    `updated_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0) ON UPDATE CURRENT_TIMESTAMP(0),
 
     UNIQUE INDEX `banks_bank_code_key`(`bank_code`),
     PRIMARY KEY (`id`)
@@ -94,7 +94,7 @@ CREATE TABLE `cor_dump` (
     `valid_from` DATE NULL,
     `valid_till` DATE NULL,
     `created_at` DATETIME(0) NULL,
-    `updated_at` DATETIME(0) NULL,
+    `updated_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0) ON UPDATE CURRENT_TIMESTAMP(0),
 
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -112,7 +112,7 @@ CREATE TABLE `exam_centers` (
     `address_line_2` VARCHAR(255) NULL,
     `address_line_3` VARCHAR(255) NULL,
     `created_at` DATETIME(0) NULL,
-    `updated_at` DATETIME(0) NULL,
+    `updated_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0) ON UPDATE CURRENT_TIMESTAMP(0),
 
     UNIQUE INDEX `exam_centers_center_key`(`center`),
     PRIMARY KEY (`id`)
@@ -123,7 +123,7 @@ CREATE TABLE `exam_language` (
     `id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
     `language` VARCHAR(50) NULL,
     `created_at` DATETIME(0) NULL,
-    `updated_at` DATETIME(0) NULL,
+    `updated_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0) ON UPDATE CURRENT_TIMESTAMP(0),
 
     UNIQUE INDEX `exam_language_language_unique`(`language`),
     INDEX `exam_language_language_index`(`language`),
@@ -145,7 +145,7 @@ CREATE TABLE `fresh_training_report` (
     `expiry_dt` DATE NULL,
     `train_id` VARCHAR(255) NULL,
     `created_at` TIMESTAMP(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0),
-    `updated_at` TIMESTAMP(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0),
+    `updated_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0) ON UPDATE CURRENT_TIMESTAMP(0),
 
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -235,7 +235,7 @@ CREATE TABLE `iii_dump` (
     `live_sp_pf` VARCHAR(15) NULL,
     `live_sp_code` VARCHAR(15) NULL,
     `created_at` DATETIME(0) NULL,
-    `updated_at` DATETIME(0) NULL,
+    `updated_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0) ON UPDATE CURRENT_TIMESTAMP(0),
 
     INDEX `iii_dump_pan_index`(`pan`),
     UNIQUE INDEX `unique_pan_urn`(`pan`, `IRDA_URN`),
@@ -255,7 +255,7 @@ CREATE TABLE `live_sp_mis` (
     `employer_name` VARCHAR(100) NULL,
     `mdm_party_id` VARCHAR(30) NULL,
     `created_at` DATETIME(0) NULL,
-    `updated_at` DATETIME(0) NULL,
+    `updated_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0) ON UPDATE CURRENT_TIMESTAMP(0),
 
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -294,7 +294,7 @@ CREATE TABLE `milestone_logs` (
     `cor_no_generate` DATETIME(0) NULL,
     `party_id_generate` DATETIME(0) NULL,
     `created_at` DATETIME(0) NULL,
-    `updated_at` DATETIME(0) NULL,
+    `updated_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0) ON UPDATE CURRENT_TIMESTAMP(0),
 
     INDEX `idx_pan`(`pan`),
     INDEX `idx_milestone_sp_employee`(`sp_user_id`, `employee_id`),
@@ -320,7 +320,7 @@ CREATE TABLE `rrb_registrations` (
     `approved_reject_date` DATETIME(0) NULL,
     `approved_reject_user_id` INTEGER UNSIGNED NULL,
     `created_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0),
-    `updated_at` DATETIME(0) NOT NULL,
+    `updated_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0) ON UPDATE CURRENT_TIMESTAMP(0),
 
     INDEX `rrb_registrations_bank_id_email_status_idx`(`bank_id`, `email`, `status`),
     INDEX `rrb_registrations_branch_id_idx`(`branch_id`),
@@ -343,7 +343,7 @@ CREATE TABLE `training_renewal_report` (
     `expiry_dt` DATE NULL,
     `train_id` VARCHAR(255) NULL,
     `created_at` TIMESTAMP(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0),
-    `updated_at` TIMESTAMP(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0),
+    `updated_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0) ON UPDATE CURRENT_TIMESTAMP(0),
 
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -374,7 +374,7 @@ CREATE TABLE `rrb_users` (
     `sp_status` INTEGER UNSIGNED NOT NULL DEFAULT 1,
     `last_login_time` DATETIME(0) NULL,
     `created_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0),
-    `updated_at` DATETIME(0) NOT NULL,
+    `updated_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0) ON UPDATE CURRENT_TIMESTAMP(0),
 
     UNIQUE INDEX `rrb_users_mobile_no_key`(`mobile_no`),
     UNIQUE INDEX `rrb_users_email_key`(`email`),
@@ -396,7 +396,7 @@ CREATE TABLE `rrb_auth_sessions` (
     `ip_address` VARCHAR(45) NULL,
     `user_agent` VARCHAR(512) NULL,
     `created_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0),
-    `updated_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0),
+    `updated_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0) ON UPDATE CURRENT_TIMESTAMP(0),
 
     UNIQUE INDEX `rrb_auth_sessions_token_hash_key`(`token_hash`),
     INDEX `rrb_auth_sessions_rrb_user_id_revoked_at_expires_at_idx`(`rrb_user_id`, `revoked_at`, `expires_at`),
@@ -412,7 +412,7 @@ CREATE TABLE `sales_support_users_map` (
     `sbig_branch_id` INTEGER UNSIGNED NOT NULL,
     `type` VARCHAR(190) NULL,
     `created_at` DATETIME(0) NULL,
-    `updated_at` DATETIME(0) NULL,
+    `updated_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0) ON UPDATE CURRENT_TIMESTAMP(0),
 
     UNIQUE INDEX `sales_support_users_map_sbig_branch_id_key`(`sbig_branch_id`),
     INDEX `sales_support_users_map_sso_user_id_index`(`sso_user_id`),
@@ -425,7 +425,7 @@ CREATE TABLE `sbig_branches` (
     `branch_name` VARCHAR(190) NULL,
     `region` VARCHAR(20) NULL,
     `created_at` DATETIME(0) NULL,
-    `updated_at` DATETIME(0) NULL,
+    `updated_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0) ON UPDATE CURRENT_TIMESTAMP(0),
 
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -470,7 +470,7 @@ CREATE TABLE `sp_details` (
     `perm_mobile` VARCHAR(20) NULL,
     `perm_email` VARCHAR(100) NULL,
     `created_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0),
-    `updated_at` DATETIME(0) NOT NULL,
+    `updated_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0) ON UPDATE CURRENT_TIMESTAMP(0),
 
     UNIQUE INDEX `sp_details_sp_form_id_key`(`sp_form_id`),
     PRIMARY KEY (`id`)
@@ -480,7 +480,7 @@ CREATE TABLE `sp_details` (
 CREATE TABLE `sp_discrepancies` (
     `id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
     `discrepancy` TEXT NULL,
-    `updated_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0),
+    `updated_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0) ON UPDATE CURRENT_TIMESTAMP(0),
 
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -511,7 +511,7 @@ CREATE TABLE `discrepancy_details` (
     `status` VARCHAR(60) NULL,
     `final_status` VARCHAR(60) NULL,
     `created_at` DATETIME(0) NULL,
-    `updated_at` DATETIME(0) NULL,
+    `updated_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0) ON UPDATE CURRENT_TIMESTAMP(0),
 
     INDEX `discrepancy_details_sp_form_id_idx`(`sp_form_id`),
     PRIMARY KEY (`id`)
@@ -526,7 +526,7 @@ CREATE TABLE `sp_form_documents` (
     `file_name` VARCHAR(190) NULL,
     `actual_file_name` VARCHAR(190) NULL,
     `created_at` DATETIME(0) NULL,
-    `updated_at` DATETIME(0) NULL,
+    `updated_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0) ON UPDATE CURRENT_TIMESTAMP(0),
 
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -603,7 +603,7 @@ CREATE TABLE `sp_form` (
     `rm_update_date` DATETIME(0) NULL,
     `ho_approve_date` DATETIME(0) NULL,
     `created_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0),
-    `updated_at` DATETIME(0) NOT NULL,
+    `updated_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0) ON UPDATE CURRENT_TIMESTAMP(0),
 
     UNIQUE INDEX `sp_form_application_number_key`(`application_number`),
     UNIQUE INDEX `sp_form_created_by_user_id_key`(`created_by_user_id`),
@@ -623,7 +623,7 @@ CREATE TABLE `sso_auth_sessions` (
     `ip_address` VARCHAR(45) NULL,
     `user_agent` VARCHAR(512) NULL,
     `created_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0),
-    `updated_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0),
+    `updated_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0) ON UPDATE CURRENT_TIMESTAMP(0),
 
     UNIQUE INDEX `sso_auth_sessions_token_hash_key`(`token_hash`),
     INDEX `sso_auth_sessions_sso_user_id_revoked_at_expires_at_idx`(`sso_user_id`, `revoked_at`, `expires_at`),
@@ -646,7 +646,7 @@ CREATE TABLE `sso_registrations` (
     `approved_reject_date` DATETIME(0) NULL,
     `approved_reject_user_id` INTEGER UNSIGNED NULL,
     `created_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0),
-    `updated_at` DATETIME(0) NOT NULL,
+    `updated_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0) ON UPDATE CURRENT_TIMESTAMP(0),
 
     INDEX `sso_registrations_email_status_idx`(`email`, `status`),
     INDEX `sso_registrations_employee_id_idx`(`employee_id`),
@@ -661,7 +661,7 @@ CREATE TABLE `sso_roles` (
     `description` TEXT NULL,
     `is_active` BOOLEAN NOT NULL DEFAULT true,
     `created_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0),
-    `updated_at` DATETIME(0) NOT NULL,
+    `updated_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0) ON UPDATE CURRENT_TIMESTAMP(0),
 
     UNIQUE INDEX `sso_roles_role_code_key`(`role_code`),
     PRIMARY KEY (`id`)
@@ -684,7 +684,7 @@ CREATE TABLE `sso_users` (
     `is_active` BOOLEAN NOT NULL DEFAULT true,
     `last_login_time` DATETIME(0) NULL,
     `created_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0),
-    `updated_at` DATETIME(0) NOT NULL,
+    `updated_at` DATETIME(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0) ON UPDATE CURRENT_TIMESTAMP(0),
 
     INDEX `sso_users_employee_id_idx`(`employee_id`),
     UNIQUE INDEX `sso_users_bank_id_email_key`(`bank_id`, `email`),

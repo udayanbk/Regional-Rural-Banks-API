@@ -344,7 +344,7 @@ export type DiscrepancyDetailsGroupByOutputType = {
   status: string | null
   finalStatus: string | null
   createdAt: Date | null
-  updatedAt: Date | null
+  updatedAt: Date
   _count: DiscrepancyDetailsCountAggregateOutputType | null
   _avg: DiscrepancyDetailsAvgAggregateOutputType | null
   _sum: DiscrepancyDetailsSumAggregateOutputType | null
@@ -395,7 +395,7 @@ export type DiscrepancyDetailsWhereInput = {
   status?: Prisma.StringNullableFilter<"DiscrepancyDetails"> | string | null
   finalStatus?: Prisma.StringNullableFilter<"DiscrepancyDetails"> | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"DiscrepancyDetails"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableFilter<"DiscrepancyDetails"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"DiscrepancyDetails"> | Date | string
   spForm?: Prisma.XOR<Prisma.SpFormNullableScalarRelationFilter, Prisma.SpFormWhereInput> | null
 }
 
@@ -424,7 +424,7 @@ export type DiscrepancyDetailsOrderByWithRelationInput = {
   status?: Prisma.SortOrderInput | Prisma.SortOrder
   finalStatus?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   spForm?: Prisma.SpFormOrderByWithRelationInput
   _relevance?: Prisma.DiscrepancyDetailsOrderByRelevanceInput
 }
@@ -457,7 +457,7 @@ export type DiscrepancyDetailsWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.StringNullableFilter<"DiscrepancyDetails"> | string | null
   finalStatus?: Prisma.StringNullableFilter<"DiscrepancyDetails"> | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"DiscrepancyDetails"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableFilter<"DiscrepancyDetails"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"DiscrepancyDetails"> | Date | string
   spForm?: Prisma.XOR<Prisma.SpFormNullableScalarRelationFilter, Prisma.SpFormWhereInput> | null
 }, "id">
 
@@ -486,7 +486,7 @@ export type DiscrepancyDetailsOrderByWithAggregationInput = {
   status?: Prisma.SortOrderInput | Prisma.SortOrder
   finalStatus?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.DiscrepancyDetailsCountOrderByAggregateInput
   _avg?: Prisma.DiscrepancyDetailsAvgOrderByAggregateInput
   _max?: Prisma.DiscrepancyDetailsMaxOrderByAggregateInput
@@ -522,7 +522,7 @@ export type DiscrepancyDetailsScalarWhereWithAggregatesInput = {
   status?: Prisma.StringNullableWithAggregatesFilter<"DiscrepancyDetails"> | string | null
   finalStatus?: Prisma.StringNullableWithAggregatesFilter<"DiscrepancyDetails"> | string | null
   createdAt?: Prisma.DateTimeNullableWithAggregatesFilter<"DiscrepancyDetails"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"DiscrepancyDetails"> | Date | string | null
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"DiscrepancyDetails"> | Date | string
 }
 
 export type DiscrepancyDetailsCreateInput = {
@@ -548,7 +548,7 @@ export type DiscrepancyDetailsCreateInput = {
   status?: string | null
   finalStatus?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   spForm?: Prisma.SpFormCreateNestedOneWithoutDiscrepancyDetailsInput
 }
 
@@ -577,7 +577,7 @@ export type DiscrepancyDetailsUncheckedCreateInput = {
   status?: string | null
   finalStatus?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type DiscrepancyDetailsUpdateInput = {
@@ -603,7 +603,7 @@ export type DiscrepancyDetailsUpdateInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   finalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   spForm?: Prisma.SpFormUpdateOneWithoutDiscrepancyDetailsNestedInput
 }
 
@@ -632,7 +632,7 @@ export type DiscrepancyDetailsUncheckedUpdateInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   finalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type DiscrepancyDetailsCreateManyInput = {
@@ -660,7 +660,7 @@ export type DiscrepancyDetailsCreateManyInput = {
   status?: string | null
   finalStatus?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type DiscrepancyDetailsUpdateManyMutationInput = {
@@ -686,7 +686,7 @@ export type DiscrepancyDetailsUpdateManyMutationInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   finalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type DiscrepancyDetailsUncheckedUpdateManyInput = {
@@ -714,7 +714,7 @@ export type DiscrepancyDetailsUncheckedUpdateManyInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   finalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type DiscrepancyDetailsOrderByRelevanceInput = {
@@ -900,7 +900,7 @@ export type DiscrepancyDetailsCreateWithoutSpFormInput = {
   status?: string | null
   finalStatus?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type DiscrepancyDetailsUncheckedCreateWithoutSpFormInput = {
@@ -927,7 +927,7 @@ export type DiscrepancyDetailsUncheckedCreateWithoutSpFormInput = {
   status?: string | null
   finalStatus?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type DiscrepancyDetailsCreateOrConnectWithoutSpFormInput = {
@@ -984,7 +984,7 @@ export type DiscrepancyDetailsScalarWhereInput = {
   status?: Prisma.StringNullableFilter<"DiscrepancyDetails"> | string | null
   finalStatus?: Prisma.StringNullableFilter<"DiscrepancyDetails"> | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"DiscrepancyDetails"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableFilter<"DiscrepancyDetails"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"DiscrepancyDetails"> | Date | string
 }
 
 export type DiscrepancyDetailsCreateManySpFormInput = {
@@ -1011,7 +1011,7 @@ export type DiscrepancyDetailsCreateManySpFormInput = {
   status?: string | null
   finalStatus?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type DiscrepancyDetailsUpdateWithoutSpFormInput = {
@@ -1037,7 +1037,7 @@ export type DiscrepancyDetailsUpdateWithoutSpFormInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   finalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type DiscrepancyDetailsUncheckedUpdateWithoutSpFormInput = {
@@ -1064,7 +1064,7 @@ export type DiscrepancyDetailsUncheckedUpdateWithoutSpFormInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   finalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type DiscrepancyDetailsUncheckedUpdateManyWithoutSpFormInput = {
@@ -1091,7 +1091,7 @@ export type DiscrepancyDetailsUncheckedUpdateManyWithoutSpFormInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   finalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -1190,7 +1190,7 @@ export type $DiscrepancyDetailsPayload<ExtArgs extends runtime.Types.Extensions.
     status: string | null
     finalStatus: string | null
     createdAt: Date | null
-    updatedAt: Date | null
+    updatedAt: Date
   }, ExtArgs["result"]["discrepancyDetails"]>
   composites: {}
 }

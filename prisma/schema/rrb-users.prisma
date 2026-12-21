@@ -37,7 +37,7 @@ model RrbUser {
   // Login and audit
   lastLoginTime DateTime? @map("last_login_time") @db.DateTime(0)
   createdAt     DateTime  @default(now()) @map("created_at") @db.DateTime(0)
-  updatedAt     DateTime  @updatedAt @map("updated_at") @db.DateTime(0)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.DateTime(0)
 
   // Relations
   bank     Bank             @relation(fields: [bankId], references: [id], onDelete: Restrict)

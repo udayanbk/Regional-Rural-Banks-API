@@ -8,7 +8,7 @@ model CorDump {
   validFrom           DateTime? @map("valid_from") @db.Date
   validTill           DateTime? @map("valid_till") @db.Date
   createdAt           DateTime? @map("created_at") @db.DateTime(0)
-  updatedAt           DateTime? @updatedAt @map("updated_at") @db.DateTime(0)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.DateTime(0)
 
   @@map("cor_dump")
 }

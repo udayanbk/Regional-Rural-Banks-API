@@ -46,7 +46,7 @@ model SpDetails {
   permEmail           String?  @map("perm_email") @db.VarChar(100)
 
   createdAt DateTime @default(now()) @map("created_at") @db.DateTime(0)
-  updatedAt DateTime @updatedAt @map("updated_at") @db.DateTime(0)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.DateTime(0)
 
   spForm SpForm @relation(fields: [spFormId], references: [id], onDelete: Cascade, onUpdate: Cascade)
 

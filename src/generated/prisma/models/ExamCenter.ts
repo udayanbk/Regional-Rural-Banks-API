@@ -233,7 +233,7 @@ export type ExamCenterGroupByOutputType = {
   address2: string | null
   address3: string | null
   createdAt: Date | null
-  updatedAt: Date | null
+  updatedAt: Date
   _count: ExamCenterCountAggregateOutputType | null
   _avg: ExamCenterAvgAggregateOutputType | null
   _sum: ExamCenterSumAggregateOutputType | null
@@ -271,7 +271,7 @@ export type ExamCenterWhereInput = {
   address2?: Prisma.StringNullableFilter<"ExamCenter"> | string | null
   address3?: Prisma.StringNullableFilter<"ExamCenter"> | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"ExamCenter"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableFilter<"ExamCenter"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"ExamCenter"> | Date | string
 }
 
 export type ExamCenterOrderByWithRelationInput = {
@@ -286,7 +286,7 @@ export type ExamCenterOrderByWithRelationInput = {
   address2?: Prisma.SortOrderInput | Prisma.SortOrder
   address3?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _relevance?: Prisma.ExamCenterOrderByRelevanceInput
 }
 
@@ -305,7 +305,7 @@ export type ExamCenterWhereUniqueInput = Prisma.AtLeast<{
   address2?: Prisma.StringNullableFilter<"ExamCenter"> | string | null
   address3?: Prisma.StringNullableFilter<"ExamCenter"> | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"ExamCenter"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableFilter<"ExamCenter"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"ExamCenter"> | Date | string
 }, "id" | "center">
 
 export type ExamCenterOrderByWithAggregationInput = {
@@ -320,7 +320,7 @@ export type ExamCenterOrderByWithAggregationInput = {
   address2?: Prisma.SortOrderInput | Prisma.SortOrder
   address3?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.ExamCenterCountOrderByAggregateInput
   _avg?: Prisma.ExamCenterAvgOrderByAggregateInput
   _max?: Prisma.ExamCenterMaxOrderByAggregateInput
@@ -343,7 +343,7 @@ export type ExamCenterScalarWhereWithAggregatesInput = {
   address2?: Prisma.StringNullableWithAggregatesFilter<"ExamCenter"> | string | null
   address3?: Prisma.StringNullableWithAggregatesFilter<"ExamCenter"> | string | null
   createdAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ExamCenter"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ExamCenter"> | Date | string | null
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ExamCenter"> | Date | string
 }
 
 export type ExamCenterCreateInput = {
@@ -357,7 +357,7 @@ export type ExamCenterCreateInput = {
   address2?: string | null
   address3?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type ExamCenterUncheckedCreateInput = {
@@ -372,7 +372,7 @@ export type ExamCenterUncheckedCreateInput = {
   address2?: string | null
   address3?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type ExamCenterUpdateInput = {
@@ -386,7 +386,7 @@ export type ExamCenterUpdateInput = {
   address2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ExamCenterUncheckedUpdateInput = {
@@ -401,7 +401,7 @@ export type ExamCenterUncheckedUpdateInput = {
   address2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ExamCenterCreateManyInput = {
@@ -416,7 +416,7 @@ export type ExamCenterCreateManyInput = {
   address2?: string | null
   address3?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type ExamCenterUpdateManyMutationInput = {
@@ -430,7 +430,7 @@ export type ExamCenterUpdateManyMutationInput = {
   address2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ExamCenterUncheckedUpdateManyInput = {
@@ -445,7 +445,7 @@ export type ExamCenterUncheckedUpdateManyInput = {
   address2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ExamCenterOrderByRelevanceInput = {
@@ -558,7 +558,7 @@ export type $ExamCenterPayload<ExtArgs extends runtime.Types.Extensions.Internal
     address2: string | null
     address3: string | null
     createdAt: Date | null
-    updatedAt: Date | null
+    updatedAt: Date
   }, ExtArgs["result"]["examCenter"]>
   composites: {}
 }

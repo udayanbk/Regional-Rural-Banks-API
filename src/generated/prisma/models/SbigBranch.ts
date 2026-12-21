@@ -184,7 +184,7 @@ export type SbigBranchGroupByOutputType = {
   branchName: string | null
   region: string | null
   createdAt: Date | null
-  updatedAt: Date | null
+  updatedAt: Date
   _count: SbigBranchCountAggregateOutputType | null
   _avg: SbigBranchAvgAggregateOutputType | null
   _sum: SbigBranchSumAggregateOutputType | null
@@ -215,7 +215,7 @@ export type SbigBranchWhereInput = {
   branchName?: Prisma.StringNullableFilter<"SbigBranch"> | string | null
   region?: Prisma.StringNullableFilter<"SbigBranch"> | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"SbigBranch"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableFilter<"SbigBranch"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"SbigBranch"> | Date | string
   salesSupportMappings?: Prisma.SalesSupportUsersMapListRelationFilter
 }
 
@@ -224,7 +224,7 @@ export type SbigBranchOrderByWithRelationInput = {
   branchName?: Prisma.SortOrderInput | Prisma.SortOrder
   region?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   salesSupportMappings?: Prisma.SalesSupportUsersMapOrderByRelationAggregateInput
   _relevance?: Prisma.SbigBranchOrderByRelevanceInput
 }
@@ -237,7 +237,7 @@ export type SbigBranchWhereUniqueInput = Prisma.AtLeast<{
   branchName?: Prisma.StringNullableFilter<"SbigBranch"> | string | null
   region?: Prisma.StringNullableFilter<"SbigBranch"> | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"SbigBranch"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableFilter<"SbigBranch"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"SbigBranch"> | Date | string
   salesSupportMappings?: Prisma.SalesSupportUsersMapListRelationFilter
 }, "id">
 
@@ -246,7 +246,7 @@ export type SbigBranchOrderByWithAggregationInput = {
   branchName?: Prisma.SortOrderInput | Prisma.SortOrder
   region?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.SbigBranchCountOrderByAggregateInput
   _avg?: Prisma.SbigBranchAvgOrderByAggregateInput
   _max?: Prisma.SbigBranchMaxOrderByAggregateInput
@@ -262,14 +262,14 @@ export type SbigBranchScalarWhereWithAggregatesInput = {
   branchName?: Prisma.StringNullableWithAggregatesFilter<"SbigBranch"> | string | null
   region?: Prisma.StringNullableWithAggregatesFilter<"SbigBranch"> | string | null
   createdAt?: Prisma.DateTimeNullableWithAggregatesFilter<"SbigBranch"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"SbigBranch"> | Date | string | null
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"SbigBranch"> | Date | string
 }
 
 export type SbigBranchCreateInput = {
   branchName?: string | null
   region?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   salesSupportMappings?: Prisma.SalesSupportUsersMapCreateNestedManyWithoutSbigBranchInput
 }
 
@@ -278,7 +278,7 @@ export type SbigBranchUncheckedCreateInput = {
   branchName?: string | null
   region?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   salesSupportMappings?: Prisma.SalesSupportUsersMapUncheckedCreateNestedManyWithoutSbigBranchInput
 }
 
@@ -286,7 +286,7 @@ export type SbigBranchUpdateInput = {
   branchName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   salesSupportMappings?: Prisma.SalesSupportUsersMapUpdateManyWithoutSbigBranchNestedInput
 }
 
@@ -295,7 +295,7 @@ export type SbigBranchUncheckedUpdateInput = {
   branchName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   salesSupportMappings?: Prisma.SalesSupportUsersMapUncheckedUpdateManyWithoutSbigBranchNestedInput
 }
 
@@ -304,14 +304,14 @@ export type SbigBranchCreateManyInput = {
   branchName?: string | null
   region?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type SbigBranchUpdateManyMutationInput = {
   branchName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SbigBranchUncheckedUpdateManyInput = {
@@ -319,7 +319,7 @@ export type SbigBranchUncheckedUpdateManyInput = {
   branchName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SbigBranchScalarRelationFilter = {
@@ -383,7 +383,7 @@ export type SbigBranchCreateWithoutSalesSupportMappingsInput = {
   branchName?: string | null
   region?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type SbigBranchUncheckedCreateWithoutSalesSupportMappingsInput = {
@@ -391,7 +391,7 @@ export type SbigBranchUncheckedCreateWithoutSalesSupportMappingsInput = {
   branchName?: string | null
   region?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type SbigBranchCreateOrConnectWithoutSalesSupportMappingsInput = {
@@ -414,7 +414,7 @@ export type SbigBranchUpdateWithoutSalesSupportMappingsInput = {
   branchName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SbigBranchUncheckedUpdateWithoutSalesSupportMappingsInput = {
@@ -422,7 +422,7 @@ export type SbigBranchUncheckedUpdateWithoutSalesSupportMappingsInput = {
   branchName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -492,7 +492,7 @@ export type $SbigBranchPayload<ExtArgs extends runtime.Types.Extensions.Internal
     branchName: string | null
     region: string | null
     createdAt: Date | null
-    updatedAt: Date | null
+    updatedAt: Date
   }, ExtArgs["result"]["sbigBranch"]>
   composites: {}
 }

@@ -237,7 +237,7 @@ export type LiveSpMisGroupByOutputType = {
   employerName: string | null
   mdmPartyId: string | null
   createdAt: Date | null
-  updatedAt: Date | null
+  updatedAt: Date
   _count: LiveSpMisCountAggregateOutputType | null
   _avg: LiveSpMisAvgAggregateOutputType | null
   _sum: LiveSpMisSumAggregateOutputType | null
@@ -275,7 +275,7 @@ export type LiveSpMisWhereInput = {
   employerName?: Prisma.StringNullableFilter<"LiveSpMis"> | string | null
   mdmPartyId?: Prisma.StringNullableFilter<"LiveSpMis"> | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"LiveSpMis"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableFilter<"LiveSpMis"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"LiveSpMis"> | Date | string
 }
 
 export type LiveSpMisOrderByWithRelationInput = {
@@ -290,7 +290,7 @@ export type LiveSpMisOrderByWithRelationInput = {
   employerName?: Prisma.SortOrderInput | Prisma.SortOrder
   mdmPartyId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _relevance?: Prisma.LiveSpMisOrderByRelevanceInput
 }
 
@@ -309,7 +309,7 @@ export type LiveSpMisWhereUniqueInput = Prisma.AtLeast<{
   employerName?: Prisma.StringNullableFilter<"LiveSpMis"> | string | null
   mdmPartyId?: Prisma.StringNullableFilter<"LiveSpMis"> | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"LiveSpMis"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableFilter<"LiveSpMis"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"LiveSpMis"> | Date | string
 }, "id">
 
 export type LiveSpMisOrderByWithAggregationInput = {
@@ -324,7 +324,7 @@ export type LiveSpMisOrderByWithAggregationInput = {
   employerName?: Prisma.SortOrderInput | Prisma.SortOrder
   mdmPartyId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.LiveSpMisCountOrderByAggregateInput
   _avg?: Prisma.LiveSpMisAvgOrderByAggregateInput
   _max?: Prisma.LiveSpMisMaxOrderByAggregateInput
@@ -347,7 +347,7 @@ export type LiveSpMisScalarWhereWithAggregatesInput = {
   employerName?: Prisma.StringNullableWithAggregatesFilter<"LiveSpMis"> | string | null
   mdmPartyId?: Prisma.StringNullableWithAggregatesFilter<"LiveSpMis"> | string | null
   createdAt?: Prisma.DateTimeNullableWithAggregatesFilter<"LiveSpMis"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"LiveSpMis"> | Date | string | null
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"LiveSpMis"> | Date | string
 }
 
 export type LiveSpMisCreateInput = {
@@ -361,7 +361,7 @@ export type LiveSpMisCreateInput = {
   employerName?: string | null
   mdmPartyId?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type LiveSpMisUncheckedCreateInput = {
@@ -376,7 +376,7 @@ export type LiveSpMisUncheckedCreateInput = {
   employerName?: string | null
   mdmPartyId?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type LiveSpMisUpdateInput = {
@@ -390,7 +390,7 @@ export type LiveSpMisUpdateInput = {
   employerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mdmPartyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type LiveSpMisUncheckedUpdateInput = {
@@ -405,7 +405,7 @@ export type LiveSpMisUncheckedUpdateInput = {
   employerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mdmPartyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type LiveSpMisCreateManyInput = {
@@ -420,7 +420,7 @@ export type LiveSpMisCreateManyInput = {
   employerName?: string | null
   mdmPartyId?: string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type LiveSpMisUpdateManyMutationInput = {
@@ -434,7 +434,7 @@ export type LiveSpMisUpdateManyMutationInput = {
   employerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mdmPartyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type LiveSpMisUncheckedUpdateManyInput = {
@@ -449,7 +449,7 @@ export type LiveSpMisUncheckedUpdateManyInput = {
   employerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mdmPartyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type LiveSpMisOrderByRelevanceInput = {
@@ -564,7 +564,7 @@ export type $LiveSpMisPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     employerName: string | null
     mdmPartyId: string | null
     createdAt: Date | null
-    updatedAt: Date | null
+    updatedAt: Date
   }, ExtArgs["result"]["liveSpMis"]>
   composites: {}
 }

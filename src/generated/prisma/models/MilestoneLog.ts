@@ -396,7 +396,7 @@ export type MilestoneLogGroupByOutputType = {
   corNoGenerate: Date | null
   partyIdGenerate: Date | null
   createdAt: Date | null
-  updatedAt: Date | null
+  updatedAt: Date
   _count: MilestoneLogCountAggregateOutputType | null
   _avg: MilestoneLogAvgAggregateOutputType | null
   _sum: MilestoneLogSumAggregateOutputType | null
@@ -455,7 +455,7 @@ export type MilestoneLogWhereInput = {
   corNoGenerate?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
   partyIdGenerate?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"MilestoneLog"> | Date | string
   spForm?: Prisma.XOR<Prisma.SpFormNullableScalarRelationFilter, Prisma.SpFormWhereInput> | null
 }
 
@@ -492,7 +492,7 @@ export type MilestoneLogOrderByWithRelationInput = {
   corNoGenerate?: Prisma.SortOrderInput | Prisma.SortOrder
   partyIdGenerate?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   spForm?: Prisma.SpFormOrderByWithRelationInput
   _relevance?: Prisma.MilestoneLogOrderByRelevanceInput
 }
@@ -534,7 +534,7 @@ export type MilestoneLogWhereUniqueInput = Prisma.AtLeast<{
   corNoGenerate?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
   partyIdGenerate?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"MilestoneLog"> | Date | string
   spForm?: Prisma.XOR<Prisma.SpFormNullableScalarRelationFilter, Prisma.SpFormWhereInput> | null
 }, "id" | "pan_urn">
 
@@ -571,7 +571,7 @@ export type MilestoneLogOrderByWithAggregationInput = {
   corNoGenerate?: Prisma.SortOrderInput | Prisma.SortOrder
   partyIdGenerate?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.MilestoneLogCountOrderByAggregateInput
   _avg?: Prisma.MilestoneLogAvgOrderByAggregateInput
   _max?: Prisma.MilestoneLogMaxOrderByAggregateInput
@@ -615,7 +615,7 @@ export type MilestoneLogScalarWhereWithAggregatesInput = {
   corNoGenerate?: Prisma.DateTimeNullableWithAggregatesFilter<"MilestoneLog"> | Date | string | null
   partyIdGenerate?: Prisma.DateTimeNullableWithAggregatesFilter<"MilestoneLog"> | Date | string | null
   createdAt?: Prisma.DateTimeNullableWithAggregatesFilter<"MilestoneLog"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"MilestoneLog"> | Date | string | null
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"MilestoneLog"> | Date | string
 }
 
 export type MilestoneLogCreateInput = {
@@ -649,7 +649,7 @@ export type MilestoneLogCreateInput = {
   corNoGenerate?: Date | string | null
   partyIdGenerate?: Date | string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   spForm?: Prisma.SpFormCreateNestedOneWithoutMilestoneLogsInput
 }
 
@@ -686,7 +686,7 @@ export type MilestoneLogUncheckedCreateInput = {
   corNoGenerate?: Date | string | null
   partyIdGenerate?: Date | string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type MilestoneLogUpdateInput = {
@@ -720,7 +720,7 @@ export type MilestoneLogUpdateInput = {
   corNoGenerate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   partyIdGenerate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   spForm?: Prisma.SpFormUpdateOneWithoutMilestoneLogsNestedInput
 }
 
@@ -757,7 +757,7 @@ export type MilestoneLogUncheckedUpdateInput = {
   corNoGenerate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   partyIdGenerate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type MilestoneLogCreateManyInput = {
@@ -793,7 +793,7 @@ export type MilestoneLogCreateManyInput = {
   corNoGenerate?: Date | string | null
   partyIdGenerate?: Date | string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type MilestoneLogUpdateManyMutationInput = {
@@ -827,7 +827,7 @@ export type MilestoneLogUpdateManyMutationInput = {
   corNoGenerate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   partyIdGenerate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type MilestoneLogUncheckedUpdateManyInput = {
@@ -863,7 +863,7 @@ export type MilestoneLogUncheckedUpdateManyInput = {
   corNoGenerate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   partyIdGenerate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type MilestoneLogOrderByRelevanceInput = {
@@ -1084,7 +1084,7 @@ export type MilestoneLogCreateWithoutSpFormInput = {
   corNoGenerate?: Date | string | null
   partyIdGenerate?: Date | string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type MilestoneLogUncheckedCreateWithoutSpFormInput = {
@@ -1119,7 +1119,7 @@ export type MilestoneLogUncheckedCreateWithoutSpFormInput = {
   corNoGenerate?: Date | string | null
   partyIdGenerate?: Date | string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type MilestoneLogCreateOrConnectWithoutSpFormInput = {
@@ -1184,7 +1184,7 @@ export type MilestoneLogScalarWhereInput = {
   corNoGenerate?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
   partyIdGenerate?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableFilter<"MilestoneLog"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"MilestoneLog"> | Date | string
 }
 
 export type MilestoneLogCreateManySpFormInput = {
@@ -1219,7 +1219,7 @@ export type MilestoneLogCreateManySpFormInput = {
   corNoGenerate?: Date | string | null
   partyIdGenerate?: Date | string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type MilestoneLogUpdateWithoutSpFormInput = {
@@ -1253,7 +1253,7 @@ export type MilestoneLogUpdateWithoutSpFormInput = {
   corNoGenerate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   partyIdGenerate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type MilestoneLogUncheckedUpdateWithoutSpFormInput = {
@@ -1288,7 +1288,7 @@ export type MilestoneLogUncheckedUpdateWithoutSpFormInput = {
   corNoGenerate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   partyIdGenerate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type MilestoneLogUncheckedUpdateManyWithoutSpFormInput = {
@@ -1323,7 +1323,7 @@ export type MilestoneLogUncheckedUpdateManyWithoutSpFormInput = {
   corNoGenerate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   partyIdGenerate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -1446,7 +1446,7 @@ export type $MilestoneLogPayload<ExtArgs extends runtime.Types.Extensions.Intern
     corNoGenerate: Date | null
     partyIdGenerate: Date | null
     createdAt: Date | null
-    updatedAt: Date | null
+    updatedAt: Date
   }, ExtArgs["result"]["milestoneLog"]>
   composites: {}
 }

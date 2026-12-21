@@ -219,7 +219,7 @@ export type CorDumpGroupByOutputType = {
   validFrom: Date | null
   validTill: Date | null
   createdAt: Date | null
-  updatedAt: Date | null
+  updatedAt: Date
   _count: CorDumpCountAggregateOutputType | null
   _avg: CorDumpAvgAggregateOutputType | null
   _sum: CorDumpSumAggregateOutputType | null
@@ -255,7 +255,7 @@ export type CorDumpWhereInput = {
   validFrom?: Prisma.DateTimeNullableFilter<"CorDump"> | Date | string | null
   validTill?: Prisma.DateTimeNullableFilter<"CorDump"> | Date | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"CorDump"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableFilter<"CorDump"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"CorDump"> | Date | string
 }
 
 export type CorDumpOrderByWithRelationInput = {
@@ -268,7 +268,7 @@ export type CorDumpOrderByWithRelationInput = {
   validFrom?: Prisma.SortOrderInput | Prisma.SortOrder
   validTill?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _relevance?: Prisma.CorDumpOrderByRelevanceInput
 }
 
@@ -285,7 +285,7 @@ export type CorDumpWhereUniqueInput = Prisma.AtLeast<{
   validFrom?: Prisma.DateTimeNullableFilter<"CorDump"> | Date | string | null
   validTill?: Prisma.DateTimeNullableFilter<"CorDump"> | Date | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"CorDump"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableFilter<"CorDump"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"CorDump"> | Date | string
 }, "id">
 
 export type CorDumpOrderByWithAggregationInput = {
@@ -298,7 +298,7 @@ export type CorDumpOrderByWithAggregationInput = {
   validFrom?: Prisma.SortOrderInput | Prisma.SortOrder
   validTill?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.CorDumpCountOrderByAggregateInput
   _avg?: Prisma.CorDumpAvgOrderByAggregateInput
   _max?: Prisma.CorDumpMaxOrderByAggregateInput
@@ -319,7 +319,7 @@ export type CorDumpScalarWhereWithAggregatesInput = {
   validFrom?: Prisma.DateTimeNullableWithAggregatesFilter<"CorDump"> | Date | string | null
   validTill?: Prisma.DateTimeNullableWithAggregatesFilter<"CorDump"> | Date | string | null
   createdAt?: Prisma.DateTimeNullableWithAggregatesFilter<"CorDump"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"CorDump"> | Date | string | null
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"CorDump"> | Date | string
 }
 
 export type CorDumpCreateInput = {
@@ -331,7 +331,7 @@ export type CorDumpCreateInput = {
   validFrom?: Date | string | null
   validTill?: Date | string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type CorDumpUncheckedCreateInput = {
@@ -344,7 +344,7 @@ export type CorDumpUncheckedCreateInput = {
   validFrom?: Date | string | null
   validTill?: Date | string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type CorDumpUpdateInput = {
@@ -356,7 +356,7 @@ export type CorDumpUpdateInput = {
   validFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   validTill?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type CorDumpUncheckedUpdateInput = {
@@ -369,7 +369,7 @@ export type CorDumpUncheckedUpdateInput = {
   validFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   validTill?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type CorDumpCreateManyInput = {
@@ -382,7 +382,7 @@ export type CorDumpCreateManyInput = {
   validFrom?: Date | string | null
   validTill?: Date | string | null
   createdAt?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type CorDumpUpdateManyMutationInput = {
@@ -394,7 +394,7 @@ export type CorDumpUpdateManyMutationInput = {
   validFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   validTill?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type CorDumpUncheckedUpdateManyInput = {
@@ -407,7 +407,7 @@ export type CorDumpUncheckedUpdateManyInput = {
   validFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   validTill?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type CorDumpOrderByRelevanceInput = {
@@ -512,7 +512,7 @@ export type $CorDumpPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     validFrom: Date | null
     validTill: Date | null
     createdAt: Date | null
-    updatedAt: Date | null
+    updatedAt: Date
   }, ExtArgs["result"]["corDump"]>
   composites: {}
 }
