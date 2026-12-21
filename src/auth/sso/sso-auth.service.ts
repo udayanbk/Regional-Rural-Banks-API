@@ -60,7 +60,6 @@ export class SsoAuthService {
 
     return {
       sessionToken,
-      mustChangePassword: user.mustChangePassword,
       user: {
         id: user.id,
         employeeName: user.employeeName,

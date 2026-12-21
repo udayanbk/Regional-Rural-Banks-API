@@ -1,8 +1,12 @@
 
 import dotenv from 'dotenv';
 import { NestFactory } from '@nestjs/core';
+import { EncryptionService } from './common/encryption/encryption.service.js';
+import { EncryptionInterceptor } from './common/encryption/encryption.interceptor.js';
 import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { ApiResponseInterceptor } from './common/interceptors/api-response.interceptor.js';
+import { ApiExceptionFilter } from './common/filters/api-exception.filter.js';
 
 async function bootstrap() {
   const envFile = `.env.${process.env.APP_ENV}`;
@@ -20,6 +24,14 @@ async function bootstrap() {
   const { AppModule } = await import('./app.module.js');
 
   const app = await NestFactory.create(AppModule);
+
+  const encryptionService = app.get(EncryptionService);
+
+  app.useGlobalInterceptors(
+    new EncryptionInterceptor(encryptionService),
+    new ApiResponseInterceptor(),
+  );
+  app.useGlobalFilters(new ApiExceptionFilter());
   const configService = app.get(ConfigService);
   const port = configService.get<number>('PORT')!;
   const frontendUrl = configService.get<string>('FRONTEND_URL')!;

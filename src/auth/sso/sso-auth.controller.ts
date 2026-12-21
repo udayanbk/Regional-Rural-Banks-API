@@ -31,8 +31,8 @@ export class SsoAuthController {
 
     return {
       message: 'Login successful',
-      mustChangePassword: result.mustChangePassword,
-      user: result.user,
+      success: true,
+      data: result.user,
     };
   }
 

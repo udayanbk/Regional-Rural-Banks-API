@@ -1,4 +1,4 @@
-import { Module } from "@nestjs/common";
+import { MiddlewareConsumer, Module, NestModule, RequestMethod } from "@nestjs/common";
 import { ConfigModule } from "@nestjs/config";
 import { validate } from "./config/env.validation.js";
 import { PrismaModule } from "./prisma/prisma.module.js";
@@ -11,6 +11,8 @@ import { RrbUsersModule } from './rrb-users/rrb-users.module.js';
 import { SpApplicationsModule } from './sp-applications/sp-applications.module.js';
 import { SessionAuthService } from "./common/services/session-auth.service.js";
 import { SsoDataModule } from "./sso-data/sso-data.module.js";
+import { EncryptionModule } from "./common/encryption/encryption.module.js";
+import { EncryptionMiddleware } from "./common/encryption/encryption.middleware.js";
 
 @Module({
   imports: [
@@ -19,6 +21,7 @@ import { SsoDataModule } from "./sso-data/sso-data.module.js";
       envFilePath: `.env.${process.env.APP_ENV || "local"}`,
       validate,
     }),
+    EncryptionModule,
     PrismaModule,
     AuthModule,
     BanksModule,
@@ -32,4 +35,17 @@ import { SsoDataModule } from "./sso-data/sso-data.module.js";
   controllers: [],
   providers: [],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer
+      .apply(EncryptionMiddleware)
+      .exclude({
+        path: 'api/v1/health',
+        method: RequestMethod.ALL,
+      })
+      .forRoutes({
+        path: '*path',
+        method: RequestMethod.ALL,
+      });
+  }
+}
