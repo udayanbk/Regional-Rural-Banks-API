@@ -5,7 +5,7 @@ import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 
 async function bootstrap() {
-  const envFile = `.env.${process.env.APP_ENV || 'local'}`;
+  const envFile = `.env.${process.env.APP_ENV}`;
   const result = dotenv.config({ path: envFile });
 
   if (result.error) {

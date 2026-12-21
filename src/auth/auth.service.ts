@@ -17,18 +17,19 @@ export class AuthService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly configService: ConfigService,
-  ) {}
+  ) { }
 
   // private hashToken(token: string): string {
   //   return createHash('sha256').update(token).digest('hex');
   // }
 
   private isLocalEnvironment(): boolean {
-    return (
-      (this.configService.get<string>('APP_ENV') ??
-        process.env.APP_ENV ??
-        'local') === 'refactor'
-    );
+    const appEnv =
+      this.configService.get<string>('APP_ENV') ??
+      process.env.APP_ENV ??
+      'local';
+
+    return ['local', 'refactor', 'uat'].includes(appEnv);
   }
 
   private normalizeEmail(email: unknown): string {
@@ -193,19 +194,19 @@ export class AuthService {
     });
 
     return {
-  authenticated: true,
-  user: {
-    id: session.user.id,
-    employeeName: session.user.employeeName,
-    employeeId: session.user.employeeId,
-    email: session.user.email,
-    bankId: session.user.bankId,
-    bankName: session.user.bank.bankName,
-    portal: "SP",
-    role: "SP_EMPLOYEE",
-    permissions: ["profile.view", "applications.view"],
-  },
-};
+      authenticated: true,
+      user: {
+        id: session.user.id,
+        employeeName: session.user.employeeName,
+        employeeId: session.user.employeeId,
+        email: session.user.email,
+        bankId: session.user.bankId,
+        bankName: session.user.bank.bankName,
+        portal: "SP",
+        role: "SP_EMPLOYEE",
+        permissions: ["profile.view", "applications.view"],
+      },
+    };
   }
 
   async logout(token: string | null) {
