@@ -11,6 +11,7 @@
 export type * from './models/BankBranch.js'
 export type * from './models/BankEmailDomain.js'
 export type * from './models/Bank.js'
+export type * from './models/BranchCircle.js'
 export type * from './models/CorDump.js'
 export type * from './models/ExamCenter.js'
 export type * from './models/ExamLanguage.js'

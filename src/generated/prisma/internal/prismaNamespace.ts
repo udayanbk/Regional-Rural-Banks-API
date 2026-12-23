@@ -400,6 +400,7 @@ export const ModelName = {
   BankBranch: 'BankBranch',
   BankEmailDomain: 'BankEmailDomain',
   Bank: 'Bank',
+  BranchCircle: 'BranchCircle',
   CorDump: 'CorDump',
   ExamCenter: 'ExamCenter',
   ExamLanguage: 'ExamLanguage',
@@ -437,7 +438,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "bankBranch" | "bankEmailDomain" | "bank" | "corDump" | "examCenter" | "examLanguage" | "freshTraining" | "iiiDump" | "liveSpMis" | "milestoneLog" | "rrbRegistration" | "renewalTraining" | "rrbUser" | "rrbAuthSession" | "salesSupportUsersMap" | "sbigBranch" | "spDetails" | "spDiscrepancy" | "discrepancyDetails" | "spFormDocument" | "spForm" | "ssoAuthSession" | "ssoRegistration" | "ssoRole" | "ssoUser"
+    modelProps: "bankBranch" | "bankEmailDomain" | "bank" | "branchCircle" | "corDump" | "examCenter" | "examLanguage" | "freshTraining" | "iiiDump" | "liveSpMis" | "milestoneLog" | "rrbRegistration" | "renewalTraining" | "rrbUser" | "rrbAuthSession" | "salesSupportUsersMap" | "sbigBranch" | "spDetails" | "spDiscrepancy" | "discrepancyDetails" | "spFormDocument" | "spForm" | "ssoAuthSession" | "ssoRegistration" | "ssoRole" | "ssoUser"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -636,6 +637,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.BankCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.BankCountAggregateOutputType> | number
+        }
+      }
+    }
+    BranchCircle: {
+      payload: Prisma.$BranchCirclePayload<ExtArgs>
+      fields: Prisma.BranchCircleFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BranchCircleFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchCirclePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BranchCircleFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchCirclePayload>
+        }
+        findFirst: {
+          args: Prisma.BranchCircleFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchCirclePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BranchCircleFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchCirclePayload>
+        }
+        findMany: {
+          args: Prisma.BranchCircleFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchCirclePayload>[]
+        }
+        create: {
+          args: Prisma.BranchCircleCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchCirclePayload>
+        }
+        createMany: {
+          args: Prisma.BranchCircleCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.BranchCircleDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchCirclePayload>
+        }
+        update: {
+          args: Prisma.BranchCircleUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchCirclePayload>
+        }
+        deleteMany: {
+          args: Prisma.BranchCircleDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BranchCircleUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.BranchCircleUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchCirclePayload>
+        }
+        aggregate: {
+          args: Prisma.BranchCircleAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBranchCircle>
+        }
+        groupBy: {
+          args: Prisma.BranchCircleGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BranchCircleGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BranchCircleCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BranchCircleCountAggregateOutputType> | number
         }
       }
     }
@@ -2208,6 +2275,21 @@ export const BankScalarFieldEnum = {
 export type BankScalarFieldEnum = (typeof BankScalarFieldEnum)[keyof typeof BankScalarFieldEnum]
 
 
+export const BranchCircleScalarFieldEnum = {
+  id: 'id',
+  circleCode: 'circleCode',
+  circleName: 'circleName',
+  lhoName: 'lhoName',
+  lhoAddress: 'lhoAddress',
+  mobileNo: 'mobileNo',
+  email: 'email',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BranchCircleScalarFieldEnum = (typeof BranchCircleScalarFieldEnum)[keyof typeof BranchCircleScalarFieldEnum]
+
+
 export const CorDumpScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -2858,6 +2940,18 @@ export const BankOrderByRelevanceFieldEnum = {
 export type BankOrderByRelevanceFieldEnum = (typeof BankOrderByRelevanceFieldEnum)[keyof typeof BankOrderByRelevanceFieldEnum]
 
 
+export const BranchCircleOrderByRelevanceFieldEnum = {
+  circleCode: 'circleCode',
+  circleName: 'circleName',
+  lhoName: 'lhoName',
+  lhoAddress: 'lhoAddress',
+  mobileNo: 'mobileNo',
+  email: 'email'
+} as const
+
+export type BranchCircleOrderByRelevanceFieldEnum = (typeof BranchCircleOrderByRelevanceFieldEnum)[keyof typeof BranchCircleOrderByRelevanceFieldEnum]
+
+
 export const CorDumpOrderByRelevanceFieldEnum = {
   name: 'name',
   pan: 'pan',
@@ -3417,6 +3511,7 @@ export type GlobalOmitConfig = {
   bankBranch?: Prisma.BankBranchOmit
   bankEmailDomain?: Prisma.BankEmailDomainOmit
   bank?: Prisma.BankOmit
+  branchCircle?: Prisma.BranchCircleOmit
   corDump?: Prisma.CorDumpOmit
   examCenter?: Prisma.ExamCenterOmit
   examLanguage?: Prisma.ExamLanguageOmit

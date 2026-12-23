@@ -476,7 +476,8 @@ export class DocumentsService {
         trainingHrsCompleted: true,
         trainingHrsSelected: true,
         trainingPayment: true,
-        trainingStatus: true
+        trainingStatus: true,
+        urn: true
       },
     });
 
@@ -487,20 +488,18 @@ export class DocumentsService {
     const status = await this.getUploadStatus(applicationId);
 
     return {
-      message: "Application documents retrieved successfully",
-      data: {
-        applicationId,
-        applicationNumber: application.applicationNumber,
-        applicationStatus: application.applicationStatus,
-        training: {
-          trainingHrsSelected: application.trainingHrsSelected,
-          trainingHrsCompleted: application.trainingHrsCompleted,
-          trainingComplete: application.trainingComplete,
-          trainingPayment: application.trainingPayment,
-          trainingStatus: application.trainingStatus
-        },
-        ...status,
+      applicationId,
+      applicationNumber: application.applicationNumber,
+      applicationStatus: application.applicationStatus,
+      training: {
+        trainingHrsSelected: application.trainingHrsSelected,
+        trainingHrsCompleted: application.trainingHrsCompleted,
+        trainingComplete: application.trainingComplete,
+        trainingPayment: application.trainingPayment,
+        trainingStatus: application.trainingStatus
       },
+      urn: application.urn,
+      ...status,
     };
   }
 
@@ -522,11 +521,8 @@ export class DocumentsService {
     const status = await this.getUploadStatus(applicationId);
 
     return {
-      message: "Application documents retrieved successfully",
-      data: {
-        applicationId,
-        ...status,
-      },
+      applicationId,
+      ...status,
     };
   }
 
@@ -716,112 +712,169 @@ export class DocumentsService {
     });
   }
 
-  private async renderDocumentHtml(
-    browser: Browser,
-    html: string,
-  ): Promise<Buffer> {
+private async renderDocumentHtml(html: string): Promise<Buffer> {
+  console.log("[KYC-PDF] Launching Puppeteer for document");
+
+  const browser = await puppeteer.launch({
+    ...(process.env.PUPPETEER_EXECUTABLE_PATH && {
+      executablePath: process.env.PUPPETEER_EXECUTABLE_PATH,
+    }),
+    headless: true,
+    args: [
+      "--no-sandbox",
+      "--disable-setuid-sandbox",
+      "--disable-dev-shm-usage",
+    ],
+  });
+
+  try {
     const page = await browser.newPage();
 
     try {
-      await page.setContent(html, { waitUntil: "load" });
-
-      const pdf = await page.pdf({
-        format: "A4",
-        printBackground: true,
-        margin: {
-          top: "15mm",
-          right: "15mm",
-          bottom: "15mm",
-          left: "15mm",
-        },
+      await page.setContent(html, {
+        waitUntil: "load",
+        timeout: 60000,
       });
 
-      return Buffer.from(pdf);
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+      });
+
+      const client = await page.createCDPSession();
+
+      try {
+        const result = await client.send("Page.printToPDF", {
+          printBackground: true,
+          preferCSSPageSize: true,
+          scale: 1,
+          paperWidth: 8.5,
+          paperHeight: 11,
+          marginTop: 0,
+          marginRight: 0,
+          marginBottom: 0,
+          marginLeft: 0,
+          transferMode: "ReturnAsBase64",
+        });
+
+        const pdfBuffer = Buffer.from(result.data, "base64");
+
+        console.log("[KYC-PDF] PDF generated:", pdfBuffer.length);
+
+        return pdfBuffer;
+      } finally {
+        await client.detach().catch(() => {});
+      }
     } finally {
-      await page.close();
+      await page.close().catch(() => {});
+    }
+  } catch (error) {
+    console.error("[KYC-PDF] HTML rendering failed:", error);
+    throw error;
+  } finally {
+    if (browser.connected) {
+      await browser.close().catch(() => {});
     }
   }
+}
 
   async generateDocumentsPdf(applicationId: number): Promise<Buffer> {
-    const application = await this.prisma.spForm.findUnique({
-      where: { id: applicationId },
-      select: {
-        id: true,
-        applicationNumber: true,
-      },
-    });
+  console.log("[KYC-PDF] Starting document generation:", applicationId);
 
-    if (!application) {
-      throw new NotFoundException("SP Application not found.");
-    }
+  const application = await this.prisma.spForm.findUnique({
+    where: { id: applicationId },
+    select: {
+      id: true,
+      applicationNumber: true,
+    },
+  });
 
-    const documents = await this.prisma.spFormDocument.findMany({
-      where: { spFormId: applicationId },
-      select: {
-        documentType: true,
-        mimeType: true,
-        fileName: true,
-        actualFileName: true,
-      },
-    });
+  if (!application) {
+    throw new NotFoundException("SP Application not found.");
+  }
 
-    if (!documents.length) {
-      throw new NotFoundException(
-        "No documents found for this SP application.",
+  const documents = await this.prisma.spFormDocument.findMany({
+    where: { spFormId: applicationId },
+    select: {
+      documentType: true,
+      mimeType: true,
+      fileName: true,
+      actualFileName: true,
+    },
+  });
+
+  if (!documents.length) {
+    throw new NotFoundException("No documents found for this SP application.");
+  }
+
+  const storagePath = this.configService.getOrThrow<string>("storage_path");
+
+  const documentsDirectory = path.resolve(
+    storagePath,
+    "sp-form",
+    "documents",
+    String(applicationId),
+  );
+
+  console.log("[KYC-PDF] Application:", application.applicationNumber);
+  console.log("[KYC-PDF] Documents found:", documents.length);
+  console.log("[KYC-PDF] Storage directory:", documentsDirectory);
+
+  const mergedPdf = await PDFDocument.create();
+
+  // const browser = await puppeteer.launch({
+  //   ...(process.env.PUPPETEER_EXECUTABLE_PATH && {
+  //     executablePath: process.env.PUPPETEER_EXECUTABLE_PATH,
+  //   }),
+  //   headless: true,
+  //   args: [
+  //     "--no-sandbox",
+  //     "--disable-setuid-sandbox",
+  //     "--disable-dev-shm-usage",
+  //   ],
+  // });
+
+  try {
+    for (const [index, document] of documents.entries()) {
+      console.log("[KYC-PDF] Processing document:", index + 1, {
+        documentType: document.documentType,
+        fileName: document.fileName,
+        mimeType: document.mimeType,
+      });
+
+      if (!document.fileName || !document.mimeType) {
+        console.warn("[KYC-PDF] Skipping document: filename or MIME type missing");
+        continue;
+      }
+
+      const storedFileName = path.basename(document.fileName);
+
+      if (storedFileName !== document.fileName) {
+        throw new BadRequestException("Invalid document filename.");
+      }
+
+      const filePath = path.resolve(documentsDirectory, storedFileName);
+
+      console.log("[KYC-PDF] Reading file:", filePath);
+
+      const fileBuffer = await fs.readFile(filePath);
+
+      console.log("[KYC-PDF] File read successfully:", {
+        fileName: storedFileName,
+        size: fileBuffer.length,
+      });
+
+      const label = this.escapeHtml(
+        this.getDocumentLabel(document.documentType),
       );
-    }
 
-    const storagePath = this.configService.getOrThrow<string>("storage_path");
+      const mimeType = document.mimeType.toLowerCase();
 
-    const documentsDirectory = path.resolve(
-      storagePath,
-      "sp-form",
-      "documents",
-      String(applicationId),
-    );
+      if (mimeType.startsWith("image/")) {
+        console.log("[KYC-PDF] Processing image:", storedFileName);
 
-    const mergedPdf = await PDFDocument.create();
+        const imageData = fileBuffer.toString("base64");
 
-    const browser = await puppeteer.launch({
-      ...(process.env.PUPPETEER_EXECUTABLE_PATH && {
-        executablePath: process.env.PUPPETEER_EXECUTABLE_PATH,
-      }),
-      headless: true,
-      args: [
-        "--no-sandbox",
-        "--disable-setuid-sandbox",
-        "--disable-dev-shm-usage",
-      ],
-    });
-
-    try {
-      for (const document of documents) {
-        if (!document.fileName || !document.mimeType) {
-          continue;
-        }
-
-        const storedFileName = path.basename(document.fileName);
-
-        if (storedFileName !== document.fileName) {
-          throw new BadRequestException("Invalid document filename.");
-        }
-
-        const filePath = path.resolve(
-          documentsDirectory,
-          storedFileName,
-        );
-
-        const fileBuffer = await fs.readFile(filePath);
-        const label = this.escapeHtml(
-          this.getDocumentLabel(document.documentType),
-        );
-
-        const mimeType = document.mimeType.toLowerCase();
-
-        if (mimeType.startsWith("image/")) {
-          const imageData = fileBuffer.toString("base64");
-
-          const html = `
+        const html = `
           <!DOCTYPE html>
           <html>
             <head>
@@ -859,21 +912,27 @@ export class DocumentsService {
           </html>
         `;
 
-          const imagePdfBuffer = await this.renderDocumentHtml(
-            browser,
-            html,
-          );
+        console.log("[KYC-PDF] Rendering image to PDF:", storedFileName);
 
-          const imagePdf = await PDFDocument.load(imagePdfBuffer);
-          const pages = await mergedPdf.copyPages(
-            imagePdf,
-            imagePdf.getPageIndices(),
-          );
+        const imagePdfBuffer = await this.renderDocumentHtml(html);
 
-          pages.forEach((page) => mergedPdf.addPage(page));
-        } else if (mimeType === "application/pdf") {
-          // Add a heading page before the original PDF.
-          const headingHtml = `
+        console.log("[KYC-PDF] Image PDF generated:", imagePdfBuffer.length);
+
+        const imagePdf = await PDFDocument.load(imagePdfBuffer);
+
+        const pages = await mergedPdf.copyPages(
+          imagePdf,
+          imagePdf.getPageIndices(),
+        );
+
+        pages.forEach((page) => mergedPdf.addPage(page));
+
+        console.log("[KYC-PDF] Image pages appended:", pages.length);
+
+      } else if (mimeType === "application/pdf") {
+        console.log("[KYC-PDF] Processing uploaded PDF:", storedFileName);
+
+        const headingHtml = `
           <!DOCTYPE html>
           <html>
             <head>
@@ -896,46 +955,72 @@ export class DocumentsService {
           </html>
         `;
 
-          const headingBuffer = await this.renderDocumentHtml(
-            browser,
-            headingHtml,
-          );
+        console.log("[KYC-PDF] Generating PDF heading:", storedFileName);
 
-          const headingPdf = await PDFDocument.load(headingBuffer);
-          const headingPages = await mergedPdf.copyPages(
-            headingPdf,
-            headingPdf.getPageIndices(),
-          );
+        const headingBuffer = await this.renderDocumentHtml(headingHtml);
 
-          headingPages.forEach((page) => mergedPdf.addPage(page));
+        const headingPdf = await PDFDocument.load(headingBuffer);
 
-          // Append all pages from the uploaded PDF.
-          const sourcePdf = await PDFDocument.load(fileBuffer, {
-            ignoreEncryption: true,
-          });
+        const headingPages = await mergedPdf.copyPages(
+          headingPdf,
+          headingPdf.getPageIndices(),
+        );
 
-          const sourcePages = await mergedPdf.copyPages(
-            sourcePdf,
-            sourcePdf.getPageIndices(),
-          );
+        headingPages.forEach((page) => mergedPdf.addPage(page));
 
-          sourcePages.forEach((page) => mergedPdf.addPage(page));
-        } else {
-          throw new BadRequestException(
-            `Unsupported document format for ${storedFileName}: ${mimeType}`,
-          );
-        }
+        console.log("[KYC-PDF] Heading pages appended:", headingPages.length);
+
+        console.log("[KYC-PDF] Loading uploaded PDF:", storedFileName);
+
+        const sourcePdf = await PDFDocument.load(fileBuffer, {
+          ignoreEncryption: true,
+        });
+
+        console.log(
+          "[KYC-PDF] Uploaded PDF loaded. Pages:",
+          sourcePdf.getPageCount(),
+        );
+
+        const sourcePages = await mergedPdf.copyPages(
+          sourcePdf,
+          sourcePdf.getPageIndices(),
+        );
+
+        sourcePages.forEach((page) => mergedPdf.addPage(page));
+
+        console.log("[KYC-PDF] Uploaded PDF pages appended:", sourcePages.length);
+
+      } else {
+        throw new BadRequestException(
+          `Unsupported document format for ${storedFileName}: ${mimeType}`,
+        );
       }
 
-      if (mergedPdf.getPageCount() === 0) {
-        throw new NotFoundException("No supported documents found.");
-      }
-
-      return Buffer.from(await mergedPdf.save());
-    } finally {
-      await browser.close();
+      console.log(
+        "[KYC-PDF] Current merged page count:",
+        mergedPdf.getPageCount(),
+      );
     }
+
+    if (mergedPdf.getPageCount() === 0) {
+      throw new NotFoundException("No supported documents found.");
+    }
+
+    console.log("[KYC-PDF] Saving merged PDF...");
+    console.log("[KYC-PDF] Total pages:", mergedPdf.getPageCount());
+
+    const finalBuffer = Buffer.from(await mergedPdf.save());
+
+    console.log("[KYC-PDF] Final PDF generated:", finalBuffer.length);
+
+    return finalBuffer;
+
+  } catch (error) {
+    console.error("[KYC-PDF] Document generation failed:", error);
+    throw error;
+  } finally {
   }
+}
 
   private async getApplicationForSsoUpload(applicationId: number) {
     const application = await this.prisma.spForm.findUnique({

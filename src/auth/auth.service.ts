@@ -9,6 +9,8 @@ import { randomBytes } from 'node:crypto';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { hashSessionToken } from "../common/helpers/crypto.helper.js";
 import { SESSION_DURATION_MS } from "../common/constants/session.constant.js";
+import { apiSuccess } from '../common/utils/api-response.util.js';
+import { SessionData } from './interfaces/session.interface.js';
 
 @Injectable()
 export class AuthService {
@@ -67,11 +69,7 @@ export class AuthService {
         'This email is associated with multiple bank accounts',
       );
     }
-
-    return {
-      message:
-        'If an active account exists, you can continue with OTP verification',
-    };
+    return true;
   }
 
   async verifyOtp(email: unknown, otp: unknown) {
@@ -155,7 +153,7 @@ export class AuthService {
     };
   }
 
-  async getSession(token: string | null) {
+  async getSession(token: string | null): Promise<SessionData> {
     if (!token) {
       return { authenticated: false };
     }
@@ -197,14 +195,14 @@ export class AuthService {
       authenticated: true,
       user: {
         id: session.user.id,
-        employeeName: session.user.employeeName,
-        employeeId: session.user.employeeId,
+        employeeName: session.user.employeeName || "",
+        employeeId: session.user.employeeId || "",
         email: session.user.email,
         bankId: session.user.bankId,
         bankName: session.user.bank.bankName,
-        portal: "SP",
-        role: "SP_EMPLOYEE",
-        permissions: ["profile.view", "applications.view"],
+        portal: 'SP',
+        role: 'SP_EMPLOYEE',
+        permissions: ['profile.view', 'applications.view'],
       },
     };
   }

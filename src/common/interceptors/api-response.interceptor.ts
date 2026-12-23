@@ -4,6 +4,7 @@ import {
   ExecutionContext,
   CallHandler,
   InternalServerErrorException,
+  StreamableFile
 } from '@nestjs/common';
 
 import { Observable, map } from 'rxjs';
@@ -31,9 +32,17 @@ export class ApiResponseInterceptor implements NestInterceptor {
   ): Observable<unknown> {
     return next.handle().pipe(
       map((response) => {
-        if (!isApiResponse(response)) {
+        if (response instanceof StreamableFile) {
+          return response;
+        }
+        if (
+          !response ||
+          typeof response.success !== "boolean" ||
+          typeof response.message !== "string" ||
+          !Object.prototype.hasOwnProperty.call(response, "data")
+        ) {
           throw new InternalServerErrorException(
-            'Invalid API response format. Expected success, message and data.',
+            "Invalid API response format. Expected success, message and data.",
           );
         }
 

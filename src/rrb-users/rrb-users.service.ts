@@ -371,13 +371,9 @@ export class RrbUsersService {
     });
 
     return {
-      success: true,
-      message: 'Bank and Branch Master uploaded successfully.',
-      summary: {
-        totalRows: excelRows.length,
-        ...result,
-        skippedRows,
-      },
+      totalRows: excelRows.length,
+      ...result,
+      skippedRows,
     };
   }
 
@@ -601,11 +597,7 @@ export class RrbUsersService {
       }
     }
 
-    return {
-      success: true,
-      message: 'RRB Users Excel upload completed.',
-      summary,
-    };
+    return summary;
   }
 
   async getStatistics() {

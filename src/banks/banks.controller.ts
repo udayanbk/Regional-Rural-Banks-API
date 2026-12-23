@@ -13,6 +13,7 @@ import type { Request } from "express";
 
 import { BanksService } from "./banks.service.js";
 import { AuthService } from "../auth/auth.service.js";
+import { apiSuccess } from "../common/utils/api-response.util.js";
 
 @Controller("banks")
 export class BanksController {
@@ -41,11 +42,11 @@ export class BanksController {
   }
 
   @Get()
-  getBanks() {
-    return this.banksService.getBanks();
+  async getBanks() {
+    const response = await this.banksService.getBanks();
+    return apiSuccess('Get all banks', response)
   }
 
-  // Authenticated branch autocomplete
   @Get("branches/search")
   async searchBranches(
     @Req() request: Request,
@@ -55,37 +56,41 @@ export class BanksController {
       this.getSessionToken(request),
     );
 
-    if (!session.authenticated || !session.user) {
+    if (!session?.authenticated || !session?.user?.id) {
       throw new UnauthorizedException("Please login to continue.");
     }
 
-    return this.banksService.searchBranches(
-      session.user.bankId,
+    const searchData = await this.banksService.searchBranches(
+      session?.user?.bankId,
       searchTerm ?? "",
     );
+    return apiSuccess('Branch Search', searchData)
   }
 
   @Get(":bankId/branches")
-  getBranches(@Param("bankId", ParseIntPipe) bankId: number) {
-    return this.banksService.getBranches(bankId);
+  async getBranches(@Param("bankId", ParseIntPipe) bankId: number) {
+    const response = await this.banksService.getBranches(bankId);
+    return apiSuccess('Get Bank Branches', response);
   }
 
   @Get("branches/:branchId")
-  getBranchDetails(
+  async getBranchDetails(
     @Param("branchId", ParseIntPipe) branchId: number,
   ) {
-    return this.banksService.getBranchDetails(branchId);
+    const response = await this.banksService.getBranchDetails(branchId);
+    return apiSuccess("Get Branch Details", response)
   }
 
-  // Public branch autocomplete for registration
-@Get("public/branches/search")
-searchBranchesForRegistration(
-  @Query("bankId", ParseIntPipe) bankId: number,
-  @Query("q") searchTerm: string,
-) {
-  return this.banksService.searchBranchesForRegistration(
-    bankId,
-    searchTerm ?? "",
-  );
+  @Get("public/branches/search")
+  async searchBranchesForRegistration(
+    @Query("bankId", ParseIntPipe) bankId: number,
+    @Query("q") searchTerm: string,
+  ) {
+    const response = await this.banksService.searchBranchesForRegistration(
+      bankId,
+      searchTerm ?? "",
+    );
+    return apiSuccess("Search Branches For Registration", response)
+  }
 }
-}
+

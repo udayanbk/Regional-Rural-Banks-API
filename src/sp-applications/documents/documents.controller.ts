@@ -20,6 +20,7 @@ import { SsoAuthService } from "../../auth/sso/sso-auth.service.js";
 import { DocumentsService } from "./documents.service.js";
 import { DocumentUploadInterceptor } from "./document-upload.interceptor.js";
 import { SSO_VIEWER_ROLES } from "../../common/constants/roles.constant.js";
+import { apiSuccess } from "../../common/utils/api-response.util.js";
 
 @Controller("sp-applications")
 export class DocumentsController {
@@ -91,34 +92,34 @@ export class DocumentsController {
   }
 
   private async validateSsoEditor(req: Request) {
-  const sessionToken = this.getSsoSessionToken(req);
+    const sessionToken = this.getSsoSessionToken(req);
 
-  if (!sessionToken) {
-    throw new UnauthorizedException(
-      'Your session has expired. Please log in again.',
-    );
+    if (!sessionToken) {
+      throw new UnauthorizedException(
+        'Your session has expired. Please log in again.',
+      );
+    }
+
+    const session = await this.ssoAuthService.getSession(sessionToken);
+
+    if (!session.authenticated || !session.user) {
+      throw new UnauthorizedException(
+        'Your session has expired. Please log in again.',
+      );
+    }
+
+    if (
+      !['SALES_OPERATIONS_EXECUTIVE', 'REGIONAL_MANAGER'].includes(
+        session.user.role,
+      )
+    ) {
+      throw new ForbiddenException(
+        'You are not authorized to edit this application.',
+      );
+    }
+
+    return session.user;
   }
-
-  const session = await this.ssoAuthService.getSession(sessionToken);
-
-  if (!session.authenticated || !session.user) {
-    throw new UnauthorizedException(
-      'Your session has expired. Please log in again.',
-    );
-  }
-
-  if (
-    !['SALES_OPERATIONS_EXECUTIVE', 'REGIONAL_MANAGER'].includes(
-      session.user.role,
-    )
-  ) {
-    throw new ForbiddenException(
-      'You are not authorized to edit this application.',
-    );
-  }
-
-  return session.user;
-}
 
   @Post(":id/documents")
   @UseInterceptors(DocumentUploadInterceptor)
@@ -130,12 +131,13 @@ export class DocumentsController {
   ) {
     const userId = await this.getAuthenticatedUserId(req);
 
-    return this.documentsService.uploadDocument(
+    const response = await this.documentsService.uploadDocument(
       id,
       userId,
       documentType,
       file,
     );
+    return apiSuccess('Document uploaded successfully', response)
   }
 
   @Get(":id/documents")
@@ -144,8 +146,8 @@ export class DocumentsController {
     @Req() req: Request,
   ) {
     const userId = await this.getAuthenticatedUserId(req);
-
-    return this.documentsService.getDocumentsForRrb(id, userId);
+    const response = await this.documentsService.getDocumentsForRrb(id, userId);
+    return apiSuccess('Application documents retrieved successfully', response);
   }
 
   @Get(":id/documents/sso")
@@ -154,12 +156,10 @@ export class DocumentsController {
     @Req() req: Request,
   ) {
     const user = await this.validateSsoApplicationViewer(req);
-    const result = await this.documentsService.getDocumentsForSso(id);
-
-    return {
-      ...result,
-      userRole: user.role,
-    };
+    const response = await this.documentsService.getDocumentsForSso(id);
+    return apiSuccess(
+      'Application documents retrieved successfully',
+      { ...response, userRole: user.role })
   }
 
   @Get(":id/documents/sso/:documentId/file")
@@ -169,36 +169,32 @@ export class DocumentsController {
     @Req() req: Request,
   ) {
     await this.validateSsoApplicationViewer(req);
-
     const document = await this.documentsService.getDocumentFileForSso(
       id,
       documentId,
     );
-
     const safeFileName = document.fileName.replace(/["\r\n]/g, "_");
-
     return new StreamableFile(document.buffer, {
       type: document.mimeType,
       disposition: `inline; filename="${safeFileName}"`,
     });
   }
-  
+
 
   @Post(":id/documents/sso")
-@UseInterceptors(DocumentUploadInterceptor)
-async uploadDocumentForSso(
-  @Param("id", ParseIntPipe) id: number,
-  @UploadedFile() file: Express.Multer.File,
-  @Body("documentType") documentType: string,
-  @Req() req: Request,
-) {
-  await this.validateSsoEditor(req);
-
-  return this.documentsService.uploadDocumentForSso(
-    id,
-    documentType,
-    file,
-  );
-}
+  @UseInterceptors(DocumentUploadInterceptor)
+  async uploadDocumentForSso(
+    @Param("id", ParseIntPipe) id: number,
+    @UploadedFile() file: Express.Multer.File,
+    @Body("documentType") documentType: string,
+    @Req() req: Request,
+  ) {
+    await this.validateSsoEditor(req);
+    return this.documentsService.uploadDocumentForSso(
+      id,
+      documentType,
+      file,
+    );
+  }
 
 }

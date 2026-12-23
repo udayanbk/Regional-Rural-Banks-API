@@ -62,6 +62,7 @@ export class SpApplicationPdfService {
    * Generates the complete SP Application Form + Annexure PDF.
    */
   async generate(applicationId: number): Promise<PdfResult> {
+    console.log("[SP-PDF] generate() started", applicationId);
     const application = await this.prisma.spForm.findUnique({
       where: { id: applicationId },
       include: {
@@ -139,6 +140,7 @@ export class SpApplicationPdfService {
       asset_base_url: "",
     };
 
+    console.log("[SP-PDF] Launching Puppeteer");
     const browser = await puppeteer.launch({
       ...(process.env.PUPPETEER_EXECUTABLE_PATH && {
         executablePath: process.env.PUPPETEER_EXECUTABLE_PATH,
@@ -150,7 +152,7 @@ export class SpApplicationPdfService {
         "--disable-dev-shm-usage",
       ],
     });
-
+console.log("[SP-PDF] Browser launched");
     try {
       const formHtml = await this.renderTemplate(
         "SP_Form.hbs",
@@ -161,12 +163,14 @@ export class SpApplicationPdfService {
         "SP_Annexure.hbs",
         templateData,
       );
-
+console.log("Generating SP form PDF...");
       const formPdf = await this.htmlToPdf(browser, formHtml);
+      console.log("SP form PDF generated:", formPdf.length);
+console.log("Generating SP annexure PDF...");
       const annexurePdf = await this.htmlToPdf(browser, annexureHtml);
-
+console.log("SP annexure PDF generated:", annexurePdf.length);
       const mergedPdf = await PDFDocument.create();
-
+console.log("Merging PDFs...");
       await this.appendPdf(mergedPdf, formPdf);
       await this.appendPdf(mergedPdf, annexurePdf);
 
@@ -192,8 +196,12 @@ export class SpApplicationPdfService {
         }`,
       );
     } finally {
-      await browser.close();
-    }
+  if (browser.connected) {
+    await browser.close().catch((closeError) => {
+      console.error("Puppeteer browser close error:", closeError);
+    });
+  }
+}
   }
 
   /**
@@ -440,35 +448,59 @@ export class SpApplicationPdfService {
   /**
    * Converts rendered HTML into a PDF buffer.
    */
-  private async htmlToPdf(
-    browser: Browser,
-    html: string,
-  ): Promise<Buffer> {
-    const page = await browser.newPage();
+private async htmlToPdf(
+  browser: Browser,
+  html: string,
+): Promise<Buffer> {
+  console.log("[SP-PDF] htmlToPdf started");
+
+  const page = await browser.newPage();
+
+  try {
+    await page.setContent(html, {
+      waitUntil: "load",
+      timeout: 60000,
+    });
+
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+    });
+
+    console.log("[SP-PDF] HTML and fonts loaded");
+
+    const client = await page.createCDPSession();
 
     try {
-      await page.setContent(html, {
-        waitUntil: "load",
-      });
+      console.log("[SP-PDF] Generating PDF using CDP base64");
 
-      const pdfBytes = await page.pdf({
-        format: "Letter",
+      const result = await client.send("Page.printToPDF", {
         printBackground: true,
         preferCSSPageSize: true,
-        scale: 1.0,
-        margin: {
-          top: "0",
-          right: "0",
-          bottom: "0",
-          left: "0",
-        },
+        scale: 1,
+        paperWidth: 8.5,
+        paperHeight: 11,
+        marginTop: 0,
+        marginRight: 0,
+        marginBottom: 0,
+        marginLeft: 0,
+        transferMode: "ReturnAsBase64",
       });
 
-      return Buffer.from(pdfBytes);
+      const pdfBuffer = Buffer.from(result.data, "base64");
+
+      console.log("[SP-PDF] PDF generated:", pdfBuffer.length);
+
+      return pdfBuffer;
     } finally {
-      await page.close();
+      await client.detach().catch(() => {});
     }
+  } catch (error) {
+    console.error("[SP-PDF] htmlToPdf failed:", error);
+    throw error;
+  } finally {
+    await page.close().catch(() => {});
   }
+}
 
   /**
    * Copies all pages from a source PDF into the merged PDF.
@@ -513,35 +545,45 @@ export class SpApplicationPdfService {
 
 
   async generateWithKyc(applicationId: number): Promise<PdfResult> {
-    // Generate SP Form + Annexure
-    const spFormResult = await this.generate(applicationId);
+  console.log("[SP-KYC-PDF] Starting generation:", applicationId);
 
-    // Generate all KYC documents in one PDF
-    const kycBuffer =
-      await this.documentsService.generateDocumentsPdf(applicationId);
+  console.log("[SP-KYC-PDF] Generating SP Form...");
+  const spFormResult = await this.generate(applicationId);
+  console.log(
+    "[SP-KYC-PDF] SP Form generated:",
+    spFormResult.buffer.length,
+  );
 
-    // Merge SP Form first, followed by KYC documents
-    const mergedPdf = await PDFDocument.create();
+  console.log("[SP-KYC-PDF] Generating KYC documents...");
+  const kycBuffer =
+    await this.documentsService.generateDocumentsPdf(applicationId);
+  console.log("[SP-KYC-PDF] KYC PDF generated:", kycBuffer.length);
 
-    for (const pdfBuffer of [spFormResult.buffer, kycBuffer]) {
-      const sourcePdf = await PDFDocument.load(pdfBuffer, {
-        ignoreEncryption: true,
-      });
+  console.log("[SP-KYC-PDF] Merging PDFs...");
 
-      const copiedPages = await mergedPdf.copyPages(
-        sourcePdf,
-        sourcePdf.getPageIndices(),
-      );
+  const mergedPdf = await PDFDocument.create();
 
-      copiedPages.forEach((page) => mergedPdf.addPage(page));
-    }
+  for (const pdfBuffer of [spFormResult.buffer, kycBuffer]) {
+    const sourcePdf = await PDFDocument.load(pdfBuffer, {
+      ignoreEncryption: true,
+    });
 
-    const buffer = Buffer.from(await mergedPdf.save());
+    const copiedPages = await mergedPdf.copyPages(
+      sourcePdf,
+      sourcePdf.getPageIndices(),
+    );
 
-    return {
-      buffer,
-      fileName: `application_${applicationId}_with_kyc.pdf`,
-    };
+    copiedPages.forEach((page) => mergedPdf.addPage(page));
   }
+
+  const buffer = Buffer.from(await mergedPdf.save());
+
+  console.log("[SP-KYC-PDF] Final PDF generated:", buffer.length);
+
+  return {
+    buffer,
+    fileName: `application_${applicationId}_with_kyc.pdf`,
+  };
+}
 
 }

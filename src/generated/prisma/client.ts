@@ -57,6 +57,11 @@ export type BankEmailDomain = Prisma.BankEmailDomainModel
  */
 export type Bank = Prisma.BankModel
 /**
+ * Model BranchCircle
+ * 
+ */
+export type BranchCircle = Prisma.BranchCircleModel
+/**
  * Model CorDump
  * 
  */

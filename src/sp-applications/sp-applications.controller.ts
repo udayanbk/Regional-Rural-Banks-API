@@ -22,6 +22,7 @@ import { SSO_ROLES, SSO_URN_BATCH_ID_ROLES } from '../common/constants/roles.con
 import { GenerateUrnDto } from './dto/generate-urn.dto.js';
 import { TrainingUpdateDto } from './dto/training.dto.js';
 import { SubmitSpExamRequestDto } from './dto/submit-sp-exam-request.dto.js';
+import { apiSuccess } from '../common/utils/api-response.util.js';
 
 @Controller('sp-applications')
 export class SpApplicationsController {
@@ -39,21 +40,26 @@ export class SpApplicationsController {
     @Req() req: Request,
   ) {
     const rrbUser = await this.sessionAuthService.validateRRB(req);
-    return this.spApplicationsService.create(
+    const response = await this.spApplicationsService.create(
       dto,
       rrbUser.id,
       rrbUser.bankId,
     );
+    return apiSuccess(response.message, response.data)
   }
 
 
   @Get('me')
-  async getMyApplication(
-    @Req() req: Request,
-  ) {
+  async getMyApplication(@Req() req: Request) {
     const rrbUser = await this.sessionAuthService.validateRRB(req);
-    return this.spApplicationsService.getMyApplication(
+
+    const result = await this.spApplicationsService.getMyApplication(
       rrbUser.id,
+    );
+
+    return apiSuccess(
+      result.application ? 'Application found' : 'No application found',
+      result,
     );
   }
 
@@ -64,12 +70,13 @@ export class SpApplicationsController {
     @Body() dto: CreateSpApplicationDto,
   ) {
     const rrbUser = await this.sessionAuthService.validateRRB(req);
-    return this.spApplicationsService.updatePrimary(
+    const response = await this.spApplicationsService.updatePrimary(
       applicationId,
       dto,
       rrbUser.id,
       rrbUser.bankId,
     );
+    return apiSuccess('Primary information updated successfully', response)
   }
 
   @Patch(':id/details')
@@ -80,11 +87,12 @@ export class SpApplicationsController {
   ) {
     const rrbUser = await this.sessionAuthService.validateRRB(req);
 
-    return this.spApplicationsService.updateDetails(
+    const response = await this.spApplicationsService.updateDetails(
       applicationId,
       dto,
       rrbUser.id,
     );
+    return apiSuccess(response.message, response.data)
   }
 
   @Post(':id/submit')
@@ -94,11 +102,12 @@ export class SpApplicationsController {
 
   ) {
     const rrbUser = await this.sessionAuthService.validateRRB(req);
-    return this.spApplicationsService.submitApplication(
+    const response = await this.spApplicationsService.submitApplication(
       applicationId,
       rrbUser.id,
       rrbUser.employeeId,
     );
+    return apiSuccess('Application submitted successfully.', response)
   }
 
 
@@ -127,10 +136,11 @@ export class SpApplicationsController {
       ssoUser.bankId,
     );
 
-    return {
-      ...result,
-      userRole: ssoUser.role,
-    };
+    // return {
+    //   ...result,
+    //   userRole: ssoUser.role,
+    // };
+    return apiSuccess('SP applications retrieved successfully', result)
   }
 
 
@@ -191,7 +201,8 @@ export class SpApplicationsController {
     @Req() req: Request,
   ) {
     await this.sessionAuthService.validateSSO(req, SSO_ROLES.LE);
-    return this.spApplicationsService.getDiscrepancyReasons();
+    const response = await this.spApplicationsService.getDiscrepancyReasons();
+    return apiSuccess('Fetched Discrepancies', response)
   }
 
   @Post(':id/discrepancy')
@@ -205,11 +216,12 @@ export class SpApplicationsController {
     },
   ) {
     const ssoUser = await this.sessionAuthService.validateSSO(req, SSO_ROLES.LE);
-    return this.spApplicationsService.raiseDiscrepancy(
+    const response = await this.spApplicationsService.raiseDiscrepancy(
       applicationId,
       ssoUser.id,
       body,
     );
+    return apiSuccess('Discrepancy raised successfully.', response)
   }
 
   @Patch(":id/approve")
@@ -217,8 +229,9 @@ export class SpApplicationsController {
     @Param("id", ParseIntPipe) id: number,
     @Req() req: Request,
   ) {
-    const ssoUser = await this.sessionAuthService.validateSSO(req, SSO_ROLES.LE);
-    return this.spApplicationsService.approveApplication(id);
+    await this.sessionAuthService.validateSSO(req, SSO_ROLES.LE);
+    const response = await this.spApplicationsService.approveApplication(id);
+    return apiSuccess('SP application approved successfully', response)
   }
 
   @Patch(':id/primary/sso')
@@ -228,10 +241,11 @@ export class SpApplicationsController {
     @Body() dto: CreateSpApplicationDto,
   ) {
     await this.sessionAuthService.validateSSO(req, [SSO_ROLES.SOE, SSO_ROLES.RM]);
-    return this.spApplicationsService.updatePrimaryBySso(
+    const response = await this.spApplicationsService.updatePrimaryBySso(
       applicationId,
       dto,
     );
+    return apiSuccess('Primary information updated successfully', response)
   }
 
   @Get(':id/sso-edit')
@@ -240,9 +254,10 @@ export class SpApplicationsController {
     @Req() req: Request,
   ) {
     await this.sessionAuthService.validateSSO(req, [SSO_ROLES.SOE, SSO_ROLES.RM]);
-    return this.spApplicationsService.getApplicationForSsoEdit(
+    const response = await this.spApplicationsService.getApplicationForSsoEdit(
       applicationId,
     );
+    return apiSuccess('Application loaded successfully', response)
   }
 
   @Get(':id/sso-branches/search')
@@ -252,10 +267,11 @@ export class SpApplicationsController {
     @Req() req: Request,
   ) {
     await this.sessionAuthService.validateSSO(req);
-    return this.spApplicationsService.searchBranchesForSsoEdit(
+    const response = await this.spApplicationsService.searchBranchesForSsoEdit(
       applicationId,
       searchTerm ?? '',
     );
+    return apiSuccess("Branch Search success", response)
   }
 
   @Patch(':id/details/sso')
@@ -265,10 +281,11 @@ export class SpApplicationsController {
     @Body() dto: UpdateSpApplicationDetailsDto,
   ) {
     await this.sessionAuthService.validateSSO(req, [SSO_ROLES.SOE, SSO_ROLES.RM]);
-    return this.spApplicationsService.updateDetailsBySso(
+    const response = await this.spApplicationsService.updateDetailsBySso(
       applicationId,
       dto,
     );
+    return apiSuccess('Application details saved successfully.', response)
   }
 
   @Post(':id/submit/sso')
@@ -277,7 +294,8 @@ export class SpApplicationsController {
     @Req() req: Request,
   ) {
     await this.sessionAuthService.validateSSO(req, [SSO_ROLES.SOE, SSO_ROLES.RM]);
-    return this.spApplicationsService.submitApplicationBySso(applicationId);
+    const response = await this.spApplicationsService.submitApplicationBySso(applicationId);
+    return apiSuccess('Application submitted successfully.', response)
   }
 
   @Post('generate-urn')
@@ -287,7 +305,8 @@ export class SpApplicationsController {
   ) {
     console.log("body", body)
     const ssoUser = await this.sessionAuthService.validateSSO(req, SSO_ROLES.SSE);
-    return this.spApplicationsService.generateSPUrn(body, ssoUser.id);
+    const response = await this.spApplicationsService.generateSPUrn(body, ssoUser.id);
+    return apiSuccess('URN generated successfully.', response)
   }
 
   @Post('sso/update-sp-training')
@@ -295,13 +314,9 @@ export class SpApplicationsController {
     @Req() req: Request,
     @Body() body: TrainingUpdateDto,
   ) {
-    const ssoUser = await this.sessionAuthService.validateSSO(req, SSO_ROLES.LE);
-    const response = this.spApplicationsService.ssoUpdateSpTraining(body);
-    return {
-      success: true,
-      message: "Training updated successfully.",
-      data: response,
-    };
+    await this.sessionAuthService.validateSSO(req, SSO_ROLES.LE);
+    const response = await this.spApplicationsService.ssoUpdateSpTraining(body);
+    return apiSuccess('Training updated successfully', response)
   }
 
   @Get('/sp/training')
@@ -311,27 +326,16 @@ export class SpApplicationsController {
     const response = await this.spApplicationsService.getSpTrainingDetails(
       rrbUser.id,
     );
-
-    return {
-      success: true,
-      message: 'SP Training data fetched.',
-      data: response,
-    };
+    return apiSuccess('SP Training data fetched.', response)
   }
 
   @Get('sp/examination')
   async getSpExaminationData(@Req() req: Request) {
     const rrbUser = await this.sessionAuthService.validateRRB(req);
-
     const response = await this.spApplicationsService.getSpExaminationDetails(
       rrbUser.id,
     );
-
-    return {
-      success: true,
-      message: 'SP Examination data fetched.',
-      data: response,
-    };
+    return apiSuccess('SP Examination data fetched.', response)
   }
 
 
@@ -341,34 +345,19 @@ export class SpApplicationsController {
     @Body() body: SubmitSpExamRequestDto,
   ) {
     const rrbUser = await this.sessionAuthService.validateRRB(req);
-
     const response =
       await this.spApplicationsService.submitSpExaminationRequest(
         rrbUser,
         body,
       );
-
-    return {
-      success: true,
-      message: 'SP Examination request submitted.',
-      data: response,
-    };
+      return apiSuccess('SP Examination request submitted.', response)
   }
-
-
 
   @Get('sso/examinations')
   async getSsoExaminationApplications(@Req() req: Request) {
     await this.sessionAuthService.validateSSO(req);
-
-    const response =
-      await this.spApplicationsService.getSsoExaminationApplications();
-
-    return {
-      success: true,
-      message: 'SP examination applications fetched successfully.',
-      data: response,
-    };
+    const response = await this.spApplicationsService.getSsoExaminationApplications();
+    return apiSuccess('SP examination applications fetched successfully.', response)
   }
 
   @Post('sso/examinations/request')
@@ -377,39 +366,24 @@ export class SpApplicationsController {
     @Body() body: SubmitSpExamRequestDto,
   ) {
     const ssoUser = await this.sessionAuthService.validateSSO(req);
-
-    const response =
-      await this.spApplicationsService.submitSsoSpExaminationRequest(
+    const response = await this.spApplicationsService.submitSsoSpExaminationRequest(
         ssoUser,
         body,
       );
-
-    return {
-      success: true,
-      message: 'SP examination request submitted successfully.',
-      data: response,
-    };
+    return apiSuccess('SP examination request submitted successfully.', response)
   }
 
   @Get('details-dropdown')
   async getDetailsSpPageDropdown(@Req() req: Request) {
     await this.sessionAuthService.validateRRB(req);
     const response = await this.spApplicationsService.getDetailsPageDropdown();
-    return {
-      success: true,
-      message: 'SP details dropdown fetched successfully.',
-      data: response,
-    };
+    return apiSuccess('SP details dropdown fetched successfully.', response);
   }
 
   @Get('sso/details-dropdown')
   async getDetailsSsoPageDropdown(@Req() req: Request) {
     await this.sessionAuthService.validateSSO(req);
     const response = await this.spApplicationsService.getDetailsPageDropdown();
-    return {
-      success: true,
-      message: 'SP details dropdown fetched successfully.',
-      data: response,
-    };
+    return apiSuccess('SP details dropdown fetched successfully.', response)
   }
 }

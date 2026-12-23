@@ -14,6 +14,7 @@ import { SSO_ROLES } from '../common/constants/roles.constant.js';
 import { TrainingUpdateDto } from './dto/training.dto.js';
 import { SubmitSpExamRequestDto } from './dto/submit-sp-exam-request.dto.js';
 import { monthOptions, qualificationOptions } from '../common/constants/misc-constants.js';
+import { apiSuccess } from '../common/utils/api-response.util.js';
 
 @Injectable()
 export class SpApplicationsService {
@@ -236,8 +237,6 @@ export class SpApplicationsService {
     const { spDetails, ...applicationData } = application ?? {};
 
     return {
-      message: application ? 'Application found' : 'No application found',
-
       employee: employee
         ? {
           employeeName: employee.employeeName,
@@ -247,7 +246,7 @@ export class SpApplicationsService {
         }
         : null,
 
-      data: application
+      application: application
         ? {
           ...applicationData,
           ...(spDetails ?? {}),
@@ -495,11 +494,7 @@ export class SpApplicationsService {
         },
       },
     });
-
-    return {
-      message: 'Primary information updated successfully',
-      data: updated,
-    };
+    return updated;
   }
 
 
@@ -788,7 +783,7 @@ export class SpApplicationsService {
       }
 
       // 4. Return submitted application details.
-      const submittedApplication = await tx.spForm.findUnique({
+      return await tx.spForm.findUnique({
         where: {
           id: applicationId,
         },
@@ -799,11 +794,6 @@ export class SpApplicationsService {
           updatedAt: true,
         },
       });
-
-      return {
-        message: 'Application submitted successfully.',
-        data: submittedApplication,
-      };
     });
   }
 
@@ -819,7 +809,7 @@ export class SpApplicationsService {
     });
 
     return {
-      message: 'Discrepancy reasons retrieved successfully',
+      // message: 'Discrepancy reasons retrieved successfully',
       data: discrepancies,
       total: discrepancies.length,
     };
@@ -906,8 +896,8 @@ export class SpApplicationsService {
     });
 
     return {
-      message: 'SP applications retrieved successfully',
-      data: applications.map((application) => ({
+      // message: 'SP applications retrieved successfully',
+      applications: applications.map((application) => ({
         id: application.id,
         applicationNumber: application.applicationNumber,
         candidateName: application.candidateName,
@@ -1045,16 +1035,24 @@ export class SpApplicationsService {
         },
       });
 
+      // return {
+      //   message: 'Discrepancy raised successfully.',
+      //   data: {
+      //     applicationId: application.id,
+      //     applicationNumber: application.applicationNumber,
+      //     discrepancyCount: nextDiscrepancyCount,
+      //     discrepancyIds: finalDiscrepancyIds,
+      //     discrepancyDetailsId: discrepancyDetails.id,
+      //     applicationStatus: 'DISCREPANCY',
+      //   },
+      // };
       return {
-        message: 'Discrepancy raised successfully.',
-        data: {
-          applicationId: application.id,
-          applicationNumber: application.applicationNumber,
-          discrepancyCount: nextDiscrepancyCount,
-          discrepancyIds: finalDiscrepancyIds,
-          discrepancyDetailsId: discrepancyDetails.id,
-          applicationStatus: 'DISCREPANCY',
-        },
+        applicationId: application.id,
+        applicationNumber: application.applicationNumber,
+        discrepancyCount: nextDiscrepancyCount,
+        discrepancyIds: finalDiscrepancyIds,
+        discrepancyDetailsId: discrepancyDetails.id,
+        applicationStatus: 'DISCREPANCY',
       };
     });
   }
@@ -1143,13 +1141,10 @@ export class SpApplicationsService {
       }
 
       return {
-        message: "SP application approved successfully.",
-        data: {
-          applicationId: application.id,
-          applicationNumber: application.applicationNumber,
-          applicationStatus: "APPROVED",
-          hoApproveDate: now,
-        },
+        applicationId: application.id,
+        applicationNumber: application.applicationNumber,
+        applicationStatus: "APPROVED",
+        hoApproveDate: now,
       };
     });
   }
@@ -1188,11 +1183,8 @@ export class SpApplicationsService {
     const { createdBy, spDetails, ...applicationData } = application;
 
     return {
-      message: 'Application loaded successfully',
-      data: {
-        ...applicationData,
-        ...(spDetails ?? {}),
-      },
+      ...applicationData,
+      ...(spDetails ?? {}),
     };
   }
 
@@ -1286,7 +1278,7 @@ export class SpApplicationsService {
     }
 
     // 6. Return the updated primary information.
-    const updated = await this.prisma.spForm.findUnique({
+    return await this.prisma.spForm.findUnique({
       where: { id: applicationId },
       select: {
         id: true,
@@ -1314,11 +1306,6 @@ export class SpApplicationsService {
         },
       },
     });
-
-    return {
-      message: 'Primary information updated successfully',
-      data: updated,
-    };
   }
 
   async searchBranchesForSsoEdit(
@@ -1515,11 +1502,8 @@ export class SpApplicationsService {
     const { spDetails, ...applicationData } = updatedApplication;
 
     return {
-      message: 'Application details saved successfully.',
-      data: {
-        ...applicationData,
-        ...(spDetails ?? {}),
-      },
+      ...applicationData,
+      ...(spDetails ?? {}),
     };
   }
 
@@ -1604,7 +1588,7 @@ export class SpApplicationsService {
 
 
       // 4. Return submitted application details.
-      const submittedApplication = await tx.spForm.findUnique({
+      return await tx.spForm.findUnique({
         where: {
           id: applicationId,
         },
@@ -1616,11 +1600,6 @@ export class SpApplicationsService {
           updatedAt: true,
         },
       });
-
-      return {
-        message: 'Application submitted successfully.',
-        data: submittedApplication,
-      };
     });
   }
 
@@ -1691,8 +1670,6 @@ export class SpApplicationsService {
       }
 
       return {
-        success: true,
-        message: 'URN generated successfully.',
         applicationId,
         urnNumber: normalizedUrn,
       };

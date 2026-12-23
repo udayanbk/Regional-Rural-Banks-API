@@ -4,6 +4,7 @@ import type { Request, Response } from 'express';
 
 import { SsoAuthService } from './sso-auth.service.js';
 import { SsoLoginDto } from './dto/sso-login.dto.js';
+import { apiSuccess } from '../../common/utils/api-response.util.js';
 
 @Controller('auth')
 export class SsoAuthController {
@@ -28,12 +29,7 @@ export class SsoAuthController {
       path: '/',
       maxAge: 8 * 60 * 60 * 1000,
     });
-
-    return {
-      message: 'Login successful',
-      success: true,
-      data: result.user,
-    };
+    return apiSuccess('Login successful', result.user)
   }
 
   @Get('sso/session')
@@ -46,7 +42,8 @@ export class SsoAuthController {
       .find((cookie) => cookie.startsWith('sso_session='))
       ?.slice('sso_session='.length);
 
-    return this.ssoAuthService.getSession(sessionToken);
+    const response = await this.ssoAuthService.getSession(sessionToken);
+    return apiSuccess("Get Session", response);
   }
 
   @Post('sso/logout')
@@ -70,7 +67,6 @@ async logout(
     sameSite: 'lax',
     path: '/',
   });
-
-  return { message: 'Logged out successfully' };
+  return apiSuccess('Logged out successfully');
 }
 }

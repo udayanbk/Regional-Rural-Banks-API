@@ -10,10 +10,11 @@ import {
 import { FileInterceptor } from '@nestjs/platform-express';
 import type { Express } from 'express';
 import { RrbUsersService } from './rrb-users.service.js';
+import { apiSuccess } from '../common/utils/api-response.util.js';
 
 @Controller('rrb-users')
 export class RrbUsersController {
-  constructor(private readonly rrbUsersService: RrbUsersService) {}
+  constructor(private readonly rrbUsersService: RrbUsersService) { }
 
   @Post('upload/bank-branches')
   @UseInterceptors(
@@ -24,7 +25,8 @@ export class RrbUsersController {
     }),
   )
   async uploadBankBranches(@UploadedFile() file?: Express.Multer.File) {
-    return this.rrbUsersService.uploadBankBranches(file);
+    const response = await this.rrbUsersService.uploadBankBranches(file);
+    return apiSuccess('Bank and Branch Master uploaded successfully', response)
   }
 
   @Post('upload/users')
@@ -36,16 +38,19 @@ export class RrbUsersController {
     }),
   )
   async uploadUsers(@UploadedFile() file?: Express.Multer.File) {
-    return this.rrbUsersService.uploadUsers(file);
+    const response = await this.rrbUsersService.uploadUsers(file);
+    return apiSuccess('RRB Users Excel upload completed.', response)
   }
 
   @Get('statistics')
-getStatistics() {
-  return this.rrbUsersService.getStatistics();
-}
+  async getStatistics() {
+    const response = await this.rrbUsersService.getStatistics();
+    return apiSuccess("Statistics", response)
+  }
 
-@Get('search')
-searchUsers(@Query('q') query: string) {
-  return this.rrbUsersService.searchUsers(query);
-}
+  @Get('search')
+  async searchUsers(@Query('q') query: string) {
+    const response = await this.rrbUsersService.searchUsers(query);
+    return apiSuccess('Search SP Users', response)
+  }
 }

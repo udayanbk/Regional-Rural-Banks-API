@@ -54,6 +54,7 @@ export const ModelName = {
   BankBranch: 'BankBranch',
   BankEmailDomain: 'BankEmailDomain',
   Bank: 'Bank',
+  BranchCircle: 'BranchCircle',
   CorDump: 'CorDump',
   ExamCenter: 'ExamCenter',
   ExamLanguage: 'ExamLanguage',
@@ -170,6 +171,21 @@ export const BankScalarFieldEnum = {
 } as const
 
 export type BankScalarFieldEnum = (typeof BankScalarFieldEnum)[keyof typeof BankScalarFieldEnum]
+
+
+export const BranchCircleScalarFieldEnum = {
+  id: 'id',
+  circleCode: 'circleCode',
+  circleName: 'circleName',
+  lhoName: 'lhoName',
+  lhoAddress: 'lhoAddress',
+  mobileNo: 'mobileNo',
+  email: 'email',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BranchCircleScalarFieldEnum = (typeof BranchCircleScalarFieldEnum)[keyof typeof BranchCircleScalarFieldEnum]
 
 
 export const CorDumpScalarFieldEnum = {
@@ -820,6 +836,18 @@ export const BankOrderByRelevanceFieldEnum = {
 } as const
 
 export type BankOrderByRelevanceFieldEnum = (typeof BankOrderByRelevanceFieldEnum)[keyof typeof BankOrderByRelevanceFieldEnum]
+
+
+export const BranchCircleOrderByRelevanceFieldEnum = {
+  circleCode: 'circleCode',
+  circleName: 'circleName',
+  lhoName: 'lhoName',
+  lhoAddress: 'lhoAddress',
+  mobileNo: 'mobileNo',
+  email: 'email'
+} as const
+
+export type BranchCircleOrderByRelevanceFieldEnum = (typeof BranchCircleOrderByRelevanceFieldEnum)[keyof typeof BranchCircleOrderByRelevanceFieldEnum]
 
 
 export const CorDumpOrderByRelevanceFieldEnum = {
