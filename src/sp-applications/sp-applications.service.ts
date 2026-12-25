@@ -748,6 +748,7 @@ export class SpApplicationsService {
         });
       }
 
+      const trainingHrsSelected = application?.compositeOrGeneral?.trim()?.toLowerCase() === "general" ? 50 : 75;
       // 3. Change status only if the application is still a draft.
       const updateResult = await tx.spForm.updateMany({
         where: {
@@ -759,7 +760,8 @@ export class SpApplicationsService {
         },
         data: {
           applicationStatus: 'SUBMITTED',
-          spUpdateDate: new Date()
+          spUpdateDate: new Date(),
+          trainingHrsSelected: trainingHrsSelected
         },
       });
 
@@ -809,7 +811,6 @@ export class SpApplicationsService {
     });
 
     return {
-      // message: 'Discrepancy reasons retrieved successfully',
       data: discrepancies,
       total: discrepancies.length,
     };
