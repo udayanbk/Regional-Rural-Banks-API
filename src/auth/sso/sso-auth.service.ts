@@ -13,10 +13,10 @@ export class SsoAuthService {
   constructor(private readonly prisma: PrismaService) {}
 
   async login(dto: SsoLoginDto, ipAddress?: string, userAgent?: string) {
-    const email = dto.email.trim().toLowerCase();
+    const ssoEmpId = dto.ssoEmpId.trim().toLowerCase();
 
     const user = await this.prisma.ssoUser.findFirst({
-      where: { email },
+      where: { employeeId: ssoEmpId },
       include: {
         role: true,
         bank: {
@@ -29,13 +29,13 @@ export class SsoAuthService {
     });
 
     if (!user || !user.isActive || !user.role.isActive) {
-      throw new UnauthorizedException('Invalid email or password');
+      throw new UnauthorizedException('Invalid SSO Emp Id or password');
     }
 
     const passwordValid = await bcrypt.compare(dto.password, user.passwordHash);
 
     if (!passwordValid) {
-      throw new UnauthorizedException('Invalid email or password');
+      throw new UnauthorizedException('Invalid SSO Emp Id or password');
     }
 
     const sessionToken = randomBytes(32).toString('hex');

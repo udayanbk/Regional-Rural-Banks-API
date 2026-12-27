@@ -1,9 +1,10 @@
 import { IsEmail, IsString, MaxLength } from 'class-validator';
 
 export class SsoLoginDto {
-  @IsEmail()
-  @MaxLength(190)
-  email: string;
+  // @IsEmail()
+  @IsString()
+  @MaxLength(5)
+  ssoEmpId: string;
 
   @IsString()
   @MaxLength(128)

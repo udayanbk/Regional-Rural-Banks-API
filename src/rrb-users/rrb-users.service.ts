@@ -1,5 +1,5 @@
 
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import type { Express } from 'express';
 import * as XLSX from 'xlsx';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -696,4 +696,352 @@ export class RrbUsersService {
       branchName: user.branch?.branchName ?? null,
     }));
   }
+
+
+  async getMilestones(userId: number) {
+    const user = await this.prisma.rrbUser.findUnique({
+      where: { id: userId },
+      select: {
+        id: true,
+        bankId: true,
+        employeeId: true,
+        panNo: true,
+      },
+    });
+
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    const pan = user.panNo?.trim().toUpperCase() || null;
+    const employeeId = user.employeeId?.trim() || null;
+
+    // Format dates consistently.
+    const formatDate = (value: Date | null | undefined): string | null => {
+      if (!value) return null;
+
+      return new Intl.DateTimeFormat('en-GB', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'UTC',
+      }).format(value);
+    };
+
+    const cleanValue = (value: string | null | undefined): string | null => {
+      return value?.trim() || null;
+    };
+
+    // Return empty dashboard when neither identifier is available.
+    if (!pan && !employeeId) {
+      return {
+        totalMilestones: 5,
+        completedCount: 0,
+        overallProgress: 0,
+        currentMilestone: null,
+        milestones: [],
+      };
+    }
+
+    // 1. Fetch latest milestone using PAN, otherwise employee ID.
+    const milestone = await this.prisma.milestoneLog.findFirst({
+      where: pan
+        ? { pan }
+        : { employeeId },
+      orderBy: [
+        { createdAt: 'desc' },
+        { id: 'desc' },
+      ],
+    });
+
+    if (!milestone) {
+      return {
+        totalMilestones: 5,
+        completedCount: 0,
+        overallProgress: 0,
+        currentMilestone: null,
+        milestones: [],
+      };
+    }
+
+    // 2. Resolve SP application.
+    let application = null;
+
+    if (milestone.spFormId) {
+      application = await this.prisma.spForm.findUnique({
+        where: {
+          id: milestone.spFormId,
+        },
+      });
+    } else if (pan) {
+      application = await this.prisma.spForm.findFirst({
+        where: {
+          pan,
+        },
+        orderBy: [
+          { createdAt: 'desc' },
+          { id: 'desc' },
+        ],
+      });
+    }
+
+    // 3. Fetch registration approver.
+    const registration = employeeId
+      ? await this.prisma.rrbRegistration.findFirst({
+        where: {
+          bankId: user.bankId,
+          employeeId,
+          status: 'APPROVED',
+        },
+        orderBy: [
+          { approvedRejectDate: 'desc' },
+          { id: 'desc' },
+        ],
+        select: {
+          approvedRejectUserId: true,
+        },
+      })
+      : null;
+
+    const approver = registration?.approvedRejectUserId
+      ? await this.prisma.ssoUser.findUnique({
+        where: {
+          id: registration.approvedRejectUserId,
+        },
+        select: {
+          employeeName: true,
+        },
+      })
+      : null;
+
+    // 4. Fetch examination master information.
+    const [examCenter, examLanguage] = await Promise.all([
+      application?.examCenterLocation
+        ? this.prisma.examCenter.findUnique({
+          where: {
+            center: application.examCenterLocation,
+          },
+          select: {
+            center: true,
+          },
+        })
+        : null,
+
+      application?.examLanguage
+        ? this.prisma.examLanguage.findUnique({
+          where: {
+            language: application.examLanguage,
+          },
+          select: {
+            language: true,
+          },
+        })
+        : null,
+    ]);
+
+    // 5. Fetch licensing information from III dump tables.
+    const [corRecord, liveSpRecord] = pan
+      ? await Promise.all([
+        this.prisma.corDump.findFirst({
+          where: {
+            pan,
+          },
+          orderBy: [
+            { updatedAt: 'desc' },
+            { id: 'desc' },
+          ],
+        }),
+
+        this.prisma.liveSpMis.findFirst({
+          where: {
+            panHrms: pan,
+          },
+          orderBy: [
+            { updatedAt: 'desc' },
+            { id: 'desc' },
+          ],
+        }),
+      ])
+      : [null, null];
+
+    // 6. Build frontend detail values.
+    const milestones = [
+      {
+        number: '01',
+        title: 'Registration',
+        details: [
+          {
+            label: 'Registration Date',
+            value: formatDate(milestone.registrationRequest),
+          },
+          {
+            label: 'Registration Approved By',
+            value: cleanValue(approver?.employeeName),
+          },
+        ],
+      },
+      {
+        number: '02',
+        title: 'SP Application',
+        details: [
+          {
+            label: 'Application Submitted',
+            value: formatDate(milestone.formSubmit),
+          },
+          {
+            label: 'Application Approved',
+            value: formatDate(milestone.formApprove),
+          },
+          {
+            label: 'Application No.',
+            value: cleanValue(application?.applicationNumber),
+          },
+        ],
+      },
+      {
+        number: '03',
+        title: 'Training',
+        details: [
+          {
+            label: 'URN Number',
+            value: cleanValue(milestone.urn) ??
+              cleanValue(application?.urn),
+          },
+          {
+            label: 'URN Generated Date',
+            value: formatDate(milestone.urnGenerate),
+          },
+          {
+            label: 'Training Start Date',
+            value: formatDate(milestone.trainingStart) ??
+              formatDate(application?.trainingStartDate),
+          },
+          {
+            label: 'Training Complete Date',
+            value: formatDate(milestone.trainingComplete) ??
+              formatDate(application?.trainingEndDate),
+          },
+        ],
+      },
+      {
+        number: '04',
+        title: 'Examination',
+        details: [
+          {
+            label: 'Exam Center / Language',
+            value: examCenter?.center && examLanguage?.language
+              ? `${examCenter.center} | ${examLanguage.language}`
+              : null,
+          },
+          {
+            label: 'Batch ID',
+            value: cleanValue(application?.batchId),
+          },
+          {
+            label: 'Batch ID Generated Date',
+            value: formatDate(milestone.batchidGenerate) ??
+              formatDate(application?.batchIdGenDate),
+          },
+          {
+            label: 'Exam Date',
+            value: formatDate(milestone.examDate) ??
+              formatDate(application?.examAppearedDate),
+          },
+          {
+            label: 'Exam Result',
+            value: cleanValue(application?.examResult) ??
+              (milestone.examPass
+                ? 'Pass'
+                : milestone.examFail
+                  ? 'Fail'
+                  : null),
+          },
+        ],
+      },
+      {
+        number: '05',
+        title: 'Licensing',
+        details: [
+          {
+            label: 'COR Number',
+            value: cleanValue(corRecord?.corNo),
+          },
+          {
+            label: 'Party ID',
+            value: cleanValue(liveSpRecord?.mdmPartyId),
+          },
+          {
+            label: 'Licensing Date',
+            value: formatDate(corRecord?.certificateIssuedOn),
+          },
+          {
+            label: 'License Valid From',
+            value: formatDate(corRecord?.validFrom),
+          },
+          {
+            label: 'License Valid Till',
+            value: formatDate(corRecord?.validTill),
+          },
+          {
+            label: 'Live SP Code',
+            value: cleanValue(liveSpRecord?.spCode),
+          },
+        ],
+      },
+    ];
+
+    // 7. Calculate status and progress for each milestone.
+    const calculatedMilestones = milestones.map((item) => {
+      const totalDetails = item.details.length;
+
+      const validDetails = item.details.filter(
+        (detail) =>
+          detail.value !== null &&
+          detail.value !== undefined &&
+          detail.value.trim() !== '',
+      ).length;
+
+      let status: 'Completed' | 'In Progress' | 'Not Started';
+
+      if (validDetails === totalDetails) {
+        status = 'Completed';
+      } else if (validDetails > 0) {
+        status = 'In Progress';
+      } else {
+        status = 'Not Started';
+      }
+
+      return {
+        ...item,
+        status,
+        progress: Math.round((validDetails / totalDetails) * 100),
+      };
+    });
+
+    // 8. Calculate overall dashboard progress.
+    const completedCount = calculatedMilestones.filter(
+      (item) => item.status === 'Completed',
+    ).length;
+
+    const overallProgress = Math.round(
+      calculatedMilestones.reduce(
+        (total, item) => total + item.progress / 5,
+        0,
+      ),
+    );
+
+    // 9. Identify current milestone.
+    const currentMilestone = calculatedMilestones.find(
+      (item) => item.status === 'In Progress',
+    );
+
+    return {
+      totalMilestones: 5,
+      completedCount,
+      overallProgress,
+      currentMilestone: currentMilestone?.title ?? null,
+      milestones: calculatedMilestones,
+    };
+  }
+
 }

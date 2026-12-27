@@ -1,5 +1,7 @@
 import { MiddlewareConsumer, Module, NestModule, RequestMethod } from "@nestjs/common";
 import { ConfigModule } from "@nestjs/config";
+import { ScheduleModule } from '@nestjs/schedule';
+import { SchedulerModule } from './scheduler/scheduler.module.js';
 import { validate } from "./config/env.validation.js";
 import { PrismaModule } from "./prisma/prisma.module.js";
 import { AuthModule } from "./auth/auth.module.js";
@@ -21,6 +23,7 @@ import { EncryptionMiddleware } from "./common/encryption/encryption.middleware.
       envFilePath: `.env.${process.env.APP_ENV || "local"}`,
       validate,
     }),
+    ScheduleModule.forRoot(),
     EncryptionModule,
     PrismaModule,
     AuthModule,
@@ -31,6 +34,7 @@ import { EncryptionMiddleware } from "./common/encryption/encryption.middleware.
     RrbUsersModule,
     SpApplicationsModule,
     SsoDataModule,
+    SchedulerModule
   ],
   controllers: [],
   providers: [],

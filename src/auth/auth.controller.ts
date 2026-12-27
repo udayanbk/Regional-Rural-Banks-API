@@ -72,6 +72,7 @@ export class AuthController {
     @Res({ passthrough: true }) res: Response,
   ) {
     const cookieHeader = req.headers.cookie ?? '';
+    console.log("cookieHeader", cookieHeader)
 
     const getCookie = (name: string): string | null =>
       cookieHeader
@@ -79,7 +80,7 @@ export class AuthController {
         .map((cookie) => cookie.trim())
         .find((cookie) => cookie.startsWith(`${name}=`))
         ?.slice(name.length + 1) ?? null;
-
+    console.log("getCookie", getCookie);
     await Promise.all([
       this.authService.logout(getCookie('rrb_session')),
       this.ssoAuthService.logout(getCookie('sso_session')),
@@ -91,11 +92,9 @@ export class AuthController {
       sameSite: 'lax' as const,
       path: '/',
     };
-
     res.clearCookie('rrb_session', cookieOptions);
     res.clearCookie('sso_session', cookieOptions);
-
-    // return { message: 'Logged out successfully' };
-    return apiSuccess('Logged out successfully')
+    const whoLoggedOut = cookieHeader.split("_")[0];
+    return apiSuccess('Logged out successfully', {whoLoggedOut})
   }
 }
