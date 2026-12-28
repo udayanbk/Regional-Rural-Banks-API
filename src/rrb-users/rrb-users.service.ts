@@ -990,7 +990,9 @@ export class RrbUsersService {
       },
     ];
 
-    // 7. Calculate status and progress for each milestone.
+    // 7. Calculate status and progress sequentially.
+    let previousMilestonesCompleted = true;
+
     const calculatedMilestones = milestones.map((item) => {
       const totalDetails = item.details.length;
 
@@ -1002,19 +1004,28 @@ export class RrbUsersService {
       ).length;
 
       let status: 'Completed' | 'In Progress' | 'Not Started';
+      let progress = 0;
 
-      if (validDetails === totalDetails) {
+      if (!previousMilestonesCompleted) {
+        // Do not allow progress until all previous milestones are completed.
+        status = 'Not Started';
+      } else if (validDetails === totalDetails) {
         status = 'Completed';
+        progress = 100;
       } else if (validDetails > 0) {
         status = 'In Progress';
+        progress = Math.round((validDetails / totalDetails) * 100);
       } else {
         status = 'Not Started';
       }
 
+      // The next milestone can progress only if this one is completed.
+      previousMilestonesCompleted = status === 'Completed';
+
       return {
         ...item,
         status,
-        progress: Math.round((validDetails / totalDetails) * 100),
+        progress,
       };
     });
 
